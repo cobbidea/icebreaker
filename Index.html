@@ -1,0 +1,2375 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>帶組百寶袋｜社工及培訓活動引導搜尋器</title>
+  <meta name="description" content="專為香港社工、輔導員及企業培訓導師設計的單頁式帶組活動搜尋與教案手卡編排工具，內建 7 維度篩選、緊急救場模式、4F 引導提問與 A4 教案列印。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #F8FAFC;
+      color: #1E293B;
+      font-family: "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle scrollbar for filter chips & drawer */
+    .thin-scroll::-webkit-scrollbar {
+      height: 5px;
+      width: 6px;
+    }
+    .thin-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+
+    /* Line clamp fallback */
+    .clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Drawer and Modal transitions */
+    .modal-backdrop {
+      transition: opacity 0.2s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Print Styles for A4 Facilitator Cue Cards */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 14mm;
+      }
+
+      body {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        font-size: 10.5pt !important;
+        line-height: 1.55 !important;
+      }
+
+      #app-shell,
+      #detail-modal,
+      #session-drawer,
+      #floating-basket-bar,
+      #toast-container {
+        display: none !important;
+      }
+
+      #print-sheet {
+        display: block !important;
+      }
+
+      .print-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        border: 1.2pt solid #CBD5E1;
+        border-radius: 8pt;
+        padding: 12pt 14pt;
+        margin-bottom: 14pt;
+        background: #FFFFFF;
+      }
+
+      .print-page-break {
+        break-before: page;
+        page-break-before: always;
+      }
+
+      .print-avoid-break {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#F8FAFC] text-[#1E293B] selection:bg-amber-100 selection:text-slate-900">
+
+  <!-- ==================== MAIN INTERACTIVE APP SHELL ==================== -->
+  <div id="app-shell" class="min-h-screen flex flex-col pb-24">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200/90">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-[#1E293B] text-white flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 truncate">帶組百寶袋</h1>
+            <p class="text-xs text-slate-500 truncate">社工及培訓活動引導搜尋器</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <span id="header-library-badge" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600 border border-slate-200">
+            收錄 20 個實戰活動
+          </span>
+          <button
+            id="header-basket-btn"
+            type="button"
+            onclick="openDrawer()"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors"
+            aria-label="開啟今日活動流程籃"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+            </svg>
+            <span class="hidden sm:inline">今日流程籃</span>
+            <span id="header-basket-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-xs font-bold bg-amber-400 text-slate-900">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6 space-y-5">
+
+      <!-- Search + Emergency Rescue + 7-Dimension Filter Panel -->
+      <section aria-label="活動搜尋與多維度篩選" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 sm:p-5 space-y-4">
+
+        <!-- Top Action Row: Search + Emergency Rescue Button -->
+        <div class="flex flex-col md:flex-row gap-3">
+          <div class="relative flex-1">
+            <span class="absolute inset-y-0 left-3.5 flex items-center text-slate-400 pointer-events-none">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </span>
+            <input
+              id="search-input"
+              type="text"
+              autocomplete="off"
+              placeholder="搜尋活動名稱、目標、玩法關鍵字或物資（例：破冰、A4紙、輪椅、4F）..."
+              class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-slate-400 focus:ring-2 focus:ring-slate-200 text-sm text-slate-800 placeholder:text-slate-400 outline-none transition"
+            />
+            <button
+              id="clear-search-btn"
+              type="button"
+              onclick="clearSearch()"
+              class="hidden absolute inset-y-0 right-2.5 px-1.5 items-center text-slate-400 hover:text-slate-600"
+              aria-label="清除搜尋關鍵字"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <button
+            id="rescue-btn"
+            type="button"
+            onclick="triggerEmergencyRescue()"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white text-sm font-bold shadow-sm transition shrink-0"
+          >
+            <span aria-hidden="true">🆘</span>
+            <span>緊急救場<span class="hidden sm:inline font-medium text-amber-50">（隨機抽 3 個零物資遊戲）</span></span>
+          </button>
+        </div>
+
+        <!-- Mobile Filter Bar Toggle -->
+        <div class="flex md:hidden items-center justify-between pt-1 border-t border-slate-100">
+          <button
+            id="mobile-filter-toggle"
+            type="button"
+            onclick="toggleMobileFilters()"
+            class="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 py-1"
+            aria-expanded="false"
+            aria-controls="filters-container"
+          >
+            <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+            </svg>
+            <span>進階篩選（7 個維度）</span>
+            <span id="mobile-active-filter-count" class="hidden px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">0</span>
+            <svg id="mobile-filter-chevron" class="w-4 h-4 text-slate-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            onclick="resetAllFilters()"
+            class="text-xs font-semibold text-slate-500 hover:text-slate-800 px-2 py-1 rounded-lg hover:bg-slate-100 transition"
+          >
+            重設全部
+          </button>
+        </div>
+
+        <!-- 7-Dimension Filters Grid -->
+        <div id="filters-container" class="hidden md:block pt-2 border-t border-slate-100 space-y-2.5">
+          <!-- Populated dynamically by JS from FILTER_CONFIG -->
+          <div id="filter-rows" class="space-y-2.5"></div>
+
+          <!-- Filter Footer Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-slate-100">
+            <div id="active-filters-summary" class="flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
+              <span>提示：點擊上方標籤可多條件交叉篩選，隨時組合適合現場的帶組活動。</span>
+            </div>
+            <button
+              id="reset-filters-btn"
+              type="button"
+              onclick="resetAllFilters()"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 hover:text-slate-900 transition shrink-0"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span>重設全部篩選</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Emergency Rescue Highlight Banner (Hidden unless active) -->
+      <section
+        id="rescue-banner"
+        class="hidden rounded-2xl border-2 border-amber-300 bg-amber-50/90 px-4 py-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm"
+        aria-live="polite"
+      >
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center text-lg shrink-0 shadow-sm">🆘</div>
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-amber-950">緊急救場模式：已為你抽出 3 個「零物資・安全牌」活動</h2>
+            <p class="text-xs sm:text-sm text-amber-800/90 mt-0.5">已自動篩選無需物資且排除「🔴 高能量」高尷尬風險的穩陣活動，零準備即刻可以帶場！</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onclick="triggerEmergencyRescue()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition shadow-sm"
+          >
+            <span>🎲 再換 3 個</span>
+          </button>
+          <button
+            type="button"
+            onclick="exitRescueMode()"
+            class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-semibold transition"
+          >
+            <span>返回全部活動</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Results Summary Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-0.5">
+        <div class="flex items-center gap-2">
+          <span id="result-count-text" class="text-sm font-bold text-slate-800">顯示 20 個活動</span>
+          <span id="result-subtext" class="text-xs text-slate-500">點擊卡片可檢視完整 Briefing、玩法步驟與 4F 提問</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-slate-500">
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>零尷尬</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-500"></span>微熱身</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500"></span>高能量</span>
+        </div>
+      </div>
+
+      <!-- Activity Cards Grid -->
+      <section aria-label="活動列表">
+        <div id="activity-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5"></div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 mx-auto flex items-center justify-center text-2xl">🔍</div>
+          <h3 class="text-base font-bold text-slate-800">暫時未搵到完全符合所有條件嘅活動</h3>
+          <p class="text-sm text-slate-500 max-w-md mx-auto">可以試下減少一兩個篩選條件、換個關鍵字，或者直接按「緊急救場」隨機抽 3 個零物資安全牌！</p>
+          <div class="flex flex-wrap justify-center gap-2 pt-2">
+            <button type="button" onclick="resetAllFilters()" class="px-4 py-2 rounded-xl bg-[#1E293B] hover:bg-[#1E293B]Dark text-white text-sm font-semibold transition">
+              重設全部篩選
+            </button>
+            <button type="button" onclick="triggerEmergencyRescue()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold transition">
+              🆘 試下緊急救場
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6 text-center text-xs text-slate-400">
+      <p>帶組百寶袋｜社工及培訓活動引導搜尋器・單檔離線可用・支援 A4 教案手卡列印</p>
+    </footer>
+  </div>
+
+  <!-- ==================== FLOATING BOTTOM SESSION BAR ==================== -->
+  <div
+    id="floating-basket-bar"
+    class="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:right-6 sm:w-auto z-30 transition-all duration-200 translate-y-24 opacity-0 pointer-events-none"
+    aria-live="polite"
+  >
+    <div class="max-w-xl mx-auto sm:mx-0 bg-[#1E293B] text-white rounded-2xl shadow-xl border border-slate-700/80 px-4 py-3 flex items-center justify-between gap-4">
+      <button type="button" onclick="openDrawer()" class="flex items-center gap-3 text-left min-w-0 flex-1">
+        <span id="floating-count-pill" class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-amber-400 text-slate-900 font-bold text-sm shrink-0">0</span>
+        <div class="min-w-0">
+          <div class="text-xs text-slate-300 font-medium">今日活動流程籃</div>
+          <div id="floating-summary-text" class="text-sm font-bold text-white truncate">已選 0 個活動｜共約 0 分鐘</div>
+        </div>
+      </button>
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          onclick="printSessionPlan()"
+          title="列印 A4 導師手卡"
+          class="hidden sm:inline-flex items-center justify-center p-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-100 transition"
+          aria-label="列印 A4 導師手卡"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          onclick="openDrawer()"
+          class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold transition whitespace-nowrap"
+        >
+          檢視編排
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ACTIVITY DETAIL MODAL ==================== -->
+  <div
+    id="detail-modal"
+    class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="modal-backdrop fixed inset-0 bg-slate-900/55 backdrop-blur-[2px]" onclick="closeModal()"></div>
+
+    <div class="relative w-full sm:max-w-3xl max-h-[92vh] bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden z-10">
+      <!-- Modal Sticky Header -->
+      <div class="px-5 sm:px-6 pt-5 pb-4 border-b border-slate-200 flex items-start justify-between gap-4 bg-white shrink-0">
+        <div class="space-y-1.5 min-w-0">
+          <div id="modal-badges" class="flex flex-wrap items-center gap-1.5"></div>
+          <h2 id="modal-title" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug"></h2>
+        </div>
+        <button
+          type="button"
+          onclick="closeModal()"
+          class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center shrink-0 transition"
+          aria-label="關閉詳情彈窗"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div id="modal-body" class="flex-1 overflow-y-auto thin-scroll px-5 sm:px-6 py-5 space-y-5 text-sm leading-relaxed text-slate-700"></div>
+
+      <!-- Modal Sticky Footer -->
+      <div class="px-5 sm:px-6 py-3.5 border-t border-slate-200 bg-slate-50 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 shrink-0">
+        <button
+          id="modal-copy-md-btn"
+          type="button"
+          class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs sm:text-sm font-semibold transition"
+        >
+          <span>📋 一鍵複製完整教案（Markdown格式）</span>
+        </button>
+        <button
+          id="modal-toggle-basket-btn"
+          type="button"
+          class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#1E293B] hover:bg-[#1E293B]Dark text-white text-xs sm:text-sm font-bold shadow-sm transition"
+        >
+          <span>＋ 加入今日流程籃</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SESSION BUILDER DRAWER ==================== -->
+  <div
+    id="session-drawer"
+    class="hidden fixed inset-0 z-40 flex justify-end"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-title"
+  >
+    <div class="fixed inset-0 bg-slate-900/50 backdrop-blur-[2px]" onclick="closeDrawer()"></div>
+
+    <aside class="drawer-panel relative w-full max-w-lg bg-white h-full shadow-2xl flex flex-col z-10">
+      <!-- Drawer Header -->
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3 bg-white shrink-0">
+        <div>
+          <h2 id="drawer-title" class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+            <span>🎒 今日活動流程籃</span>
+          </h2>
+          <p id="drawer-stats-subtitle" class="text-xs text-slate-500 mt-0.5">已選 0 個活動｜共約 0 分鐘</p>
+        </div>
+        <button
+          type="button"
+          onclick="closeDrawer()"
+          class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition"
+          aria-label="關閉流程籃"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Drawer Scrollable Body -->
+      <div class="flex-1 overflow-y-auto thin-scroll p-5 space-y-5">
+
+        <!-- Workshop Metadata Form -->
+        <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">工作坊基本資料（列印手卡用）</h3>
+          </div>
+          <div class="space-y-2.5">
+            <div>
+              <label for="meta-title" class="block text-xs font-medium text-slate-600 mb-1">工作坊／活動名稱</label>
+              <input
+                id="meta-title"
+                type="text"
+                placeholder="例：中三領袖訓練日營・破冰與團隊協作"
+                class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm text-slate-800 placeholder:text-slate-400 focus:border-slate-400 outline-none"
+              />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label for="meta-date" class="block text-xs font-medium text-slate-600 mb-1">日期／時段</label>
+                <input
+                  id="meta-date"
+                  type="text"
+                  placeholder="例：2026-12-16 14:00-16:00"
+                  class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm text-slate-800 placeholder:text-slate-400 focus:border-slate-400 outline-none"
+                />
+              </div>
+              <div>
+                <label for="meta-notes" class="block text-xs font-medium text-slate-600 mb-1">對象／場地備註</label>
+                <input
+                  id="meta-notes"
+                  type="text"
+                  placeholder="例：24人｜中心活動室A"
+                  class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm text-slate-800 placeholder:text-slate-400 focus:border-slate-400 outline-none"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Selected Activities List -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">已編排流程順序</h3>
+            <button
+              id="clear-basket-btn"
+              type="button"
+              onclick="clearBasket()"
+              class="hidden text-xs font-semibold text-rose-600 hover:text-rose-700 hover:underline"
+            >
+              清空全部
+            </button>
+          </div>
+
+          <div id="drawer-items-list" class="space-y-2.5"></div>
+
+          <!-- Empty Basket State -->
+          <div id="drawer-empty-state" class="rounded-xl border border-dashed border-slate-300 bg-slate-50/50 p-7 text-center space-y-2">
+            <div class="text-2xl">📝</div>
+            <p class="text-sm font-semibold text-slate-700">流程籃暫時未有活動</p>
+            <p class="text-xs text-slate-500">喺主頁活動卡片點擊「＋ 加入今日流程」，即可自動計算總時間並生成 A4 導師手卡。</p>
+          </div>
+        </div>
+
+        <!-- Auto-compiled Materials Checklist -->
+        <div id="drawer-materials-box" class="hidden rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5 space-y-1.5">
+          <h3 class="text-xs font-bold text-emerald-900 flex items-center gap-1.5">
+            <span>🧰 本場物資總清單（出門前核對）</span>
+          </h3>
+          <ul id="drawer-materials-list" class="text-xs text-emerald-900/90 space-y-1 list-disc pl-4"></ul>
+        </div>
+      </div>
+
+      <!-- Drawer Sticky Footer -->
+      <div class="p-4 border-t border-slate-200 bg-slate-50 space-y-2.5 shrink-0">
+        <button
+          type="button"
+          onclick="printSessionPlan()"
+          class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#1E293B] hover:bg-[#1E293B]Dark text-white text-sm font-bold shadow-sm transition"
+        >
+          <span>🖨️ 列印 / 匯出 A4 導師手卡 PDF</span>
+        </button>
+        <button
+          type="button"
+          onclick="copyFullSessionText()"
+          class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-sm font-semibold transition"
+        >
+          <span>📋 複製整份流程表文字（WhatsApp／計劃書適用）</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-container" class="fixed top-20 right-4 z-[60] flex flex-col gap-2 pointer-events-none" aria-live="polite"></div>
+
+  <!-- ==================== A4 PRINT-ONLY FACILITATOR SHEET ==================== -->
+  <div id="print-sheet" class="hidden"></div>
+
+  <!-- ==================== APPLICATION DATA & LOGIC ==================== -->
+  <script>
+    /**
+     * ============================================================================
+     * 帶組百寶袋｜活動資料庫（gamesData）
+     * ----------------------------------------------------------------------------
+     * 數據結構說明（日後可直接複製單個物件並貼入陣列擴充活動庫）：
+     * {
+     *   id: "act-21",                      // 唯一識別碼（字串，不可重複）
+     *   title: "活動名稱",                  // 標題
+     *   size: ["小組(4-8人)", ...],        // 人數規模陣列：小組(4-8人) | 中班(9-20人) | 大組(21-40人) | 全場(40+)
+     *   duration: "10-15分鐘",             // 所需時間：5分鐘極速 | 10-15分鐘 | 15-20分鐘 | 20-30分鐘 | 45分鐘以上
+     *   venue: ["室內空地", ...],          // 場地限制陣列：室內坐定定 | 室內空地 | 戶外草地
+     *   awkwardness: "🟢 零尷尬",          // 尷尬度：🟢 零尷尬 | 🟡 微熱身 | 🔴 高能量
+     *   materialsType: "零物資",           // 物資需求：零物資 | 簡單文具 | 需備道具
+     *   materialsDetail: "無需任何物資",   // 具體物資清單
+     *   audience: ["全年齡", ...],         // 對象與共融陣列：全年齡 | 兒童青少年 | 成人職場 | 長者・輪椅友善
+     *   goal: ["破冰認識", ...],           // 核心目標陣列：破冰認識 | 團隊溝通 | 信任協作 | 壓力與價值觀 | 能量重啟 | 溫暖收結
+     *   summary: "一句話簡介...",
+     *   briefing: "可直接照讀的開場話術...",
+     *   steps: ["步驟一", "步驟二"],
+     *   variations: "人數過多／時間不足／共融場地變奏建議...",
+     *   debriefing: {
+     *     fact: "事實觀察提問",
+     *     feeling: "情緒感受提問",
+     *     finding: "發現與盲點提問",
+     *     future: "生活／職場應用提問"
+     *   },
+     *   tips: "帶組伏位提醒與現場拆解貼士..."
+     * }
+     * ============================================================================
+     */
+    const gamesData = [
+      {
+        id: "act-01",
+        title: "進化論（Evolution 猜拳進化）",
+        size: ["中班(9-20人)", "大組(21-40人)", "全場(40+)"],
+        duration: "10-15分鐘",
+        venue: ["室內空地", "戶外草地"],
+        awkwardness: "🟢 零尷尬",
+        materialsType: "零物資",
+        materialsDetail: "無需任何物資",
+        audience: ["全年齡", "兒童青少年", "成人職場"],
+        goal: ["破冰認識", "能量重啟"],
+        summary: "參加者從「蛋」開始，透過與同等級的人猜拳不斷進化至「人」，快速打破沉默並帶動全場走動。",
+        briefing: "「大家不用自我介紹，等陣全場都會變成一隻蛋！規則好簡單：只可以搵同你做緊『相同動作』嘅人猜拳，贏咗升一級，輸咗退一級（蛋輸咗依然係蛋）。目標係最快進化成『人』！」",
+        steps: [
+          "設定四個進化階段與動作：1. 蛋（雙手抱頭蹲低或半蹲）、2. 小雞（雙手放腋下扮拍翼）、3. 鳳凰（雙手張開飛翔）、4. 人（站直舉手畢業）。",
+          "全場同時開始變成「蛋」，尋找另一隻「蛋」猜拳一局。",
+          "贏者升級變「小雞」，只能找其他「小雞」猜拳；輸者退回上一級。",
+          "最先進化成「人」的 3 至 5 位參加者站到台前接受掌聲，遊戲結束。"
+        ],
+        variations: "若場地較窄或有長者／輪椅人士，可改為「坐定定手勢版」：蛋（雙手握拳放頭頂）、小雞（雙手比V放臉頰）、鳳凰（雙手合十舉高）、人（雙手抱胸點頭），只需與鄰近座位者猜拳即可。",
+        debriefing: {
+          fact: "剛才在場內尋找『同級對手』時，你觀察到大家用什麼方法最快找到同伴？",
+          feeling: "當你已經升到鳳凰，卻不小心輸一局跌回小雞時，心裡有什麼感覺？",
+          finding: "在生活或團隊裡，我們是否也常常只找『同溫層』互動？面對挫敗降級時，你通常選擇放棄還是立刻重新找人開始？",
+          future: "接下來的工作坊裡，我們需要跨出同溫層與不同背景的組員交流，剛才那份主動出擊的能量可以怎樣延續？"
+        },
+        tips: "提醒參加者走動時注意安全，切勿奔跑推撞；當場上只剩最後一隻「蛋」和一隻「小雞」找不到對手時，導師可親自下場陪猜，避免參加者尷尬落單。"
+      },
+      {
+        id: "act-02",
+        title: "名字記憶滾雪球（Name Chain）",
+        size: ["小組(4-8人)", "中班(9-20人)"],
+        duration: "10-15分鐘",
+        venue: ["室內坐定定", "室內空地"],
+        awkwardness: "🟢 零尷尬",
+        materialsType: "零物資",
+        materialsDetail: "無需任何物資",
+        audience: ["全年齡", "兒童青少年", "成人職場", "長者・輪椅友善"],
+        goal: ["破冰認識"],
+        summary: "參加者圍圈報上名字及一個代表愛好或動作，後一位需複述前面組員的資料，建立初步連結。",
+        briefing: "「我哋好快認識一下彼此。等陣每位用『形容詞／愛好 ＋ 名字』介紹自己，例如『鍾意行山嘅阿傑』。下一位要試下先講出前面位朋友嘅名，再介紹自己。唔使驚唔記得，全組都可以隨時提水！」",
+        steps: [
+          "組員圍圈坐下或站立，由導師示範第一個（例如：「鍾意飲咖啡嘅 Ivan」）。",
+          "順時針第二位先複述第一位（「鍾意飲咖啡嘅 Ivan」），再說出自己的（「鍾意睇戲嘅阿明」）。",
+          "依此類推，越後面的組員需要串連越多名字，最後一位完成後全組給予熱烈掌聲。"
+        ],
+        variations: "若超過 15 人，建議拆成兩個 8–10 人小組同時進行，避免輪候時間過長導致前排組員分心；青少年組可加入「代表動作」替代「愛好」。",
+        debriefing: {
+          fact: "剛才在記名字的過程中，哪幾位組員的名字你印象最深刻？原因是什麼？",
+          feeling: "排在越後面輪候時，你的心情是緊張、專注，還是擔心出錯？",
+          finding: "當我們專心聆聽別人、而不是只顧著想『一陣我講咩好』的時候，記憶力其實比想像中強；而組員互相『提水』也減低了犯錯的壓力。",
+          future: "在日常溝通中，我們可以怎樣放下自己的預設立場，真正把對方的話聽進心裡？"
+        },
+        tips: "務必在 Briefing 時強調「允許全組提水」，這能大幅降低慢熱或記憶力較弱參加者的焦慮感，把個人考驗變成團隊互助。"
+      },
+      {
+        id: "act-03",
+        title: "尋找同路人（口頭版 Human Bingo）",
+        size: ["中班(9-20人)", "大組(21-40人)", "全場(40+)"],
+        duration: "10-15分鐘",
+        venue: ["室內空地", "戶外草地"],
+        awkwardness: "🟢 零尷尬",
+        materialsType: "零物資",
+        materialsDetail: "無需任何物資（導師口頭宣佈任務即可）",
+        audience: ["全年齡", "兒童青少年", "成人職場"],
+        goal: ["破冰認識"],
+        summary: "無需紙筆，導師逐一公佈「共同點條件」，參加者需在限時內找到符合條件的陌生人擊掌並記住對方名字。",
+        briefing: "「接下來有 3 個尋人任務，每個任務只有 45 秒！當我講出一個條件，你要即刻喺場內搵一位符合條件、而且今日未傾過偈嘅朋友，同佢問好、記住佢個名再返埋位。」",
+        steps: [
+          "任務一（低門檻）：「搵一位今日搭同一種交通工具嚟嘅朋友」（限時 45 秒）。時間到後隨機抽 2 位參加者介紹剛認識的新朋友。",
+          "任務二（生活習慣）：「搵一位同你一樣鍾意食辣／或者唔食蔥嘅朋友」（限時 45 秒）。",
+          "任務三（深入一點）：「搵一位最近一個月做過一件令自己開心嘅事嘅朋友，聽佢講 15 秒」（限時 60 秒）。"
+        ],
+        variations: "針對企業團隊，任務可改為「搵一位入職年份同你差唔多嘅同事」或「搵一位平時好少跨部門合作嘅同事」。",
+        debriefing: {
+          fact: "剛才 3 個任務裡，哪一個條件最快找到人？哪一個最難？",
+          feeling: "主動走過去問一個陌生人問題時，一開始有沒有猶豫？開口之後感覺有什麼變化？",
+          finding: "原來只要有一個簡單的『共同話題』作為橋樑，人與人之間的距離就可以在 30 秒內拉近。",
+          future: "面對新環境或新同事時，我們可以主動創造哪些低門檻的破冰話題？"
+        },
+        tips: "每個回合結束後一定要抽樣邀請 1–2 人大聲說出「新朋友的名字和故事」，否則參加者容易只顧著完成任務而沒有真正交流。"
+      },
+      {
+        id: "act-04",
+        title: "兩真一假（Two Truths and a Lie）",
+        size: ["小組(4-8人)", "中班(9-20人)"],
+        duration: "15-20分鐘",
+        venue: ["室內坐定定", "室內空地"],
+        awkwardness: "🟢 零尷尬",
+        materialsType: "零物資",
+        materialsDetail: "無需任何物資",
+        audience: ["全年齡", "兒童青少年", "成人職場", "長者・輪椅友善"],
+        goal: ["破冰認識", "團隊溝通"],
+        summary: "每人分享關於自己的兩件真事與一件假事，讓組員推理辨別真偽，既能控制自我披露深度又充滿趣味。",
+        briefing: "「每個人諗 3 句關於自己嘅陳述，入面要有『兩件真事』同『一件假事』，次序隨意。大家聽完之後可以問佢一條問題，然後一齊投票估邊句係假嘅！你可以揀自己舒服分享嘅程度。」",
+        steps: [
+          "給予全場 1 分鐘靜默構思自己的「兩真一假」（例如：「我養過三隻龜」、「我試過一個人去日本旅行」、「我從來未食過榴槤」）。",
+          "6 至 8 人一組輪流發言，講完 3 句後，組員有 30 秒自由發問套話。",
+          "組員同時舉手投票（1、2 或 3 號是假的），發言者揭曉答案並簡短分享背後故事。"
+        ],
+        variations: "職場版可限定主題為「關於我嘅工作習慣或隱藏技能」；親子版可讓家長與子女各自寫關於對方的兩真一假。",
+        debriefing: {
+          fact: "剛才哪一位組員的故事最出人意表，令全組人都估錯？",
+          feeling: "當別人猜中或猜錯你的故事時，你有什麼感受？",
+          finding: "我們很容易憑一個人的外表或第一印象去推斷他的經歷（刻板印象），但每個人背後都有不為人知的一面。",
+          future: "在團隊合作中，我們如何避免單憑第一印象為同事或服務對象貼標籤？"
+        },
+        tips: "鼓勵參加者把「真事」講得像假的一樣冷門，把「假事」講得像真的一樣平淡，遊戲會更精彩。"
+      },
+      {
+        id: "act-05",
+        title: "雨聲交響曲（Rainstorm）",
+        size: ["中班(9-20人)", "大組(21-40人)", "全場(40+)"],
+        duration: "5分鐘極速",
+        venue: ["室內坐定定", "室內空地"],
+        awkwardness: "🟢 零尷尬",
+        materialsType: "零物資",
+        materialsDetail: "無需任何物資",
+        audience: ["全年齡", "兒童青少年", "成人職場", "長者・輪椅友善"],
+        goal: ["能量重啟", "團隊溝通"],
+        summary: "全體坐著跟隨領袖像波浪般依序做出搓手、彈指、拍大腿、跺腳等動作，模擬暴風雨由弱轉強再轉晴的震撼音效。",
+        briefing: "「請大家暫時放下手上所有嘢，合埋眼或者望住我。等陣我會好似指揮家咁由左至右掃過去，當我望向你嗰陣，你就跟住我做同一個動作，並一直保持住，直到我下一輪再望向你轉動作為止。」",
+        steps: [
+          "全員坐定，導師站在最左側開始「搓手掌（微風）」，眼神與手勢慢慢向右掃過全場，全場依次加入搓手。",
+          "第二輪掃過全場轉為「輪流彈指（毛毛雨）」；第三輪轉為「雙手輪流拍大腿（大雨）」；第四輪加入「雙腳同時大力跺地（雷暴高潮）」。",
+          "接著反向遞減：拍大腿 → 彈指 → 搓手 → 雙手放回大腿完全靜止（雨過天晴），保持靜默 5 秒感受寧靜。"
+        ],
+        variations: "適合在午飯後（飯氣攻心）或剛討論完沉重議題後，作為 3 分鐘專注力重啟與情緒落地練習。",
+        debriefing: {
+          fact: "由微風到雷暴，再到最後完全靜止的那 5 秒，現場的聲音和氣氛有什麼變化？",
+          feeling: "閉上眼或專心聽著全場同步做出雨聲時，你的身體與大腦有什麼感受？",
+          finding: "一個人搓手聲音很微弱，但當幾十人專注於同一個節奏時，就能創造出震撼的效果；而且風暴再大，最終都會過去歸於平靜。",
+          future: "當工作或生活遇到『暴風雨』般的壓力時，我們怎樣幫自己找到那個『雨過天晴』的靜止時刻？"
+        },
+        tips: "最後「完全靜止」的 5 秒非常關鍵，導師切勿急著開口說話，讓參加者享受那份集體專注後的寧靜感。"
+      },
+      {
+        id: "act-06",
+        title: "大風吹變奏：邊個同我一樣（The Wind Blows）",
+        size: ["中班(9-20人)", "大組(21-40人)"],
+        duration: "10-15分鐘",
+        venue: ["室內空地"],
+        awkwardness: "🟡 微熱身",
+        materialsType: "簡單文具",
+        materialsDetail: "椅子（人數減一張）",
+        audience: ["全年齡", "兒童青少年", "成人職場"],
+        goal: ["破冰認識", "壓力與價值觀"],
+        summary: "經典搶位遊戲的社工改良版，透過設計問題由淺入深，自然呈現參加者的共同生活經驗與壓力源。",
+        briefing: "「大家圍圈坐好，中間少一張凳。站喺中間嘅朋友要講『大風吹，吹……』並加上一個真實條件（例如：吹昨晚超過12點先瞓嘅人）。所有符合條件嘅人必須起身換位，唔可以坐返原位！」",
+        steps: [
+          "全員圍圈坐好，導師先示範站在中間喊出低門檻條件（例如：「吹今朝有飲咖啡或奶茶嘅人」）。",
+          "符合條件者起身快速交換座位，最後沒有座位者站到中間喊出下一個條件。",
+          "進行 4 至 5 輪後，導師可適時介入喊出與工作坊主題相關的條件（例如：「吹最近覺得自己好需要放假嘅人」）。"
+        ],
+        variations: "若場地沒有椅子或有行動不便者，可改為「舉手／拍手版」或「地上放便利貼作站位點」，避免衝撞搶凳風險。",
+        debriefing: {
+          fact: "剛才哪一個條件喊出來時，全場幾乎一半以上的人都站起來了？",
+          feeling: "當你發現原來場內有這麼多人跟你一樣（例如都好夜瞓、都覺得大壓力）時，感覺如何？",
+          finding: "很多時候我們以為只有自己一個人在承受某些壓力或習慣，其實『你並不孤單』。",
+          future: "既然大家都面對相似的處境，今天我們可以怎樣互相支持？"
+        },
+        tips: "為安全起見，規定「不可推撞、不可兩人同時坐同一張椅」，且同一人連續站中間超過兩次時，導師可協助提供題目解圍。"
+      },
+      {
+        id: "act-07",
+        title: "解手結（Human Knot）",
+        size: ["小組(4-8人)", "中班(9-20人)"],
+        duration: "15-20分鐘",
+        venue: ["室內空地", "戶外草地"],
+        awkwardness: "🔴 高能量",
+        materialsType: "零物資",
+        materialsDetail: "無需任何物資",
+        audience: ["兒童青少年", "成人職場"],
+        goal: ["團隊溝通", "信任協作"],
+        summary: "組員圍緊成圈雙手交叉隨意相握，在不放開雙手的前提下透過跨過、鑽過，將打結的人鏈解成一個大圓圈。",
+        briefing: "「每組 6 至 10 人圍成一個緊密嘅小圈。大家先伸出右手，隨意拖住對面一位組員嘅右手（唔好拖左右隔離嗰個）；再伸出左手，拖住另一位唔同組員嘅左手。目標係喺『唔放手』嘅情況下，解開呢個結變返一個大圓圈！」",
+        steps: [
+          "確保每組人數在 6 至 10 人之間（超過 12 人極難解開，會造成挫敗）。",
+          "導師檢查每個人牽的都是「兩位不同組員」的手，且沒有牽相鄰者。",
+          "計時開始，組員透過溝通協調身體鑽越、跨過或轉身（手腕可靈活轉動但不可鬆開）。",
+          "解開後全組舉高雙手示意（結果可能是大圓圈，也可能是兩個相扣的圈，均算成功）。"
+        ],
+        variations: "進階挑戰版：中途加入 2 分鐘「全組禁言階段」，逼使組員改用眼神與肢體引導，極具觀察價值。",
+        debriefing: {
+          fact: "剛才在最混亂、手拉手卡住的時候，你們小組是怎樣開始理出頭緒的？誰提出了第一個建議？",
+          feeling: "當別人拉著你的手要你彎腰鑽過去，但你根本看不到後面發生什麼事時，你有什麼感受？",
+          finding: "面對複雜難題時，只顧自己用力拉扯只會越纏越緊；必須有人退後一步看全局（宏觀視角），同時需要局內人願意配合與溝通。",
+          future: "在團隊處理跨部門難題時，我們如何分配『看全局』與『執行協調』的角色，避免大家越扯越亂？"
+        },
+        tips: "務必先徵詢參加者對肢體接觸的舒適度（如穿短裙、腰傷或不習慣近距離接觸者，可安排擔任「場外指揮官」觀察員角色）；若 8 分鐘仍卡死，可給予「一次鬆手剪結權」維持成就感。"
+      },
+      {
+        id: "act-08",
+        title: "默契數數（Count to 20）",
+        size: ["小組(4-8人)", "中班(9-20人)"],
+        duration: "5分鐘極速",
+        venue: ["室內坐定定", "室內空地"],
+        awkwardness: "🟢 零尷尬",
+        materialsType: "零物資",
+        materialsDetail: "無需任何物資",
+        audience: ["全年齡", "兒童青少年", "成人職場", "長者・輪椅友善"],
+        goal: ["團隊溝通", "能量重啟"],
+        summary: "全組在不能事先商量次序的情況下，從 1 輪流數到 20，只要有兩人同時開口就必須重來，極速凝聚全場專注與默契。",
+        briefing: "「呢個挑戰表面好簡單：全組一齊由 1 數到 20。不過有三個規矩：第一，唔可以事先約定邊個數先；第二，同一個人唔可以連續數兩個數；第三，如果同一時間有兩個人一齊出聲，就要由 1 重新開始！大家準備好未？」",
+        steps: [
+          "組員坐定或圍圈，可選擇睜眼觀察眼神，或進階版全體望向地板／閉眼。",
+          "導師宣佈開始，由任何一位組員自發喊出「1」，接著由不同組員接力喊出「2、3、4……」。",
+          "一旦出現「撞聲」，全組笑一笑即時歸零重頭數過。",
+          "首輪試玩 2 分鐘後暫停 30 秒，讓小組討論策略（但不可規定固定排序），再挑戰成功達標。"
+        ],
+        variations: "人數少於 10 人可數到 15；超過 20 人可挑戰數到「在場人數總和」，規定每人至少要出聲一次。",
+        debriefing: {
+          fact: "剛才我們重來咗幾多次？喺撞聲之後，大家嘅節奏同眼神交流有咩改變？",
+          feeling: "當數到 17、18 差少少就成功，但突然撞聲要歸零嗰一刻，你心入面有咩感受？",
+          finding: "想成功並唔係靠搶快，而係有人願意主動『行前一步打破沉默』，同時亦有人願意『停一秒留空間畀人』。",
+          future: "喺開會或者小組討論入面，我哋點樣做到既有主動發言，又識得留白聆聽沉默嘅組員？"
+        },
+        tips: "若連試 5 次都在 5 以內撞聲，導師可溫柔提醒「試下放慢呼吸，聽清楚空間嘅停頓」，通常兩輪內就會建立出驚人默契，士氣大振。"
+      },
+      {
+        id: "act-09",
+        title: "盲人畫師（背對背畫圖 Back-to-Back Drawing）",
+        size: ["小組(4-8人)", "中班(9-20人)", "大組(21-40人)"],
+        duration: "20-30分鐘",
+        venue: ["室內坐定定", "室內空地"],
+        awkwardness: "🟢 零尷尬",
+        materialsType: "簡單文具",
+        materialsDetail: "每兩人1張幾何圖形範本、1張A4白紙、1支筆及硬墊板",
+        audience: ["全年齡", "兒童青少年", "成人職場", "長者・輪椅友善"],
+        goal: ["團隊溝通"],
+        summary: "二人背對背坐下，一人看圖口頭描述、一人只憑聽覺繪畫，真實呈現「單向指示」與「雙向確認」的巨大溝通落差。",
+        briefing: "「兩位一組背對背坐好。A 係『設計師』，手上有張圖但唔可以畀 B 睇；B 係『畫師』，負責聽指示畫返張圖出嚟。第一回合只有 3 分鐘，B 全程唔准發問，只可以聽住畫！」",
+        steps: [
+          "兩人一組背對背坐好。第一回合（單向溝通，3 分鐘）：A 只能描述幾何形狀與位置，不可說出圖像整體像什麼（如不可說「像一間屋」）；B 不可發聲提問。",
+          "時間到，轉身比對原圖與作品（現場通常笑聲四起），先不急著解釋，隨即交換角色。",
+          "第二回合（雙向溝通，4 分鐘）：派發新圖形，今次容許畫師隨時發問、覆核比例與位置，但仍不可偷看。",
+          "再次比對兩回合作品的準確度，進入小組反思。"
+        ],
+        variations: "如無印製幾何圖形，可直接請設計師在紙上即席畫 5 個簡單圖形（圓形、三角形、波浪線等）作題目；長者組可簡化為 3 個大形狀。",
+        debriefing: {
+          fact: "比較第一回合（唔准問）同第二回合（可以發問），兩幅畫嘅還原度同溝通氣氛有咩唔同？",
+          feeling: "做設計師嗰陣，你明明覺得自己講得好清楚，見到製成品嗰刻有咩感覺？做畫師唔准發問時又點覺得？",
+          finding: "『我講咗』唔等於『對方聽到我心目中嘅畫面』；無經過雙向核對（Check-back）嘅指示，往往充滿隱形假設。",
+          future: "喺日常交帶工作或者同家人溝通時，我可以點樣加多一句『覆述確認』，減少誤會同返工重做？"
+        },
+        tips: "務必準備兩套難度相約的幾何圖形（圓形、正方形、斜線交疊），並提前提醒「唔係考畫功，畫得愈『抽象』愈有討論價值」，避免畫師自責。"
+      },
+      {
+        id: "act-10",
+        title: "棉花糖高塔（Marshmallow Challenge）",
+        size: ["小組(4-8人)", "中班(9-20人)", "大組(21-40人)"],
+        duration: "20-30分鐘",
+        venue: ["室內坐定定", "室內空地"],
+        awkwardness: "🟡 微熱身",
+        materialsType: "需備道具",
+        materialsDetail: "每組：20條乾意粉、1碼皺紋膠紙、1碼棉繩、1粒標準棉花糖、1把剪刀；導師備捲尺",
+        audience: ["兒童青少年", "成人職場"],
+        goal: ["團隊溝通", "信任協作"],
+        summary: "經典設計思維與團隊協作任務：18 分鐘內用有限意粉與膠紙搭建最高獨立高塔，並讓棉花糖穩放頂端不倒塌。",
+        briefing: "「每組有 20 條意粉、膠紙、棉繩同 1 粒棉花糖。任務係喺 18 分鐘內，起一座『唔可以黏喺檯面、唔可以扶住』嘅最高獨立高塔，而且成粒完整嘅棉花糖必須放喺最頂！時間到即刻離手量度高度！」",
+        steps: [
+          "每組 4 至 6 人，派發完全相同的物資包，清楚講明規則：意粉、膠紙、棉繩可隨意剪斷，唯獨棉花糖必須保持完整並置於塔頂。",
+          "開始計時 18 分鐘，導師於剩餘 10 分鐘、5 分鐘、1 分鐘時報時，同時默默觀察各組誰在畫圖紙、誰在直接試砌。",
+          "時間到全場離手，導師持捲尺由檯面量度至棉花糖頂端，記錄並公佈各組高度。"
+        ],
+        variations: "時間緊迫時可縮短為 12 分鐘「極速版」；若無意粉，可改用每組 15 張舊報紙＋1 卷皺紋膠紙進行「報紙高塔」。",
+        debriefing: {
+          fact: "回顧剛才 18 分鐘，你哋小組花咗幾多時間討論設計？又係喺第幾分鐘先第一次將粒棉花糖放上去試？",
+          feeling: "喺最後 1 分鐘放上棉花糖，座塔突然彎低或者倒塌嗰一刻，大家嘅情緒係點？",
+          finding: "好多成年人組習慣花大半時間空談『完美方案』，到最後先放棉花糖先知承重唔夠；反而邊試邊改（快速原型 Prototype）嘅小組往往更穩陣。",
+          future: "面對新項目或者服務計劃時，我哋點樣可以盡早做細規模測試，唔使等到臨門一腳先發現『隱形重量』？"
+        },
+        tips: "務必買「正常體積、輕身」的棉花糖（太重會令全部組別倒塌，挫敗感過重）；量度前提醒保持檯面平穩，避免經過震倒別組心血。"
+      },
+      {
+        id: "act-11",
+        title: "氦氣棒（Helium Stick）",
+        size: ["小組(4-8人)", "中班(9-20人)"],
+        duration: "20-30分鐘",
+        venue: ["室內空地", "戶外草地"],
+        awkwardness: "🟡 微熱身",
+        materialsType: "需備道具",
+        materialsDetail: "每組1支極輕長棒（如營帳支架、輕身伸縮棒或接駁塑膠管，約2–3米長）",
+        audience: ["兒童青少年", "成人職場"],
+        goal: ["團隊溝通", "信任協作"],
+        summary: "全組面對面排兩行，每人只用兩隻食指承托一根輕棒並合力放到地上，卻總會神奇地越升越高，瞬間暴露團隊溝通盲點。",
+        briefing: "「大家分兩行面對面企好，每人伸出雙手食指，掌心向下，將支『氦氣棒』放喺大家食指上面。目標好簡單：一齊將支棒平穩放落地下！唯一規則：每個人嘅手指全程必須貼住支棒，唔可以離開、唔可以勾住！」",
+        steps: [
+          "每組 8 至 12 人分成兩排面對面站立，雙手食指交錯伸出至腰間同一高度。",
+          "導師將輕棒平放在所有人的食指上方，確認所有人手指均接觸棒身後宣佈開始。",
+          "由於每個人都怕手指離開棒身而微幅向上頂，棒子會「詭異地」越升越高，引爆全場困惑與互相指責。",
+          "讓團隊嘗試 2–3 分鐘後暫停 1 分鐘檢討策略（如統一指揮、放慢速度、由矮個子作基準），再次挑戰直至成功落地。"
+        ],
+        variations: "若沒有專業營帳棒，可用數支輕質呼拉圈代替（改為「氦氣呼拉圈」圍圈用食指托住放下），同樣效果極佳。",
+        debriefing: {
+          fact: "明明每個人都想將支棒放落去，點解一開始支棒反而一路升上去？邊個時間點大家開始互相怪責？",
+          feeling: "當你明明覺得自己無向上推，但又見到支棒越升越高時，你心入面有啲咩焦躁或無力感？",
+          finding: "每個人出於『唔想犯規』嘅微小自保動作，疊加起嚟就會產生同團隊目標完全相反嘅系統結果（係系統問題，唔係邊個人特登搞破壞）。",
+          future: "當團隊項目卡關或者大家愈幫愈忙嗰陣，我哋點樣停落嚟對齊節奏，而唔係第一時間搵『邊個累街坊』？"
+        },
+        tips: "棒身一定要夠輕（越輕越容易「上升」）；導師要嚴格把關「手指不可離開棒底、不可用指甲夾住」，並留意過程中別讓小組陷入真正人身指責。"
+      },
+      {
+        id: "act-12",
+        title: "報紙島求生（Newspaper Island）",
+        size: ["小組(4-8人)", "中班(9-20人)", "大組(21-40人)"],
+        duration: "20-30分鐘",
+        venue: ["室內空地", "戶外草地"],
+        awkwardness: "🔴 高能量",
+        materialsType: "簡單文具",
+        materialsDetail: "每組2大張完整舊報紙（備用1張防撕爛）",
+        audience: ["兒童青少年", "成人職場"],
+        goal: ["信任協作", "能量重啟"],
+        summary: "隨著「海平面上升」，小組必須不斷把腳下的報紙對摺縮小，集思廣益讓全組人在島上安全站立 5 秒而不落水。",
+        briefing: "「大家而家身處一個孤島，腳下張報紙就係你哋唯一嘅陸地！每當我喊『漲潮啦！』，大家就要喺 30 秒內諗辦法，令全組所有人嘅雙腳完全企喺報紙範圍內，保持 5 秒唔跌出界！準備好面對氣候危機未？」",
+        steps: [
+          "每組 6 至 8 人，派發 1 大張攤開的報紙鋪於地上（第一回合輕鬆完成，建立信心）。",
+          "宣佈「海平面上升」，各組把報紙對摺成一半，給予 1 分鐘討論及試位，全組站穩後由導師倒數 5 秒認證。",
+          "再對摺至四分之一（甚至八分之一，視乎人數與安全度），鼓勵組員發揮創意（如墊腳尖、單腳互扶、脫鞋節省空間等）。",
+          "強調「唔可以背起或危險疊羅漢」，確保所有創意方案均符合身體安全。"
+        ],
+        variations: "若為初認識或注重身體界線的成人組，可改為「大島多組協作版」：把幾組的報紙連成群島，考驗跨組資源分配而非近身擠迫。",
+        debriefing: {
+          fact: "當報紙摺到四分之一咁細嗰陣，你哋組試過幾多個方法？最後點解揀咗呢個方案？",
+          feeling: "空間越縮越細，要靠隔離組員扶住先企得穩嗰一刻，你有咩感受？",
+          finding: "喺資源有限、環境越嚟越逼嘅時候，一個人企得再穩都唔夠，必須彼此借力、有人願意調整自己嘅企位去成就全組。",
+          future: "面對機構資源緊絀或者突發危機時，我哋點樣由『各自保命』轉為『互相撐住』？"
+        },
+        tips: "事前務必檢查地面是否乾爽防滑，嚴禁高危動作（如揹人、踩人腳面），並提醒穿著裙裝或高跟鞋的參加者可改任安全指揮或計時員。"
+      },
+      {
+        id: "act-13",
+        title: "信任引路（盲行障礙賽 Blind Walk）",
+        size: ["小組(4-8人)", "中班(9-20人)"],
+        duration: "20-30分鐘",
+        venue: ["室內空地", "戶外草地"],
+        awkwardness: "🟡 微熱身",
+        materialsType: "需備道具",
+        materialsDetail: "眼罩或乾淨絲巾（每兩人1條）、紙杯／軟墊／雪糕筒作安全障礙物",
+        audience: ["兒童青少年", "成人職場"],
+        goal: ["信任協作", "團隊溝通"],
+        summary: "二人一組，一人蒙眼、一人只用聲音或輕扶引導走過安全障礙區，深刻體會「清晰指令」與「交付信任」的雙向責任。",
+        briefing: "「兩位一組，一位做『行路者』戴上眼罩（如果覺得唔舒服，可以改為自行合眼），另一位做『領航員』。領航員唯一任務係保護拍檔安全走過障礙區，全程唔可以捉弄拍檔，我哋一齊守住呢份信任契約。」",
+        steps: [
+          "在空地隨機擺放柔軟、無絆倒風險的障礙物（如紙杯、報紙團、軟墊）作為「地雷區」，並預留充足安全邊界。",
+          "第一階段（領航員保護模式）：領航員可輕扶對方手臂並配以清晰語音指示（例如：「向左踏一小步」、「前面有紙杯」），安全到達終點。",
+          "第二階段（純語音進階版，可視信任度選用）：交換角色，領航員站在身旁半步距離，只用語音引導，不作肢體接觸（若遇危險仍須立即伸手保護）。",
+          "完成後二人原地交流 2 分鐘，再回大組進行 4F 解說。"
+        ],
+        variations: "如場地狹小，可改為「桌上尋寶版」：坐著蒙眼，由拍檔口頭引導用手避開紙杯拿起目標物件，輪椅人士亦可全程參與。",
+        debriefing: {
+          fact: "喺行嘅過程入面，領航員邊啲指令最幫到你（例如講清楚步幅同方向）？邊啲指令反而令你更驚？",
+          feeling: "蒙住眼踏出第一步嗰陣，你內心係擔心、依賴，定係好快就放心交畀拍檔？做領航員時又會唔會好緊張？",
+          finding: "信任唔係口講，而係靠領航員準確嘅預告、穩定嘅語氣，加上行路者願意表達『我驚、慢啲』一步一步建立出嚟。",
+          future: "喺帶新人、輔導服務對象或者同屋企人相處時，我哋點樣畀到對方足夠嘅安全感同清晰指引？"
+        },
+        tips: "心理安全至上！嚴禁任何組員開玩笑嚇唬蒙眼者；若個別參加者對蒙眼有焦慮或幽閉恐懼，應自然容許其改為「微睜眼看地板」或只任領航員。"
+      },
+      {
+        id: "act-14",
+        title: "壓力氣球與減壓閥（Stress Balloon）",
+        size: ["小組(4-8人)", "中班(9-20人)", "大組(21-40人)"],
+        duration: "20-30分鐘",
+        venue: ["室內坐定定", "室內空地"],
+        awkwardness: "🟢 零尷尬",
+        materialsType: "簡單文具",
+        materialsDetail: "每人1個厚身乳膠氣球、每人1支油性箱頭筆（另備少量後備氣球）",
+        audience: ["全年齡", "兒童青少年", "成人職場"],
+        goal: ["壓力與價值觀"],
+        summary: "將抽象的生活壓力具象化為吹脹的氣球，讓參加者親手寫下壓力源，再練習以「慢放氣」隱喻尋找健康的日常減壓出口。",
+        briefing: "「每個人手上都有一個氣球，代表我哋嘅內心容量。等陣我會讀出幾種常見嘅生活壓力，每中一樣，你就向個氣球吹一口氣（唔好綁死住！）。吹到你覺得『夠晒、好似就快爆』嗰陣，可以自己決定停手。」",
+        steps: [
+          "派發氣球與筆。導師逐一讀出貼近對象處境的壓力句子（如「成日覺得時間唔夠用」、「怕令身邊嘅人失望」、「夜晚瞓喺床仲諗緊聽日嘅事」），符合者吹一口氣。",
+          "請參加者先捏緊氣球口（不打結），感受手上氣球的張力，並用箱頭筆在氣球表面寫下 1 至 2 個近期最大的壓力字眼。",
+          "引導組員嘗試「慢慢鬆開少少氣球口」放出部分空氣，聽著絲絲放氣聲，同時寫下或說出一個「幫到自己放氣」的微習慣。",
+          "最後由參加者自由選擇：將氣球放氣收起，或將寫滿減壓方法的小氣球綁好帶走作提醒。"
+        ],
+        variations: "若參加者對氣球爆裂聲極度敏感，可改用「A4 紙搓壓力球」：寫上壓力後揉成紙球，再逐步攤開寫上支持資源。",
+        debriefing: {
+          fact: "剛才吹到第幾口氣嗰陣，你開始覺得隻手有啲緊、有啲驚個氣球會爆？",
+          feeling: "當你慢慢鬆手放走少少氣嗰一刻，同一直死死揑住相比，身體同心情有咩唔同？",
+          finding: "壓力本身唔一定要『一次過徹底清零』；只要我哋識得定時開個細細嘅減壓閥『放少少氣』，氣球就唔會爆，依然有彈性承托生活。",
+          future: "今個星期，你可以幫自己安排一個咩 10 分鐘嘅『定期放氣時刻』？"
+        },
+        tips: "事前必須主動詢問現場有沒有對氣球爆聲敏感的人士，並溫馨提醒「吹到 7 成滿就夠，唔使鬥大個」，重點在於覺察張力而非嚇親大家。"
+      },
+      {
+        id: "act-15",
+        title: "價值拍賣會（Values Auction）",
+        size: ["中班(9-20人)", "大組(21-40人)"],
+        duration: "45分鐘以上",
+        venue: ["室內坐定定"],
+        awkwardness: "🟢 零尷尬",
+        materialsType: "簡單文具",
+        materialsDetail: "每人1張價值拍賣清單、筆（可配假銀紙或直接以紙上記錄1,000萬元額度）",
+        audience: ["兒童青少年", "成人職場"],
+        goal: ["壓力與價值觀"],
+        summary: "每位參加者獲發有限的「人生預算」，在熱鬧的現場競投中爭奪健康、自由、財富、知己等人生價值，赤裸看見內心真正的優次。",
+        briefing: "「歡迎嚟到人生價值拍賣會！每人手上都有 1,000 萬人生基金。清單上面有 12 件珍貴嘅人生寶物，但每件寶物全場只有 1 至 2 個名額，價高者得！你可以保留實力、或者孤注一擲，但切記唔可以透支！」",
+        steps: [
+          "派發「人生價值拍賣清單」（例：1. 身體健康無病痛、2. 一生無憂的財富、3. 兩位交心摯友、4. 自由支配時間、5. 社會地位與名譽、6. 溫馨和睦家庭、7. 實現夢想的事業、8. 內心平靜與快樂等 10–12 項）。",
+          "給予 5 分鐘個人靜思：先圈出自己最想買的 Top 3，並為每項寫下心理最高預算。",
+          "導師化身拍賣官（可配木槌或拍手加氣氛），逐一開拍，每次叫價以 50 萬為單位，得標者即時在紙上扣減餘額並劃掉該項。",
+          "拍賣結束後，4 至 6 人小組分享：我買到了什麼？有什麼搶輸了？手上剩下沒花完的錢代表什麼？"
+        ],
+        variations: "若人數超過 25 人，可改為「2 人拍檔共同管理 1,000 萬」，即時衍生出伴侶／團隊之間的價值觀協商與取捨討論。",
+        debriefing: {
+          fact: "剛才場內邊幾件『寶物』爭得最激烈、成交價最高？你原本最想買嘅 Top 3 最後買到幾多件？",
+          feeling: "當心頭好被隔離搶貴晒，或者留到最後先發現心儀嘅嘢已經賣晒嗰陣，你有咩感覺？",
+          finding: "我哋成日話『每樣都好重要』，但人生嘅時間同精力就似嗰 1,000 萬一樣係有限嘅；唔敢出手或者乜都想搶，結果往往空手而回。",
+          future: "望返自己而家每日嘅時間表，你投放最多時間嘅事，同你剛才最願意出高價買嘅價值觀係咪一致？"
+        },
+        tips: "拍賣官節奏要明快風趣，最後保留 1 至 2 件高人氣項目（如「內心平靜」或「身體健康」），通常會引爆全場最真實的唏噓與深層覺察。"
+      },
+      {
+        id: "act-16",
+        title: "立場光譜（Values Spectrum / 價值光譜）",
+        size: ["中班(9-20人)", "大組(21-40人)", "全場(40+)"],
+        duration: "20-30分鐘",
+        venue: ["室內空地", "戶外草地"],
+        awkwardness: "🟡 微熱身",
+        materialsType: "零物資",
+        materialsDetail: "無需任何物資（可用皺紋膠紙在地上貼出一條隱形光譜線更佳）",
+        audience: ["兒童青少年", "成人職場"],
+        goal: ["壓力與價值觀", "團隊溝通"],
+        summary: "將課室左右兩端設為「完全同意」與「完全不同意」，參加者按自身看法站位並聆聽不同光譜位置的心聲，練習尊重多元觀點。",
+        briefing: "「想像腳下由左邊牆到右邊牆係一條光譜線：最左邊係『100% 同意』，最右邊係『100% 唔同意』，中間係『睇情況』。呢度冇標準答案，大家只需誠實行去代表你想法嘅位置，聽下唔同立場嘅朋友點諗。」",
+        steps: [
+          "熱身題（低門檻、零壓力）：「食公仔麵一定要落蛋」或「放假情願留喺屋企都唔想出街」，讓大家熟悉站位方式。",
+          "核心題（按工作坊主題設計 3 至 4 題，如：「工作上過程比結果更重要」、「為咗團隊和諧，有時應該收埋自己唔同嘅意見」、「面對壓力時，我偏向自己消化多過搵人傾」）。",
+          "每題站定後，導師邀請光譜左、中、右各 1–2 位自願者分享原因，鼓勵大家若聽完別人分享而改變想法，可以即場「移步」。"
+        ],
+        variations: "若場地空間有限或有輪椅人士，可改為「坐定定手指光譜」：雙手舉高代表完全同意、放胸前代表中立、放膝頭代表不同意。",
+        debriefing: {
+          fact: "剛才邊一條題目令大家站位最分散？又有冇聽完某位組員嘅分享之後，你嘅立場郁動咗少少？",
+          feeling: "當你發現自己企喺少數派嗰一邊嗰陣，心入面有冇少少猶豫或者壓力？",
+          finding: "好多議題並唔係非黑即白，企喺光譜另一端嘅人，往往只係睇重緊另一個你未留意到嘅角度或價值。",
+          future: "喺團隊出現意見分歧嗰陣，我哋點樣用『好奇去聽對方點解企喺嗰度』代替『急住說服佢過嚟我呢邊』？"
+        },
+        tips: "導師必須保持絕對中立，不評價任何站位對錯；當某一方只剩 1–2 位「少數派」時，要特別肯定他們忠於自己想法的勇氣，保護心理安全。"
+      },
+      {
+        id: "act-17",
+        title: "孤島求生記：團隊決策（Island Survival）",
+        size: ["小組(4-8人)", "中班(9-20人)", "大組(21-40人)"],
+        duration: "45分鐘以上",
+        venue: ["室內坐定定"],
+        awkwardness: "🟢 零尷尬",
+        materialsType: "簡單文具",
+        materialsDetail: "每人1張「12項求生物資排序表」、筆（導師備專家參考答案表）",
+        audience: ["兒童青少年", "成人職場"],
+        goal: ["團隊溝通", "信任協作", "壓力與價值觀"],
+        summary: "經典共識決策練習：船難漂流荒島，先個人排序、再小組達成共識排序 12 件物資，量化比較「個人智慧」與「團隊協作」的差異。",
+        briefing: "「大家啱啱遇上船難，漂流到一個離陸地 100 公里嘅荒島。船沉之前你哋搶救出 12 件物資（指南針、鏡子、5公升清水、軍刀、雨衣、手電筒等）。先用 5 分鐘自己由最重要（1）排到最唔重要（12），之後再用 15 分鐘全組傾出一個『共識版本』——唔准直接多數決舉手投票！」",
+        steps: [
+          "第一階段（個人判斷，5 分鐘）：每人獨立完成 12 項物資的重要性排序，不可偷看或討論。",
+          "第二階段（小組共識，15–20 分鐘）：5 至 7 人一組討論出唯一的「小組排序」。規定不得用簡單投票或平均分數敷衍，須透過理據說服彼此達成共識。",
+          "第三階段（公佈基準與計分，10 分鐘）：導師公佈海事求生專家排序（核心邏輯：先保命水源與遮蔽、其次發放求救訊號如反光鏡，非盲目逃離），各組計算個人誤差分與小組誤差分作對照。"
+        ],
+        variations: "時間不足 45 分鐘時，可精簡為「6 項物資揀最關鍵的 3 項」版本（約 25 分鐘完成），討論焦點同樣銳利。",
+        debriefing: {
+          fact: "剛才討論過程入面，係咪有邊位組員講得好少，但事後發現佢嘅個人分數其實係全組最準？小組點樣處理僵持不下嘅項目？",
+          feeling: "當你堅持嘅意見被小組否決，或者因為趕時間被迫妥協嗰陣，你有咩感覺？",
+          finding: "高效團隊並唔係靠最大聲或者職級最高嘅人話事，而係懂得挖掘組內『沉默專家』嘅理據，真正做到 1+1>2。",
+          future: "下次開會做重要決定時，我哋可以建立咩機制，確保少數派同安靜嘅同事都有機會完整表達理據？"
+        },
+        tips: "提醒小組「專家分數只係一面鏡，唔係考求生常識」，重點在於觀察討論過程中誰主導、誰退讓、以及團隊如何做決策。"
+      },
+      {
+        id: "act-18",
+        title: "左右腦醒神操（一分鐘拍子機）",
+        size: ["中班(9-20人)", "大組(21-40人)", "全場(40+)"],
+        duration: "5分鐘極速",
+        venue: ["室內坐定定", "室內空地"],
+        awkwardness: "🟢 零尷尬",
+        materialsType: "零物資",
+        materialsDetail: "無需任何物資",
+        audience: ["全年齡", "兒童青少年", "成人職場", "長者・輪椅友善"],
+        goal: ["能量重啟"],
+        summary: "專治午飯後「飯氣攻心」與長時間講座疲倦！透過手腳左右不同步的趣味手指操，3 分鐘內笑聲爆場並瞬間喚醒大腦。",
+        briefing: "「見大家聽咗成個鐘頭書有啲眼瞓，我哋用 3 分鐘幫個腦做下運動！唔使起身，坐定定伸出雙手就得。一陣會越玩越考反應，做錯唔緊要，笑出聲就代表你個腦醒咗啦！」",
+        steps: [
+          "第一關（熱身）：左手比「槍（指住右手）」，右手比「8／OK（或拳頭）」，拍一下手左右即時互換，連做 5 次。",
+          "第二關（經典抓手指）：圍圈或與左右鄰座互動——伸出左手手掌向上，右手伸出食指輕放在右邊朋友的掌心上。導師講一個故事，每當聽到指定關鍵字（例如「水」字），左手要立刻「捉住」左邊朋友的食指，同時右手食指要「逃走」！",
+          "連玩 3 輪，由慢到快，最後全場互相擊掌歡呼收尾。"
+        ],
+        variations: "若為長者健腦小組，可專注做第一關的慢速「拇指與尾指互換操」（左手豎拇指、右手豎尾指，輪流切換），既安全又能訓練手腦協調。",
+        debriefing: {
+          fact: "剛才雙手要同時做兩個相反動作（又要捉人又要逃走）嗰一刻，你隻手有冇突然『當機』唔聽使？",
+          feeling: "連錯兩次之後同隔離一齊大笑，你覺得成個人嘅精神狀態同 3 分鐘前有咩分別？",
+          finding: "當大腦習慣咗單一自動導航模式，只要畀少少新刺激同容許自己『笑住出錯』，專注力同活力就好快返嚟。",
+          future: "平時返工或者溫書覺得好攰、諗唔通嗰陣，你會點樣畀自己一個 3 分鐘嘅『重啟小休』？"
+        },
+        tips: "「抓手指」關鍵字故事可即興加入同場地或香港生活相關的笑料（例如「去茶餐廳叫凍檸茶走甜，結果侍應倒咗杯滾『水』……」），全場反應極佳。"
+      },
+      {
+        id: "act-19",
+        title: "背後讚美便利貼（優點轟炸 / Appreciation Wall）",
+        size: ["小組(4-8人)", "中班(9-20人)", "大組(21-40人)"],
+        duration: "20-30分鐘",
+        venue: ["室內坐定定", "室內空地"],
+        awkwardness: "🟢 零尷尬",
+        materialsType: "簡單文具",
+        materialsDetail: "每人1張A4白紙（或大張便利貼）、皺紋膠紙、每人1支顏色筆／水筆",
+        audience: ["全年齡", "兒童青少年", "成人職場", "長者・輪椅友善"],
+        goal: ["溫暖收結", "信任協作"],
+        summary: "將白紙貼在背上或放於桌面傳閱，讓每位組員匿名寫下對彼此的具體欣賞與感謝，帶著滿滿的肯定與溫暖離開工作坊。",
+        briefing: "「嚟到今日最後一個環節，好多謝大家成日嘅投入。香港人平時好少當面讚人，所以等陣每人揀張紙寫上自己個名，貼喺背脊（或者放喺檯面順時針傳）。大家行勻全場，喺至少 5 位朋友張紙上面，寫下一句『具體嘅欣賞或者多謝』——例如『多謝你剛才好有耐性聽我講』，而唔只係寫『加油』！」",
+        steps: [
+          "每人領取 1 張 A4 紙與筆，在頂端寫上自己的名字，並請鄰座用不傷衣物的皺紋膠紙貼在背部（若坐定定或輪椅友善版，則改成圍圈將紙放桌面傳閱）。",
+          "播放輕柔溫暖的背景音樂（約 8–10 分鐘），全場自由走動在彼此背上寫下真誠、具體的欣賞字句。",
+          "導師留意全場，確保沒有任何一位組員背上的紙過於空白，並親手為每個人寫上一句專屬鼓勵。",
+          "時間到，全員除下背上的紙，給予 2 分鐘靜靜閱讀，再邀請 2–3 位分享最觸動自己的一句說話。"
+        ],
+        variations: "企業團隊線上或快速收結版：每人獲發 3 張便利貼，直接寫好名字與欣賞說話，走過去親手貼在對方肩膀並講一句「多謝你」。",
+        debriefing: {
+          fact: "拎返張紙嚟睇嗰陣，入面有冇邊一個你平時無察覺嘅優點，係組員特別欣賞你嘅？",
+          feeling: "靜靜地睇住成張紙寫滿大家對你嘅具體肯定，心入面有咩感受？",
+          finding: "原來我哋一個好微小嘅主動聆聽、一個微笑或者幫手執凳，喺別人眼中都係好大嘅支持同力量。",
+          future: "呢張紙可以帶返屋企或者貼喺書檯前，當下次覺得好攰、自我懷疑嗰陣攞出嚟睇；同時，聽日我哋可以向身邊邊一位重要嘅人講一句具體嘅欣賞？"
+        },
+        tips: "務必事先示範「具體讚美」與「空泛讚美」的分別，並提醒使用普通水筆／原子筆（切勿用會透底的油性箱頭筆，以免弄髒參加者衣服！）。"
+      },
+      {
+        id: "act-20",
+        title: "毛線感恩網（祝福之網 / Web of Appreciation）",
+        size: ["小組(4-8人)", "中班(9-20人)"],
+        duration: "10-15分鐘",
+        venue: ["室內坐定定", "室內空地"],
+        awkwardness: "🟢 零尷尬",
+        materialsType: "需備道具",
+        materialsDetail: "1個大毛線球（鮮明顏色更佳），可備剪刀作收尾紀念手繩",
+        audience: ["全年齡", "兒童青少年", "成人職場", "長者・輪椅友善"],
+        goal: ["溫暖收結"],
+        summary: "參加者圍圈互相拋遞毛線球，邊說出對今天活動的收穫或對某位組員的感謝，最終在圓圈中央編織出一張象徵彼此連結的支持網。",
+        briefing: "「大家圍成一個圓圈坐好。我手上有一個毛線球，等陣收到毛線球嘅人，先分享一句今日最深刻嘅收穫，或者多謝場內其中一位朋友；講完之後用手指勾實條線，再將個毛線球拋畀你想多謝或者祝福嘅下一位！」",
+        steps: [
+          "全員圍圈坐定或站立，由導師率先示範：抓緊線頭，向一位組員致謝並溫柔地將毛線球拋（或滾）給對方。",
+          "接球者分享一句今日感受／感謝，勾實自己手中的毛線，再拋給下一位「尚未接過球」的組員，確保每個人都有份參與。",
+          "全員完成後，圓圈中央會形成一張緊密交織的大網。導師邀請大家一齊輕輕拉緊毛線，再請其中一位輕輕上下抖動毛線，感受全組的震動。",
+          "收結儀式：可選擇倒轉退回毛線球象徵「帶走能量」，或用剪刀剪開讓每人把一小段毛線綁在手腕作紀念手繩。"
+        ],
+        variations: "若為長者或手部活動較不便的組員，可改為「由導師代為走動遞線」，無需拋接，安全又溫馨。",
+        debriefing: {
+          fact: "望住我哋中間呢張網，啱啱有一個人輕輕郁一郁隻手，成張網有咩反應？如果突然有幾個人同時放手又會點？",
+          feeling: "見到條線連住場內咁多位朋友，同時聽到別人對自己嘅感謝，此刻心情係點？",
+          finding: "團隊同社區嘅支持網絡正正就係咁：每個人都係重要嘅結點，一個人嘅正向行動會牽動成個群體，而當有人撐唔住時，呢張網就會托住佢。",
+          future: "完咗今日嘅聚會返到各自嘅生活之後，我哋可以點樣繼續維繫呢條『睇唔見但好實在』嘅連結？"
+        },
+        tips: "記得在開頭提醒「每人只接一次，優先拋畀手上未有線嘅朋友」，避免最後幾位組員無人拋球而感到被忽略；拋球前先叫對方名字並有眼神接觸。"
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * 篩選維度設定（7 大維度）
+     * ============================================================================
+     */
+    const FILTER_CONFIG = [
+      {
+        key: "size",
+        label: "人數規模",
+        options: ["全部", "小組(4-8人)", "中班(9-20人)", "大組(21-40人)", "全場(40+)"]
+      },
+      {
+        key: "duration",
+        label: "所需時間",
+        options: ["全部", "5分鐘極速", "10-15分鐘", "20-30分鐘", "45分鐘以上"]
+      },
+      {
+        key: "venue",
+        label: "場地限制",
+        options: ["全部", "室內坐定定", "室內空地", "戶外草地"]
+      },
+      {
+        key: "awkwardness",
+        label: "尷尬度",
+        options: ["全部", "🟢 零尷尬", "🟡 微熱身", "🔴 高能量"]
+      },
+      {
+        key: "materialsType",
+        label: "物資需求",
+        options: ["全部", "零物資", "簡單文具", "需備道具"]
+      },
+      {
+        key: "audience",
+        label: "對象共融",
+        options: ["全部", "全年齡", "兒童青少年", "成人職場", "長者・輪椅友善"]
+      },
+      {
+        key: "goal",
+        label: "核心目標",
+        options: ["全部", "破冰認識", "團隊溝通", "信任協作", "壓力與價值觀", "能量重啟", "溫暖收結"]
+      }
+    ];
+
+    // ============================================================================
+    // Application State
+    // ============================================================================
+    const STORAGE_KEY_BASKET = "facilitator_toolkit_basket_v1";
+    const STORAGE_KEY_META = "facilitator_toolkit_meta_v1";
+
+    const state = {
+      keyword: "",
+      filters: {
+        size: "全部",
+        duration: "全部",
+        venue: "全部",
+        awkwardness: "全部",
+        materialsType: "全部",
+        audience: "全部",
+        goal: "全部"
+      },
+      rescueMode: false,
+      rescueIds: [],
+      basketIds: [],
+      sessionMeta: {
+        title: "",
+        date: getTodayString(),
+        notes: ""
+      },
+      activeModalId: null,
+      mobileFiltersOpen: false
+    };
+
+    // ============================================================================
+    // Utility Helpers
+    // ============================================================================
+    function getTodayString() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function safeStorageGet(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeStorageSet(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        // Gracefully ignore when storage is unavailable
+      }
+    }
+
+    /**
+     * Parse duration label into estimated minutes for auto-summing session total.
+     */
+    function estimateDurationMinutes(durationStr) {
+      if (!durationStr) return 15;
+      const rangeMatch = durationStr.match(/(\d+)\s*[-–~]\s*(\d+)/);
+      if (rangeMatch) {
+        const low = parseInt(rangeMatch[1], 10);
+        const high = parseInt(rangeMatch[2], 10);
+        return Math.round((low + high) / 2);
+      }
+      const singleMatch = durationStr.match(/(\d+)/);
+      if (singleMatch) {
+        return parseInt(singleMatch[1], 10);
+      }
+      return 15;
+    }
+
+    /**
+     * Smart duration matcher so entries like "15-20分鐘" cleanly match
+     * when the user filters by "10-15分鐘" or "20-30分鐘".
+     */
+    function matchesDurationFilter(gameDuration, selectedDuration) {
+      if (selectedDuration === "全部") return true;
+      if (gameDuration === selectedDuration) return true;
+      if (gameDuration === "15-20分鐘" && (selectedDuration === "10-15分鐘" || selectedDuration === "20-30分鐘")) {
+        return true;
+      }
+      const mins = estimateDurationMinutes(gameDuration);
+      if (selectedDuration === "5分鐘極速") return mins <= 8;
+      if (selectedDuration === "10-15分鐘") return mins >= 9 && mins <= 18;
+      if (selectedDuration === "20-30分鐘") return mins >= 18 && mins <= 35;
+      if (selectedDuration === "45分鐘以上") return mins >= 40;
+      return false;
+    }
+
+    function getAwkwardnessStyle(level) {
+      if (level.includes("零尷尬")) {
+        return "bg-emerald-50 text-emerald-800 border-emerald-200";
+      }
+      if (level.includes("微熱身")) {
+        return "bg-amber-50 text-amber-800 border-amber-200";
+      }
+      return "bg-rose-50 text-rose-800 border-rose-200";
+    }
+
+    function getMaterialsStyle(type) {
+      if (type === "零物資") {
+        return "bg-emerald-100/80 text-emerald-900 border-emerald-200";
+      }
+      if (type === "簡單文具") {
+        return "bg-slate-100 text-slate-700 border-slate-200";
+      }
+      return "bg-amber-100/70 text-amber-900 border-amber-200";
+    }
+
+    function getGameById(id) {
+      return gamesData.find((g) => g.id === id);
+    }
+
+    function getBasketGames() {
+      return state.basketIds.map(getGameById).filter(Boolean);
+    }
+
+    function getTotalEstimatedMinutes() {
+      return getBasketGames().reduce((sum, g) => sum + estimateDurationMinutes(g.duration), 0);
+    }
+
+    // ============================================================================
+    // Filtering & Emergency Rescue Logic
+    // ============================================================================
+    function getFilteredGames() {
+      if (state.rescueMode) {
+        return state.rescueIds.map(getGameById).filter(Boolean);
+      }
+
+      const kw = state.keyword.trim().toLowerCase();
+
+      return gamesData.filter((game) => {
+        // 1. Keyword check
+        if (kw) {
+          const searchable = [
+            game.title,
+            game.summary,
+            game.briefing,
+            game.materialsType,
+            game.materialsDetail,
+            game.variations,
+            game.tips,
+            ...(game.size || []),
+            ...(game.venue || []),
+            ...(game.audience || []),
+            ...(game.goal || []),
+            ...(game.steps || []),
+            game.debriefing?.fact,
+            game.debriefing?.feeling,
+            game.debriefing?.finding,
+            game.debriefing?.future
+          ]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase();
+
+          if (!searchable.includes(kw)) return false;
+        }
+
+        // 2. Seven dimensions
+        if (state.filters.size !== "全部" && !game.size.includes(state.filters.size)) return false;
+        if (!matchesDurationFilter(game.duration, state.filters.duration)) return false;
+        if (state.filters.venue !== "全部" && !game.venue.includes(state.filters.venue)) return false;
+        if (state.filters.awkwardness !== "全部" && game.awkwardness !== state.filters.awkwardness) return false;
+        if (state.filters.materialsType !== "全部" && game.materialsType !== state.filters.materialsType) return false;
+        if (state.filters.audience !== "全部" && !game.audience.includes(state.filters.audience)) return false;
+        if (state.filters.goal !== "全部" && !game.goal.includes(state.filters.goal)) return false;
+
+        return true;
+      });
+    }
+
+    function countActiveFilters() {
+      let count = 0;
+      for (const cfg of FILTER_CONFIG) {
+        if (state.filters[cfg.key] !== "全部") count++;
+      }
+      return count;
+    }
+
+    function setFilter(key, value) {
+      state.rescueMode = false;
+      state.rescueIds = [];
+      if (state.filters[key] === value && value !== "全部") {
+        state.filters[key] = "全部";
+      } else {
+        state.filters[key] = value;
+      }
+      renderAll();
+    }
+
+    function resetAllFilters() {
+      state.keyword = "";
+      state.rescueMode = false;
+      state.rescueIds = [];
+      for (const cfg of FILTER_CONFIG) {
+        state.filters[cfg.key] = "全部";
+      }
+      const searchEl = document.getElementById("search-input");
+      if (searchEl) searchEl.value = "";
+      renderAll();
+      showToast("已重設全部篩選條件");
+    }
+
+    function clearSearch() {
+      state.keyword = "";
+      const searchEl = document.getElementById("search-input");
+      if (searchEl) {
+        searchEl.value = "";
+        searchEl.focus();
+      }
+      renderAll();
+    }
+
+    function triggerEmergencyRescue() {
+      const safePool = gamesData.filter(
+        (g) => g.materialsType === "零物資" && g.awkwardness !== "🔴 高能量"
+      );
+
+      // Fisher-Yates shuffle
+      const shuffled = [...safePool];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+
+      // Avoid repeating identical 3-set if pool allows
+      let picked = shuffled.slice(0, 3).map((g) => g.id);
+      if (
+        state.rescueMode &&
+        safePool.length > 3 &&
+        picked.every((id) => state.rescueIds.includes(id))
+      ) {
+        picked = shuffled.slice(1, 4).map((g) => g.id);
+      }
+
+      state.rescueMode = true;
+      state.rescueIds = picked;
+      renderAll();
+      showToast("🆘 已隨機抽出 3 個零物資安全牌活動！");
+
+      const banner = document.getElementById("rescue-banner");
+      if (banner) {
+        banner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function exitRescueMode() {
+      state.rescueMode = false;
+      state.rescueIds = [];
+      renderAll();
+    }
+
+    function toggleMobileFilters() {
+      state.mobileFiltersOpen = !state.mobileFiltersOpen;
+      const container = document.getElementById("filters-container");
+      const btn = document.getElementById("mobile-filter-toggle");
+      const chevron = document.getElementById("mobile-filter-chevron");
+      if (state.mobileFiltersOpen) {
+        container.classList.remove("hidden");
+        btn.setAttribute("aria-expanded", "true");
+        chevron.classList.add("rotate-180");
+      } else {
+        container.classList.add("hidden");
+        btn.setAttribute("aria-expanded", "false");
+        chevron.classList.remove("rotate-180");
+      }
+    }
+
+    // ============================================================================
+    // Rendering: Filter Bar
+    // ============================================================================
+    function renderFilters() {
+      const rowsContainer = document.getElementById("filter-rows");
+      rowsContainer.innerHTML = FILTER_CONFIG.map((cfg) => {
+        const currentVal = state.filters[cfg.key];
+        const chipsHtml = cfg.options
+          .map((opt) => {
+            const isActive = !state.rescueMode && currentVal === opt;
+            const activeClass = isActive
+              ? "bg-[#1E293B] text-white border-[#1E293B] shadow-sm font-semibold"
+              : "bg-slate-50 hover:bg-slate-100 text-slate-600 border-slate-200/90 hover:text-slate-900";
+            return `
+              <button
+                type="button"
+                onclick="setFilter('${cfg.key}', '${escapeHtml(opt)}')"
+                class="px-2.5 py-1 rounded-lg border text-xs transition whitespace-nowrap ${activeClass}"
+                aria-pressed="${isActive}"
+              >${escapeHtml(opt)}</button>
+            `;
+          })
+          .join("");
+
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
+            <span class="text-xs font-bold text-slate-500 sm:w-16 shrink-0">${escapeHtml(cfg.label)}</span>
+            <div class="flex items-center gap-1.5 overflow-x-auto sm:flex-wrap thin-scroll pb-0.5 sm:pb-0">
+              ${chipsHtml}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Clear search button visibility
+      const clearSearchBtn = document.getElementById("clear-search-btn");
+      if (state.keyword.trim().length > 0) {
+        clearSearchBtn.classList.remove("hidden");
+        clearSearchBtn.classList.add("flex");
+      } else {
+        clearSearchBtn.classList.add("hidden");
+        clearSearchBtn.classList.remove("flex");
+      }
+
+      // Active filter count badge on mobile
+      const activeCount = countActiveFilters();
+      const mobileBadge = document.getElementById("mobile-active-filter-count");
+      if (activeCount > 0 && !state.rescueMode) {
+        mobileBadge.textContent = String(activeCount);
+        mobileBadge.classList.remove("hidden");
+      } else {
+        mobileBadge.classList.add("hidden");
+      }
+
+      // Active filters summary chips
+      const summaryEl = document.getElementById("active-filters-summary");
+      const activeTags = [];
+      if (state.keyword.trim()) {
+        activeTags.push(`關鍵字：「${escapeHtml(state.keyword.trim())}」`);
+      }
+      for (const cfg of FILTER_CONFIG) {
+        if (state.filters[cfg.key] !== "全部") {
+          activeTags.push(`${cfg.label}：${escapeHtml(state.filters[cfg.key])}`);
+        }
+      }
+
+      if (state.rescueMode) {
+        summaryEl.innerHTML = `<span class="text-amber-700 font-semibold">🆘 現正處於緊急救場模式（忽略一般篩選）</span>`;
+      } else if (activeTags.length > 0) {
+        summaryEl.innerHTML =
+          `<span class="font-semibold text-slate-600">已套用條件：</span>` +
+          activeTags
+            .map(
+              (t) =>
+                `<span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 font-medium">${t}</span>`
+            )
+            .join("");
+      } else {
+        summaryEl.innerHTML = `<span>提示：點擊上方標籤可多條件交叉篩選，隨時組合適合現場的帶組活動。</span>`;
+      }
+
+      // Rescue banner visibility
+      const rescueBanner = document.getElementById("rescue-banner");
+      if (state.rescueMode) {
+        rescueBanner.classList.remove("hidden");
+      } else {
+        rescueBanner.classList.add("hidden");
+      }
+    }
+
+    // ============================================================================
+    // Rendering: Activity Cards Grid
+    // ============================================================================
+    function renderCards() {
+      const grid = document.getElementById("activity-grid");
+      const emptyState = document.getElementById("empty-state");
+      const countText = document.getElementById("result-count-text");
+      const subText = document.getElementById("result-subtext");
+      const libraryBadge = document.getElementById("header-library-badge");
+
+      if (libraryBadge) {
+        libraryBadge.textContent = `收錄 ${gamesData.length} 個實戰活動`;
+      }
+
+      const list = getFilteredGames();
+
+      if (state.rescueMode) {
+        countText.textContent = `緊急救場推薦：${list.length} 個零物資活動`;
+        subText.textContent = "零準備即場帶組，點擊卡片直接照讀 Briefing";
+      } else {
+        countText.textContent = `符合條件：${list.length} / ${gamesData.length} 個活動`;
+        subText.textContent = "點擊卡片可檢視完整 Briefing、玩法步驟與 4F 提問";
+      }
+
+      if (list.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      grid.innerHTML = list
+        .map((game, index) => {
+          const inBasket = state.basketIds.includes(game.id);
+          const isInclusive = game.audience.includes("長者・輪椅友善");
+          const rescueRing = state.rescueMode
+            ? "border-amber-300 ring-2 ring-amber-200/80 bg-gradient-to-b from-amber-50/35 to-white"
+            : "border-slate-200/90 hover:border-slate-300 bg-white";
+
+          const sizeLabel =
+            game.size.length > 2
+              ? `${game.size[0]}～${game.size[game.size.length - 1]}`
+              : game.size.join("・");
+
+          const goalBadges = game.goal
+            .map(
+              (g) =>
+                `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200/80">${escapeHtml(g)}</span>`
+            )
+            .join("");
+
+          return `
+            <article class="group rounded-2xl border ${rescueRing} shadow-sm hover:shadow-md transition-all duration-150 flex flex-col overflow-hidden">
+              <div class="p-4 sm:p-5 flex-1 flex flex-col gap-3">
+
+                <!-- Top Badge Strip -->
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    ${
+                      state.rescueMode
+                        ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold bg-amber-500 text-white">救場推薦 #${index + 1}</span>`
+                        : ""
+                    }
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${getAwkwardnessStyle(game.awkwardness)}">
+                      ${escapeHtml(game.awkwardness)}
+                    </span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${getMaterialsStyle(game.materialsType)}">
+                      ${escapeHtml(game.materialsType)}
+                    </span>
+                  </div>
+                  ${
+                    isInclusive
+                      ? `<span title="長者・輪椅友善" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-teal-50 text-teal-800 border border-teal-200/80">♿ 共融友善</span>`
+                      : ""
+                  }
+                </div>
+
+                <!-- Title & Summary -->
+                <div class="cursor-pointer" onclick="openModal('${game.id}')">
+                  <h3 class="text-base sm:text-[17px] font-bold text-slate-900 group-hover:text-[#0F172A] leading-snug">
+                    ${escapeHtml(game.title)}
+                  </h3>
+                  <p class="mt-1.5 text-xs sm:text-[13px] text-slate-600 leading-relaxed clamp-2">
+                    ${escapeHtml(game.summary)}
+                  </p>
+                </div>
+
+                <!-- Key Specs Grid -->
+                <div class="grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs text-slate-600 bg-slate-50/90 rounded-xl p-2.5 border border-slate-100">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="text-slate-400 shrink-0" aria-hidden="true">👥</span>
+                    <span class="truncate" title="${escapeHtml(game.size.join(" / "))}">${escapeHtml(sizeLabel)}</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="text-slate-400 shrink-0" aria-hidden="true">⏱️</span>
+                    <span class="font-medium text-slate-700 truncate">${escapeHtml(game.duration)}</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="text-slate-400 shrink-0" aria-hidden="true">📍</span>
+                    <span class="truncate" title="${escapeHtml(game.venue.join(" / "))}">${escapeHtml(game.venue.join("・"))}</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="text-slate-400 shrink-0" aria-hidden="true">🎒</span>
+                    <span class="truncate" title="${escapeHtml(game.materialsDetail)}">${escapeHtml(game.materialsDetail)}</span>
+                  </div>
+                </div>
+
+                <!-- Goal Tags -->
+                <div class="flex flex-wrap items-center gap-1.5 mt-auto pt-0.5">
+                  ${goalBadges}
+                </div>
+              </div>
+
+              <!-- Card Footer Buttons -->
+              <div class="px-4 sm:px-5 py-3 bg-slate-50/70 border-t border-slate-100 flex items-center gap-2">
+                <button
+                  type="button"
+                  onclick="openModal('${game.id}')"
+                  class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold transition"
+                >
+                  <span>查看引導詳情</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="toggleBasket('${game.id}')"
+                  class="flex-1 inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl text-xs font-bold transition shadow-sm ${
+                    inBasket
+                      ? "bg-emerald-600 hover:bg-emerald-700 text-white"
+                      : "bg-[#1E293B] hover:bg-[#1E293B]Dark text-white"
+                  }"
+                >
+                  <span>${inBasket ? "✓ 已在今日流程" : "＋ 加入今日流程"}</span>
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    // ============================================================================
+    // Detail Modal (社工帶組核心)
+    // ============================================================================
+    function openModal(id) {
+      const game = getGameById(id);
+      if (!game) return;
+      state.activeModalId = id;
+
+      const modal = document.getElementById("detail-modal");
+      const badgesEl = document.getElementById("modal-badges");
+      const titleEl = document.getElementById("modal-title");
+      const bodyEl = document.getElementById("modal-body");
+
+      badgesEl.innerHTML = [
+        `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${getAwkwardnessStyle(game.awkwardness)}">${escapeHtml(game.awkwardness)}</span>`,
+        `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${getMaterialsStyle(game.materialsType)}">${escapeHtml(game.materialsType)}</span>`,
+        ...game.goal.map(
+          (g) =>
+            `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200">${escapeHtml(g)}</span>`
+        )
+      ].join("");
+
+      titleEl.textContent = game.title;
+
+      const stepsHtml = game.steps
+        .map(
+          (step, idx) => `
+          <li class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-[#1E293B] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+            <span class="text-slate-700">${escapeHtml(step)}</span>
+          </li>
+        `
+        )
+        .join("");
+
+      bodyEl.innerHTML = `
+        <!-- 基本參數列 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 text-xs">
+          <div><span class="font-bold text-slate-500">👥 適合人數：</span><span class="text-slate-800 font-medium">${escapeHtml(game.size.join("、"))}</span></div>
+          <div><span class="font-bold text-slate-500">⏱️ 所需時間：</span><span class="text-slate-800 font-medium">${escapeHtml(game.duration)}</span></div>
+          <div><span class="font-bold text-slate-500">📍 場地限制：</span><span class="text-slate-800 font-medium">${escapeHtml(game.venue.join("、"))}</span></div>
+          <div><span class="font-bold text-slate-500">🧩 對象共融：</span><span class="text-slate-800 font-medium">${escapeHtml(game.audience.join("、"))}</span></div>
+          <div class="sm:col-span-2 pt-1.5 mt-0.5 border-t border-slate-200/80">
+            <span class="font-bold text-slate-500">🎒 物資清單：</span>
+            <span class="text-slate-900 font-semibold">${escapeHtml(game.materialsDetail)}</span>
+          </div>
+        </div>
+
+        <!-- 活動目標與簡介 -->
+        <section class="space-y-1.5">
+          <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+            <span>🎯</span><span>活動目標與簡介</span>
+          </h3>
+          <p class="text-slate-700 leading-relaxed">${escapeHtml(game.summary)}</p>
+        </section>
+
+        <!-- Briefing 開場解說與安全契約 -->
+        <section class="space-y-2">
+          <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+            <span>🗣️</span><span>Briefing（開場解說與安全契約）</span>
+          </h3>
+          <div class="rounded-xl bg-slate-800 text-slate-50 p-4 shadow-sm space-y-2.5">
+            <p class="text-sm leading-relaxed font-medium">${escapeHtml(game.briefing)}</p>
+            <div class="pt-2 border-t border-slate-700 text-xs text-slate-300 flex items-start gap-1.5">
+              <span class="shrink-0">🛡️</span>
+              <span>安全契約提醒：開始前向參加者說明「自願參與原則（Challenge by Choice）、尊重身體與分享界線、場內互相尊重不嘲笑」。</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 玩法步驟與現場變奏 -->
+        <section class="space-y-3">
+          <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+            <span>📋</span><span>玩法步驟與現場變奏</span>
+          </h3>
+          <ol class="space-y-2.5">
+            ${stepsHtml}
+          </ol>
+          <div class="rounded-xl bg-emerald-50/80 border border-emerald-200 p-3.5 text-xs sm:text-[13px] text-emerald-950 space-y-1">
+            <div class="font-bold text-emerald-900">🔄 現場變奏建議（因應人數／時間／共融需要）</div>
+            <p class="leading-relaxed">${escapeHtml(game.variations)}</p>
+          </div>
+        </section>
+
+        <!-- 4F Debriefing 引導提問框架 -->
+        <section class="space-y-2.5">
+          <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+            <span>💡</span><span>Debriefing（4F 引導提問框架）</span>
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="rounded-xl border border-slate-200 bg-white p-3.5 space-y-1">
+              <div class="text-xs font-bold text-slate-500">1. Fact（事實觀察）</div>
+              <p class="text-slate-800 text-[13px] leading-relaxed">${escapeHtml(game.debriefing.fact)}</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white p-3.5 space-y-1">
+              <div class="text-xs font-bold text-amber-700">2. Feeling（情緒感受）</div>
+              <p class="text-slate-800 text-[13px] leading-relaxed">${escapeHtml(game.debriefing.feeling)}</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white p-3.5 space-y-1">
+              <div class="text-xs font-bold text-emerald-700">3. Finding（發現與盲點）</div>
+              <p class="text-slate-800 text-[13px] leading-relaxed">${escapeHtml(game.debriefing.finding)}</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white p-3.5 space-y-1">
+              <div class="text-xs font-bold text-slate-800">4. Future（生活／職場應用）</div>
+              <p class="text-slate-800 text-[13px] leading-relaxed">${escapeHtml(game.debriefing.future)}</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 帶組伏位提醒 -->
+        <section class="rounded-xl bg-amber-50 border border-amber-200/90 p-4 space-y-1.5">
+          <h3 class="text-sm font-bold text-amber-950 flex items-center gap-1.5">
+            <span>⚠️</span><span>帶組伏位提醒（Facilitator Notes）</span>
+          </h3>
+          <p class="text-amber-950/90 text-[13px] leading-relaxed">${escapeHtml(game.tips)}</p>
+        </section>
+      `;
+
+      updateModalButtons();
+
+      modal.classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
+      bodyEl.scrollTop = 0;
+    }
+
+    function updateModalButtons() {
+      if (!state.activeModalId) return;
+      const id = state.activeModalId;
+      const inBasket = state.basketIds.includes(id);
+
+      const copyBtn = document.getElementById("modal-copy-md-btn");
+      copyBtn.onclick = () => copySingleActivityMarkdown(id);
+
+      const toggleBtn = document.getElementById("modal-toggle-basket-btn");
+      toggleBtn.onclick = () => {
+        toggleBasket(id);
+        updateModalButtons();
+      };
+
+      if (inBasket) {
+        toggleBtn.className =
+          "inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition";
+        toggleBtn.innerHTML = "<span>✓ 已在今日流程籃（點擊移除）</span>";
+      } else {
+        toggleBtn.className =
+          "inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#1E293B] hover:bg-[#1E293B]Dark text-white text-xs sm:text-sm font-bold shadow-sm transition";
+        toggleBtn.innerHTML = "<span>＋ 加入今日流程籃</span>";
+      }
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("detail-modal");
+      modal.classList.add("hidden");
+      state.activeModalId = null;
+      const drawerHidden = document.getElementById("session-drawer").classList.contains("hidden");
+      if (drawerHidden) {
+        document.body.classList.remove("overflow-hidden");
+      }
+    }
+
+    // ============================================================================
+    // Session Builder (今日活動流程籃)
+    // ============================================================================
+    function toggleBasket(id) {
+      const game = getGameById(id);
+      if (!game) return;
+      const idx = state.basketIds.indexOf(id);
+      if (idx >= 0) {
+        state.basketIds.splice(idx, 1);
+        showToast(`已由流程籃移除「${game.title}」`);
+      } else {
+        state.basketIds.push(id);
+        showToast(`已加入流程籃：「${game.title}」`);
+      }
+      persistState();
+      renderCards();
+      renderBasketUI();
+      renderPrintSheet();
+    }
+
+    function moveBasketItem(index, delta) {
+      const targetIndex = index + delta;
+      if (targetIndex < 0 || targetIndex >= state.basketIds.length) return;
+      const temp = state.basketIds[index];
+      state.basketIds[index] = state.basketIds[targetIndex];
+      state.basketIds[targetIndex] = temp;
+      persistState();
+      renderBasketUI();
+      renderPrintSheet();
+    }
+
+    function removeBasketItem(index) {
+      const removed = getGameById(state.basketIds[index]);
+      state.basketIds.splice(index, 1);
+      persistState();
+      renderCards();
+      renderBasketUI();
+      renderPrintSheet();
+      if (state.activeModalId) updateModalButtons();
+      if (removed) showToast(`已移除「${removed.title}」`);
+    }
+
+    function clearBasket() {
+      if (state.basketIds.length === 0) return;
+      state.basketIds = [];
+      persistState();
+      renderCards();
+      renderBasketUI();
+      renderPrintSheet();
+      if (state.activeModalId) updateModalButtons();
+      showToast("已清空今日活動流程籃");
+    }
+
+    function openDrawer() {
+      const drawer = document.getElementById("session-drawer");
+      drawer.classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
+      renderBasketUI();
+    }
+
+    function closeDrawer() {
+      const drawer = document.getElementById("session-drawer");
+      drawer.classList.add("hidden");
+      const modalHidden = document.getElementById("detail-modal").classList.contains("hidden");
+      if (modalHidden) {
+        document.body.classList.remove("overflow-hidden");
+      }
+    }
+
+    function renderBasketUI() {
+      const games = getBasketGames();
+      const count = games.length;
+      const totalMins = getTotalEstimatedMinutes();
+      const summaryText = `已選 ${count} 個活動｜共約 ${totalMins} 分鐘`;
+
+      // Header badge
+      document.getElementById("header-basket-count").textContent = String(count);
+
+      // Drawer subtitle
+      document.getElementById("drawer-stats-subtitle").textContent = summaryText;
+
+      // Floating bottom bar
+      const floatingBar = document.getElementById("floating-basket-bar");
+      document.getElementById("floating-count-pill").textContent = String(count);
+      document.getElementById("floating-summary-text").textContent = summaryText;
+      if (count > 0) {
+        floatingBar.classList.remove("translate-y-24", "opacity-0", "pointer-events-none");
+        floatingBar.classList.add("translate-y-0", "opacity-100");
+      } else {
+        floatingBar.classList.add("translate-y-24", "opacity-0", "pointer-events-none");
+        floatingBar.classList.remove("translate-y-0", "opacity-100");
+      }
+
+      // Clear button
+      const clearBtn = document.getElementById("clear-basket-btn");
+      if (count > 0) {
+        clearBtn.classList.remove("hidden");
+      } else {
+        clearBtn.classList.add("hidden");
+      }
+
+      // Drawer list
+      const listEl = document.getElementById("drawer-items-list");
+      const emptyEl = document.getElementById("drawer-empty-state");
+      const matBox = document.getElementById("drawer-materials-box");
+      const matList = document.getElementById("drawer-materials-list");
+
+      if (count === 0) {
+        listEl.innerHTML = "";
+        emptyEl.classList.remove("hidden");
+        matBox.classList.add("hidden");
+        return;
+      }
+
+      emptyEl.classList.add("hidden");
+
+      listEl.innerHTML = games
+        .map((game, idx) => {
+          const isFirst = idx === 0;
+          const isLast = idx === games.length - 1;
+          return `
+            <div class="rounded-xl border border-slate-200 bg-white p-3 flex items-start gap-2.5 shadow-sm">
+              <div class="w-7 h-7 rounded-lg bg-[#1E293B] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                ${String(idx + 1).padStart(2, "0")}
+              </div>
+              <div class="flex-1 min-w-0">
+                <button
+                  type="button"
+                  onclick="openModal('${game.id}')"
+                  class="text-left text-sm font-bold text-slate-900 hover:text-amber-700 leading-snug block truncate w-full"
+                >
+                  ${escapeHtml(game.title)}
+                </button>
+                <div class="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs text-slate-500">
+                  <span>⏱️ ${escapeHtml(game.duration)}</span>
+                  <span>${escapeHtml(game.awkwardness)}</span>
+                </div>
+                <div class="mt-1 text-xs text-slate-500 truncate" title="${escapeHtml(game.materialsDetail)}">
+                  🎒 ${escapeHtml(game.materialsDetail)}
+                </div>
+              </div>
+              <div class="flex flex-col gap-1 shrink-0">
+                <div class="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onclick="moveBasketItem(${idx}, -1)"
+                    ${isFirst ? "disabled" : ""}
+                    title="上移"
+                    class="w-7 h-7 rounded-lg border border-slate-200 flex items-center justify-center text-xs ${
+                      isFirst
+                        ? "text-slate-300 bg-slate-50 cursor-not-allowed"
+                        : "text-slate-600 hover:bg-slate-100"
+                    }"
+                    aria-label="上移活動"
+                  >↑</button>
+                  <button
+                    type="button"
+                    onclick="moveBasketItem(${idx}, 1)"
+                    ${isLast ? "disabled" : ""}
+                    title="下移"
+                    class="w-7 h-7 rounded-lg border border-slate-200 flex items-center justify-center text-xs ${
+                      isLast
+                        ? "text-slate-300 bg-slate-50 cursor-not-allowed"
+                        : "text-slate-600 hover:bg-slate-100"
+                    }"
+                    aria-label="下移活動"
+                  >↓</button>
+                </div>
+                <button
+                  type="button"
+                  onclick="removeBasketItem(${idx})"
+                  title="移除"
+                  class="w-full py-1 rounded-lg text-[11px] font-semibold text-rose-600 hover:bg-rose-50 transition"
+                >移除</button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      // Materials summary box
+      const materialsNeeded = games.filter((g) => g.materialsType !== "零物資");
+      matBox.classList.remove("hidden");
+      if (materialsNeeded.length === 0) {
+        matList.innerHTML = `<li class="list-none -ml-4 font-medium">🎉 太好啦！今日所選活動全部為「零物資」，雙手空空都可以安心帶場！</li>`;
+      } else {
+        matList.innerHTML = materialsNeeded
+          .map(
+            (g) =>
+              `<li><span class="font-semibold">${escapeHtml(g.title)}：</span>${escapeHtml(g.materialsDetail)}</li>`
+          )
+          .join("");
+      }
+    }
+
+    // ============================================================================
+    // Copy & Print Export Functions
+    // ============================================================================
+    async function copyToClipboard(text, successMsg) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          showToast(successMsg);
+          return;
+        }
+      } catch (e) {
+        // Fallback below
+      }
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (err) {
+        showToast("複製失敗，請手動選取文字複製");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copySingleActivityMarkdown(id) {
+      const g = getGameById(id);
+      if (!g) return;
+
+      const md = [
+        `# ${g.title}`,
+        ``,
+        `- **人數規模：** ${g.size.join("、")}`,
+        `- **所需時間：** ${g.duration}`,
+        `- **場地限制：** ${g.venue.join("、")}`,
+        `- **尷尬度：** ${g.awkwardness}`,
+        `- **對象共融：** ${g.audience.join("、")}`,
+        `- **核心目標：** ${g.goal.join("、")}`,
+        `- **物資清單：** ${g.materialsDetail}（${g.materialsType}）`,
+        ``,
+        `## 🎯 活動目標與簡介`,
+        `${g.summary}`,
+        ``,
+        `## 🗣️ Briefing（開場解說與安全契約）`,
+        `> ${g.briefing}`,
+        ``,
+        `## 📋 玩法步驟`,
+        ...g.steps.map((s, i) => `${i + 1}. ${s}`),
+        ``,
+        `**🔄 現場變奏建議：** ${g.variations}`,
+        ``,
+        `## 💡 Debriefing（4F 引導提問框架）`,
+        `- **Fact（事實觀察）：** ${g.debriefing.fact}`,
+        `- **Feeling（情緒感受）：** ${g.debriefing.feeling}`,
+        `- **Finding（發現與盲點）：** ${g.debriefing.finding}`,
+        `- **Future（生活／職場應用）：** ${g.debriefing.future}`,
+        ``,
+        `## ⚠️ 帶組伏位提醒（Facilitator Notes）`,
+        `${g.tips}`
+      ].join("\n");
+
+      copyToClipboard(md, "📋 已複製完整 Markdown 教案！");
+    }
+
+    function copyFullSessionText() {
+      const games = getBasketGames();
+      if (games.length === 0) {
+        showToast("流程籃暫時係空嘅，請先加入至少一個活動！");
+        return;
+      }
+
+      const title = state.sessionMeta.title.trim() || "帶組活動流程表";
+      const date = state.sessionMeta.date.trim() || getTodayString();
+      const notes = state.sessionMeta.notes.trim() || "（未填寫）";
+      const totalMins = getTotalEstimatedMinutes();
+
+      const materialsLines = games
+        .filter((g) => g.materialsType !== "零物資")
+        .map((g, i) => `  - ${g.title}：${g.materialsDetail}`);
+
+      const lines = [
+        `【${title}】`,
+        `📅 日期／時段：${date}`,
+        `👥 對象／備註：${notes}`,
+        `⏱️ 流程概覽：共 ${games.length} 個活動｜預計總時間約 ${totalMins} 分鐘`,
+        ``,
+        `🎒 總物資清單：`,
+        ...(materialsLines.length > 0 ? materialsLines : ["  - 全程零物資"]),
+        ``,
+        `══════════════════════════════`,
+        ``
+      ];
+
+      games.forEach((g, idx) => {
+        lines.push(`【${idx + 1}. ${g.title}】（${g.duration}｜${g.awkwardness}）`);
+        lines.push(`📍 場地：${g.venue.join("／")} ｜ 🎒 物資：${g.materialsDetail}`);
+        lines.push(`🎯 簡介：${g.summary}`);
+        lines.push(`🗣️ 開場話術：${g.briefing}`);
+        lines.push(`📋 玩法步驟：`);
+        g.steps.forEach((s, i) => lines.push(`   ${i + 1}. ${s}`));
+        lines.push(`🔄 變奏：${g.variations}`);
+        lines.push(`💡 4F 引導提問：`);
+        lines.push(`   • [Fact] ${g.debriefing.fact}`);
+        lines.push(`   • [Feeling] ${g.debriefing.feeling}`);
+        lines.push(`   • [Finding] ${g.debriefing.finding}`);
+        lines.push(`   • [Future] ${g.debriefing.future}`);
+        lines.push(`⚠️ 伏位提醒：${g.tips}`);
+        lines.push(``);
+      });
+
+      copyToClipboard(lines.join("\n"), "📋 已複製整份流程表，可直接貼上 WhatsApp 或計劃書！");
+    }
+
+    function renderPrintSheet() {
+      const sheet = document.getElementById("print-sheet");
+      const games = getBasketGames();
+
+      if (games.length === 0) {
+        sheet.innerHTML = "";
+        return;
+      }
+
+      const title = state.sessionMeta.title.trim() || "帶組活動教案手卡";
+      const date = state.sessionMeta.date.trim() || getTodayString();
+      const notes = state.sessionMeta.notes.trim() || "—";
+      const totalMins = getTotalEstimatedMinutes();
+
+      const summaryRows = games
+        .map(
+          (g, idx) => `
+          <tr style="border-bottom: 1px solid #E2E8F0;">
+            <td style="padding: 6px 8px; font-weight: 700; text-align: center;">${idx + 1}</td>
+            <td style="padding: 6px 8px; font-weight: 600;">${escapeHtml(g.title)}</td>
+            <td style="padding: 6px 8px; white-space: nowrap;">${escapeHtml(g.duration)}</td>
+            <td style="padding: 6px 8px;">${escapeHtml(g.goal.join("、"))}</td>
+            <td style="padding: 6px 8px;">${escapeHtml(g.materialsDetail)}</td>
+          </tr>
+        `
+        )
+        .join("");
+
+      const cardsHtml = games
+        .map(
+          (g, idx) => `
+          <article class="print-card">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1.5px solid #1E293B; padding-bottom: 6px; margin-bottom: 8px;">
+              <h2 style="font-size: 13pt; font-weight: 700; margin: 0;">#${idx + 1} ${escapeHtml(g.title)}</h2>
+              <span style="font-size: 9.5pt; font-weight: 600; color: #334155;">${escapeHtml(g.duration)} ｜ ${escapeHtml(g.awkwardness)}</span>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 12px; font-size: 9pt; color: #334155; background: #F8FAFC; padding: 6px 8px; border-radius: 4px; margin-bottom: 8px;">
+              <span><strong>人數：</strong>${escapeHtml(g.size.join("／"))}</span>
+              <span><strong>場地：</strong>${escapeHtml(g.venue.join("／"))}</span>
+              <span><strong>物資：</strong>${escapeHtml(g.materialsDetail)}</span>
+            </div>
+
+            <div style="margin-bottom: 7px;">
+              <strong>🎯 簡介：</strong>${escapeHtml(g.summary)}
+            </div>
+
+            <div style="background: #F1F5F9; border-left: 3px solid #1E293B; padding: 6px 10px; margin-bottom: 8px;">
+              <strong>🗣️ Briefing 開場話術：</strong>${escapeHtml(g.briefing)}
+            </div>
+
+            <div style="margin-bottom: 8px;">
+              <strong>📋 玩法步驟：</strong>
+              <ol style="margin: 3px 0 4px 18px; padding: 0; list-style-type: decimal;">
+                ${g.steps.map((s) => `<li style="margin-bottom: 2px;">${escapeHtml(s)}</li>`).join("")}
+              </ol>
+              <div style="font-size: 9.5pt; color: #334155;"><strong>🔄 變奏建議：</strong>${escapeHtml(g.variations)}</div>
+            </div>
+
+            <div class="print-avoid-break" style="border: 1px solid #CBD5E1; border-radius: 5px; padding: 7px 10px; margin-bottom: 7px;">
+              <div style="font-weight: 700; margin-bottom: 3px;">💡 4F Debriefing 引導提問</div>
+              <div style="font-size: 9.5pt;">
+                <div><strong>• Fact（事實）：</strong>${escapeHtml(g.debriefing.fact)}</div>
+                <div><strong>• Feeling（感受）：</strong>${escapeHtml(g.debriefing.feeling)}</div>
+                <div><strong>• Finding（發現）：</strong>${escapeHtml(g.debriefing.finding)}</div>
+                <div><strong>• Future（應用）：</strong>${escapeHtml(g.debriefing.future)}</div>
+              </div>
+            </div>
+
+            <div style="font-size: 9.5pt; background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 5px; padding: 5px 9px;">
+              <strong>⚠️ 帶組伏位提醒：</strong>${escapeHtml(g.tips)}
+            </div>
+          </article>
+        `
+        )
+        .join("");
+
+      sheet.innerHTML = `
+        <div style="border-bottom: 2px solid #1E293B; padding-bottom: 10px; margin-bottom: 14px;">
+          <div style="font-size: 9pt; color: #64748B; letter-spacing: 0.04em;">帶組百寶袋｜社工及培訓導師 A4 教案手卡</div>
+          <h1 style="font-size: 17pt; font-weight: 700; margin: 4px 0 6px 0; color: #0F172A;">${escapeHtml(title)}</h1>
+          <div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 9.5pt; color: #334155;">
+            <span><strong>日期／時段：</strong>${escapeHtml(date)}</span>
+            <span><strong>對象／備註：</strong>${escapeHtml(notes)}</span>
+            <span><strong>活動數量：</strong>${games.length} 個</span>
+            <span><strong>預計總時間：</strong>約 ${totalMins} 分鐘</span>
+          </div>
+        </div>
+
+        <div class="print-avoid-break" style="margin-bottom: 16px;">
+          <h2 style="font-size: 11pt; font-weight: 700; margin: 0 0 6px 0;">📌 今日流程總覽與物資清單</h2>
+          <table style="width: 100%; border-collapse: collapse; font-size: 9.2pt; border: 1px solid #CBD5E1;">
+            <thead>
+              <tr style="background: #F1F5F9; border-bottom: 1.5px solid #94A3B8; text-align: left;">
+                <th style="padding: 6px 8px; width: 38px; text-align: center;">次序</th>
+                <th style="padding: 6px 8px;">活動名稱</th>
+                <th style="padding: 6px 8px; width: 82px;">預計時間</th>
+                <th style="padding: 6px 8px; width: 120px;">核心目標</th>
+                <th style="padding: 6px 8px;">需備物資</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${summaryRows}
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          ${cardsHtml}
+        </div>
+      `;
+    }
+
+    function printSessionPlan() {
+      const games = getBasketGames();
+      if (games.length === 0) {
+        showToast("請先喺主頁加入至少一個活動到「今日流程籃」，先可以列印導師手卡！");
+        return;
+      }
+      renderPrintSheet();
+      window.print();
+    }
+
+    // ============================================================================
+    // Toast Notification
+    // ============================================================================
+    function showToast(message) {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      toast.className =
+        "pointer-events-auto bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg border border-slate-700 flex items-center gap-2 transition-all duration-200 opacity-0 translate-y-2";
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove("opacity-0", "translate-y-2");
+        toast.classList.add("opacity-100", "translate-y-0");
+      });
+
+      setTimeout(() => {
+        toast.classList.add("opacity-0", "-translate-y-1");
+        setTimeout(() => toast.remove(), 220);
+      }, 2500);
+    }
+
+    // ============================================================================
+    // Persistence & Initialization
+    // ============================================================================
+    function persistState() {
+      safeStorageSet(STORAGE_KEY_BASKET, state.basketIds);
+      safeStorageSet(STORAGE_KEY_META, state.sessionMeta);
+    }
+
+    function hydrateState() {
+      const savedBasket = safeStorageGet(STORAGE_KEY_BASKET, []);
+      if (Array.isArray(savedBasket)) {
+        state.basketIds = savedBasket.filter((id) => Boolean(getGameById(id)));
+      }
+      const savedMeta = safeStorageGet(STORAGE_KEY_META, null);
+      if (savedMeta && typeof savedMeta === "object") {
+        state.sessionMeta = {
+          title: savedMeta.title || "",
+          date: savedMeta.date || getTodayString(),
+          notes: savedMeta.notes || ""
+        };
+      }
+    }
+
+    function renderAll() {
+      renderFilters();
+      renderCards();
+      renderBasketUI();
+      renderPrintSheet();
+    }
+
+    function bindEvents() {
+      // Search input
+      const searchEl = document.getElementById("search-input");
+      searchEl.addEventListener("input", (e) => {
+        state.keyword = e.target.value;
+        if (state.rescueMode && state.keyword.trim().length > 0) {
+          state.rescueMode = false;
+          state.rescueIds = [];
+        }
+        renderFilters();
+        renderCards();
+      });
+
+      // Workshop metadata inputs
+      const titleInput = document.getElementById("meta-title");
+      const dateInput = document.getElementById("meta-date");
+      const notesInput = document.getElementById("meta-notes");
+
+      titleInput.value = state.sessionMeta.title;
+      dateInput.value = state.sessionMeta.date;
+      notesInput.value = state.sessionMeta.notes;
+
+      const syncMeta = () => {
+        state.sessionMeta.title = titleInput.value;
+        state.sessionMeta.date = dateInput.value;
+        state.sessionMeta.notes = notesInput.value;
+        persistState();
+        renderPrintSheet();
+      };
+
+      titleInput.addEventListener("input", syncMeta);
+      dateInput.addEventListener("input", syncMeta);
+      notesInput.addEventListener("input", syncMeta);
+
+      // Keyboard Escape to close modal/drawer
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (state.activeModalId) {
+            closeModal();
+          } else if (!document.getElementById("session-drawer").classList.contains("hidden")) {
+            closeDrawer();
+          }
+        }
+      });
+    }
+
+    // Boot
+    hydrateState();
+    bindEvents();
+    renderAll();
+  </script>
+</body>
+</html>
