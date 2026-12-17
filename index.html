@@ -3,6 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Google Tag Manager -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-5CFZ6R4Z');
+  </script>
+  <!-- End Google Tag Manager -->
   <title>帶組百寶袋｜社工及培訓活動引導搜尋器</title>
   <meta name="description" content="專為香港社工、輔導員及企業培訓導師設計的單頁式帶組活動搜尋與教案手卡編排工具，內建 7 維度篩選、緊急救場模式、4F 引導提問與 A4 教案列印。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -103,6 +115,10 @@
   </style>
 </head>
 <body class="min-h-screen bg-[#F8FAFC] text-[#1E293B] selection:bg-amber-100 selection:text-slate-900">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5CFZ6R4Z"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
 
   <!-- ==================== MAIN INTERACTIVE APP SHELL ==================== -->
   <div id="app-shell" class="min-h-screen flex flex-col pb-24">
@@ -2215,6 +2231,13 @@
       renderAll();
     }
 
+    function trackEvent(eventName, params = {}) {
+      try {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: eventName, ...params });
+      } catch (e) {}
+    }
+
     function triggerEmergencyRescue() {
       const safePool = gamesData.filter(
         (g) => g.materialsType === "零物資" && g.awkwardness !== "🔴 高能量"
@@ -2241,6 +2264,7 @@
       state.rescueIds = picked;
       renderAll();
       showToast("🆘 已隨機抽出 3 個零物資安全牌活動！");
+      trackEvent("emergency_rescue", { picked_ids: picked.join(",") });
 
       const banner = document.getElementById("rescue-banner");
       if (banner) {
@@ -2508,6 +2532,7 @@
       const game = getGameById(id);
       if (!game) return;
       state.activeModalId = id;
+      trackEvent("view_activity", { activity_id: game.id, activity_title: game.title });
 
       const modal = document.getElementById("detail-modal");
       const badgesEl = document.getElementById("modal-badges");
@@ -2674,6 +2699,7 @@
       } else {
         state.basketIds.push(id);
         showToast(`已加入流程籃：「${game.title}」`);
+        trackEvent("add_to_session", { activity_id: game.id, activity_title: game.title });
       }
       persistState();
       renderCards();
@@ -2921,6 +2947,7 @@
       ].join("\n");
 
       copyToClipboard(md, "📋 已複製完整 Markdown 教案！");
+      trackEvent("copy_activity_markdown", { activity_id: g.id, activity_title: g.title });
     }
 
     function copyFullSessionText() {
@@ -2970,6 +2997,7 @@
       });
 
       copyToClipboard(lines.join("\n"), "📋 已複製整份流程表，可直接貼上 WhatsApp 或計劃書！");
+      trackEvent("copy_session_text", { activity_count: games.length });
     }
 
     function renderPrintSheet() {
@@ -3092,6 +3120,7 @@
         return;
       }
       renderPrintSheet();
+      trackEvent("print_session_cards", { activity_count: games.length });
       window.print();
     }
 
