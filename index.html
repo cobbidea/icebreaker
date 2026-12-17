@@ -304,7 +304,7 @@
           <h3 class="text-base font-bold text-slate-800">暫時未搵到完全符合所有條件嘅活動</h3>
           <p class="text-sm text-slate-500 max-w-md mx-auto">可以試下減少一兩個篩選條件、換個關鍵字，或者直接按「緊急救場」隨機抽 3 個零物資安全牌！</p>
           <div class="flex flex-wrap justify-center gap-2 pt-2">
-            <button type="button" onclick="resetAllFilters()" class="px-4 py-2 rounded-xl bg-[#1E293B] hover:bg-[#1E293B]Dark text-white text-sm font-semibold transition">
+            <button type="button" onclick="resetAllFilters()" class="px-4 py-2 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-sm font-semibold transition">
               重設全部篩選
             </button>
             <button type="button" onclick="triggerEmergencyRescue()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold transition">
@@ -416,7 +416,7 @@
         <button
           id="modal-toggle-basket-btn"
           type="button"
-          class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#1E293B] hover:bg-[#1E293B]Dark text-white text-xs sm:text-sm font-bold shadow-sm transition"
+          class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs sm:text-sm font-bold shadow-sm transition"
         >
           <span>＋ 加入今日流程籃</span>
         </button>
@@ -534,7 +534,7 @@
         <button
           type="button"
           onclick="printSessionPlan()"
-          class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#1E293B] hover:bg-[#1E293B]Dark text-white text-sm font-bold shadow-sm transition"
+          class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-sm font-bold shadow-sm transition"
         >
           <span>🖨️ 列印 / 匯出 A4 導師手卡 PDF</span>
         </button>
@@ -3353,7 +3353,7 @@
                   class="flex-1 inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl text-xs font-bold transition shadow-sm ${
                     inBasket
                       ? "bg-emerald-600 hover:bg-emerald-700 text-white"
-                      : "bg-[#1E293B] hover:bg-[#1E293B]Dark text-white"
+                      : "bg-[#1E293B] hover:bg-[#0F172A] text-white"
                   }"
                 >
                   <span>${inBasket ? "✓ 已在今日流程" : "＋ 加入今日流程"}</span>
@@ -3511,7 +3511,7 @@
         toggleBtn.innerHTML = "<span>✓ 已在今日流程籃（點擊移除）</span>";
       } else {
         toggleBtn.className =
-          "inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#1E293B] hover:bg-[#1E293B]Dark text-white text-xs sm:text-sm font-bold shadow-sm transition";
+          "inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs sm:text-sm font-bold shadow-sm transition";
         toggleBtn.innerHTML = "<span>＋ 加入今日流程籃</span>";
       }
     }
