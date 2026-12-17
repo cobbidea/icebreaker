@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="16" y1="22" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FCD34D"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded app badge -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bg)"/>
+  <!-- Toolkit Handle -->
+  <path d="M23 23V18C23 15.8 24.8 14 27 14H37C39.2 14 41 15.8 41 18V23" stroke="#FCD34D" stroke-width="3.6" stroke-linecap="round"/>
+  <!-- Toolkit Bag Body -->
+  <rect x="13" y="22" width="38" height="28" rx="8" fill="#F8FAFC"/>
+  <!-- Top Flap -->
+  <path d="M13 30C13 25.6 16.6 22 21 22H43C47.4 22 51 25.6 51 30V32.5C51 34.4 49.4 36 47.5 36H16.5C14.6 36 13 34.4 13 32.5V30Z" fill="url(#gold)"/>
+  <!-- Center Clasp -->
+  <rect x="27.5" y="31" width="9" height="8.5" rx="3" fill="#1E293B"/>
+  <circle cx="32" cy="35.2" r="1.8" fill="#FCD34D"/>
+  <!-- Mint Sparkle (Facilitation Idea) -->
+  <circle cx="49" cy="15" r="5" fill="#10B981"/>
+  <path d="M49 12.2V17.8M46.2 15H51.8" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

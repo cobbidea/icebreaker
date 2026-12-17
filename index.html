@@ -13,6 +13,27 @@
   </script>
   <title>帶組百寶袋｜社工及培訓活動引導搜尋器</title>
   <meta name="description" content="專為香港社工、輔導員及企業培訓導師設計的單頁式帶組活動搜尋與教案手卡編排工具，內建 7 維度篩選、緊急救場模式、4F 引導提問與 A4 教案列印。" />
+  <meta name="theme-color" content="#1E293B" />
+
+  <!-- Chrome Tab Favicon & Mobile App Icons -->
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+
+  <!-- Open Graph / WhatsApp / Facebook Share Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_HK" />
+  <meta property="og:site_name" content="帶組百寶袋" />
+  <meta property="og:url" content="https://cobbidea.github.io/icebreaker/" />
+  <meta property="og:title" content="帶組百寶袋｜社工及培訓活動引導搜尋器（130 個實戰活動）" />
+  <meta property="og:description" content="3 秒搵到啱用破冰及小組活動！內建 7 維度篩選、零物資緊急救場、Briefing 話術、4F 引導提問、一鍵流程範本與 A4 導師手卡列印。" />
+  <meta property="og:image" content="https://cobbidea.github.io/icebreaker/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="帶組百寶袋｜社工及培訓活動引導搜尋器" />
+  <meta name="twitter:description" content="專為香港社工及培訓導師設計：130 個實戰活動、零物資緊急救場與 A4 導師手卡列印。" />
+  <meta name="twitter:image" content="https://cobbidea.github.io/icebreaker/og-cover.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -86,6 +107,7 @@
       #mobile-filter-drawer,
       #clear-data-confirm-modal,
       #member-modal,
+      #share-modal,
       #floating-basket-bar,
       #bmc-floating-btn,
       #back-to-top-btn,
@@ -183,11 +205,7 @@
     <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200/90">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2.5">
         <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#1E293B] text-white flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-            </svg>
-          </div>
+          <img src="./favicon.svg" alt="帶組百寶袋標誌" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl shrink-0 shadow-sm" />
           <div class="min-w-0">
             <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 truncate">帶組百寶袋</h1>
             <p class="text-[11px] sm:text-xs text-slate-500 truncate">社工及培訓活動引導搜尋器</p>
@@ -198,6 +216,17 @@
           <span id="header-library-badge" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600 border border-slate-200">
             收錄 130 個實戰活動
           </span>
+          <button
+            id="header-share-btn"
+            type="button"
+            onclick="openShareModal()"
+            class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold transition"
+            title="分享《帶組百寶袋》畀同工"
+            aria-label="分享《帶組百寶袋》"
+          >
+            <span aria-hidden="true">📤</span>
+            <span class="hidden md:inline">分享</span>
+          </button>
           <button
             id="header-member-btn"
             type="button"
@@ -331,7 +360,7 @@
           <div class="w-9 h-9 rounded-xl bg-[#1E293B] text-amber-300 flex items-center justify-center text-base shrink-0 shadow-sm">👑</div>
           <div>
             <h2 id="member-banner-title" class="text-sm sm:text-[15px] font-bold text-slate-900">
-              免費開放 50 個經典活動｜支援「單買獨立主題資訊包」或「4合1全集永久買斷」
+              免費開放 54 個活動（50 經典＋4 個專題免費試閱）｜支援單買資訊包或 4合1 全集
             </h2>
             <p id="member-banner-desc" class="text-xs text-slate-600 mt-0.5 leading-relaxed">
               可按帶組需要單獨買斷 <strong>親子家庭（20）</strong>、<strong>SEN 友善（20）</strong>、<strong>長者認知（20）</strong> 或 <strong>團契建造（20）</strong>，亦可一次買斷 4合1 全集永久享未來所有主題更新（每帳號限 1 部裝置登入）。
@@ -423,6 +452,17 @@
             <span>返回全部活動</span>
           </button>
         </div>
+      </section>
+
+      <!-- Quick Session Presets Bar (一鍵帶組流程範本) -->
+      <section aria-label="一鍵帶組流程範本" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm px-4 py-3 sm:px-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2.5">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+            <span class="text-sm font-bold text-slate-900">⚡ 一鍵帶組流程範本</span>
+            <span class="text-xs text-slate-500">懶得逐個揀？撳 1 下即刻配好成場流程＋計好總時間＋印 A4 手卡</span>
+          </div>
+        </div>
+        <div id="presets-row" class="flex items-center gap-2 overflow-x-auto thin-scroll pb-1"></div>
       </section>
 
       <!-- Results Summary + Sort + Favorites Bar -->
@@ -938,6 +978,70 @@
     </div>
   </div>
 
+  <!-- ==================== SHARE MODAL ==================== -->
+  <div
+    id="share-modal"
+    class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="share-modal-title"
+  >
+    <div class="fixed inset-0 bg-slate-900/55 backdrop-blur-[2px]" onclick="closeShareModal()"></div>
+    <div class="relative w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl p-5 space-y-4 z-10">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h2 id="share-modal-title" class="text-base sm:text-lg font-bold text-slate-900">📤 分享《帶組百寶袋》畀同工</h2>
+          <p class="text-xs text-slate-500 mt-0.5">轉發到社工／老師／導師群組，隨時開工唔使再周圍搵遊戲！</p>
+        </div>
+        <button
+          type="button"
+          onclick="closeShareModal()"
+          class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center"
+          aria-label="關閉分享視窗"
+        >✕</button>
+      </div>
+
+      <div class="space-y-2.5">
+        <a
+          id="share-whatsapp-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick="trackEvent('share_site', { method: 'whatsapp' })"
+          class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white text-sm font-bold shadow-sm transition"
+        >
+          <span>💬 WhatsApp 轉發給同工／群組</span>
+        </a>
+        <a
+          id="share-facebook-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick="trackEvent('share_site', { method: 'facebook' })"
+          class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#1877F2] hover:bg-[#166FE5] text-white text-sm font-bold shadow-sm transition"
+        >
+          <span>📘 分享到 Facebook</span>
+        </a>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button
+            type="button"
+            onclick="copyShareBlurb()"
+            class="px-3 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 text-xs font-bold transition"
+          >
+            📋 複製推薦文案
+          </button>
+          <button
+            type="button"
+            onclick="copyCurrentFilterUrl(); closeShareModal();"
+            class="px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-bold transition"
+          >
+            🔗 只複製網址
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== PER-PACK & LIFETIME MEMBERSHIP MODAL ==================== -->
   <div
     id="member-modal"
@@ -1118,6 +1222,33 @@
           <p class="text-[11px] text-slate-500 text-center leading-relaxed">
             付款時請填寫常用電郵，系統自動開通並累加已購資訊包；日後用同一電郵再補買其他資訊包會自動合併！
           </p>
+
+          <!-- Hong Kong PayMe / FPS Manual Provisioning Box -->
+          <div class="rounded-xl border border-emerald-200 bg-emerald-50/75 p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-emerald-950">🇭🇰 無外國信用卡？支援香港 PayMe／轉數快（FPS）</span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">免外幣手續費</span>
+            </div>
+            <p class="text-[11px] text-emerald-900/90 leading-relaxed">
+              可直接以 PayMe／FPS 轉賬，並把「<strong>購買資訊包名稱 ＋ 登入電郵</strong>」電郵至 <strong>cobbidea@gmail.com</strong>，我們會在收到款項後為你手動開通永久會籍並寄出歡迎信。
+            </p>
+            <div class="flex flex-wrap gap-2 pt-0.5">
+              <a
+                href="mailto:cobbidea@gmail.com?subject=%E3%80%90%E5%B8%B6%E7%B5%84%E7%99%BE%E5%AF%B6%E8%A2%8B%E3%80%91PayMe%2FFPS%20%E8%B3%BC%E8%B2%B7%E9%96%8B%E9%80%9A%E7%94%B3%E8%AB%8B&body=%E4%BD%A0%E5%A5%BD%EF%BC%81%E6%88%91%E6%83%B3%E4%BB%A5%20PayMe%20%2F%20FPS%20%E8%B3%BC%E8%B2%B7%E3%80%8A%E5%B8%B6%E7%B5%84%E7%99%BE%E5%AF%B6%E8%A2%8B%E3%80%8B%EF%BC%9A%0A-%20%E8%B3%BC%E8%B2%B7%E9%A0%85%E7%9B%AE%EF%BC%9A%EF%BC%884%E5%90%881%E5%85%A8%E9%9B%86%20%2F%20%E8%A6%AA%E5%AD%90%E5%8C%85%20%2F%20SEN%E5%8C%85%20%2F%20%E9%95%B7%E8%80%85%E8%AA%8D%E7%9F%A5%E5%8C%85%20%2F%20%E5%9C%98%E5%A5%91%E5%8C%85%EF%BC%89%0A-%20%E7%99%BB%E5%85%A5%E9%9B%BB%E9%83%B5%EF%BC%9A%0A-%20%E4%BB%98%E6%AC%BE%E6%96%B9%E5%BC%8F%EF%BC%9APayMe%20%2F%20FPS"
+                onclick="trackEvent('click_payme_fps', { method: 'email' })"
+                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition"
+              >
+                <span>✉️ 電郵聯絡 PayMe／FPS 付款</span>
+              </a>
+              <button
+                type="button"
+                onclick="copyPaymeTemplate()"
+                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white hover:bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-semibold transition"
+              >
+                <span>📋 複製訂購資料範本</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -3388,7 +3519,7 @@
     ],
     "awkwardness": "🟢 零尷尬",
     "materialsType": "零物資",
-    "materialsDetail": "🔒 解鎖此資訊包後查看完整物資清單",
+    "materialsDetail": "無需任何物資",
     "audience": [
       "親子家庭",
       "SEN 友善",
@@ -3400,9 +3531,25 @@
       "團隊溝通"
     ],
     "summary": "家長與子女面對面輪流擔任「領舞者」與「鏡子」，透過慢動作同步模仿練習眼神專注與互相跟隨，打破平日「大人指令、細路服從」的單向慣性。",
+    "briefing": "「各位爸爸媽媽同小朋友面對面企好（或者坐定定）。第一回合由『小朋友做主人』，爸爸媽媽要做塊超準確嘅魔鏡——主人做咩表情同慢動作，魔鏡就要同步跟到足！一分鐘後我哋就互換角色！」",
+    "steps": [
+      "親子兩人面對面站定或坐定，保持安全手臂距離，眼神輕鬆望向對方。",
+      "第一回合（90 秒）：由子女（或輪流一方）作領導者，以慢速做出手部揮動、做鬼臉、摸頭等動作，家長全力同步跟隨。",
+      "第二回合（90 秒）：角色互換，由家長帶動動作（提醒同樣放慢速度，讓孩子跟得上）。",
+      "進階第三回合（60 秒）：不指定誰帶誰，二人試試靠眼神默契「同時帶動」彼此，全組猜猜最後誰在領先！"
+    ],
+    "variations": "如為輪椅人士、長者或 SEN 兒童，可固定坐定定只做上半身、表情與雙手動作；速度越慢，專注力與情感連結效果越好。",
+    "debriefing": {
+      "fact": "剛才邊一隻角色（做主人定做魔鏡）你覺得比較好玩？邊個動作最難跟到同步？",
+      "feeling": "爸爸媽媽被小朋友『帶領』住跟住做動作嗰陣，心入面有咩特別感受？小朋友見到爸媽專心跟住自己做又有咩感覺？",
+      "finding": "原來好多時我哋太快郁動或者急住指揮對方；當大家肯放慢節奏望實對方雙眼，唔使講嘢都可以好有默契。",
+      "future": "返到屋企，每星期可唔可以預留 10 分鐘『做彼此嘅鏡子』，先跟隨同回應對方感受，唔急住教導？"
+    },
+    "tips": "一開始家長動作容易過快，導師可溫柔提醒「想像大家喺水底做慢動作，先至睇得切對方！」；避免強迫害羞的小朋友做大動作。",
     "pack": "parenting",
     "isPremium": true,
-    "isLocked": true
+    "isFreeTrial": true,
+    "isLocked": false
   },
   {
     "id": "act-52",
@@ -3677,7 +3824,7 @@
     ],
     "awkwardness": "🟢 零尷尬",
     "materialsType": "零物資",
-    "materialsDetail": "🔒 解鎖此資訊包後查看完整物資清單",
+    "materialsDetail": "無需任何物資",
     "audience": [
       "SEN 友善",
       "全年齡",
@@ -3690,9 +3837,24 @@
       "壓力與價值觀"
     ],
     "summary": "結合視覺與手指觸覺引導的 2 分鐘靜心降溫技巧：用一隻手食指沿著另一隻手五隻手指上下滑動配合呼吸，比純閉眼冥想更適合 SEN 學童。",
+    "briefing": "「有時覺得個人好躁、好緊張或者坐唔定，唔使閉眼，伸出你隻左手張開做一座『五指山』！再用右手食指做一架登山車：上山嗰陣用鼻慢慢吸氣，去到指尖停一秒，落山嗰陣用口慢慢呼氣！」",
+    "steps": [
+      "全員舒服坐好，左手張開掌心面向自己（五隻手指好似五座小山峰）。",
+      "右手食指放在左手手腕邊緣準備，導師帶讀節奏：「沿住拇指慢慢爬上山（鼻吸氣 1-2-3）……到山頂睇風景停一停……慢慢滑落山谷（口呼氣 1-2-3-4）」。",
+      "依次爬完五隻手指（共 5 次深緩呼吸，約 90 秒），留意手指皮膚滑過的微涼觸感與心跳放慢。"
+    ],
+    "variations": "如兒童感到呼氣太快，可加上「想像山頂有支生日蠟燭，要好溫柔咁吹熄佢」畫面提示；亦極適合考前或情緒快爆發時自救。",
+    "debriefing": {
+      "fact": "啱啱食指沿住五隻手指爬上爬落嗰陣，你隻手感覺到邊隻手指最癢或者最舒服？",
+      "feeling": "爬完五座山之後，個心口同埋肩膊有冇比兩分鐘前鬆咗少少？",
+      "finding": "原來隻手隨時都喺自己身邊！唔使任何玩具或者道具，只要專心跟住手指滑動同呼吸，大腦就會收到『安全、可以冷靜』嘅訊號。",
+      "future": "下次臨做測驗、上台或者覺得好忟嗰陣，喺檯底悄悄爬一次『五指山』幫自己降溫！"
+    },
+    "tips": "部分 SEN 學生對閉眼或靜默環境感到焦慮，這個活動全程可以張開眼看著自己雙手進行，完全符合創傷知情及 SEN 友善需要。",
     "pack": "sen",
     "isPremium": true,
-    "isLocked": true
+    "isFreeTrial": true,
+    "isLocked": false
   },
   {
     "id": "act-62",
@@ -3821,7 +3983,7 @@
     ],
     "awkwardness": "🟢 零尷尬",
     "materialsType": "零物資",
-    "materialsDetail": "🔒 解鎖此資訊包後查看完整物資清單",
+    "materialsDetail": "無需任何物資（導師可自備大字白板記下點心名單）",
     "audience": [
       "長者・輪椅友善",
       "全年齡",
@@ -3832,9 +3994,24 @@
       "破冰認識"
     ],
     "summary": "以老友記最熟悉的「茶樓飲茶」情境訓練情景記憶與語義分類：先接龍點菜記住同桌點心，再挑戰按「蒸籠、煎炸、甜品」重組回憶。",
+    "briefing": "「各位老友記早晨！今日唔使等位，我哋一齊去茶樓飲早茶！等陣每人輪流叫一籠你最鍾意嘅點心（唔好重複呀），同時幫手記住前面幾位叫咗咩。一陣茶樓阿姐嚟覆單，睇下大家記唔記得齊！」",
+    "steps": [
+      "第一階段（暖身叫茶點，5 分鐘）：圍圈 6 至 8 人一桌，每人先報自己喜歡喝什麼茶（普洱、香片、壽眉、鐵觀音），再報一款點心（如蝦餃、燒賣、叉燒包、鳳爪）。",
+      "第二階段（記憶覆單，5 分鐘）：由導師與組員一起合力重溫全桌 8 款點心（允許互助提水，重點在於提取記憶而非考問）。",
+      "第三階段（大腦分類挑戰，5–8 分鐘）：邀請組員把剛才的點心按「蒸籠類（小點／中點／大點）」vs「煎炸／甜品類」重新分組，並加碼回憶「以前飲茶點心車推過嚟點樣吸印仔」。"
+    ],
+    "variations": "如為輕度認知障礙（MCI）長者組，每桌限 5 款點心並配合導師拍手節奏反覆唸兩次，兼可延伸至「以前茶樓幾蚊一盅兩件」的懷舊傾偈！",
+    "debriefing": {
+      "fact": "剛才全桌叫咗 8 款點心，你邊一款記到最實？係靠咩方法記住（例如用個名定係諗住隔離位邊個叫）？",
+      "feeling": "一齊傾返飲茶文化同自己最愛點心嗰陣，心情係咪好輕鬆好親切？",
+      "finding": "原來將散碎嘅資料（点心名）同『畫面、味道或者身邊位朋友』連埋一齊，個腦就會記得牢固好多！",
+      "future": "平日落街買嘢或者記屋企人交代嘅事，試下喺個腦入面『畫面化』諗一諗再分類記住，包保唔易漏！"
+    },
+    "tips": "記住「多讚賞、容許互相提水」，絕不單獨點名令記憶力較弱的長者感到尷尬；將小組氣氛維持在「街坊茶敘」般愉悅。",
     "pack": "elderly",
     "isPremium": true,
-    "isLocked": true
+    "isFreeTrial": true,
+    "isLocked": false
   },
   {
     "id": "act-67",
@@ -4080,7 +4257,7 @@
     ],
     "awkwardness": "🟢 零尷尬",
     "materialsType": "簡單文具",
-    "materialsDetail": "🔒 解鎖此資訊包後查看完整物資清單",
+    "materialsDetail": "每人5張細便利貼或小紙條、筆（若無紙筆可直接口頭圍圈輪流分享）",
     "audience": [
       "基督教／學校團契",
       "全年齡",
@@ -4091,9 +4268,24 @@
       "壓力與價值觀"
     ],
     "summary": "借「五餅二魚」小孩子獻出微小午餐的故事，邀請參加者寫下近一週 5 件平凡感恩小事（餅）與 2 個想祝福人的微笑行動（魚），建立數算恩典文化。",
+    "briefing": "「有時覺得自己好渺小、今個星期生活好平淡冇咩大成就？其實五餅二魚原本都只係一個細路嘅普通午餐！今日每個人搵出過去一星期『五件睇似好細微但值得感恩嘅小事（五個餅）』，同埋『兩件今個禮拜可以祝福身邊人嘅小行動（兩條魚）』！」",
+    "steps": [
+      "播放輕柔詩歌或純音樂 4 分鐘，每人靜思寫下（或心數）過去七日 5 件日常微感恩（例：落雨前剛剛好返到屋企、有朋友記得買杯飲品畀自己、身體平安）。",
+      "再寫下 2 件自己下星期能力做到、可以為同學／同事／家人送出溫暖的微小服事（例：主動幫手影印、覆一段溫暖鼓勵短訊）。",
+      "4 至 6 人小組圍圈分享「其中 1 個餅（感恩）」及「1 條魚（祝福行動）」，最後由組長或互相輪流用一句話為對方祝福／祈禱。"
+    ],
+    "variations": "極適合學校週會德育課或沒有宗教背景的共融團隊：將主題名改為「五個微亮點與兩件善意小事」，完全無縫共用！",
+    "debriefing": {
+      "fact": "要一次過搵出五件微小嘅感恩事，一開始容易定有少少困難？你發現自己平時忽略咗邊類日常好處？",
+      "feeling": "靜靜數算完呢『五塊餅』之後，同入房之前覺得好攰、好似乜都唔順相比，心境有咩轉變？",
+      "finding": "好多時候令我哋重拾力量嘅，唔係等到發生驚天動地嘅奇蹟，而係對眼開始識得睇見日常入面已經擁有嘅美好同恩典；微小嘅善意交出去，亦會變大祝福好多人。",
+      "future": "今個禮拜每日臨瞓前，試下喺心裡面數一數今日嗰『兩件小感恩』先瞓！"
+    },
+    "tips": "若當日組內正經歷失落或哀傷的團友（實在想不出感恩事），導師應溫柔容許「只分享 1 件或者先聆聽別人分享」，絕不強迫假裝正向。",
     "pack": "fellowship",
     "isPremium": true,
-    "isLocked": true
+    "isFreeTrial": true,
+    "isLocked": false
   },
   {
     "id": "act-76",
@@ -6401,6 +6593,9 @@
       } else {
         state.filters[key] = value;
       }
+      if (state.filters[key] !== "全部") {
+        trackEvent("apply_filter", { filter_key: key, filter_value: state.filters[key] });
+      }
       syncStateToURL();
       renderAll();
     }
@@ -6554,7 +6749,8 @@
       const mobileFilterOpen = !document.getElementById("mobile-filter-drawer").classList.contains("hidden");
       const clearConfirmOpen = !document.getElementById("clear-data-confirm-modal").classList.contains("hidden");
       const memberModalOpen = !document.getElementById("member-modal").classList.contains("hidden");
-      if (modalOpen || drawerOpen || mobileFilterOpen || clearConfirmOpen || memberModalOpen) {
+      const shareModalOpen = !document.getElementById("share-modal").classList.contains("hidden");
+      if (modalOpen || drawerOpen || mobileFilterOpen || clearConfirmOpen || memberModalOpen || shareModalOpen) {
         document.body.classList.add("overflow-hidden");
       } else {
         document.body.classList.remove("overflow-hidden");
@@ -6908,6 +7104,8 @@
                 ${
                   isLocked
                     ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold border ${packMeta ? packMeta.badgeCls : "bg-amber-100 text-amber-900 border-amber-300"}">🔒 ${escapeHtml(packMeta ? packMeta.short : "付費資訊包")}</span>`
+                    : game.isFreeTrial && !isPackOwned(game.pack)
+                    ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-300">🎁 免費試閱（${escapeHtml(packMeta ? packMeta.short : "專題")}）</span>`
                     : ""
                 }
                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${getAwkwardnessStyle(game.awkwardness)}">
@@ -7113,7 +7311,10 @@
       }
       state.activeModalId = id;
       syncStateToURL();
-      trackEvent("view_activity", { activity_id: game.id, activity_title: game.title });
+      trackEvent("view_activity", { activity_id: game.id, activity_title: game.title, pack: game.pack || "free", is_free_trial: Boolean(game.isFreeTrial) });
+      if (game.isFreeTrial && !isPackOwned(game.pack)) {
+        trackEvent("open_free_trial", { activity_id: game.id, pack: game.pack });
+      }
 
       const modal = document.getElementById("detail-modal");
       const badgesEl = document.getElementById("modal-badges");
@@ -7176,6 +7377,20 @@
         </div>
 
         ${safetyNoticeBox}
+        ${
+          game.isFreeTrial && !isPackOwned(game.pack) && MEMBER_CONFIG.packs[game.pack]
+            ? `
+            <div class="rounded-xl bg-amber-50 border border-amber-200 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+              <div class="text-amber-950 leading-relaxed">
+                <strong>🎁 免費試閱中：</strong>呢個係《${escapeHtml(MEMBER_CONFIG.packs[game.pack].name)}》精選試閱活動。鍾意呢套教案風格？解鎖全包一次睇晒全部 20 個！
+              </div>
+              <button type="button" onclick="closeModal(); openMemberModal('${game.id}', 'buy')" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold shrink-0 transition">
+                解鎖此包（${escapeHtml(MEMBER_CONFIG.packs[game.pack].priceLabel || "US$8")}）
+              </button>
+            </div>
+            `
+            : ""
+        }
 
         <!-- 活動目標與簡介 -->
         <section class="space-y-1.5">
@@ -8064,6 +8279,7 @@
     }
 
     function renderAll() {
+      renderPresets();
       renderFilters();
       renderCards();
       renderBasketUI();
@@ -8074,8 +8290,19 @@
       // Search input
       const searchEl = document.getElementById("search-input");
       searchEl.value = state.keyword;
+      let searchTrackTimer = null;
       searchEl.addEventListener("input", (e) => {
         state.keyword = e.target.value;
+        clearTimeout(searchTrackTimer);
+        const qTrack = state.keyword.trim();
+        if (qTrack.length >= 2) {
+          searchTrackTimer = setTimeout(() => {
+            trackEvent("search_keyword", {
+              keyword_term: qTrack.slice(0, 40),
+              result_count: getFilteredGames().length
+            });
+          }, 900);
+        }
         state.renderLimit = BATCH_SIZE;
         if (state.rescueMode && state.keyword.trim().length > 0) {
           state.rescueMode = false;
@@ -8647,6 +8874,153 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && !document.getElementById("member-modal").classList.contains("hidden")) {
         closeMemberModal();
+      }
+    });
+
+    // ============================================================================
+    // One-Click Session Presets (一鍵帶組流程範本)
+    // ============================================================================
+    const SESSION_PRESETS = [
+      {
+        id: "quick_icebreak",
+        icon: "⚡",
+        title: "30分鐘零物資極速破冰",
+        metaTitle: "30 分鐘零物資極速破冰工作坊",
+        metaNotes: "10–30人｜零物資即場開組",
+        ids: ["act-01", "act-03", "act-05"]
+      },
+      {
+        id: "youth_team",
+        icon: "🤝",
+        title: "60分鐘青少年溝通與信任",
+        metaTitle: "青少年團隊溝通與信任訓練小組",
+        metaNotes: "12–20人｜中學生／大專",
+        ids: ["act-02", "act-08", "act-26", "act-47"]
+      },
+      {
+        id: "caregiver_selfcare",
+        icon: "🌿",
+        title: "60分鐘減壓與自我照顧",
+        metaTitle: "照顧者／成人減壓與自我照顧小組",
+        metaNotes: "8–16人｜室內坐定定",
+        ids: ["act-38", "act-40", "act-42", "act-46"]
+      },
+      {
+        id: "parent_child_trial",
+        icon: "👨‍👩‍👧‍👦",
+        title: "親子互動試閱精選",
+        metaTitle: "親子默契與溫馨互動體驗坊",
+        metaNotes: "6–12對親子｜試閱範本",
+        ids: ["act-51", "act-04", "act-50"]
+      },
+      {
+        id: "elderly_cognitive_trial",
+        icon: "🧠",
+        title: "長者／輪椅共融健腦",
+        metaTitle: "長者認知健腦與共融歡樂小組",
+        metaNotes: "8–16位長者｜100% 輪椅友善",
+        ids: ["act-66", "act-05", "act-50"]
+      }
+    ];
+
+    function renderPresets() {
+      const container = document.getElementById("presets-row");
+      if (!container) return;
+      container.innerHTML = SESSION_PRESETS.map((p) => {
+        const availableIds = p.ids.filter((id) => {
+          const g = getGameById(id);
+          return Boolean(g) && !g.isLocked;
+        });
+        return `
+          <button
+            type="button"
+            onclick="applyPreset('${p.id}')"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-[#1E293B] hover:text-white hover:border-[#1E293B] text-slate-700 text-xs font-semibold transition whitespace-nowrap shrink-0"
+          >
+            <span>${p.icon}</span>
+            <span>${escapeHtml(p.title)}</span>
+            <span class="opacity-65 text-[11px]">(${availableIds.length})</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function applyPreset(presetId) {
+      const preset = SESSION_PRESETS.find((p) => p.id === presetId);
+      if (!preset) return;
+      const validIds = preset.ids.filter((id) => {
+        const g = getGameById(id);
+        return Boolean(g) && !g.isLocked;
+      });
+      if (validIds.length === 0) return;
+
+      state.basketIds = [...validIds];
+      state.sessionMeta.title = preset.metaTitle;
+      if (!state.sessionMeta.notes) state.sessionMeta.notes = preset.metaNotes;
+
+      const titleInput = document.getElementById("meta-title");
+      const notesInput = document.getElementById("meta-notes");
+      if (titleInput) titleInput.value = state.sessionMeta.title;
+      if (notesInput) notesInput.value = state.sessionMeta.notes;
+
+      persistState();
+      renderCards();
+      renderBasketUI();
+      renderPrintSheet();
+      openDrawer();
+      trackEvent("apply_preset", { preset_id: preset.id, preset_title: preset.title });
+      showToast(`⚡ 已套用「${preset.title}」（${validIds.length} 個活動）`);
+    }
+
+    // ============================================================================
+    // Share Modal & Hong Kong PayMe/FPS Helper
+    // ============================================================================
+    function buildSharePayload() {
+      const hasCustomFilter = countActiveFilters() > 0 || state.keyword.trim().length > 0;
+      const targetUrl = hasCustomFilter ? buildCurrentUrl(null) : "https://cobbidea.github.io/icebreaker/";
+      const blurb = `推薦一個超好用嘅香港社工及導師帶組神器《帶組百寶袋》🎒\n✅ 免費即用 54 個實戰活動（含親子／SEN／長者認知／團契試閱）\n✅ 3 秒篩選＋零物資緊急救場＋一鍵流程範本＋A4 手卡列印\n👉 ${targetUrl}`;
+      return { targetUrl, blurb };
+    }
+
+    function openShareModal() {
+      const { targetUrl, blurb } = buildSharePayload();
+      const waLink = document.getElementById("share-whatsapp-link");
+      const fbLink = document.getElementById("share-facebook-link");
+      if (waLink) waLink.href = `https://wa.me/?text=${encodeURIComponent(blurb)}`;
+      if (fbLink) fbLink.href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(targetUrl)}`;
+
+      document.getElementById("share-modal").classList.remove("hidden");
+      syncBodyScrollLock();
+      trackEvent("open_share_modal");
+    }
+
+    function closeShareModal() {
+      document.getElementById("share-modal").classList.add("hidden");
+      syncBodyScrollLock();
+    }
+
+    function copyShareBlurb() {
+      const { blurb } = buildSharePayload();
+      copyToClipboard(blurb, "📋 已複製推薦文案與連結，可直接貼上 WhatsApp！");
+      trackEvent("share_site", { method: "copy_text" });
+      closeShareModal();
+    }
+
+    function copyPaymeTemplate() {
+      const txt = [
+        "【帶組百寶袋】PayMe / FPS 轉數快購買開通申請",
+        "- 購買項目：（4合1全集 US$19 約HK$148 / 親子包 / SEN包 / 長者認知包 / 團契包 US$8 約HK$62）",
+        "- 登入電郵：（請填寫你用嚟收驗證碼嘅 Email）",
+        "- 付款方式：PayMe / FPS 轉數快",
+        "請連同過數截圖電郵至：cobbidea@gmail.com"
+      ].join("\n");
+      copyToClipboard(txt, "📋 已複製 PayMe／FPS 訂購資料範本！");
+      trackEvent("click_payme_fps", { method: "copy_template" });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !document.getElementById("share-modal").classList.contains("hidden")) {
+        closeShareModal();
       }
     });
 
