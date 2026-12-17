@@ -80,6 +80,7 @@
       #detail-modal,
       #session-drawer,
       #floating-basket-bar,
+      #bmc-floating-btn,
       #toast-container {
         display: none !important;
       }
@@ -356,6 +357,20 @@
       </div>
     </div>
   </div>
+
+  <!-- Buy Me a Coffee 浮動支持按鈕 -->
+  <a
+    id="bmc-floating-btn"
+    href="https://www.buymeacoffee.com/cobbidea"
+    target="_blank"
+    rel="noopener noreferrer"
+    onclick="trackEvent('click_buy_me_a_coffee')"
+    class="fixed bottom-4 left-4 sm:bottom-5 sm:left-6 z-30 flex items-center gap-2 rounded-full bg-amber-400 px-4 py-2.5 text-sm font-bold text-slate-900 shadow-lg hover:bg-amber-300 transition-all duration-200"
+    aria-label="請我飲杯咖啡支持帶組百寶袋"
+  >
+    <span>☕</span>
+    <span class="hidden sm:inline">請我飲杯咖啡</span>
+  </a>
 
   <!-- ==================== ACTIVITY DETAIL MODAL ==================== -->
   <div
@@ -3595,14 +3610,23 @@
 
       // Floating bottom bar
       const floatingBar = document.getElementById("floating-basket-bar");
+      const bmcBtn = document.getElementById("bmc-floating-btn");
       document.getElementById("floating-count-pill").textContent = String(count);
       document.getElementById("floating-summary-text").textContent = summaryText;
       if (count > 0) {
         floatingBar.classList.remove("translate-y-24", "opacity-0", "pointer-events-none");
         floatingBar.classList.add("translate-y-0", "opacity-100");
+        if (bmcBtn) {
+          bmcBtn.classList.remove("bottom-4");
+          bmcBtn.classList.add("bottom-24");
+        }
       } else {
         floatingBar.classList.add("translate-y-24", "opacity-0", "pointer-events-none");
         floatingBar.classList.remove("translate-y-0", "opacity-100");
+        if (bmcBtn) {
+          bmcBtn.classList.remove("bottom-24");
+          bmcBtn.classList.add("bottom-4");
+        }
       }
 
       // Clear button
