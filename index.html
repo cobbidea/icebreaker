@@ -29,7 +29,7 @@
     body {
       background-color: #F8FAFC;
       color: #1E293B;
-      font-family: "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      font-family: "Noto Sans TC", "Noto Sans CJK HK", "Noto Sans CJK TC", "PingFang HK", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -74,6 +74,10 @@
         color: #0F172A !important;
         font-size: 10.5pt !important;
         line-height: 1.55 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
 
       #app-shell,
@@ -87,6 +91,20 @@
 
       #print-sheet {
         display: block !important;
+      }
+
+      #print-sheet,
+      #print-sheet * {
+        box-sizing: border-box;
+      }
+
+      #print-sheet table thead {
+        display: table-header-group;
+      }
+
+      #print-sheet table tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
       }
 
       .print-card {
@@ -5295,8 +5313,8 @@
           </div>
         </div>
 
-        <div class="print-avoid-break" style="margin-bottom: 16px;">
-          <h2 style="font-size: 11pt; font-weight: 700; margin: 0 0 6px 0;">📌 今日流程總覽與物資清單</h2>
+        <div style="margin-bottom: 16px;">
+          <h2 style="font-size: 11pt; font-weight: 700; margin: 0 0 6px 0; break-after: avoid; page-break-after: avoid;">📌 今日流程總覽與物資清單</h2>
           <table style="width: 100%; border-collapse: collapse; font-size: 9.2pt; border: 1px solid #CBD5E1;">
             <thead>
               <tr style="background: #F1F5F9; border-bottom: 1.5px solid #94A3B8; text-align: left;">
