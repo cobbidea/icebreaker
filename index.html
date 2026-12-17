@@ -3,18 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Google Tag Manager -->
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1X456L96RC"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-5CFZ6R4Z');
+    gtag('config', 'G-1X456L96RC');
   </script>
-  <!-- End Google Tag Manager -->
   <title>帶組百寶袋｜社工及培訓活動引導搜尋器</title>
   <meta name="description" content="專為香港社工、輔導員及企業培訓導師設計的單頁式帶組活動搜尋與教案手卡編排工具，內建 7 維度篩選、緊急救場模式、4F 引導提問與 A4 教案列印。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -115,10 +111,6 @@
   </style>
 </head>
 <body class="min-h-screen bg-[#F8FAFC] text-[#1E293B] selection:bg-amber-100 selection:text-slate-900">
-  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5CFZ6R4Z"
-  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->
 
   <!-- ==================== MAIN INTERACTIVE APP SHELL ==================== -->
   <div id="app-shell" class="min-h-screen flex flex-col pb-24">
@@ -2233,8 +2225,9 @@
 
     function trackEvent(eventName, params = {}) {
       try {
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({ event: eventName, ...params });
+        if (typeof window.gtag === "function") {
+          window.gtag("event", eventName, params);
+        }
       } catch (e) {}
     }
 
