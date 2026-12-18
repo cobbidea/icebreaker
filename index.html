@@ -355,34 +355,39 @@
       <!-- Membership / Per-Pack Promo Banner (adapts for guests & partial-pack owners) -->
       <section
         id="member-promo-banner"
-        class="rounded-2xl border border-amber-200/90 bg-gradient-to-r from-amber-50 via-white to-emerald-50/70 px-4 py-3.5 sm:px-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 shadow-sm"
+        class="rounded-2xl border border-amber-300/90 bg-gradient-to-r from-amber-50 via-white to-emerald-50/70 overflow-hidden shadow-sm"
       >
-        <div class="flex items-start gap-3">
-          <div class="w-9 h-9 rounded-xl bg-[#1E293B] text-amber-300 flex items-center justify-center text-base shrink-0 shadow-sm">👑</div>
-          <div>
-            <h2 id="member-banner-title" class="text-sm sm:text-[15px] font-bold text-slate-900">
-              免費開放 54 個活動（50 經典＋4 個專題免費試閱）｜支援單買資訊包或 4合1 全集
-            </h2>
-            <p id="member-banner-desc" class="text-xs text-slate-600 mt-0.5 leading-relaxed">
-              可按帶組需要單獨買斷 <strong>親子家庭（20）</strong>、<strong>SEN 友善（20）</strong>、<strong>長者認知（20）</strong> 或 <strong>團契建造（20）</strong>，亦可一次買斷 4合1 全集永久享未來所有主題更新（每帳號限 1 部裝置登入）。
-            </p>
-          </div>
+        <div id="early-bird-promo-strip" class="bg-gradient-to-r from-rose-600 via-amber-600 to-amber-500 text-white px-4 py-2 sm:px-5 text-xs sm:text-[13px] font-bold leading-snug">
+          🔥 2026 年末早鳥優惠（12 月 31 日截止）：單買獨立主題包 US$5（原價 US$8・每包只限首 10 個名額）｜買斷 4合1 全集永久會員早鳥價 US$14（原價 US$32，1/1 起回復 US$19）
         </div>
-        <div id="member-banner-actions" class="flex flex-wrap items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onclick="openMemberModal(null, 'buy')"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold shadow-sm transition"
-          >
-            <span>🛒 選購資訊包／全集</span>
-          </button>
-          <button
-            type="button"
-            onclick="openMemberModal(null, 'login')"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs font-bold transition"
-          >
-            <span>🔑 已購買？電郵登入</span>
-          </button>
+        <div class="px-4 py-3 sm:px-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-[#1E293B] text-amber-300 flex items-center justify-center text-base shrink-0 shadow-sm">👑</div>
+            <div>
+              <h2 id="member-banner-title" class="text-sm sm:text-[15px] font-bold text-slate-900">
+                免費開放 54 個活動（50 經典＋4 個專題免費試閱）｜支援單買資訊包或 4合1 全集
+              </h2>
+              <p id="member-banner-desc" class="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                可按帶組需要單獨買斷 <strong>親子家庭（20）</strong>、<strong>SEN 友善（20）</strong>、<strong>長者認知（20）</strong> 或 <strong>團契建造（20）</strong>，亦可一次買斷 4合1 全集永久享未來所有主題更新（每帳號限 1 部裝置登入）。
+              </p>
+            </div>
+          </div>
+          <div id="member-banner-actions" class="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onclick="openMemberModal(null, 'buy')"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold shadow-sm transition"
+            >
+              <span>🛒 選購資訊包／全集</span>
+            </button>
+            <button
+              type="button"
+              onclick="openMemberModal(null, 'primary')"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs font-bold transition"
+            >
+              <span>🔑 已購買？電郵登入</span>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -1217,9 +1222,11 @@
 
           <div id="member-auth-feedback" class="hidden rounded-xl px-3 py-2.5 text-xs leading-relaxed"></div>
 
-          <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3 text-[11px] text-slate-500 leading-relaxed space-y-1">
-            <div>🛡️ <strong>單裝置保護：</strong>每個帳號同一時間只限 1 部裝置登入；換機時重新收取驗證碼即可，舊裝置會自動登出。</div>
-            <div>📩 用同一電郵加購其他資訊包後，權限會自動永久累加，不會覆蓋已購項目。</div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-[11px] text-slate-700 leading-relaxed space-y-1">
+            <div class="font-bold text-slate-900">🔑 購買與開通說明：</div>
+            <div>付款時請填寫常用電郵地址，返回網站 → 輸入電郵 → 登入電郵查收驗證碼 → 回網站輸入並永久解鎖，即刻永久解鎖全部 130 個活動！</div>
+            <div>• 永久包含日後所有新增付費主題與活動更新，無需額外付費。</div>
+            <div>• 單裝置保護：每個帳號同一時間限 1 部裝置登入；換機時重新收取驗證碼即可自動切換。</div>
           </div>
         </div>
 
@@ -1230,21 +1237,22 @@
 
           <!-- Pre-purchase Notice: Email Provisioning & 1-Device Limit -->
           <div class="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-[11px] text-slate-700 leading-relaxed space-y-1">
-            <div class="font-bold text-slate-900">📌 購買前須知（必讀）</div>
-            <div>• <strong>Buy Me a Coffee 線上付款：</strong>支援信用卡、Apple Pay / Google Pay，付款後 30 秒內自動以該電郵開通，並寄出歡迎信。</div>
-            <div>• <strong>單裝置保護：</strong>為防轉發分享，每個電郵帳號同一時間只限 <strong>1 部裝置</strong>登入（換機可隨時收驗證碼切換）。</div>
+            <div class="font-bold text-slate-900">🔑 購買與開通說明：</div>
+            <div>付款時請填寫常用電郵地址，返回網站 → 輸入電郵 → 登入電郵查收驗證碼 → 回網站輸入並永久解鎖，即刻永久解鎖全部 130 個活動！</div>
+            <div>• 永久包含日後所有新增付費主題與活動更新，無需額外付費。</div>
+            <div>• 單裝置保護：每個帳號同一時間限 1 部裝置登入；換機時重新收取驗證碼即可自動切換。</div>
           </div>
 
           <!-- 4-in-1 All-Inclusive Lifetime Bundle -->
           <div id="member-all-bundle-box" class="rounded-2xl border-2 border-amber-300 bg-gradient-to-br from-amber-50 to-white p-4 space-y-2.5 shadow-sm">
             <div class="flex items-start justify-between gap-2">
               <div>
-                <span class="inline-block px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold mb-1">⭐ 最抵推介・一次買斷</span>
+                <span class="inline-block px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-extrabold mb-1">🔥 2026 年末早鳥優惠・12/31 截止</span>
                 <h3 class="text-sm font-bold text-slate-900">👑 4合1全集永久會員（解鎖全部 80 個主題活動＋未來更新）</h3>
               </div>
             </div>
             <p class="text-xs text-slate-600 leading-relaxed">
-              一次付費永久擁有全部 4 個專題資訊包（合共 130 個完整教案），並免費享有日後所有新增付費主題與活動更新！
+              【年末早鳥 US$14｜12/31 回復 US$19】買斷 4合1 全集永久會員（原價 US$32）—— 一次付費永久擁有全部 4 個專題資訊包（合共 130 個完整教案），並免費享有日後所有新增付費主題與活動更新！
             </p>
             <a
               id="buy-link-all"
@@ -1252,15 +1260,15 @@
               target="_blank"
               rel="noopener noreferrer"
               onclick="trackEvent('click_buy_pack', { pack: 'all' })"
-              class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-bold shadow-sm transition"
+              class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-bold text-center leading-snug shadow-sm transition"
             >
-              <span>☕ 買斷 4合1 全集（US$19｜約 HK$148，原價 US$32）</span>
+              <span>☕ 【年末早鳥 US$14｜12/31 回復 US$19】買斷 4合1 全集永久會員（原價 US$32）</span>
             </a>
           </div>
 
           <!-- 4 Individual Packs Grid -->
           <div class="space-y-2">
-            <div class="text-xs font-bold text-slate-700">或按需要個別買斷「獨立主題資訊包」（每包永久有效＋包該主題更新）：</div>
+            <div class="text-xs font-bold text-slate-700">或按需要個別買斷「獨立主題資訊包」（早鳥優惠限時首 10 個名額，每包永久有效＋包該主題更新）：</div>
             <div id="member-individual-packs-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
           </div>
 
@@ -5989,7 +5997,9 @@
           short: "4合1全集",
           icon: "👑",
           count: 80,
-          priceLabel: "US$19（約 HK$148）",
+          priceLabel: "早鳥 US$14（原價 US$32｜1/1起 US$19）",
+          salePrice: "US$14",
+          originalPrice: "US$32",
           desc: "一次解鎖全部 4 個主題包（80 個活動）＋ 未來所有新增主題免費更新",
           purchaseUrl: "https://buymeacoffee.com/cobbidea/e/611321"
         },
@@ -5999,7 +6009,10 @@
           short: "親子包",
           icon: "👨‍👩‍👧‍👦",
           count: 20,
-          priceLabel: "US$8（約 HK$62）",
+          priceLabel: "早鳥 US$5（原價 US$8）",
+          salePrice: "US$5",
+          originalPrice: "US$8",
+          promoBadge: "🔥 限時首 10 個名額",
           desc: "親子溝通、情緒連結、默契遊戲與家庭儀式（20 個實戰活動）",
           badgeCls: "bg-orange-100 text-orange-900 border-orange-300",
           purchaseUrl: "https://buymeacoffee.com/cobbidea/e/611317"
@@ -6010,7 +6023,10 @@
           short: "SEN包",
           icon: "🧩",
           count: 20,
-          priceLabel: "US$8（約 HK$62）",
+          priceLabel: "早鳥 US$5（原價 US$8）",
+          salePrice: "US$5",
+          originalPrice: "US$8",
+          promoBadge: "🔥 限時首 10 個名額",
           desc: "感官調節、執行功能煞停、社交輪替與視覺化支援（20 個實戰活動）",
           badgeCls: "bg-sky-100 text-sky-900 border-sky-300",
           purchaseUrl: "https://buymeacoffee.com/cobbidea/e/611318"
@@ -6021,7 +6037,10 @@
           short: "長者認知包",
           icon: "🧠",
           count: 20,
-          priceLabel: "US$8（約 HK$62）",
+          priceLabel: "早鳥 US$5（原價 US$8）",
+          salePrice: "US$5",
+          originalPrice: "US$8",
+          promoBadge: "🔥 限時首 10 個名額",
           desc: "香港懷舊茶樓／街市／港鐵情景記憶、雙重任務健腦操（20 個輪椅友善活動）",
           badgeCls: "bg-teal-100 text-teal-900 border-teal-300",
           purchaseUrl: "https://buymeacoffee.com/cobbidea/e/611319"
@@ -6032,7 +6051,10 @@
           short: "團契包",
           icon: "✨",
           count: 20,
-          priceLabel: "US$8（約 HK$62）",
+          priceLabel: "早鳥 US$5（原價 US$8）",
+          salePrice: "US$5",
+          originalPrice: "US$8",
+          promoBadge: "🔥 限時首 10 個名額",
           desc: "聖經／生命價值觀反思、彼此建造、破冰與溫暖收結（20 個實戰活動）",
           badgeCls: "bg-indigo-100 text-indigo-900 border-indigo-300",
           purchaseUrl: "https://buymeacoffee.com/cobbidea/e/611320"
@@ -7449,7 +7471,7 @@
                 <strong>🎁 免費試閱中：</strong>呢個係《${escapeHtml(MEMBER_CONFIG.packs[game.pack].name)}》精選試閱活動。鍾意呢套教案風格？解鎖全包一次睇晒全部 20 個！
               </div>
               <button type="button" onclick="closeModal(); openMemberModal('${game.id}', 'buy')" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold shrink-0 transition">
-                解鎖此包（${escapeHtml(MEMBER_CONFIG.packs[game.pack].priceLabel || "US$8")}）
+                解鎖此包（${escapeHtml(MEMBER_CONFIG.packs[game.pack].salePrice || "US$5")}・原價 ${escapeHtml(MEMBER_CONFIG.packs[game.pack].originalPrice || "US$8")}）
               </button>
             </div>
             `
@@ -8515,7 +8537,7 @@
         label.textContent = "會員登入";
         if (promoBanner) {
           promoBanner.classList.remove("hidden");
-          bannerTitle.textContent = "免費開放 50 個經典活動｜支援「單買獨立主題資訊包」或「4合1全集永久買斷」";
+          bannerTitle.textContent = "免費開放 54 個活動（50 經典＋4 個專題免費試閱）｜支援單買資訊包或 4合1 全集";
           bannerDesc.innerHTML = "可按帶組需要單獨買斷 <strong>親子家庭（20）</strong>、<strong>SEN 友善（20）</strong>、<strong>長者認知（20）</strong> 或 <strong>團契建造（20）</strong>，亦可一次買斷 4合1 全集永久享未來所有主題更新（每帳號限 1 部裝置登入）。";
           bannerActions.innerHTML = `
             <button type="button" onclick="openMemberModal(null, 'buy')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold shadow-sm transition">🛒 選購資訊包／全集</button>
@@ -8546,8 +8568,11 @@
           focusedBox.classList.remove("hidden");
           focusedBox.innerHTML = `
             <div class="rounded-2xl border-2 border-slate-900 bg-slate-900 text-white p-4 space-y-2.5 shadow-sm">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-400 text-slate-950">🎯 針對你啱啱點擊嘅活動</span>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-400 text-slate-950">🎯 針對你啱啱點擊嘅活動</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-600 text-white">${escapeHtml(pk.promoBadge || "🔥 限時首 10 個名額")}</span>
+                </div>
                 <span class="text-xs text-slate-300">${pk.count} 個專題活動・永久有效</span>
               </div>
               <div class="text-sm font-bold">${pk.icon} 單獨買斷《${escapeHtml(pk.name)}》</div>
@@ -8557,9 +8582,10 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 onclick="trackEvent('click_buy_pack', { pack: '${pk.id}', source: 'focused' })"
-                class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-950 text-xs sm:text-sm font-bold transition"
+                class="w-full inline-flex flex-wrap items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-950 text-xs sm:text-sm font-bold transition"
               >
-                <span>☕ 單買《${escapeHtml(pk.name)}》（${escapeHtml(pk.priceLabel || "US$8")}）</span>
+                <span>☕ 單買《${escapeHtml(pk.name)}》${escapeHtml(pk.salePrice || "US$5")}</span>
+                <span class="line-through text-slate-400 text-xs font-normal">${escapeHtml(pk.originalPrice || "US$8")}</span>
               </a>
             </div>
           `;
@@ -8577,17 +8603,28 @@
           const owned = isPackOwned(id);
           return `
             <div class="rounded-xl border ${owned ? "border-emerald-300 bg-emerald-50/70" : "border-slate-200 bg-white"} p-3 flex flex-col justify-between gap-2.5">
-              <div class="space-y-1">
+              <div class="space-y-1.5">
                 <div class="flex items-center justify-between gap-1.5">
                   <span class="text-xs font-bold text-slate-900">${pk.icon} ${escapeHtml(pk.name)}</span>
-                  <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold ${owned ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-600"}">${owned ? "✓ 已解鎖" : pk.count + "個"}</span>
+                  <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold shrink-0 ${owned ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-600"}">${owned ? "✓ 已解鎖" : pk.count + "個"}</span>
                 </div>
+                ${
+                  owned
+                    ? ""
+                    : `<div class="flex flex-wrap items-center justify-between gap-1.5">
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-[10px] font-bold">${escapeHtml(pk.promoBadge || "🔥 限時首 10 個名額")}</span>
+                        <span class="inline-flex items-baseline gap-1">
+                          <span class="text-sm font-extrabold text-rose-600">${escapeHtml(pk.salePrice || "US$5")}</span>
+                          <span class="line-through text-slate-400 text-[11px]">${escapeHtml(pk.originalPrice || "US$8")}</span>
+                        </span>
+                      </div>`
+                }
                 <p class="text-[11px] text-slate-600 leading-snug">${escapeHtml(pk.desc)}</p>
               </div>
               ${
                 owned
                   ? `<div class="text-[11px] font-bold text-emerald-800">✅ 永久擁有（含此主題未來更新）</div>`
-                  : `<a href="${escapeHtml(pk.purchaseUrl)}" target="_blank" rel="noopener noreferrer" onclick="trackEvent('click_buy_pack', { pack: '${pk.id}', source: 'grid' })" class="w-full inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs font-bold transition">☕ 單買（${escapeHtml(pk.priceLabel || "US$8")}）</a>`
+                  : `<a href="${escapeHtml(pk.purchaseUrl)}" target="_blank" rel="noopener noreferrer" onclick="trackEvent('click_buy_pack', { pack: '${pk.id}', source: 'grid' })" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs font-bold transition"><span>☕ 單買 ${escapeHtml(pk.salePrice || "US$5")}</span><span class="line-through text-slate-300 text-[11px] font-normal">${escapeHtml(pk.originalPrice || "US$8")}</span></a>`
               }
             </div>
           `;
