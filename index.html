@@ -9424,15 +9424,15 @@
       {
         id: "quick_icebreak",
         icon: "⚡",
-        title: "30分鐘零物資極速破冰",
-        metaTitle: "30 分鐘零物資極速破冰工作坊",
-        metaNotes: "10–30人｜零物資即場開組",
-        ids: ["act-01", "act-03", "act-05"]
+        title: "零物資極速破冰",
+        metaTitle: "半小時零物資極速破冰工作坊",
+        metaNotes: "10–30人｜零物資即場開組（約 30 分鐘）",
+        ids: ["act-22", "act-01", "act-05"]
       },
       {
         id: "youth_team",
         icon: "🤝",
-        title: "60分鐘青少年溝通與信任",
+        title: "青少年溝通與信任",
         metaTitle: "青少年團隊溝通與信任訓練小組",
         metaNotes: "12–20人｜中學生／大專",
         ids: ["act-02", "act-08", "act-26", "act-47"]
@@ -9440,7 +9440,7 @@
       {
         id: "caregiver_selfcare",
         icon: "🌿",
-        title: "60分鐘減壓與自我照顧",
+        title: "減壓與自我照顧",
         metaTitle: "照顧者／成人減壓與自我照顧小組",
         metaNotes: "8–16人｜室內坐定定",
         ids: ["act-38", "act-40", "act-42", "act-46"]
@@ -9467,19 +9467,20 @@
       const container = document.getElementById("presets-row");
       if (!container) return;
       container.innerHTML = SESSION_PRESETS.map((p) => {
-        const availableIds = p.ids.filter((id) => {
-          const g = getGameById(id);
-          return Boolean(g) && !g.isLocked;
-        });
+        const availableGames = p.ids
+          .map(getGameById)
+          .filter((g) => Boolean(g) && !g.isLocked);
+        const dur = getSessionDurationSummary(availableGames);
         return `
           <button
             type="button"
             onclick="applyPreset('${p.id}')"
+            title="共 ${availableGames.length} 個活動｜連轉場預計 ${escapeHtml(dur.rangeText)}"
             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-[#1E293B] hover:text-white hover:border-[#1E293B] text-slate-700 text-xs font-semibold transition whitespace-nowrap shrink-0"
           >
             <span>${p.icon}</span>
             <span>${escapeHtml(p.title)}</span>
-            <span class="opacity-65 text-[11px]">(${availableIds.length})</span>
+            <span class="opacity-70 text-[11px]">(${availableGames.length}個・約${escapeHtml(dur.rangeText.replace(/\s+/g, ""))})</span>
           </button>
         `;
       }).join("");
