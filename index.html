@@ -106,6 +106,7 @@
       #session-drawer,
       #mobile-filter-drawer,
       #clear-data-confirm-modal,
+      #preset-confirm-modal,
       #member-modal,
       #share-modal,
       #floating-basket-bar,
@@ -940,6 +941,43 @@
     </aside>
   </div>
 
+  <!-- ==================== PRESET OVERWRITE CONFIRM MODAL ==================== -->
+  <div
+    id="preset-confirm-modal"
+    class="hidden fixed inset-0 z-[55] flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="preset-confirm-title"
+  >
+    <div class="fixed inset-0 bg-slate-900/55 backdrop-blur-[2px]" onclick="closePresetConfirm()"></div>
+    <div class="relative w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 p-5 space-y-4 z-10">
+      <div class="space-y-1.5">
+        <h3 id="preset-confirm-title" class="text-base font-bold text-slate-900 flex items-center gap-2">
+          <span>⚡ 將會取代現有流程，確定嗎？</span>
+        </h3>
+        <p id="preset-confirm-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button
+          id="preset-cancel-btn"
+          type="button"
+          onclick="closePresetConfirm()"
+          class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold transition"
+        >
+          取消（保留現有流程）
+        </button>
+        <button
+          id="preset-confirm-btn"
+          type="button"
+          onclick="confirmApplyPendingPreset()"
+          class="px-4 py-2 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs sm:text-sm font-bold shadow-sm transition"
+        >
+          確定取代
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== CLEAR ALL LOCAL DATA CONFIRM MODAL ==================== -->
   <div
     id="clear-data-confirm-modal"
@@ -1190,6 +1228,14 @@
           <!-- Highlighted specific pack (shown when clicking a locked card) -->
           <div id="member-focused-pack-box" class="hidden"></div>
 
+          <!-- Pre-purchase Notice: Email Provisioning & 1-Device Limit -->
+          <div class="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-[11px] text-slate-700 leading-relaxed space-y-1">
+            <div class="font-bold text-slate-900">📌 購買前須知（必讀）</div>
+            <div>• <strong>Buy Me a Coffee 刷卡：</strong>付款後 30 秒內自動以該電郵開通，並寄出歡迎信。</div>
+            <div>• <strong>香港 PayMe／FPS 轉數快：</strong>過數後電郵通知人手核實開通（約 HK$62 單包／HK$148 全集）。</div>
+            <div>• <strong>單裝置保護：</strong>為防轉發分享，每個電郵帳號同一時間只限 <strong>1 部裝置</strong>登入（換機可隨時收驗證碼切換）。</div>
+          </div>
+
           <!-- 4-in-1 All-Inclusive Lifetime Bundle -->
           <div id="member-all-bundle-box" class="rounded-2xl border-2 border-amber-300 bg-gradient-to-br from-amber-50 to-white p-4 space-y-2.5 shadow-sm">
             <div class="flex items-start justify-between gap-2">
@@ -1209,7 +1255,7 @@
               onclick="trackEvent('click_buy_pack', { pack: 'all' })"
               class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-bold shadow-sm transition"
             >
-              <span>☕ 買斷 4合1 全集永久會員（US$19・原價 US$32）</span>
+              <span>☕ 買斷 4合1 全集（US$19｜約 HK$148，原價 US$32）</span>
             </a>
           </div>
 
@@ -2414,6 +2460,7 @@
       "長者・輪椅友善"
     ],
     "goal": [
+      "破冰認識",
       "團隊溝通"
     ],
     "summary": "全場閉眼聽從完全相同的摺紙與撕角指令，張開眼打開紙張卻發現全場作品千奇百怪，震撼呈現「同一句話、不同理解」的溝通真相。",
@@ -3596,7 +3643,6 @@
     "materialsDetail": "🔒 解鎖此資訊包後查看完整物資清單",
     "audience": [
       "親子家庭",
-      "全年齡",
       "長者・輪椅友善"
     ],
     "goal": [
@@ -3741,7 +3787,6 @@
     "materialsDetail": "🔒 解鎖此資訊包後查看完整物資清單",
     "audience": [
       "親子家庭",
-      "全年齡",
       "長者・輪椅友善"
     ],
     "goal": [
@@ -3986,7 +4031,6 @@
     "materialsDetail": "無需任何物資（導師可自備大字白板記下點心名單）",
     "audience": [
       "長者・輪椅友善",
-      "全年齡",
       "親子家庭"
     ],
     "goal": [
@@ -4057,7 +4101,6 @@
     "materialsDetail": "🔒 解鎖此資訊包後查看完整物資清單",
     "audience": [
       "長者・輪椅友善",
-      "全年齡",
       "親子家庭"
     ],
     "goal": [
@@ -4145,8 +4188,7 @@
     "materialsType": "零物資",
     "materialsDetail": "🔒 解鎖此資訊包後查看完整物資清單",
     "audience": [
-      "長者・輪椅友善",
-      "全年齡"
+      "長者・輪椅友善"
     ],
     "goal": [
       "長者認知訓練",
@@ -4260,7 +4302,6 @@
     "materialsDetail": "每人5張細便利貼或小紙條、筆（若無紙筆可直接口頭圍圈輪流分享）",
     "audience": [
       "基督教／學校團契",
-      "全年齡",
       "長者・輪椅友善"
     ],
     "goal": [
@@ -4531,8 +4572,7 @@
     "materialsType": "零物資",
     "materialsDetail": "🔒 解鎖此資訊包後查看完整物資清單",
     "audience": [
-      "親子家庭",
-      "全年齡"
+      "親子家庭"
     ],
     "goal": [
       "溫暖收結",
@@ -4587,8 +4627,7 @@
     "materialsType": "簡單文具",
     "materialsDetail": "🔒 解鎖此資訊包後查看完整物資清單",
     "audience": [
-      "親子家庭",
-      "全年齡"
+      "親子家庭"
     ],
     "goal": [
       "壓力與價值觀",
@@ -4754,7 +4793,6 @@
     "materialsDetail": "🔒 解鎖此資訊包後查看完整物資清單",
     "audience": [
       "親子家庭",
-      "全年齡",
       "長者・輪椅友善"
     ],
     "goal": [
@@ -5143,8 +5181,7 @@
     "materialsType": "零物資",
     "materialsDetail": "🔒 解鎖此資訊包後查看完整物資清單",
     "audience": [
-      "長者・輪椅友善",
-      "全年齡"
+      "長者・輪椅友善"
     ],
     "goal": [
       "長者認知訓練",
@@ -5366,8 +5403,7 @@
     "materialsType": "零物資",
     "materialsDetail": "🔒 解鎖此資訊包後查看完整物資清單",
     "audience": [
-      "長者・輪椅友善",
-      "全年齡"
+      "長者・輪椅友善"
     ],
     "goal": [
       "長者認知訓練",
@@ -5423,8 +5459,7 @@
     "materialsType": "簡單文具",
     "materialsDetail": "🔒 解鎖此資訊包後查看完整物資清單",
     "audience": [
-      "長者・輪椅友善",
-      "全年齡"
+      "長者・輪椅友善"
     ],
     "goal": [
       "長者認知訓練",
@@ -5451,8 +5486,7 @@
     "materialsType": "零物資",
     "materialsDetail": "🔒 解鎖此資訊包後查看完整物資清單",
     "audience": [
-      "長者・輪椅友善",
-      "全年齡"
+      "長者・輪椅友善"
     ],
     "goal": [
       "溫暖收結",
@@ -5536,7 +5570,6 @@
     "materialsDetail": "🔒 解鎖此資訊包後查看完整物資清單",
     "audience": [
       "基督教／學校團契",
-      "全年齡",
       "長者・輪椅友善"
     ],
     "goal": [
@@ -5821,7 +5854,6 @@
     "materialsDetail": "🔒 解鎖此資訊包後查看完整物資清單",
     "audience": [
       "基督教／學校團契",
-      "全年齡",
       "親子家庭",
       "長者・輪椅友善"
     ],
@@ -5950,6 +5982,7 @@
       "長者認知": (g) => g.goal.includes("長者認知訓練"),
       "長者認知訓練": (g) => g.goal.includes("長者認知訓練"),
       "認知訓練": (g) => g.goal.includes("長者認知訓練"),
+      "破冰": (g) => g.goal.includes("破冰認識"),
       "破冰認識": (g) => g.goal.includes("破冰認識"),
       "團隊溝通": (g) => g.goal.includes("團隊溝通"),
       "信任協作": (g) => g.goal.includes("信任協作"),
@@ -5984,7 +6017,7 @@
           short: "4合1全集",
           icon: "👑",
           count: 80,
-          priceLabel: "US$19",
+          priceLabel: "US$19（約 HK$148）",
           desc: "一次解鎖全部 4 個主題包（80 個活動）＋ 未來所有新增主題免費更新",
           purchaseUrl: "https://buymeacoffee.com/cobbidea/e/611321"
         },
@@ -5994,7 +6027,7 @@
           short: "親子包",
           icon: "👨‍👩‍👧‍👦",
           count: 20,
-          priceLabel: "US$8",
+          priceLabel: "US$8（約 HK$62）",
           desc: "親子溝通、情緒連結、默契遊戲與家庭儀式（20 個實戰活動）",
           badgeCls: "bg-orange-100 text-orange-900 border-orange-300",
           purchaseUrl: "https://buymeacoffee.com/cobbidea/e/611317"
@@ -6005,7 +6038,7 @@
           short: "SEN包",
           icon: "🧩",
           count: 20,
-          priceLabel: "US$8",
+          priceLabel: "US$8（約 HK$62）",
           desc: "感官調節、執行功能煞停、社交輪替與視覺化支援（20 個實戰活動）",
           badgeCls: "bg-sky-100 text-sky-900 border-sky-300",
           purchaseUrl: "https://buymeacoffee.com/cobbidea/e/611318"
@@ -6016,7 +6049,7 @@
           short: "長者認知包",
           icon: "🧠",
           count: 20,
-          priceLabel: "US$8",
+          priceLabel: "US$8（約 HK$62）",
           desc: "香港懷舊茶樓／街市／港鐵情景記憶、雙重任務健腦操（20 個輪椅友善活動）",
           badgeCls: "bg-teal-100 text-teal-900 border-teal-300",
           purchaseUrl: "https://buymeacoffee.com/cobbidea/e/611319"
@@ -6027,7 +6060,7 @@
           short: "團契包",
           icon: "✨",
           count: 20,
-          priceLabel: "US$8",
+          priceLabel: "US$8（約 HK$62）",
           desc: "聖經／生命價值觀反思、彼此建造、破冰與溫暖收結（20 個實戰活動）",
           badgeCls: "bg-indigo-100 text-indigo-900 border-indigo-300",
           purchaseUrl: "https://buymeacoffee.com/cobbidea/e/611320"
@@ -6061,11 +6094,26 @@
 
     const INITIAL_PUBLIC_GAMES = gamesData.map((g) => ({ ...g }));
 
+    /**
+     * Normalize full-width characters -> half-width, lowercase English, and unify material synonyms (e.g. A4白紙/A4 紙 -> a4紙).
+     */
+    function normalizeSearchString(str) {
+      let s = String(str ?? "")
+        .replace(/\u3000/g, " ")
+        .replace(/[\uFF01-\uFF5E]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+        .toLowerCase();
+      // Unify A4 paper variants
+      s = s.replace(/a4\s*(?:白|卡|厚卡|環保|廢)?紙/g, "a4紙");
+      return s;
+    }
+
     const SEARCH_TEXT_BY_ID = new Map();
+    const SEARCH_NOSPACE_BY_ID = new Map();
     function rebuildSearchIndex() {
       SEARCH_TEXT_BY_ID.clear();
+      SEARCH_NOSPACE_BY_ID.clear();
       gamesData.forEach((game) => {
-        const text = [
+        const rawText = [
           game.title,
           game.summary,
           game.isLocked ? "" : game.briefing,
@@ -6084,9 +6132,12 @@
           game.isLocked ? "" : game.debriefing?.future
         ]
           .filter(Boolean)
-          .join(" ")
-          .toLowerCase();
-        SEARCH_TEXT_BY_ID.set(game.id, text);
+          .join(" ");
+
+        const normText = normalizeSearchString(rawText);
+        const noSpaceText = normText.replace(/\s+/g, "").replace(/a4(?:白|卡|厚卡|環保|廢)?紙/g, "a4紙");
+        SEARCH_TEXT_BY_ID.set(game.id, normText);
+        SEARCH_NOSPACE_BY_ID.set(game.id, noSpaceText);
       });
     }
     rebuildSearchIndex();
@@ -6496,7 +6547,7 @@
     // Filtering, Sorting, Favorites & Emergency Rescue Logic
     // ============================================================================
     function matchesSearchToken(game, rawToken) {
-      const token = rawToken.trim().toLowerCase();
+      const token = normalizeSearchString(rawToken).trim();
       if (!token) return true;
 
       // 1. Canonical tag match (100% consistent with filter chips)
@@ -6509,6 +6560,7 @@
       }
 
       const searchable = SEARCH_TEXT_BY_ID.get(game.id) || "";
+      const searchableNoSpace = SEARCH_NOSPACE_BY_ID.get(game.id) || "";
 
       // 2. Pure ASCII / English tokens use word boundaries (prevents "sen" matching "Send")
       if (/^[a-z0-9][a-z0-9._-]*$/i.test(token)) {
@@ -6516,8 +6568,8 @@
         return boundaryRx.test(searchable);
       }
 
-      // 3. CJK or mixed tokens use substring match
-      return searchable.includes(token);
+      // 3. CJK or mixed tokens match against space-stripped normalized text
+      return searchableNoSpace.includes(compactTag);
     }
 
     function getFilteredGames() {
@@ -6525,9 +6577,9 @@
         return state.rescueIds.map(getGameById).filter(Boolean);
       }
 
-      const tokens = state.keyword
+      const tokens = normalizeSearchString(state.keyword)
         .trim()
-        .split(/[\s\u3000]+/)
+        .split(/\s+/)
         .filter(Boolean);
 
       const filtered = gamesData.filter((game) => {
@@ -6698,6 +6750,7 @@
       state.rescueMode = true;
       state.rescueIds = picked;
       state.renderLimit = BATCH_SIZE;
+      syncStateToURL();
       renderAll();
       showToast("🆘 已隨機抽出 3 個零物資安全牌活動！");
       trackEvent("emergency_rescue", { picked_ids: picked.join(",") });
@@ -6750,7 +6803,8 @@
       const clearConfirmOpen = !document.getElementById("clear-data-confirm-modal").classList.contains("hidden");
       const memberModalOpen = !document.getElementById("member-modal").classList.contains("hidden");
       const shareModalOpen = !document.getElementById("share-modal").classList.contains("hidden");
-      if (modalOpen || drawerOpen || mobileFilterOpen || clearConfirmOpen || memberModalOpen || shareModalOpen) {
+      const presetConfirmOpen = !document.getElementById("preset-confirm-modal").classList.contains("hidden");
+      if (modalOpen || drawerOpen || mobileFilterOpen || clearConfirmOpen || memberModalOpen || shareModalOpen || presetConfirmOpen) {
         document.body.classList.add("overflow-hidden");
       } else {
         document.body.classList.remove("overflow-hidden");
@@ -6787,6 +6841,10 @@
       if (state.filters.goal !== "全部") params.set("goal", state.filters.goal);
       if (state.sortBy !== "default") params.set("sort", state.sortBy);
       if (state.favoritesOnly) params.set("fav", "1");
+      if (state.rescueMode && state.rescueIds.length > 0) {
+        params.set("emergency", "1");
+        params.set("rescue", state.rescueIds.join(","));
+      }
 
       const actId = overrideActivityId !== undefined ? overrideActivityId : state.activeModalId;
       if (actId) params.set("activity", actId);
@@ -6869,6 +6927,27 @@
         if (sort === "duration_asc" || sort === "awk_asc") state.sortBy = sort;
 
         if (params.get("fav") === "1") state.favoritesOnly = true;
+
+        if (params.get("emergency") === "1") {
+          const rawRescue = (params.get("rescue") || "")
+            .split(",")
+            .map((x) => normalizeActivityIdParam(x))
+            .filter((id) => {
+              if (!id) return false;
+              const g = getGameById(id);
+              return Boolean(g) && !g.isLocked && g.materialsType === "零物資" && g.awkwardness !== "🔴 高能量";
+            });
+          if (rawRescue.length > 0) {
+            state.rescueMode = true;
+            state.rescueIds = rawRescue.slice(0, 3);
+          } else {
+            const safePool = gamesData.filter(
+              (g) => !g.isLocked && g.materialsType === "零物資" && g.awkwardness !== "🔴 高能量"
+            );
+            state.rescueMode = true;
+            state.rescueIds = safePool.slice(0, 3).map((g) => g.id);
+          }
+        }
 
         const activityParam = params.get("activity");
         return normalizeActivityIdParam(activityParam);
@@ -7158,6 +7237,10 @@
                 <span class="text-slate-400 shrink-0" aria-hidden="true">🎒</span>
                 <span class="truncate" title="${escapeHtml(game.materialsDetail)}">${escapeHtml(game.materialsDetail)}</span>
               </div>
+              <div class="col-span-2 flex items-center gap-1.5 min-w-0 pt-1 border-t border-slate-200/70">
+                <span class="text-slate-400 shrink-0" aria-hidden="true">🧩</span>
+                <span class="truncate text-[11px] text-slate-500" title="${escapeHtml(game.audience.join("、"))}">適合：${escapeHtml(game.audience.join("・"))}</span>
+              </div>
             </div>
 
             <!-- Goal Tags & Consent / Sensitivity Icons -->
@@ -7231,12 +7314,21 @@
 
       const list = getFilteredGames();
 
+      const unlockedInList = list.filter((g) => !g.isLocked).length;
+      const lockedInList = list.length - unlockedInList;
+
       if (state.rescueMode) {
-        countText.textContent = `緊急救場推薦：${list.length} 個零物資活動`;
+        countText.textContent = `緊急救場推薦：${list.length} 個零物資免費活動`;
         subText.textContent = "零準備即場帶組，點擊卡片直接照讀 Briefing";
         if (mobileStickyCount) mobileStickyCount.textContent = `🆘 救場 ${list.length} 個`;
+      } else if (lockedInList > 0) {
+        countText.textContent = `符合條件：共 ${list.length} 個（免費可用 ${unlockedInList} 個・🔒 待解鎖 ${lockedInList} 個）`;
+        subText.textContent = state.favoritesOnly
+          ? "只顯示已收藏活動，可再按頂部「★ 收藏」返回全部"
+          : "免費與試閱活動可直接看完整教案，其餘專題可按需要解鎖";
+        if (mobileStickyCount) mobileStickyCount.textContent = `共 ${list.length}（免費 ${unlockedInList}）`;
       } else {
-        countText.textContent = `符合條件：${list.length} / ${gamesData.length} 個活動`;
+        countText.textContent = `符合條件：${list.length} / ${gamesData.length} 個活動（全部可用）`;
         subText.textContent = state.favoritesOnly
           ? "只顯示已收藏常用活動，可再按頂部「★ 收藏」返回全部"
           : "點擊卡片可檢視完整 Briefing、玩法步驟與 4F 提問";
@@ -8345,7 +8437,9 @@
       // Keyboard Escape to close modals/drawers
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
-          if (!document.getElementById("clear-data-confirm-modal").classList.contains("hidden")) {
+          if (!document.getElementById("preset-confirm-modal").classList.contains("hidden")) {
+            closePresetConfirm();
+          } else if (!document.getElementById("clear-data-confirm-modal").classList.contains("hidden")) {
             closeClearDataConfirm();
           } else if (state.activeModalId) {
             closeModal();
@@ -8945,6 +9039,9 @@
       }).join("");
     }
 
+    let pendingPresetId = null;
+    let lastPresetSnapshot = null;
+
     function applyPreset(presetId) {
       const preset = SESSION_PRESETS.find((p) => p.id === presetId);
       if (!preset) return;
@@ -8953,6 +9050,53 @@
         return Boolean(g) && !g.isLocked;
       });
       if (validIds.length === 0) return;
+
+      if (state.basketIds.length > 0) {
+        pendingPresetId = presetId;
+        const desc = document.getElementById("preset-confirm-desc");
+        if (desc) {
+          desc.innerHTML = `「今日活動流程籃」現已有 <strong>${state.basketIds.length} 個活動</strong>，套用「<strong>${escapeHtml(preset.title)}</strong>」將會取代現有流程及工作坊名稱，確定嗎？`;
+        }
+        document.getElementById("preset-confirm-modal").classList.remove("hidden");
+        syncBodyScrollLock();
+        return;
+      }
+
+      executeApplyPreset(preset, validIds);
+    }
+
+    function closePresetConfirm() {
+      pendingPresetId = null;
+      document.getElementById("preset-confirm-modal").classList.add("hidden");
+      syncBodyScrollLock();
+    }
+
+    function confirmApplyPendingPreset() {
+      const pid = pendingPresetId;
+      closePresetConfirm();
+      if (!pid) return;
+      const preset = SESSION_PRESETS.find((p) => p.id === pid);
+      if (!preset) return;
+      const validIds = preset.ids.filter((id) => {
+        const g = getGameById(id);
+        return Boolean(g) && !g.isLocked;
+      });
+      if (validIds.length === 0) return;
+      executeApplyPreset(preset, validIds);
+    }
+
+    function executeApplyPreset(preset, validIds) {
+      const hadItems = state.basketIds.length > 0;
+      if (hadItems) {
+        lastPresetSnapshot = {
+          basketIds: [...state.basketIds],
+          checkedMaterials: { ...state.checkedMaterials },
+          metaTitle: state.sessionMeta.title,
+          metaNotes: state.sessionMeta.notes
+        };
+      } else {
+        lastPresetSnapshot = null;
+      }
 
       state.basketIds = [...validIds];
       state.sessionMeta.title = preset.metaTitle;
@@ -8969,7 +9113,37 @@
       renderPrintSheet();
       openDrawer();
       trackEvent("apply_preset", { preset_id: preset.id, preset_title: preset.title });
-      showToast(`⚡ 已套用「${preset.title}」（${validIds.length} 個活動）`);
+
+      if (hadItems) {
+        showToast(`⚡ 已套用「${preset.title}」（${validIds.length} 個活動）`, {
+          duration: 5000,
+          actionLabel: "↩️ 復原",
+          onAction: undoApplyPreset
+        });
+      } else {
+        showToast(`⚡ 已套用「${preset.title}」（${validIds.length} 個活動）`);
+      }
+    }
+
+    function undoApplyPreset() {
+      if (!lastPresetSnapshot) return;
+      state.basketIds = [...lastPresetSnapshot.basketIds];
+      state.checkedMaterials = { ...lastPresetSnapshot.checkedMaterials };
+      state.sessionMeta.title = lastPresetSnapshot.metaTitle;
+      state.sessionMeta.notes = lastPresetSnapshot.metaNotes;
+      lastPresetSnapshot = null;
+
+      const titleInput = document.getElementById("meta-title");
+      const notesInput = document.getElementById("meta-notes");
+      if (titleInput) titleInput.value = state.sessionMeta.title;
+      if (notesInput) notesInput.value = state.sessionMeta.notes;
+
+      persistState();
+      renderCards();
+      renderBasketUI();
+      renderPrintSheet();
+      if (state.activeModalId) updateModalButtons();
+      showToast(`已復原原本流程籃（${state.basketIds.length} 個活動）`);
     }
 
     // ============================================================================
