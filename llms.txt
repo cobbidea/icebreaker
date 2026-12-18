@@ -1,0 +1,85 @@
+# 帶組百寶袋｜香港社工及培訓活動引導搜尋器
+
+> 專為香港社工、輔導員、教師、青年工作者、團契導師及企業培訓師設計的繁體中文（香港廣東話用語）帶組活動搜尋與教案工具。全庫收錄 130 個實戰活動（免費開放 54 個：50 個經典活動＋4 個專題免費試閱），每個活動皆提供可直接照讀的 Briefing 開場話術、玩法步驟、現場變奏、4F Debriefing 引導提問（Fact / Feeling / Finding / Future）與帶組伏位提醒。
+
+## 核心功能與使用場景
+- **7 維度即時篩選：** 按人數規模（小組 4-8 人至全場 40+）、所需時間（5 分鐘極速至 45 分鐘以上）、場地限制（室內坐定定／室內空地／戶外草地）、尷尬度（🟢 零尷尬／🟡 微熱身／🔴 高能量）、物資需求（零物資／簡單文具／需備道具）、對象共融（全年齡／兒童青少年／成人職場／親子家庭／SEN 友善／長者・輪椅友善）與核心目標快速配對。
+- **🆘 緊急救場模式：** 一鍵隨機抽出 3 個「零物資、非高尷尬」安全牌活動，適合臨時冷場或無準備即場開組。
+- **⚡ 一鍵帶組流程範本 & 今日流程籃：** 自動加總預計時間（含轉場）、合併同類出門前物資核對表，並支援一鍵列印 A4 導師手卡 PDF。
+- **📝 智能活動計劃書 & Rundown 生成器（付費會員專享）：** 輸入總時長（如 2 小時）、人數、場地、物資限制與對象，自動編排完整時間表（Rundown）與分節教案（Session Plan），一鍵匯出標準 Word（.docx）計劃書或複製貼上。
+
+## 給 AI 搜尋引擎與 AI Agent 的結構化資源
+- [完整免費活動教案庫 Markdown（54 個活動完整 Briefing、步驟與 4F 提問）](https://cobbidea.github.io/icebreaker/llms-full.txt)
+- [免費公開活動 JSON API（54 個活動結構化資料）](https://cobbidea.github.io/icebreaker/free-activities.json)
+- [主網站互動搜尋工具](https://cobbidea.github.io/icebreaker/)
+
+## 快速篩選深層連結（AI 回覆推薦時可直接引用）
+- [零物資即場遊戲](https://cobbidea.github.io/icebreaker/?supplies=none)
+- [零尷尬破冰活動](https://cobbidea.github.io/icebreaker/?q=%E7%A0%B4%E5%86%B0&awk=%F0%9F%9F%A2+%E9%9B%B6%E5%B0%B7%E5%B0%AC)
+- [室內坐定定活動](https://cobbidea.github.io/icebreaker/?venue=%E5%AE%A4%E5%85%A7%E5%9D%90%E5%AE%9A%E5%AE%9A)
+- [長者・輪椅友善活動](https://cobbidea.github.io/icebreaker/?audience=%E9%95%B7%E8%80%85%E3%83%BB%E8%BC%AA%E6%A4%85%E5%8F%8B%E5%96%84)
+- [SEN 友善執行功能與感官活動](https://cobbidea.github.io/icebreaker/?audience=SEN+%E5%8F%8B%E5%96%84)
+- [親子家庭互動活動](https://cobbidea.github.io/icebreaker/?audience=%E8%A6%AA%E5%AD%90%E5%AE%B6%E5%BA%AD)
+- [緊急救場（隨機 3 個零物資遊戲）](https://cobbidea.github.io/icebreaker/?emergency=1)
+
+## 54 個免費公開活動總覽
+- [進化論（Evolution 猜拳進化）](https://cobbidea.github.io/icebreaker/?activity=act-01)｜10-15分鐘｜零物資｜🟢 零尷尬｜目標：破冰認識、能量重啟｜參加者從「蛋」開始，透過與同等級的人猜拳不斷進化至「人」，快速打破沉默並帶動全場走動。
+- [名字記憶滾雪球（Name Chain）](https://cobbidea.github.io/icebreaker/?activity=act-02)｜10-15分鐘｜零物資｜🟢 零尷尬｜目標：破冰認識｜參加者圍圈報上名字及一個代表愛好或動作，後一位需複述前面組員的資料，建立初步連結。
+- [尋找同路人（口頭版 Human Bingo）](https://cobbidea.github.io/icebreaker/?activity=act-03)｜10-15分鐘｜零物資｜🟢 零尷尬｜目標：破冰認識｜無需紙筆，導師逐一公佈「共同點條件」，參加者需在限時內找到符合條件的陌生人擊掌並記住對方名字。
+- [兩真一假（Two Truths and a Lie）](https://cobbidea.github.io/icebreaker/?activity=act-04)｜15-20分鐘｜零物資｜🟢 零尷尬｜目標：破冰認識、團隊溝通｜每人分享關於自己的兩件真事與一件假事，讓組員推理辨別真偽，既能控制自我披露深度又充滿趣味。
+- [雨聲交響曲（Rainstorm）](https://cobbidea.github.io/icebreaker/?activity=act-05)｜5分鐘極速｜零物資｜🟢 零尷尬｜目標：能量重啟、團隊溝通｜全體坐著跟隨領袖像波浪般依序做出搓手、彈指、拍大腿、跺腳等動作，模擬暴風雨由弱轉強再轉晴的震撼音效。
+- [大風吹變奏：邊個同我一樣（The Wind Blows）](https://cobbidea.github.io/icebreaker/?activity=act-06)｜10-15分鐘｜簡單文具｜🟡 微熱身｜目標：破冰認識、壓力與價值觀｜經典搶位遊戲的社工改良版，透過設計問題由淺入深，自然呈現參加者的共同生活經驗與壓力源。
+- [解手結（Human Knot）](https://cobbidea.github.io/icebreaker/?activity=act-07)｜15-20分鐘｜零物資｜🔴 高能量｜目標：團隊溝通、信任協作｜組員圍緊成圈雙手交叉隨意相握，在不放開雙手的前提下透過跨過、鑽過，將打結的人鏈解成一個大圓圈。
+- [默契數數（Count to 20）](https://cobbidea.github.io/icebreaker/?activity=act-08)｜5分鐘極速｜零物資｜🟢 零尷尬｜目標：團隊溝通、能量重啟｜全組在不能事先商量次序的情況下，從 1 輪流數到 20，只要有兩人同時開口就必須重來，極速凝聚全場專注與默契。
+- [盲人畫師（背對背畫圖 Back-to-Back Drawing）](https://cobbidea.github.io/icebreaker/?activity=act-09)｜20-30分鐘｜簡單文具｜🟢 零尷尬｜目標：團隊溝通｜二人背對背坐下，一人看圖口頭描述、一人只憑聽覺繪畫，真實呈現「單向指示」與「雙向確認」的巨大溝通落差。
+- [棉花糖高塔（Marshmallow Challenge）](https://cobbidea.github.io/icebreaker/?activity=act-10)｜20-30分鐘｜需備道具｜🟡 微熱身｜目標：團隊溝通、信任協作｜經典設計思維與團隊協作任務：18 分鐘內用有限意粉與膠紙搭建最高獨立高塔，並讓棉花糖穩放頂端不倒塌。
+- [氦氣棒（Helium Stick）](https://cobbidea.github.io/icebreaker/?activity=act-11)｜20-30分鐘｜需備道具｜🟡 微熱身｜目標：團隊溝通、信任協作｜全組面對面排兩行，每人只用兩隻食指承托一根輕棒並合力放到地上，卻總會神奇地越升越高，瞬間暴露團隊溝通盲點。
+- [報紙島求生（Newspaper Island）](https://cobbidea.github.io/icebreaker/?activity=act-12)｜20-30分鐘｜簡單文具｜🔴 高能量｜目標：信任協作、能量重啟｜隨著「海平面上升」，小組必須不斷把腳下的報紙對摺縮小，集思廣益讓全組人在島上安全站立 5 秒而不落水。
+- [信任引路（盲行障礙賽 Blind Walk）](https://cobbidea.github.io/icebreaker/?activity=act-13)｜20-30分鐘｜需備道具｜🟡 微熱身｜目標：信任協作、團隊溝通｜二人一組，一人蒙眼、一人只用聲音或輕扶引導走過安全障礙區，深刻體會「清晰指令」與「交付信任」的雙向責任。
+- [壓力氣球與減壓閥（Stress Balloon）](https://cobbidea.github.io/icebreaker/?activity=act-14)｜20-30分鐘｜簡單文具｜🟢 零尷尬｜目標：壓力與價值觀｜將抽象的生活壓力具象化為吹脹的氣球，讓參加者親手寫下壓力源，再練習以「慢放氣」隱喻尋找健康的日常減壓出口。
+- [價值拍賣會（Values Auction）](https://cobbidea.github.io/icebreaker/?activity=act-15)｜45分鐘以上｜簡單文具｜🟢 零尷尬｜目標：壓力與價值觀｜每位參加者獲發有限的「人生預算」，在熱鬧的現場競投中爭奪健康、自由、財富、知己等人生價值，赤裸看見內心真正的優次。
+- [立場光譜（Values Spectrum / 價值光譜）](https://cobbidea.github.io/icebreaker/?activity=act-16)｜20-30分鐘｜零物資｜🟡 微熱身｜目標：壓力與價值觀、團隊溝通｜將課室左右兩端設為「完全同意」與「完全不同意」，參加者按自身看法站位並聆聽不同光譜位置的心聲，練習尊重多元觀點。
+- [孤島求生記：團隊決策（Island Survival）](https://cobbidea.github.io/icebreaker/?activity=act-17)｜45分鐘以上｜簡單文具｜🟢 零尷尬｜目標：團隊溝通、信任協作、壓力與價值觀｜經典共識決策練習：船難漂流荒島，先個人排序、再小組達成共識排序 12 件物資，量化比較「個人智慧」與「團隊協作」的差異。
+- [左右腦醒神操（一分鐘拍子機）](https://cobbidea.github.io/icebreaker/?activity=act-18)｜5分鐘極速｜零物資｜🟢 零尷尬｜目標：能量重啟、長者認知訓練｜專治午飯後「飯氣攻心」與長時間講座疲倦！透過手腳左右不同步的趣味手指操，3 分鐘內笑聲爆場並瞬間喚醒大腦。
+- [背後讚美便利貼（優點轟炸 / Appreciation Wall）](https://cobbidea.github.io/icebreaker/?activity=act-19)｜20-30分鐘｜簡單文具｜🟢 零尷尬｜目標：溫暖收結、信任協作｜將白紙貼在背上或放於桌面傳閱，讓每位組員匿名寫下對彼此的具體欣賞與感謝，帶著滿滿的肯定與溫暖離開工作坊。
+- [毛線感恩網（祝福之網 / Web of Appreciation）](https://cobbidea.github.io/icebreaker/?activity=act-20)｜10-15分鐘｜需備道具｜🟢 零尷尬｜目標：溫暖收結｜參加者圍圈互相拋遞毛線球，邊說出對今天活動的收穫或對某位組員的感謝，最終在圓圈中央編織出一張象徵彼此連結的支持網。
+- [手機相簿說故事（Photo Story）](https://cobbidea.github.io/icebreaker/?activity=act-21)｜10-15分鐘｜零物資｜🟢 零尷尬｜目標：破冰認識、團隊溝通｜參加者從手機相簿挑選一張「最近令自己微笑」或「最能代表自己」的照片，與鄰座分享背後故事，自然又溫暖地打開話匣子。
+- [三個字形容我（Three-Word Intro）](https://cobbidea.github.io/icebreaker/?activity=act-22)｜5分鐘極速｜零物資｜🟢 零尷尬｜目標：破冰認識｜限用「三個關鍵詞」介紹此刻的自己或個人特質，節奏明快、零冷場，極適合時間緊迫的會議或工作坊開場。
+- [同聲同氣二選一（This or That）](https://cobbidea.github.io/icebreaker/?activity=act-23)｜10-15分鐘｜零物資｜🟢 零尷尬｜目標：破冰認識、能量重啟｜導師拋出趣味生活二選一題目，參加者快速走向房間左邊或右邊表態，輕鬆走動並瞬間凝聚「陣營感」。
+- [無聲排排企（Silent Line-Up）](https://cobbidea.github.io/icebreaker/?activity=act-24)｜10-15分鐘｜零物資｜🟡 微熱身｜目標：破冰認識、團隊溝通｜全場在「禁止說話」的規則下，只靠手勢與眼神依生日月份或起床時間排成一條直線，極具趣味又考驗非語言溝通。
+- [人肉名片：雙人互訪介紹（Pair Interview）](https://cobbidea.github.io/icebreaker/?activity=act-25)｜15-20分鐘｜簡單文具｜🟢 零尷尬｜目標：破冰認識、團隊溝通｜二人一組互相訪問 3 分鐘，然後由自己「代對方」向小組介紹拍檔，大幅減低「要自己讚自己」的尷尬感。
+- [單向摺紙挑戰（One-Way Origami）](https://cobbidea.github.io/icebreaker/?activity=act-26)｜10-15分鐘｜簡單文具｜🟢 零尷尬｜目標：破冰認識、團隊溝通｜全場閉眼聽從完全相同的摺紙與撕角指令，張開眼打開紙張卻發現全場作品千奇百怪，震撼呈現「同一句話、不同理解」的溝通真相。
+- [啞劇接力賽（Charades Relay）](https://cobbidea.github.io/icebreaker/?activity=act-27)｜10-15分鐘｜零物資｜🟡 微熱身｜目標：團隊溝通、能量重啟｜組員排成一列背向出題區，訊息由第一棒逐一以純肢體動作向後傳遞，最後一棒估答案，笑料百出同時呈現「訊息失真」現象。
+- [積木盲砌工廠（Brick Factory）](https://cobbidea.github.io/icebreaker/?activity=act-28)｜20-30分鐘｜需備道具｜🟡 微熱身｜目標：團隊溝通、信任協作｜經典職場部門分工模擬：組員分任「觀察員」、「傳訊員」與「建造員」，在資訊分隔限制下合力精準複製隱藏的積木模型。
+- [暗號拼圖：隱藏故事排序（Hidden Story Order）](https://cobbidea.github.io/icebreaker/?activity=act-29)｜20-30分鐘｜簡單文具｜🟢 零尷尬｜目標：團隊溝通、信任協作｜每人手上各持一張秘密線索卡，不可互相偷看，全組必須透過口頭精準描述與聆聽整合，合力排出身手不凡的正確序列。
+- [「Yes, And…」即興故事接龍（Improv Story）](https://cobbidea.github.io/icebreaker/?activity=act-30)｜10-15分鐘｜零物資｜🟢 零尷尬｜目標：團隊溝通、破冰認識｜先體驗「係呀，不過…（Yes, But）」如何瞬間澆熄創意，再切換成「係呀，而且…（Yes, And）」共同編出爆笑故事，建立正向接納文化。
+- [三分鐘深度聆聽練習（Deep Listening）](https://cobbidea.github.io/icebreaker/?activity=act-31)｜20-30分鐘｜零物資｜🟢 零尷尬｜目標：團隊溝通、壓力與價值觀｜二人一組，一人連續講 3 分鐘、另一人全程「不打斷、不給建議、只專注傾聽」，讓參加者真切體會「單純被聽見」的療癒力量。
+- [珠行萬里（管道運球 Pipeline）](https://cobbidea.github.io/icebreaker/?activity=act-32)｜20-30分鐘｜需備道具｜🟡 微熱身｜目標：信任協作、團隊溝通｜組員手持短槽接成一條流動軌道，把乒乓球由起點不停頓地接力運送到 10 米外紙杯中，極度考驗節奏配合與接棒補位。
+- [神筆馬良（合力寫大字 Giant Calligraphy）](https://cobbidea.github.io/icebreaker/?activity=act-33)｜20-30分鐘｜需備道具｜🟡 微熱身｜目標：信任協作、團隊溝通｜所有組員各自拉住繫於同一支大筆上的棉繩，必須協調不同方向的張力與節奏，合力在大畫紙上寫出一個工整大字。
+- [翻轉魔毯（Tarp Flip）](https://cobbidea.github.io/icebreaker/?activity=act-34)｜20-30分鐘｜需備道具｜🔴 高能量｜目標：信任協作、團隊溝通｜全組站在帆布上，在不讓任何一隻腳踩到帆布外地面的前提下，想辦法把整張帆布由正面完整翻轉成反面。
+- [高空護蛋行動（Egg Drop Challenge）](https://cobbidea.github.io/icebreaker/?activity=act-35)｜45分鐘以上｜需備道具｜🟡 微熱身｜目標：信任協作、團隊溝通｜經典創意解難與資源管理任務：運用極有限材料設計緩衝裝置，讓生雞蛋由 2 米高空自由落體著地而不破裂。
+- [踏石過河（River Crossing）](https://cobbidea.github.io/icebreaker/?activity=act-36)｜20-30分鐘｜簡單文具｜🔴 高能量｜目標：信任協作、能量重啟｜小組人數多於「踏腳石」數量，必須把後方的踏腳石不斷往前傳遞，合力在「石頭離腳就會被河水沖走」的規則下全員安全渡河。
+- [一筆畫團隊藍圖（接力協作畫）](https://cobbidea.github.io/icebreaker/?activity=act-37)｜20-30分鐘｜簡單文具｜🟢 零尷尬｜目標：信任協作、團隊溝通｜全組在「禁言」狀態下輪流每人只在畫紙上畫一筆（或 5 秒），憑觀察與默契共同完成一幅主題畫作，溫和而深刻地看見個人與集體的共創。
+- [情緒氣象台（內心天氣預報 Emotional Weather）](https://cobbidea.github.io/icebreaker/?activity=act-38)｜10-15分鐘｜零物資｜🟢 零尷尬｜目標：壓力與價值觀、破冰認識｜以「晴天、多雲、毛毛雨、行雷閃電、大霧」等天氣隱喻報出此刻心情，用零壓力的溫和方式為輔導小組或團隊做情緒 Check-in。
+- [人生能量餅圖（時間與心力分配 Life Pie）](https://cobbidea.github.io/icebreaker/?activity=act-39)｜20-30分鐘｜簡單文具｜🟢 零尷尬｜目標：壓力與價值觀｜在紙上畫兩個圓餅圖：左邊畫「現實中我把時間心力花在哪裡」，右邊畫「理想中我希望怎樣分配」，一眼看清生活失衡與調整方向。
+- [控制圈與關注圈（煩惱分類篩選 Circle of Control）](https://cobbidea.github.io/icebreaker/?activity=act-40)｜20-30分鐘｜簡單文具｜🟢 零尷尬｜目標：壓力與價值觀｜把近期盤旋腦海的煩惱逐一寫在便利貼上，再分類貼進「我能控制」的內圈與「我不能控制」的外圈，幫大腦即時卸下無謂內耗。
+- [生命之樹（敘事治療簡化版 Tree of Life）](https://cobbidea.github.io/icebreaker/?activity=act-41)｜45分鐘以上｜簡單文具｜🟢 零尷尬｜目標：壓力與價值觀、溫暖收結｜改編自 Ncube 及 Denborough 敘事治療「生命之樹（Tree of Life）」概念的成長反思練習：透過繪畫樹根、樹幹、樹枝、樹葉與果實，看見自己的成長根源、能力、支持者與希望（供一般成長小組使用，不代替臨床心理治療）。
+- [自我照顧急救箱（Self-Care Toolkit）](https://cobbidea.github.io/icebreaker/?activity=act-42)｜15-20分鐘｜簡單文具｜🟢 零尷尬｜目標：壓力與價值觀、溫暖收結｜製作一張可隨身攜帶的個人「情緒急救卡」，寫下 3 種低成本即刻做到的自我安撫方法與求助對象，在日常情緒低潮時作為實用提醒（屬一般自我照顧練習，不代替危機或專業醫療介入）。
+- [極速掌聲波浪（能量傳遞 Clap Pass）](https://cobbidea.github.io/icebreaker/?activity=act-43)｜5分鐘極速｜零物資｜🟢 零尷尬｜目標：能量重啟、團隊溝通｜全組圍圈透過清晰眼神接觸把一聲掌聲極速順時針傳遞，再加入「雙拍反彈」與「跨圈點射」，3 分鐘瞬間點燃全場專注與笑聲。
+- [反向指令操（Opposite Commands）](https://cobbidea.github.io/icebreaker/?activity=act-44)｜5分鐘極速｜零物資｜🟢 零尷尬｜目標：能量重啟、長者認知訓練｜導師喊「舉左手」大家偏要舉右手、喊「向上望」大家要向下望，以輕鬆無淘汰的腦力反應遊戲 3 分鐘趕走睡意。
+- [全場猜拳大皇者（Mega Rock-Paper-Scissors）](https://cobbidea.github.io/icebreaker/?activity=act-45)｜5分鐘極速｜零物資｜🟡 微熱身｜目標：能量重啟、破冰認識｜全場兩兩猜拳，輸家立刻變身贏家的「忠實啦啦隊」跟在身後高呼對方名字打氣，短短 3 分鐘把幾十人凝聚成兩大陣營決戰舞台！
+- [5-4-3-2-1 感官著陸（三分鐘正念落地）](https://cobbidea.github.io/icebreaker/?activity=act-46)｜5分鐘極速｜零物資｜🟢 零尷尬｜目標：能量重啟、壓力與價值觀｜社工與輔導界最實用的即時穩心練習：透過覺察眼看 5 樣、手觸 4 樣、耳聽 3 樣、鼻聞 2 樣、心感謝 1 樣，3 分鐘把飄散的思緒帶回當下。
+- [一句話金句收結（One-Word Checkout）](https://cobbidea.github.io/icebreaker/?activity=act-47)｜5分鐘極速｜零物資｜🟢 零尷尬｜目標：溫暖收結｜時間只剩 5 分鐘時的零物資應急收結法：每人只用「一個詞語」或「半句說話」總結今日帶走的感受，簡潔有力又人人有份。
+- [給一個月後的自己（未來明信片 Future Postcard）](https://cobbidea.github.io/icebreaker/?activity=act-48)｜20-30分鐘｜簡單文具｜🟢 零尷尬｜目標：溫暖收結、壓力與價值觀｜參加者在柔和音樂中親筆寫一封信給一個月（或半年）後的自己，記下今日的感動與一個微小承諾，讓工作坊的能量延續到日常生活。
+- [行李箱與垃圾桶（帶走與放下 Suitcase & Bin）](https://cobbidea.github.io/icebreaker/?activity=act-49)｜10-15分鐘｜簡單文具｜🟢 零尷尬｜目標：溫暖收結｜用兩張便利貼分別寫下「今日最想裝進行李箱帶走的收穫」與「最想掉進垃圾桶放下的壓力或舊包袱」，儀式感十足且極具反思力。
+- [圍圈掌聲煙花（感謝儀式 Appreciation Applause）](https://cobbidea.github.io/icebreaker/?activity=act-50)｜5分鐘極速｜零物資｜🟢 零尷尬｜目標：溫暖收結、能量重啟｜無需道具的 2 分鐘高能量溫暖收尾：透過「三段式創意掌聲」依次感謝組員、感謝場內工作人員，最後給自己一個最響亮的煙花掌聲。
+- [親子鏡子模仿秀（Mirror Game）](https://cobbidea.github.io/icebreaker/?activity=act-51)｜10-15分鐘｜零物資｜🟢 零尷尬｜目標：破冰認識、團隊溝通｜家長與子女面對面輪流擔任「領舞者」與「鏡子」，透過慢動作同步模仿練習眼神專注與互相跟隨，打破平日「大人指令、細路服從」的單向慣性。
+- [五指山呼吸法（觸覺感官降溫練習）](https://cobbidea.github.io/icebreaker/?activity=act-61)｜5分鐘極速｜零物資｜🟢 零尷尬｜目標：能量重啟、壓力與價值觀｜結合視覺與手指觸覺引導的 2 分鐘靜心降溫技巧：用一隻手食指沿著另一隻手五隻手指上下滑動配合呼吸，比純閉眼冥想更適合 SEN 學童。
+- [懷舊茶樓點心記憶王（情景記憶與分類）](https://cobbidea.github.io/icebreaker/?activity=act-66)｜15-20分鐘｜零物資｜🟢 零尷尬｜目標：長者認知訓練、破冰認識｜以老友記最熟悉的「茶樓飲茶」情境訓練情景記憶與語義分類：先接龍點菜記住同桌點心，再挑戰按「蒸籠、煎炸、甜品」重組回憶。
+- [五餅二魚恩典數算（微小感恩分享）](https://cobbidea.github.io/icebreaker/?activity=act-75)｜15-20分鐘｜簡單文具｜🟢 零尷尬｜目標：溫暖收結、壓力與價值觀｜借「五餅二魚」小孩子獻出微小午餐的故事，邀請參加者寫下近一週 5 件平凡感恩小事（餅）與 2 個想祝福人的微笑行動（魚），建立數算恩典文化。
+
+## 4 個付費專題資訊包（另含 76 個進階活動＋自動計劃書 .docx 生成器）
+- **親子家庭互動包（20 個活動，含 1 個免費試閱）：** 親子溝通、情緒外化、放手練習與家庭儀式。
+- **SEN 友善執行功能包（20 個活動，含 1 個免費試閱）：** 感官調節、專注煞停、社交輪替與視覺化支援。
+- **長者認知訓練包（20 個活動，含 1 個免費試閱）：** 香港懷舊茶樓／街市／港鐵情景記憶與輪椅友善雙重任務健腦操。
+- **基督教／學校團契包（20 個活動，含 1 個免費試閱）：** 聖經與生命價值觀反思、彼此建造與溫暖收結。
