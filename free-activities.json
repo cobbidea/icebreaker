@@ -1,104 +1,525 @@
 {
   "name": "帶組百寶袋｜社工及培訓活動引導搜尋器（免費公開活動庫）",
-  "description": "專為香港社工、教師、青年工作者、教會團契及企業培訓導師設計的破冰與團體活動資料庫。本 JSON 僅收錄 90 個免費公開實戰活動（50 個經典破冰與團隊活動＋親子／SEN／長者認知／團契各 10 個免費試閱），每個活動均附廣東話 Briefing 開場話術、玩法步驟、變奏建議、4F Debriefing 引導提問與帶組伏位提醒。所有內容均由 2002 年起逾 20 年實戰經驗的創辦人 cobbidea 親自監督審查。",
   "url": "https://cobbidea.github.io/icebreaker/",
-  "aboutUrl": "https://cobbidea.github.io/icebreaker/about.html",
-  "llmsTxtUrl": "https://cobbidea.github.io/icebreaker/llms.txt",
-  "language": "zh-Hant-HK",
-  "updatedAt": "2026-12-20",
-  "totalLibraryCount": 166,
-  "freePublicCount": 90,
-  "premiumPacks": [
-    {
-      "id": "parenting",
-      "name": "親子家庭互動包",
-      "freeTrialCount": 10,
-      "lockedCount": 19,
-      "freeTrialIds": [
-        "act-51",
-        "act-131",
-        "act-132",
-        "act-133",
-        "act-134",
-        "act-135",
-        "act-136",
-        "act-137",
-        "act-138",
-        "act-139"
-      ],
-      "description": "親子溝通、情緒連結、默契遊戲與家庭儀式"
-    },
-    {
-      "id": "sen",
-      "name": "SEN 友善執行功能包",
-      "freeTrialCount": 10,
-      "lockedCount": 19,
-      "freeTrialIds": [
-        "act-61",
-        "act-140",
-        "act-141",
-        "act-142",
-        "act-143",
-        "act-144",
-        "act-145",
-        "act-146",
-        "act-147",
-        "act-148"
-      ],
-      "description": "感官調節、執行功能煞停、社交輪替與視覺化支援"
-    },
-    {
-      "id": "elderly",
-      "name": "長者認知訓練包",
-      "freeTrialCount": 10,
-      "lockedCount": 19,
-      "freeTrialIds": [
-        "act-66",
-        "act-149",
-        "act-150",
-        "act-151",
-        "act-152",
-        "act-153",
-        "act-154",
-        "act-155",
-        "act-156",
-        "act-157"
-      ],
-      "description": "香港懷舊茶樓／街市／港鐵情景記憶、雙重任務健腦操（輪椅友善）"
-    },
-    {
-      "id": "fellowship",
-      "name": "基督教／學校團契包",
-      "freeTrialCount": 10,
-      "lockedCount": 19,
-      "freeTrialIds": [
-        "act-75",
-        "act-158",
-        "act-159",
-        "act-160",
-        "act-161",
-        "act-162",
-        "act-163",
-        "act-164",
-        "act-165",
-        "act-166"
-      ],
-      "description": "聖經／生命價值觀反思、彼此建造、破冰與溫暖收結"
-    }
-  ],
-  "queryParameters": {
-    "keyword": "https://cobbidea.github.io/icebreaker/?q={關鍵字}",
-    "zeroMaterials": "https://cobbidea.github.io/icebreaker/?supplies=none",
-    "emergencyRescue": "https://cobbidea.github.io/icebreaker/?emergency=1",
-    "activityDeepLink": "https://cobbidea.github.io/icebreaker/?activity={id}"
+  "updatedAt": "2026-12-23",
+  "totalLibraryCount": 176,
+  "freeActivityCount": 100,
+  "lockedActivityCount": 76,
+  "limitedTimeFreeCampaign": {
+    "theme": "派對遊戲",
+    "count": 10,
+    "freeUntil": "2027-01-02"
   },
   "activities": [
     {
+      "id": "party-01",
+      "url": "https://cobbidea.github.io/icebreaker/?activity=party-01",
+      "title": "誰是聖誕臥底（香港派對臥底局）",
+      "pack": "party",
+      "isLimitedFree": true,
+      "limitedFreeUntil": "2027-01-02",
+      "hasPrintKit": true,
+      "size": [
+        "小組(4-8人)",
+        "中班(9-20人)"
+      ],
+      "duration": "15-20分鐘",
+      "venue": [
+        "室內坐定定",
+        "室內空地"
+      ],
+      "awkwardness": "🟢 零尷尬",
+      "materialsType": "簡單文具",
+      "materialsDetail": "1 套臥底詞彙卡（可直接列印本活動附送之 A4 剪裁詞卡，或由主持用手機私訊派詞）",
+      "audience": [
+        "全年齡",
+        "兒童青少年",
+        "成人職場",
+        "親子家庭",
+        "基督教／學校團契"
+      ],
+      "goal": [
+        "派對遊戲",
+        "破冰認識",
+        "團隊溝通"
+      ],
+      "summary": "香港派對必玩推理神作升級版！每人拿到一個相似但暗藏玄機的地道詞語（如「平安夜」vs「除夕倒數」），輪流用一句話形容而不說破，揪出全場最會扮鎮定的「臥底」！",
+      "briefing": "「各位嘉賓，我哋當中暗藏咗 1 至 2 位『臥底』！每個人手上都會抽到一個詞語——大部分平民攞到同一個詞，臥底攞到一個好相似但唔一樣嘅詞。輪流用一句話形容你個詞，唔准講出詞語入面任何一個字！講得太白會畀臥底偷橋，講得太含糊又會畀人當係臥底，準備好未？」",
+      "steps": [
+        "按人數派發秘密詞卡：5–7 人設 1 名臥底；8–12 人設 2 名臥底（另可加 1 名「白板」完全冇詞靠估）。",
+        "所有人偷看自己卡片後合起（切忌出聲），主持隨機指定第一位開始，每人輪流用一句簡短形容詞描述手上詞語（不可重複上一位講過的句子）。",
+        "一輪發言完畢後，主持數「3、2、1！」全員同時指向最像臥底的人；得票最高者出局並揭曉身份。",
+        "若臥底全數被捉，平民勝；若場上餘下 3 人時臥底仍未被捉，臥底反勝（可讓臥底即場估平民詞作逆轉彩蛋）！"
+      ],
+      "variations": "如與長者或小朋友同玩，可先由主持舉例「點樣形容先唔會太露骨」，或改用「兩人一組拍檔出戰」減低單人壓力；亦可用手機 WhatsApp 逐個傳詞達致零物資開局。",
+      "debriefing": {
+        "fact": "剛才邊一位朋友嘅形容最『神來之筆』，令你一秒懷疑佢或者一秒認出佢係同黨？",
+        "feeling": "做臥底要扮到好似真係知大家講緊咩嗰陣，心跳係咪勁快？平民畀人誤屈投出局又有幾冤枉？",
+        "finding": "好多時候我哋聽人講嘢會先入為主，講得最有自信嗰個未必係真話，反而靜靜觀察細節先最準！",
+        "future": "趁住全場已經笑到停唔到，即刻再開第二回合換新詞，今次輪到啱啱做平民嘅朋友感受下做臥底嘅刺激！"
+      },
+      "tips": "開局務必提醒「第一輪唔准講詞語本身嘅字」，以及出局玩家要保持「死者禁言」唔好爆雷；用附送 A4 剪裁詞卡開局最快最唔會派錯！"
+    },
+    {
+      "id": "party-02",
+      "url": "https://cobbidea.github.io/icebreaker/?activity=party-02",
+      "title": "爆笑搶禮物大作戰（交換禮物升級版）",
+      "pack": "party",
+      "isLimitedFree": true,
+      "limitedFreeUntil": "2027-01-02",
+      "hasPrintKit": true,
+      "size": [
+        "小組(4-8人)",
+        "中班(9-20人)",
+        "大組(21-40人)"
+      ],
+      "duration": "20-30分鐘",
+      "venue": [
+        "室內坐定定",
+        "室內空地"
+      ],
+      "awkwardness": "🟢 零尷尬",
+      "materialsType": "需備道具",
+      "materialsDetail": "每人預備 1 份包裝好之交換禮物（建議定好預算上限）、1 套「命運指令卡」（直接列印剪裁本活動附送之 16 張卡）",
+      "audience": [
+        "全年齡",
+        "兒童青少年",
+        "成人職場",
+        "親子家庭",
+        "基督教／學校團契"
+      ],
+      "goal": [
+        "派對遊戲",
+        "能量重啟",
+        "溫暖收結"
+      ],
+      "summary": "拯救枯燥嘅抽號碼交換禮物！每人抽到一份禮物後，再抽一張「命運指令卡」——隨時全場左傳、截胡心儀靚禮物、或者要用電視購物腔推銷 15 秒，令成個拆禮物環節高潮迭起！",
+      "briefing": "「今年交換禮物唔係抽完就算！每個人先憑直覺喺檯面揀一份禮物放喺自己面前，但千祈唔好以為係你嘅——跟住我哋逐位抽一張『命運指令卡』，入面隨時有『全場大風吹』、『合法打劫』同『神秘彩蛋』，未到最後一秒都唔知份禮物落喺邊個手！」",
+      "steps": [
+        "將所有包裝好（不寫送禮人名字）的禮物堆放於圓圈中央，每位參加者先抽籤決定「先後次序」。",
+        "第一輪：按順序每人揀一份未拆的禮物放喺自己面前（暫時不可拆開，只可輕搖估重量！）。",
+        "第二輪（高潮開始）：由 1 號開始，輪流從「命運指令卡」疊中盲抽 1 張並大聲讀出及即時執行（例如「與左邊第二位交換禮物」、「任選一位拆開禮物並大讚 3 個優點」、「全場著白色／紅色衫嘅人互換禮物」）。",
+        "每份禮物最多只可被「搶／換」2 次（防無限拉鋸）；所有指令卡執行完畢後，全場數 3、2、1 一齊拆禮物並揭曉送禮主人！"
+      ],
+      "variations": "如時間緊迫或人數達 30 人以上，可改為每 6–8 人一桌各自進行，或只抽 8 張「全場連動卡」（例如全場一齊左傳、雙數號互換）10 分鐘極速玩完！",
+      "debriefing": {
+        "fact": "剛才邊一份禮物最受歡迎、畀人『搶』得最多次？邊張命運指令卡一抽出來全場尖叫聲最大？",
+        "feeling": "原本以為自己抽到伏禮物／心水禮物，點知最後一秒反轉嗰陣，心情係咪好似坐過山車咁刺激？",
+        "finding": "禮物貴重唔係重點，成班人一齊估、一齊笑、互相祝福嗰份熱鬧回憶，先係派對最珍貴嘅禮物！",
+        "future": "拆完禮物記得搵返原本買嗰份禮物嘅朋友合張照，講聲聖誕／新年快樂！"
+      },
+      "tips": "開局前務必宣佈「保護條款」：同一份禮物最多被換走 2 次即鎖定「金牌免搶」，並提醒大家「全屬遊戲效果，開心最緊要、唔好真嬲！」。"
+    },
+    {
+      "id": "party-03",
+      "url": "https://cobbidea.github.io/icebreaker/?activity=party-03",
+      "title": "香港金曲前奏猜歌王（派對搶咪大亂鬥）",
+      "pack": "party",
+      "isLimitedFree": true,
+      "limitedFreeUntil": "2027-01-02",
+      "hasPrintKit": true,
+      "size": [
+        "小組(4-8人)",
+        "中班(9-20人)",
+        "大組(21-40人)",
+        "全場(40+)"
+      ],
+      "duration": "15-20分鐘",
+      "venue": [
+        "室內坐定定",
+        "室內空地"
+      ],
+      "awkwardness": "🟢 零尷尬",
+      "materialsType": "需備道具",
+      "materialsDetail": "1 部手機連藍牙喇叭（使用串流音樂播放前奏，並對照本活動附送之 20 首跨世代香港派對金曲歌單）",
+      "audience": [
+        "全年齡",
+        "兒童青少年",
+        "成人職場",
+        "親子家庭",
+        "長者・輪椅友善",
+        "基督教／學校團契"
+      ],
+      "goal": [
+        "派對遊戲",
+        "能量重啟",
+        "破冰認識"
+      ],
+      "summary": "無論公司 Party、屋企聚會定教會聯歡都 100% 炒熱全場！播 3 秒經典廣東歌及節日金曲前奏搶答歌名，仲設「突然暫停全組接唱副歌」加分關，保證全場大合唱！",
+      "briefing": "「各位咪霸同音樂達人準備！分兩至四隊，等陣我會播 3 至 5 秒香港人耳熟能詳嘅金曲前奏，邊隊最快舉手兼講中【正確歌名】加 1 分；如果仲可以全隊即場唱出副歌第一句，即時雙倍加分！」",
+      "steps": [
+        "將參加者分成 2 至 4 隊（刻意混編不同年齡層，讓 80 後、90 後、00 後同長輩各有拿手回合！）。",
+        "第一關【3 秒前奏搶答】（6 首）：播放每首前奏 3–5 秒即按暫停，最快舉手並由隊長作答歌名得分；答錯則開放補答。",
+        "第二關【突然消音接龍唱】（4 首）：播到經典副歌前一句突然靜音，指定隊伍必須在 3 秒內接唱下一句歌詞，唱啱全場歡呼！",
+        "終極彩蛋關：播放 1 首節日金曲（如《All I Want for Christmas Is You》或《Lonely Christmas》），全場不分組一齊大合唱收尾！"
+      ],
+      "variations": "如果現場無藍牙喇叭，可改由各隊輪流派代表「只用『啦啦啦』哼出副歌」讓隊友估歌名（哼歌大電視），笑料仲多三倍！",
+      "debriefing": {
+        "fact": "剛才 20 首歌入面，邊一首前奏響起唔夠一秒已經全場尖叫搶答？",
+        "feeling": "唔同年齡層嘅朋友各展所長、互相補位幫手答中唔同年代金曲嗰一刻，氣氛係咪超正？",
+        "finding": "音樂係最快打破代溝同陌生感嘅橋樑，一首共同記憶嘅廣東歌已經可以令全場變返自己人！",
+        "future": "今晚食完飯或者搭車返屋企，不妨將今日最勾起回憶嗰首歌加入自己嘅新年歌單！"
+      },
+      "tips": "主持務必事先喺 Spotify／YouTube／Apple Music 預先排好歌單並測試音量，避免現場播廣告破壞氣氛！"
+    },
+    {
+      "id": "party-04",
+      "url": "https://cobbidea.github.io/icebreaker/?activity=party-04",
+      "title": "禁忌字大爆炸（派對傾偈地雷）",
+      "pack": "party",
+      "isLimitedFree": true,
+      "limitedFreeUntil": "2027-01-02",
+      "hasPrintKit": true,
+      "size": [
+        "小組(4-8人)",
+        "中班(9-20人)"
+      ],
+      "duration": "15-20分鐘",
+      "venue": [
+        "室內坐定定",
+        "室內空地"
+      ],
+      "awkwardness": "🟢 零尷尬",
+      "materialsType": "簡單文具",
+      "materialsDetail": "每人 1 張禁忌字卡（直接列印剪裁本活動附送之 16 張卡）、皺紋膠紙或頭箍（亦可放於桌面面對別人、背對自己）",
+      "audience": [
+        "全年齡",
+        "兒童青少年",
+        "成人職場",
+        "親子家庭",
+        "基督教／學校團契"
+      ],
+      "goal": [
+        "派對遊戲",
+        "破冰認識",
+        "能量重啟"
+      ],
+      "summary": "邊食嘢邊傾偈都玩得嘅超上癮派對暗戰！每個人頭頂貼著一張「自己睇唔到、但全場都睇到」的禁忌字／動作地雷（例如「講『係呀』」「點頭」「講『我』」），一邊正常吹水一邊設局陰人中招！",
+      "briefing": "「呢個遊戲超考演技！每人將會抽一張『地雷卡』，千萬唔准自己偷睇，直接貼喺額頭（或者交畀對面擺喺面前）。除咗你自己之外，全場都知你唔准講邊個字或者做邊個動作！接下來 10 分鐘大家自然吹水食小食，千方百計引其他人踩中自己個地雷，中招即響警號換新卡！」",
+      "steps": [
+        "每人盲抽 1 張「禁忌字／動作卡」，不可偷看，用皺紋膠紙輕貼額頭（或用膠夾夾在衣領／立在自己水杯前面向外）。",
+        "主持拋出一個自然聊天話題（例：「今年聖誕／跨年最想去邊？」「最近追緊咩劇或食過邊間好味餐廳？」），自由交流 8–10 分鐘。",
+        "當有人不小心說出自己頭上的禁忌字或做出禁忌動作，發現者立刻大喊「BOOM！中招！」並揭開卡片，全場大笑拍手！",
+        "中招者不設尷尬懲罰，只需抽一張新地雷卡繼續玩（或扣 1 粒糖果／籌碼），時間到時中招最少者榮獲「派對最醒目避雷王」！"
+      ],
+      "variations": "如為公司茶聚或長輩聚會不想貼額頭，改用「卡片立於水杯前／掛於頸繩牌」一樣清楚好玩，完全不弄亂髮型妝容！",
+      "debriefing": {
+        "fact": "剛才邊一位『老謀深算』設局最叻，三兩句已經呃到人踩中地雷？",
+        "feeling": "發現成檯人突然望實你笑、你完全唔知自己就快中咩伏嗰陣，係咪又緊張又好好笑？",
+        "finding": "原來我哋平時講嘢有好多完全無意識嘅口頭禪同小動作（例如狂點頭、係咁講『係呀』），一玩呢個遊戲即刻現形！",
+        "future": "記住保持呢份細心觀察同幽默感，成晚派對繼續開心吹水！"
+      },
+      "tips": "開局規定「唔可以強迫對方讀字（例如『你跟我講一次呢個字』）」，必須靠自然對話引導踩雷，趣味度高十倍！"
+    },
+    {
+      "id": "party-05",
+      "url": "https://cobbidea.github.io/icebreaker/?activity=party-05",
+      "title": "五秒快問快答（香港派對急才賽）",
+      "pack": "party",
+      "isLimitedFree": true,
+      "limitedFreeUntil": "2027-01-02",
+      "hasPrintKit": true,
+      "size": [
+        "小組(4-8人)",
+        "中班(9-20人)",
+        "大組(21-40人)"
+      ],
+      "duration": "10-15分鐘",
+      "venue": [
+        "室內坐定定",
+        "室內空地"
+      ],
+      "awkwardness": "🟢 零尷尬",
+      "materialsType": "零物資",
+      "materialsDetail": "無需任何物資（手機計時 5 秒即可；主持可直接朗讀本活動附送之 24 題香港派對題庫）",
+      "audience": [
+        "全年齡",
+        "兒童青少年",
+        "成人職場",
+        "親子家庭",
+        "長者・輪椅友善",
+        "基督教／學校團契"
+      ],
+      "goal": [
+        "派對遊戲",
+        "能量重啟",
+        "破冰認識"
+      ],
+      "summary": "經典《5 Second Rule》港式爆笑版！主持讀出一條超貼地題目（例如「講出 3 樣拆交換禮物最唔想收到嘅嘢！」），玩家必須喺 5 秒倒數內衝口而出 3 個答案，急到口震講出荒謬金句全場笑翻！",
+      "briefing": "「呢個遊戲好簡單但會令你個腦突然當機！每人輪流挑戰一條題目，你只有【5 秒】時間講出 3 個合理答案！例如『講出 3 樣香港聖誕必做嘅事』——5、4、3、2、1！答齊 3 個即拎 1 分，答唔切或者講錯搞笑嘢全場掌聲鼓勵！」",
+      "steps": [
+        "圍圈坐定或分兩隊輪流派代表作答；由主持（或全場一齊舉手）負責大聲倒數「5、4、3、2、1、叮！」。",
+        "主持唸完題目最後一個字即刻開始計時，作答者必須在 5 秒內講出 3 個不同答案（容許搞笑但需全場點頭接納）。",
+        "若作答失敗，可即時啟用「偷分機會」：將同一條題目傳給右手邊一位（不可重複剛才已講過的答案），5 秒內補答 3 個即成功搶分！",
+        "進行 2 至 3 輪（共 12–18 題），最高分個人或隊伍榮登「香港急才王」！"
+      ],
+      "variations": "如對象包括小朋友或長者，將時間放寬至「8 秒講 3 樣」或改為「5 秒講 2 樣」，成就感爆燈又同樣充滿笑聲！",
+      "debriefing": {
+        "fact": "剛才 5 秒倒數之下，邊一位急到衝口而出嘅『神回覆』令全場笑到標眼水？",
+        "feeling": "平時明明一定答得出嘅生活題，一聽到有人數 5-4-3-2-1，個腦係咪真係會突然一片空白？",
+        "finding": "時間壓力下我哋最真實、最無修飾嘅創意往往就會爆出嚟，呢種無包袱嘅笑聲正正係派對最開心嘅地方！",
+        "future": "下次等位食飯或者搭長途車悶嗰陣，隨時可以攞呢套 5 秒題庫出嚟炒熱氣氛！"
+      },
+      "tips": "關鍵在於倒數節奏要明快有戲劇張力，並維持「只要講得有創意、全場笑得出就照計分」的寬鬆歡樂裁判風格！"
+    },
+    {
+      "id": "party-06",
+      "url": "https://cobbidea.github.io/icebreaker/?activity=party-06",
+      "title": "靈魂畫手傳真機（爆笑畫畫接龍）",
+      "pack": "party",
+      "isLimitedFree": true,
+      "limitedFreeUntil": "2027-01-02",
+      "hasPrintKit": true,
+      "size": [
+        "小組(4-8人)",
+        "中班(9-20人)"
+      ],
+      "duration": "20-30分鐘",
+      "venue": [
+        "室內坐定定"
+      ],
+      "awkwardness": "🟢 零尷尬",
+      "materialsType": "簡單文具",
+      "materialsDetail": "每人 1 張 A4 白紙（風琴式對摺 6–8 格）、每人 1 支筆；另附 16 張派對爆笑題目卡可直接列印抽籤",
+      "audience": [
+        "全年齡",
+        "兒童青少年",
+        "成人職場",
+        "親子家庭",
+        "基督教／學校團契"
+      ],
+      "goal": [
+        "派對遊戲",
+        "團隊溝通",
+        "能量重啟"
+      ],
+      "summary": "人氣桌遊《Telestrations / Gartic Phone》零成本實體派對版！畫功越爛越好笑——寫一句荒謬香港題目，傳給下一位「畫出嚟」、再下一位「睇圖估句」、摺起輪流傳一圈，最後攤開見證「聖誕老人塞車」變成「肥佬炒麵」的爆笑奇蹟！",
+      "briefing": "「呢個遊戲專為『畫功極差』嘅朋友而設，畫得越似火柴人越好笑！每人先喺風琴紙最頂嗰格抽寫一句題目，傳畀右手邊——第二位睇完題目摺起佢、喺下一格用 45 秒畫出嚟！第三位淨係睇幅畫估係咩字再寫落去……傳足一圈攤開張紙揭曉，包你笑到肚痛！」",
+      "steps": [
+        "每組 6–8 人圍坐一桌，每人拿一張長條紙對摺成相等於人數的格數（6 人就摺 6 格），在最頂第 1 格寫上抽到的爆笑題目（或自創一句 8 字內有趣短句）。",
+        "全員同時把紙傳給右手邊：第 2 格看懂第 1 格文字後，把第 1 格向後摺起隱藏，限時 45 秒用純圖畫（禁寫任何文字或數字！）畫出來。",
+        "再次向右傳：第 3 格只准看第 2 格的畫，猜測它畫什麼並寫成一句文字，再把第 2 格向後摺起。",
+        "如此「畫 → 寫 → 畫 → 寫」交替傳完一整圈回到原作者手上，每人輪流攤開整條風琴紙向全組朗讀與展示「離題進化史」，全場必然笑翻天！"
+      ],
+      "variations": "如參加者不熟畫畫，第一輪可選「四字日常短語」（如「貓食魚蛋」）；熟習後升級玩「八字香港情節」（如「聖誕老人搭紅VAN落錯車」），爆笑指數翻倍！",
+      "debriefing": {
+        "fact": "剛才邊一幅『靈魂大作』由原本題目演變到最離譜？中間係喺邊一棒突然『走晒樣』？",
+        "feeling": "明知自己畫唔似仲要死撐畫完，最後見到下家竟然估到／估到完全唔同方向，係咪超好笑？",
+        "finding": "好多時候唔係我哋唔夠努力表達，而係同一幅畫面落喺唔同人眼裡真係會有千奇百怪嘅解讀！",
+        "future": "記住影低今晚最經典嗰幾條風琴畫卷，放入派對相簿一定係年度最佳回憶！"
+      },
+      "tips": "每棒務必用手機計時 45 秒（不要給太多時間畫得太精緻！），「趕時間亂畫出嚟嘅抽象派」先係呢個遊戲嘅靈魂所在！"
+    },
+    {
+      "id": "party-07",
+      "url": "https://cobbidea.github.io/icebreaker/?activity=party-07",
+      "title": "表情包真人 Cosplay（三秒定格演技賽）",
+      "pack": "party",
+      "isLimitedFree": true,
+      "limitedFreeUntil": "2027-01-02",
+      "hasPrintKit": false,
+      "size": [
+        "小組(4-8人)",
+        "中班(9-20人)",
+        "大組(21-40人)",
+        "全場(40+)"
+      ],
+      "duration": "10-15分鐘",
+      "venue": [
+        "室內坐定定",
+        "室內空地",
+        "戶外草地"
+      ],
+      "awkwardness": "🟡 微熱身",
+      "materialsType": "零物資",
+      "materialsDetail": "無需任何物資（用手機影相記錄全場定格一刻更爆笑！）",
+      "audience": [
+        "全年齡",
+        "兒童青少年",
+        "成人職場",
+        "親子家庭",
+        "基督教／學校團契"
+      ],
+      "goal": [
+        "派對遊戲",
+        "能量重啟",
+        "破冰認識"
+      ],
+      "summary": "零物資、零門檻、全場一齊笑到碌地！主持讀出貼地香港處境（例如「抽到最伏交換禮物但要禮貌微笑」「老細星期五 5:59pm 傳訊息」），全員同步 3 秒定格擺出真人 WhatsApp 表情包，現場即時選出影帝影后！",
+      "briefing": "「各位金像獎潛力股！呢個遊戲唔使單獨上台出醜，全場所有人【一齊同時】擺 Pose！等陣我會讀出一個香港人超有共鳴嘅處境，數完 3、2、1、Action——大家即刻用面部表情加手勢定格 5 秒唔准郁，等我幫大家影低全場最強真人表情包！」",
+      "steps": [
+        "所有人面向中央或圍圈坐／企好，確認大家同時做動作（人人一齊做就完全零尷尬！）。",
+        "主持依序讀出 6–8 條貼地情景題，每題倒數「3、2、1、定格！」並維持 5 秒供大家互相望實爆笑：",
+        "精選情景題：1.「拆禮物拆到一盒過期月餅，但送禮人企喺你對面望實你」；2.「除夕倒數去到 3-2-1 突然手機斷網」；3.「星期五 5:59pm 聽到 Teams 響起老細個名」；4.「打邊爐最貴嗰塊和牛跌咗落鍋底搵唔返」；5.「剛出門口發現著錯兩隻唔同色嘅襪」；6.「突然中咗新年頭獎但要喺陌生人面前扮冷靜」。",
+        "每回合由全場掌聲或手指指向票選「最傳神表情包影帝／影后」，最後齊做一個「2027 新一年最有型 Pose」大合照！"
+      ],
+      "variations": "如為分組比賽，每組輪流用 15 秒合演一張「集體定格劇照（Freeze Frame）」，由其他組別估佢哋演緊邊句香港生活處境！",
+      "debriefing": {
+        "fact": "剛才邊一個情景題全場反應最一致、一秒入戲？邊位朋友平日文靜但原來係『隱藏戲精』？",
+        "feeling": "成班人一齊唔顧形象放低包袱擺定格表情，係咪覺得成個人瞬間放鬆晒？",
+        "finding": "好多時候大人怕尷尬，其實只要大家一齊做、一齊笑，個份童心即刻就返晒嚟！",
+        "future": "記得問主持拎返啱啱影低嘅定格相，整成今年派對專屬 WhatsApp Sticker 留念！"
+      },
+      "tips": "主持自己第一題一定要最浮誇示範定格，並提醒「如有人介意被影近鏡可只做手勢或純做評判」，尊重每個人私隱與界線！"
+    },
+    {
+      "id": "party-08",
+      "url": "https://cobbidea.github.io/icebreaker/?activity=party-08",
+      "title": "同頻腦電波（3-2-1 派對默契齊喊）",
+      "pack": "party",
+      "isLimitedFree": true,
+      "limitedFreeUntil": "2027-01-02",
+      "hasPrintKit": false,
+      "size": [
+        "小組(4-8人)",
+        "中班(9-20人)",
+        "大組(21-40人)"
+      ],
+      "duration": "10-15分鐘",
+      "venue": [
+        "室內坐定定",
+        "室內空地",
+        "戶外草地"
+      ],
+      "awkwardness": "🟢 零尷尬",
+      "materialsType": "零物資",
+      "materialsDetail": "無需任何物資（可用白紙紀錄同頻分數，或純口頭計分）",
+      "audience": [
+        "全年齡",
+        "兒童青少年",
+        "成人職場",
+        "親子家庭",
+        "長者・輪椅友善",
+        "基督教／學校團契"
+      ],
+      "goal": [
+        "派對遊戲",
+        "破冰認識",
+        "信任協作"
+      ],
+      "summary": "超簡單零準備嘅高能量默契神技！主持拋出一個詞（如「香港宵夜」），全場各自喺腦海揀一個最典型答案，數 3-2-1 同時大聲喊出——凡係同現場另一個人撞中同一答案就即刻擊掌加分，笑聲連連！",
+      "briefing": "「睇下你同身邊朋友有幾夾！唔使鬥特別、今次反而要【鬥大眾、鬥同頻】！當我講出一個主題（例如『茶餐廳必點飲品』），每人喺心裡面諗一個你覺得最多人會講嘅答案，數完 3、2、1 全場同時大聲講出嚟！邊個同隔離或者同組撞中同一個詞，即刻高舉雙手擊掌！」",
+      "steps": [
+        "【雙人／四人小組賽】（6 題）：分成 2 人拍檔或 4 人一組，主持讀出主題，數「3、2、1、喊！」，組內越多人同時喊出完全相同答案得分越高（2 人同頻＋1 分、全組同頻＋3 分！）。",
+        "精選香港派對題：1.「一種香港宵夜」；2.「一首聖誕歌」；3.「一個港鐵轉車站」；4.「一種水果」；5.「一個一月一日會做嘅動作」；6.「一件冬天必著嘅衣物」；7.「一位香港歌手」；8.「一種派對飲品」。",
+        "【終極「相反思維」反轉關】（2 題）：規則大反轉——全組 4 人要同時喊出「一樣但【完全唔准撞詞】」的答案（例如四種顏色／四款點心），撞詞即爆笑扣分！",
+        "【全場同頻終極考驗】：最後一題全場所有人一齊試下「講一種香港最代表性美食」，睇下全場有幾多成撞中「點心／蛋撻／魚蛋／奶茶」！"
+      ],
+      "variations": "如場地不便太嘈，可改為「各自喺手機備忘錄寫大字／紙上寫詞」，數 3-2-1 同時反轉亮牌，靜態版一樣視覺震撼又爆笑！",
+      "debriefing": {
+        "fact": "剛才邊一題你以為全場實會講同一個答案，點知揭曉原來大家完全唔同頻道？",
+        "feeling": "突然同一個唔算太熟嘅朋友異口同聲講出完全一樣嘅冷門答案嗰一刻，係咪好似搵到失散知己？",
+        "finding": "默契唔係要估中別人嘅全部，而係願意嘗試企去對方個角度諗一諗「佢會揀咩呢？」",
+        "future": "趁住搵到同頻拍檔，一陣食嘢傾偈記得同佢碰個杯！"
+      },
+      "tips": "開局強調「口齒清晰同時講，唔可以偷聽隔半秒先講！」，特別適合新舊朋友混雜的聖誕／新年聚會 5 分鐘極速破冰！"
+    },
+    {
+      "id": "party-09",
+      "url": "https://cobbidea.github.io/icebreaker/?activity=party-09",
+      "title": "真心話大冒險・零尷尬溫馨派對版",
+      "pack": "party",
+      "isLimitedFree": true,
+      "limitedFreeUntil": "2027-01-02",
+      "hasPrintKit": true,
+      "size": [
+        "小組(4-8人)",
+        "中班(9-20人)"
+      ],
+      "duration": "15-20分鐘",
+      "venue": [
+        "室內坐定定"
+      ],
+      "awkwardness": "🟢 零尷尬",
+      "materialsType": "簡單文具",
+      "materialsDetail": "1 套「真心話／大冒險」安全笑彈卡（直接列印剪裁本活動附送之 16 張卡）及 1 個空水樽／手機抽籤器",
+      "audience": [
+        "全年齡",
+        "兒童青少年",
+        "成人職場",
+        "親子家庭",
+        "基督教／學校團契"
+      ],
+      "goal": [
+        "派對遊戲",
+        "破冰認識",
+        "溫暖收結"
+      ],
+      "summary": "徹底洗走傳統 Truth or Dare 尷尬八卦同飲酒壓力！專為香港家庭、朋友、公司與教會派對度身訂造 16 張「健康爆笑、零越界、人人玩得起」嘅溫馨真心話＋可愛大冒險卡！",
+      "briefing": "「大家聽到『真心話大冒險』唔使驚！今日呢套係【100% 零尷尬、絕不問八卦私隱、絕不捉弄人】嘅香港歡樂派對版！轉樽／抽中邊位，可以自由揀『💬 暖心真心話』定『🎭 搞笑大冒險』，仲每人有一張【免死金牌】可以將卡轉交畀隔離位同你一齊完成！」",
+      "steps": [
+        "將剪開的「真心話卡（8 張）」與「大冒險卡（8 張）」分兩疊反轉放喺檯中央。",
+        "透過轉空水樽、傳公仔播音樂停手，或順時針輪流決定回合主角。",
+        "主角自由二選一抽卡大聲讀出並完成（如覺某題唔方便，容許無條件換抽一張或邀請一位拍檔「陪做」）。",
+        "每位完成後全場給予最熱烈掌聲與歡呼，輕鬆玩 8–12 回合即把氣氛推至既歡樂又溫馨的高點！"
+      ],
+      "variations": "極適合做聖誕晚餐飯後甜品時間的「檯面抽卡傾偈遊戲」，一家大細由 8 歲到 80 歲都可以安心參與！",
+      "debriefing": {
+        "fact": "剛才聽完大家嘅真心話或者睇完搞笑大冒險，有冇發現身邊朋友一件你以前完全唔知嘅可愛事？",
+        "feeling": "知道張張卡都安全友善、唔會令任何人落唔到台，玩起上嚟係咪放心又投入好多？",
+        "finding": "最好玩嘅派對唔係靠整蠱人，而係畀每個人喺安全輕鬆嘅氣氛下，展現自己幽默同真誠嘅一面！",
+        "future": "可以留低呢疊卡片，下次朋友聚會或者農曆新年拜年繼續開局！"
+      },
+      "tips": "開局重申「自願參與＋隨時可以搵人陪做」，既保證派對笑聲不斷，亦充分照顧較內向的新朋友！"
+    },
+    {
+      "id": "party-10",
+      "url": "https://cobbidea.github.io/icebreaker/?activity=party-10",
+      "title": "年度高光頒獎禮（聖誕／跨年派對爆笑收結）",
+      "pack": "party",
+      "isLimitedFree": true,
+      "limitedFreeUntil": "2027-01-02",
+      "hasPrintKit": true,
+      "size": [
+        "小組(4-8人)",
+        "中班(9-20人)",
+        "大組(21-40人)"
+      ],
+      "duration": "10-15分鐘",
+      "venue": [
+        "室內坐定定",
+        "室內空地"
+      ],
+      "awkwardness": "🟢 零尷尬",
+      "materialsType": "簡單文具",
+      "materialsDetail": "可零物資口頭頒獎，或直接列印本活動附送之「8 張派對迷你榮譽獎狀卡」即寫即頒！",
+      "audience": [
+        "全年齡",
+        "兒童青少年",
+        "成人職場",
+        "親子家庭",
+        "長者・輪椅友善",
+        "基督教／學校團契"
+      ],
+      "goal": [
+        "派對遊戲",
+        "溫暖收結"
+      ],
+      "summary": "為聖誕或跨年派對畫上最難忘、笑中有暖的壓軸句號！5 分鐘內大家互相提名並頒發超貼地搞笑榮譽獎項（如「全場氣氛擔當獎」「年度最可靠幫手獎」「最具療癒笑容獎」），人人帶住肯定同大合照散場！",
+      "briefing": "「嚟到今晚派對壓軸環節——《2026 年度金笑獎頒獎典禮》！每個人今日都為呢場聚會帶嚟咗好多歡樂。等陣我會公佈幾個好玩嘅榮譽獎項，大家一齊用手指指向心目中嘅得主，幫佢送上全場最響亮嘅掌聲同即場迷你獎狀！」",
+      "steps": [
+        "主持開啟輕快頒獎禮背景音樂（或全場一齊拍大腿打鼓聲「咚咚咚咚——」製造緊張感！）。",
+        "依序公佈 6 至 8 個正向又貼地的趣味獎項，數「3、2、1！」全場同時指向得主（盡量照顧到不同參加者都有上榜機會！）：",
+        "推薦獎項清單：1.「🔥 全場最識炒熱氣氛獎」；2.「📸 最佳影相／幕後功臣獎」；3.「😂 年度最有感染力笑聲獎」；4.「🌟 最令人驚喜隱藏高手獎」；5.「💛 最溫柔照顧身邊人獎」；6.「🍜 最識搵食／吃貨專家獎」。",
+        "每位得主接受 5 秒歡呼（可領取附送的即寫迷你獎狀卡或一粒糖果），最後全場舉杯／舉手大喊「2027 繼續一齊玩、一齊笑！」圓滿散場！"
+      ],
+      "variations": "如為小型 4–8 人聚會，更可「每人抽一位現場朋友的名字」，為他度身訂造一個專屬榮譽獎寫在迷你獎狀上親手頒發，人人有份、永不落空，保證暖入心扉！",
+      "debriefing": {
+        "fact": "今晚邊一個獎項你覺得係『實至名歸、全場零異議』？",
+        "feeling": "喺一年就快完結之際，聽見身邊朋友笑住肯定你嘅優點同付出，心入面係咪暖笠笠？",
+        "finding": "好多時候我哋忙足一整年都唔記得幫自己同身邊人慶祝；一場簡單嘅派對頒獎禮，正正就係提我哋睇見彼此嘅好！",
+        "future": "帶住今晚呢份笑聲同祝福迎接 2027 年，祝大家新一年事事順利、身心健康！"
+      },
+      "tips": "記住所有獎項必須 100% 正向幽默、絕不嘲笑外貌或私生活，確保每一位朋友散場時都滿載開心與被重視的感覺！"
+    },
+    {
       "id": "act-01",
-      "title": "進化論（Evolution 猜拳進化）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-01",
+      "title": "進化論（Evolution 猜拳進化）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "中班(9-20人)",
         "大組(21-40人)",
@@ -140,10 +561,12 @@
     },
     {
       "id": "act-02",
-      "title": "名字記憶滾雪球（Name Chain）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-02",
+      "title": "名字記憶滾雪球（Name Chain）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -183,10 +606,12 @@
     },
     {
       "id": "act-03",
-      "title": "尋找同路人（口頭版 Human Bingo）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-03",
+      "title": "尋找同路人（口頭版 Human Bingo）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": true,
       "size": [
         "中班(9-20人)",
         "大組(21-40人)",
@@ -226,10 +651,12 @@
     },
     {
       "id": "act-04",
-      "title": "兩真一假（Two Truths and a Lie）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-04",
+      "title": "兩真一假（Two Truths and a Lie）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -270,10 +697,12 @@
     },
     {
       "id": "act-05",
-      "title": "雨聲交響曲（Rainstorm）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-05",
+      "title": "雨聲交響曲（Rainstorm）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "中班(9-20人)",
         "大組(21-40人)",
@@ -315,10 +744,12 @@
     },
     {
       "id": "act-06",
-      "title": "大風吹變奏：邊個同我一樣（The Wind Blows）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-06",
+      "title": "大風吹變奏：邊個同我一樣（The Wind Blows）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": true,
       "size": [
         "中班(9-20人)",
         "大組(21-40人)"
@@ -357,10 +788,12 @@
     },
     {
       "id": "act-07",
-      "title": "解手結（Human Knot）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-07",
+      "title": "解手結（Human Knot）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -400,10 +833,12 @@
     },
     {
       "id": "act-08",
-      "title": "默契數數（Count to 20）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-08",
+      "title": "默契數數（Count to 20）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -445,10 +880,12 @@
     },
     {
       "id": "act-09",
-      "title": "盲人畫師（背對背畫圖 Back-to-Back Drawing）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-09",
+      "title": "盲人畫師（背對背畫圖 Back-to-Back Drawing）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": true,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)",
@@ -490,10 +927,12 @@
     },
     {
       "id": "act-10",
-      "title": "棉花糖高塔（Marshmallow Challenge）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-10",
+      "title": "棉花糖高塔（Marshmallow Challenge）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)",
@@ -533,10 +972,12 @@
     },
     {
       "id": "act-11",
-      "title": "氦氣棒（Helium Stick）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-11",
+      "title": "氦氣棒（Helium Stick）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -576,10 +1017,12 @@
     },
     {
       "id": "act-12",
-      "title": "報紙島求生（Newspaper Island）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-12",
+      "title": "報紙島求生（Newspaper Island）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)",
@@ -620,10 +1063,12 @@
     },
     {
       "id": "act-13",
-      "title": "信任引路（盲行障礙賽 Blind Walk）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-13",
+      "title": "信任引路（盲行障礙賽 Blind Walk）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -663,10 +1108,12 @@
     },
     {
       "id": "act-14",
-      "title": "壓力氣球與減壓閥（Stress Balloon）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-14",
+      "title": "壓力氣球與減壓閥（Stress Balloon）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)",
@@ -707,10 +1154,12 @@
     },
     {
       "id": "act-15",
-      "title": "價值拍賣會（Values Auction）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-15",
+      "title": "價值拍賣會（Values Auction）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": true,
       "size": [
         "中班(9-20人)",
         "大組(21-40人)"
@@ -748,10 +1197,12 @@
     },
     {
       "id": "act-16",
-      "title": "立場光譜（Values Spectrum / 價值光譜）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-16",
+      "title": "立場光譜（Values Spectrum / 價值光譜）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": true,
       "size": [
         "中班(9-20人)",
         "大組(21-40人)",
@@ -791,10 +1242,12 @@
     },
     {
       "id": "act-17",
-      "title": "孤島求生記：團隊決策（Island Survival）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-17",
+      "title": "孤島求生記：團隊決策（Island Survival）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": true,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)",
@@ -834,10 +1287,12 @@
     },
     {
       "id": "act-18",
-      "title": "左右腦醒神操（一分鐘拍子機）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-18",
+      "title": "左右腦醒神操（一分鐘拍子機）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "中班(9-20人)",
         "大組(21-40人)",
@@ -879,10 +1334,12 @@
     },
     {
       "id": "act-19",
-      "title": "背後讚美便利貼（優點轟炸 / Appreciation Wall）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-19",
+      "title": "背後讚美便利貼（優點轟炸 / Appreciation Wall）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)",
@@ -926,10 +1383,12 @@
     },
     {
       "id": "act-20",
-      "title": "毛線感恩網（祝福之網 / Web of Appreciation）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-20",
+      "title": "毛線感恩網（祝福之網 / Web of Appreciation）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -971,10 +1430,12 @@
     },
     {
       "id": "act-21",
-      "title": "手機相簿說故事（Photo Story）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-21",
+      "title": "手機相簿說故事（Photo Story）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)",
@@ -1017,10 +1478,12 @@
     },
     {
       "id": "act-22",
-      "title": "三個字形容我（Three-Word Intro）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-22",
+      "title": "三個字形容我（Three-Word Intro）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)",
@@ -1061,10 +1524,12 @@
     },
     {
       "id": "act-23",
-      "title": "同聲同氣二選一（This or That）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-23",
+      "title": "同聲同氣二選一（This or That）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": true,
       "size": [
         "中班(9-20人)",
         "大組(21-40人)",
@@ -1106,10 +1571,12 @@
     },
     {
       "id": "act-24",
-      "title": "無聲排排企（Silent Line-Up）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-24",
+      "title": "無聲排排企（Silent Line-Up）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "中班(9-20人)",
         "大組(21-40人)"
@@ -1149,10 +1616,12 @@
     },
     {
       "id": "act-25",
-      "title": "人肉名片：雙人互訪介紹（Pair Interview）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-25",
+      "title": "人肉名片：雙人互訪介紹（Pair Interview）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": true,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)",
@@ -1193,10 +1662,12 @@
     },
     {
       "id": "act-26",
-      "title": "單向摺紙挑戰（One-Way Origami）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-26",
+      "title": "單向摺紙挑戰（One-Way Origami）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "中班(9-20人)",
         "大組(21-40人)",
@@ -1238,10 +1709,12 @@
     },
     {
       "id": "act-27",
-      "title": "啞劇接力賽（Charades Relay）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-27",
+      "title": "啞劇接力賽（Charades Relay）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": true,
       "size": [
         "中班(9-20人)",
         "大組(21-40人)"
@@ -1282,10 +1755,12 @@
     },
     {
       "id": "act-28",
-      "title": "積木盲砌工廠（Brick Factory）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-28",
+      "title": "積木盲砌工廠（Brick Factory）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)",
@@ -1326,10 +1801,12 @@
     },
     {
       "id": "act-29",
-      "title": "暗號拼圖：隱藏故事排序（Hidden Story Order）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-29",
+      "title": "暗號拼圖：隱藏故事排序（Hidden Story Order）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": true,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -1370,10 +1847,12 @@
     },
     {
       "id": "act-30",
-      "title": "「Yes, And…」即興故事接龍（Improv Story）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-30",
+      "title": "「Yes, And…」即興故事接龍（Improv Story）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -1414,10 +1893,12 @@
     },
     {
       "id": "act-31",
-      "title": "三分鐘深度聆聽練習（Deep Listening）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-31",
+      "title": "三分鐘深度聆聽練習（Deep Listening）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)",
@@ -1458,10 +1939,12 @@
     },
     {
       "id": "act-32",
-      "title": "珠行萬里（管道運球 Pipeline）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-32",
+      "title": "珠行萬里（管道運球 Pipeline）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "中班(9-20人)",
         "大組(21-40人)"
@@ -1502,10 +1985,12 @@
     },
     {
       "id": "act-33",
-      "title": "神筆馬良（合力寫大字 Giant Calligraphy）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-33",
+      "title": "神筆馬良（合力寫大字 Giant Calligraphy）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)",
@@ -1548,10 +2033,12 @@
     },
     {
       "id": "act-34",
-      "title": "翻轉魔毯（Tarp Flip）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-34",
+      "title": "翻轉魔毯（Tarp Flip）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -1591,10 +2078,12 @@
     },
     {
       "id": "act-35",
-      "title": "高空護蛋行動（Egg Drop Challenge）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-35",
+      "title": "高空護蛋行動（Egg Drop Challenge）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)",
@@ -1635,10 +2124,12 @@
     },
     {
       "id": "act-36",
-      "title": "踏石過河（River Crossing）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-36",
+      "title": "踏石過河（River Crossing）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "中班(9-20人)",
         "大組(21-40人)"
@@ -1678,10 +2169,12 @@
     },
     {
       "id": "act-37",
-      "title": "一筆畫團隊藍圖（接力協作畫）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-37",
+      "title": "一筆畫團隊藍圖（接力協作畫）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)",
@@ -1725,10 +2218,12 @@
     },
     {
       "id": "act-38",
-      "title": "情緒氣象台（內心天氣預報 Emotional Weather）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-38",
+      "title": "情緒氣象台（內心天氣預報 Emotional Weather）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)",
@@ -1771,10 +2266,12 @@
     },
     {
       "id": "act-39",
-      "title": "人生能量餅圖（時間與心力分配 Life Pie）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-39",
+      "title": "人生能量餅圖（時間與心力分配 Life Pie）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": true,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)",
@@ -1813,10 +2310,12 @@
     },
     {
       "id": "act-40",
-      "title": "控制圈與關注圈（煩惱分類篩選 Circle of Control）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-40",
+      "title": "控制圈與關注圈（煩惱分類篩選 Circle of Control）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": true,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)",
@@ -1856,10 +2355,12 @@
     },
     {
       "id": "act-41",
-      "title": "生命之樹（敘事治療簡化版 Tree of Life）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-41",
+      "title": "生命之樹（敘事治療簡化版 Tree of Life）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": true,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -1901,10 +2402,12 @@
     },
     {
       "id": "act-42",
-      "title": "自我照顧急救箱（Self-Care Toolkit）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-42",
+      "title": "自我照顧急救箱（Self-Care Toolkit）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": true,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)",
@@ -1945,10 +2448,12 @@
     },
     {
       "id": "act-43",
-      "title": "極速掌聲波浪（能量傳遞 Clap Pass）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-43",
+      "title": "極速掌聲波浪（能量傳遞 Clap Pass）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "中班(9-20人)",
         "大組(21-40人)",
@@ -1990,10 +2495,12 @@
     },
     {
       "id": "act-44",
-      "title": "反向指令操（Opposite Commands）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-44",
+      "title": "反向指令操（Opposite Commands）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "中班(9-20人)",
         "大組(21-40人)",
@@ -2036,10 +2543,12 @@
     },
     {
       "id": "act-45",
-      "title": "全場猜拳大皇者（Mega Rock-Paper-Scissors）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-45",
+      "title": "全場猜拳大皇者（Mega Rock-Paper-Scissors）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "大組(21-40人)",
         "全場(40+)"
@@ -2080,10 +2589,12 @@
     },
     {
       "id": "act-46",
-      "title": "5-4-3-2-1 感官著陸（三分鐘正念落地）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-46",
+      "title": "5-4-3-2-1 感官著陸（三分鐘正念落地）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)",
@@ -2128,10 +2639,12 @@
     },
     {
       "id": "act-47",
-      "title": "一句話金句收結（One-Word Checkout）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-47",
+      "title": "一句話金句收結（One-Word Checkout）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)",
@@ -2173,10 +2686,12 @@
     },
     {
       "id": "act-48",
-      "title": "給一個月後的自己（未來明信片 Future Postcard）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-48",
+      "title": "給一個月後的自己（未來明信片 Future Postcard）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": true,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)",
@@ -2216,10 +2731,12 @@
     },
     {
       "id": "act-49",
-      "title": "行李箱與垃圾桶（帶走與放下 Suitcase & Bin）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-49",
+      "title": "行李箱與垃圾桶（帶走與放下 Suitcase & Bin）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": true,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)",
@@ -2261,10 +2778,12 @@
     },
     {
       "id": "act-50",
-      "title": "圍圈掌聲煙花（感謝儀式 Appreciation Applause）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-50",
+      "title": "圍圈掌聲煙花（感謝儀式 Appreciation Applause）",
       "pack": "free",
-      "isFreeTrial": false,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "中班(9-20人)",
         "大組(21-40人)",
@@ -2307,10 +2826,12 @@
     },
     {
       "id": "act-51",
-      "title": "親子鏡子模仿秀（Mirror Game）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-51",
+      "title": "親子鏡子模仿秀（Mirror Game）",
       "pack": "parenting",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)",
@@ -2353,10 +2874,12 @@
     },
     {
       "id": "act-61",
-      "title": "五指山呼吸法（觸覺感官降溫練習）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-61",
+      "title": "五指山呼吸法（觸覺感官降溫練習）",
       "pack": "sen",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)",
@@ -2399,10 +2922,12 @@
     },
     {
       "id": "act-66",
-      "title": "懷舊茶樓點心記憶王（情景記憶與分類）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-66",
+      "title": "懷舊茶樓點心記憶王（情景記憶與分類）",
       "pack": "elderly",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -2441,10 +2966,12 @@
     },
     {
       "id": "act-75",
-      "title": "五餅二魚恩典數算（微小感恩分享）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-75",
+      "title": "五餅二魚恩典數算（微小感恩分享）",
       "pack": "fellowship",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -2483,10 +3010,12 @@
     },
     {
       "id": "act-131",
-      "title": "親子口令機器人（家庭指令溝通遊戲）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-131",
+      "title": "親子口令機器人（家庭指令溝通遊戲）",
       "pack": "parenting",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -2526,10 +3055,12 @@
     },
     {
       "id": "act-132",
-      "title": "家庭五感小偵探（客廳尋寶專注遊戲）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-132",
+      "title": "家庭五感小偵探（客廳尋寶專注遊戲）",
       "pack": "parenting",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -2569,10 +3100,12 @@
     },
     {
       "id": "act-133",
-      "title": "爸媽童年估估下（跨代生活猜謎）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-133",
+      "title": "爸媽童年估估下（跨代生活猜謎）",
       "pack": "parenting",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": true,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -2611,10 +3144,12 @@
     },
     {
       "id": "act-134",
-      "title": "親子合作畫怪獸（限時輪流接力畫）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-134",
+      "title": "親子合作畫怪獸（限時輪流接力畫）",
       "pack": "parenting",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -2652,10 +3187,12 @@
     },
     {
       "id": "act-135",
-      "title": "家庭情緒溫度計（0–10 分心聲卡）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-135",
+      "title": "家庭情緒溫度計（0–10 分心聲卡）",
       "pack": "parenting",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": true,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -2693,10 +3230,12 @@
     },
     {
       "id": "act-136",
-      "title": "雙人紙杯疊高塔（親子分工建築師）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-136",
+      "title": "雙人紙杯疊高塔（親子分工建築師）",
       "pack": "parenting",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -2735,10 +3274,12 @@
     },
     {
       "id": "act-137",
-      "title": "一句話接力說故事（家庭創意故事機）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-137",
+      "title": "一句話接力說故事（家庭創意故事機）",
       "pack": "parenting",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -2778,10 +3319,12 @@
     },
     {
       "id": "act-138",
-      "title": "家庭充電站地圖（各自放鬆清單共創）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-138",
+      "title": "家庭充電站地圖（各自放鬆清單共創）",
       "pack": "parenting",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": true,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -2819,10 +3362,12 @@
     },
     {
       "id": "act-139",
-      "title": "親子三句魔法讚美（具體欣賞練習）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-139",
+      "title": "親子三句魔法讚美（具體欣賞練習）",
       "pack": "parenting",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -2861,10 +3406,12 @@
     },
     {
       "id": "act-140",
-      "title": "烏龜與兔子節奏行（動作快慢自控練習）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-140",
+      "title": "烏龜與兔子節奏行（動作快慢自控練習）",
       "pack": "sen",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -2903,10 +3450,12 @@
     },
     {
       "id": "act-141",
-      "title": "顏色拍拍樂（視覺反應與抑制控制）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-141",
+      "title": "顏色拍拍樂（視覺反應與抑制控制）",
       "pack": "sen",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": true,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -2946,10 +3495,12 @@
     },
     {
       "id": "act-142",
-      "title": "一分鐘蝴蝶拍（雙側輕拍感官安撫）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-142",
+      "title": "一分鐘蝴蝶拍（雙側輕拍感官安撫）",
       "pack": "sen",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)",
@@ -2991,10 +3542,12 @@
     },
     {
       "id": "act-143",
-      "title": "指令只聽兩個字（聽覺過濾與專注訓練）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-143",
+      "title": "指令只聽兩個字（聽覺過濾與專注訓練）",
       "pack": "sen",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -3033,10 +3586,12 @@
     },
     {
       "id": "act-144",
-      "title": "我的感官喜歡與不喜歡（個人需要圖卡）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-144",
+      "title": "我的感官喜歡與不喜歡（個人需要圖卡）",
       "pack": "sen",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": true,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -3074,10 +3629,12 @@
     },
     {
       "id": "act-145",
-      "title": "三步任務拆解師（視覺清單小挑戰）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-145",
+      "title": "三步任務拆解師（視覺清單小挑戰）",
       "pack": "sen",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": true,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -3115,10 +3672,12 @@
     },
     {
       "id": "act-146",
-      "title": "眼神傳微笑（低壓力非語言社交熱身）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-146",
+      "title": "眼神傳微笑（低壓力非語言社交熱身）",
       "pack": "sen",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -3157,10 +3716,12 @@
     },
     {
       "id": "act-147",
-      "title": "排隊輪候小管家（等待策略小錦囊）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-147",
+      "title": "排隊輪候小管家（等待策略小錦囊）",
       "pack": "sen",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": true,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -3198,10 +3759,12 @@
     },
     {
       "id": "act-148",
-      "title": "大力握拳再放軟（漸進式肌肉放鬆操）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-148",
+      "title": "大力握拳再放軟（漸進式肌肉放鬆操）",
       "pack": "sen",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)",
@@ -3242,10 +3805,12 @@
     },
     {
       "id": "act-149",
-      "title": "香港屋邨與街道名記憶大接龍",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-149",
+      "title": "香港屋邨與街道名記憶大接龍",
       "pack": "elderly",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -3283,10 +3848,12 @@
     },
     {
       "id": "act-150",
-      "title": "昔日茶餐廳落單王（情景點餐與工作記憶）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-150",
+      "title": "昔日茶餐廳落單王（情景點餐與工作記憶）",
       "pack": "elderly",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": true,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -3324,10 +3891,12 @@
     },
     {
       "id": "act-151",
-      "title": "左右手剪刀石頭布自猜拳（左右腦健腦操）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-151",
+      "title": "左右手剪刀石頭布自猜拳（左右腦健腦操）",
       "pack": "elderly",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)",
@@ -3367,10 +3936,12 @@
     },
     {
       "id": "act-152",
-      "title": "粵語歇後語估估下（語言提取與笑聲破冰）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-152",
+      "title": "粵語歇後語估估下（語言提取與笑聲破冰）",
       "pack": "elderly",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": true,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)",
@@ -3409,10 +3980,12 @@
     },
     {
       "id": "act-153",
-      "title": "時鐘與生活作息對對碰（時間定向與回憶）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-153",
+      "title": "時鐘與生活作息對對碰（時間定向與回憶）",
       "pack": "elderly",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": true,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -3450,10 +4023,12 @@
     },
     {
       "id": "act-154",
-      "title": "街市蔬果顏色分類王（視覺分類與流暢度）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-154",
+      "title": "街市蔬果顏色分類王（視覺分類與流暢度）",
       "pack": "elderly",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -3491,10 +4066,12 @@
     },
     {
       "id": "act-155",
-      "title": "坐姿十指健康操（關節靈活與數字順序）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-155",
+      "title": "坐姿十指健康操（關節靈活與數字順序）",
       "pack": "elderly",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)",
@@ -3534,10 +4111,12 @@
     },
     {
       "id": "act-156",
-      "title": "昔日香港好去處明信片（地點回憶敘事）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-156",
+      "title": "昔日香港好去處明信片（地點回憶敘事）",
       "pack": "elderly",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": true,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -3575,10 +4154,12 @@
     },
     {
       "id": "act-157",
-      "title": "三句老友記養生金句（智慧傳承與肯定）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-157",
+      "title": "三句老友記養生金句（智慧傳承與肯定）",
       "pack": "elderly",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -3616,10 +4197,12 @@
     },
     {
       "id": "act-158",
-      "title": "一分鐘認識身邊人：三個共同點（團契零尷尬破冰）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-158",
+      "title": "一分鐘認識身邊人：三個共同點（團契零尷尬破冰）",
       "pack": "fellowship",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)",
@@ -3659,10 +4242,12 @@
     },
     {
       "id": "act-159",
-      "title": "如果我係一首歌（近況心情分享引子）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-159",
+      "title": "如果我係一首歌（近況心情分享引子）",
       "pack": "fellowship",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -3702,10 +4287,12 @@
     },
     {
       "id": "act-160",
-      "title": "兩分鐘金句配生活（聖經／生命格言聯想）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-160",
+      "title": "兩分鐘金句配生活（聖經／生命格言聯想）",
       "pack": "fellowship",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": true,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -3743,10 +4330,12 @@
     },
     {
       "id": "act-161",
-      "title": "團契故事接力畫（創意協作與默契）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-161",
+      "title": "團契故事接力畫（創意協作與默契）",
       "pack": "fellowship",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -3785,10 +4374,12 @@
     },
     {
       "id": "act-162",
-      "title": "為身邊人搵一個亮點（看見恩賜小圈圈）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-162",
+      "title": "為身邊人搵一個亮點（看見恩賜小圈圈）",
       "pack": "fellowship",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -3828,10 +4419,12 @@
     },
     {
       "id": "act-163",
-      "title": "感恩ABC接力賽（從生活中數算美好）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-163",
+      "title": "感恩ABC接力賽（從生活中數算美好）",
       "pack": "fellowship",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)",
@@ -3872,10 +4465,12 @@
     },
     {
       "id": "act-164",
-      "title": "我嘅生命加油站（靈命與情緒充電圖）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-164",
+      "title": "我嘅生命加油站（靈命與情緒充電圖）",
       "pack": "fellowship",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": true,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -3913,10 +4508,12 @@
     },
     {
       "id": "act-165",
-      "title": "小組代禱／祝福接力棒（低壓力代求練習）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-165",
+      "title": "小組代禱／祝福接力棒（低壓力代求練習）",
       "pack": "fellowship",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": false,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)"
@@ -3955,10 +4552,12 @@
     },
     {
       "id": "act-166",
-      "title": "帶著一句祝福返學／返工（差遣祝福卡）",
       "url": "https://cobbidea.github.io/icebreaker/?activity=act-166",
+      "title": "帶著一句祝福返學／返工（差遣祝福卡）",
       "pack": "fellowship",
-      "isFreeTrial": true,
+      "isLimitedFree": false,
+      "limitedFreeUntil": null,
+      "hasPrintKit": true,
       "size": [
         "小組(4-8人)",
         "中班(9-20人)",

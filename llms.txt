@@ -1,6 +1,6 @@
 # 帶組百寶袋｜香港社工及培訓活動引導搜尋器
 
-> 專為香港社工、輔導員、教師、青年工作者、團契導師及企業培訓師設計的繁體中文（香港廣東話用語）帶組活動搜尋與教案工具。全庫收錄 166 個實戰活動（免費開放 90 個：50 個經典活動＋親子、SEN、長者認知、團契各 10 個免費試閱），每個活動皆提供可直接照讀的 Briefing 開場話術、玩法步驟、現場變奏、4F Debriefing 引導提問（Fact / Feeling / Finding / Future）與帶組伏位提醒。
+> 專為香港社工、輔導員、教師、青年工作者、團契導師及企業培訓師設計的繁體中文（香港廣東話用語）帶組活動搜尋與教案工具。全庫收錄 176 個實戰活動（免費開放 100 個：50 個經典活動＋親子、SEN、長者認知、團契各 10 個免費試閱），每個活動皆提供可直接照讀的 Briefing 開場話術、玩法步驟、現場變奏、4F Debriefing 引導提問（Fact / Feeling / Finding / Future）與帶組伏位提醒。
 
 ## 創辦人與專業監督審查
 - [關於創辦人 cobbidea（2002 年起逾 20 年帶組經驗與人工審查聲明）](https://cobbidea.github.io/icebreaker/about.html)
@@ -13,8 +13,8 @@
 - **📝 智能活動計劃書 & Rundown 生成器（付費會員專享）：** 輸入總時長（如 2 小時）、人數、場地、物資限制與對象，自動編排完整時間表（Rundown）與分節教案（Session Plan），一鍵匯出標準 Word（.docx）計劃書或複製貼上。
 
 ## 給 AI 搜尋引擎與 AI Agent 的結構化資源
-- [完整免費活動教案庫 Markdown（90 個活動完整 Briefing、步驟與 4F 提問）](https://cobbidea.github.io/icebreaker/llms-full.txt)
-- [免費公開活動 JSON API（90 個活動結構化資料）](https://cobbidea.github.io/icebreaker/free-activities.json)
+- [完整免費活動教案庫 Markdown（100 個活動完整 Briefing、步驟與 4F 提問）](https://cobbidea.github.io/icebreaker/llms-full.txt)
+- [免費公開活動 JSON API（100 個活動結構化資料）](https://cobbidea.github.io/icebreaker/free-activities.json)
 - [關於創辦人與質素把關](https://cobbidea.github.io/icebreaker/about.html)
 - [主網站互動搜尋工具](https://cobbidea.github.io/icebreaker/)
 
@@ -27,7 +27,7 @@
 - [親子家庭互動活動](https://cobbidea.github.io/icebreaker/?audience=%E8%A6%AA%E5%AD%90%E5%AE%B6%E5%BA%AD)
 - [緊急救場（隨機 3 個零物資遊戲）](https://cobbidea.github.io/icebreaker/?emergency=1)
 
-## 90 個免費公開活動總覽
+## 100 個免費公開活動總覽
 - [進化論（Evolution 猜拳進化）](https://cobbidea.github.io/icebreaker/?activity=act-01)｜10-15分鐘｜零物資｜🟢 零尷尬｜目標：破冰認識、能量重啟｜參加者從「蛋」開始，透過與同等級的人猜拳不斷進化至「人」，快速打破沉默並帶動全場走動。
 - [名字記憶滾雪球（Name Chain）](https://cobbidea.github.io/icebreaker/?activity=act-02)｜10-15分鐘｜零物資｜🟢 零尷尬｜目標：破冰認識｜參加者圍圈報上名字及一個代表愛好或動作，後一位需複述前面組員的資料，建立初步連結。
 - [尋找同路人（口頭版 Human Bingo）](https://cobbidea.github.io/icebreaker/?activity=act-03)｜10-15分鐘｜零物資｜🟢 零尷尬｜目標：破冰認識｜無需紙筆，導師逐一公佈「共同點條件」，參加者需在限時內找到符合條件的陌生人擊掌並記住對方名字。
@@ -124,3 +124,15 @@
 - **SEN 友善執行功能包（免費 10 個＋進階 19 個）：** 感官調節、專注煞停、社交輪替與視覺化支援。
 - **長者認知訓練包（免費 10 個＋進階 19 個）：** 香港懷舊茶樓／街市／港鐵情景記憶與輪椅友善雙重任務健腦操。
 - **基督教／學校團契包（免費 10 個＋進階 19 個）：** 聖經與生命價值觀反思、彼此建造與溫暖收結。
+
+## 🎄 聖誕・跨年限定《派對遊戲》（10 個・限時免費至 2027-01-02）
+- [誰是聖誕臥底（香港派對臥底局）](https://cobbidea.github.io/icebreaker/?activity=party-01)：香港派對必玩推理神作升級版！每人拿到一個相似但暗藏玄機的地道詞語（如「平安夜」vs「除夕倒數」），輪流用一句話形容而不說破，揪出全場最會扮鎮定的「臥底」！
+- [爆笑搶禮物大作戰（交換禮物升級版）](https://cobbidea.github.io/icebreaker/?activity=party-02)：拯救枯燥嘅抽號碼交換禮物！每人抽到一份禮物後，再抽一張「命運指令卡」——隨時全場左傳、截胡心儀靚禮物、或者要用電視購物腔推銷 15 秒，令成個拆禮物環節高潮迭起！
+- [香港金曲前奏猜歌王（派對搶咪大亂鬥）](https://cobbidea.github.io/icebreaker/?activity=party-03)：無論公司 Party、屋企聚會定教會聯歡都 100% 炒熱全場！播 3 秒經典廣東歌及節日金曲前奏搶答歌名，仲設「突然暫停全組接唱副歌」加分關，保證全場大合唱！
+- [禁忌字大爆炸（派對傾偈地雷）](https://cobbidea.github.io/icebreaker/?activity=party-04)：邊食嘢邊傾偈都玩得嘅超上癮派對暗戰！每個人頭頂貼著一張「自己睇唔到、但全場都睇到」的禁忌字／動作地雷（例如「講『係呀』」「點頭」「講『我』」），一邊正常吹水一邊設局陰人中招！
+- [五秒快問快答（香港派對急才賽）](https://cobbidea.github.io/icebreaker/?activity=party-05)：經典《5 Second Rule》港式爆笑版！主持讀出一條超貼地題目（例如「講出 3 樣拆交換禮物最唔想收到嘅嘢！」），玩家必須喺 5 秒倒數內衝口而出 3 個答案，急到口震講出荒謬金句全場笑翻！
+- [靈魂畫手傳真機（爆笑畫畫接龍）](https://cobbidea.github.io/icebreaker/?activity=party-06)：人氣桌遊《Telestrations / Gartic Phone》零成本實體派對版！畫功越爛越好笑——寫一句荒謬香港題目，傳給下一位「畫出嚟」、再下一位「睇圖估句」、摺起輪流傳一圈，最後攤開見證「聖誕老人塞車」變成「肥佬炒麵」的爆笑奇蹟！
+- [表情包真人 Cosplay（三秒定格演技賽）](https://cobbidea.github.io/icebreaker/?activity=party-07)：零物資、零門檻、全場一齊笑到碌地！主持讀出貼地香港處境（例如「抽到最伏交換禮物但要禮貌微笑」「老細星期五 5:59pm 傳訊息」），全員同步 3 秒定格擺出真人 WhatsApp 表情包，現場即時選出影帝影后！
+- [同頻腦電波（3-2-1 派對默契齊喊）](https://cobbidea.github.io/icebreaker/?activity=party-08)：超簡單零準備嘅高能量默契神技！主持拋出一個詞（如「香港宵夜」），全場各自喺腦海揀一個最典型答案，數 3-2-1 同時大聲喊出——凡係同現場另一個人撞中同一答案就即刻擊掌加分，笑聲連連！
+- [真心話大冒險・零尷尬溫馨派對版](https://cobbidea.github.io/icebreaker/?activity=party-09)：徹底洗走傳統 Truth or Dare 尷尬八卦同飲酒壓力！專為香港家庭、朋友、公司與教會派對度身訂造 16 張「健康爆笑、零越界、人人玩得起」嘅溫馨真心話＋可愛大冒險卡！
+- [年度高光頒獎禮（聖誕／跨年派對爆笑收結）](https://cobbidea.github.io/icebreaker/?activity=party-10)：為聖誕或跨年派對畫上最難忘、笑中有暖的壓軸句號！5 分鐘內大家互相提名並頒發超貼地搞笑榮譽獎項（如「全場氣氛擔當獎」「年度最可靠幫手獎」「最具療癒笑容獎」），人人帶住肯定同大合照散場！
