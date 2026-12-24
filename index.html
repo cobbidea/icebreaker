@@ -1533,31 +1533,31 @@
     <div class="modal-backdrop fixed inset-0 bg-slate-900/55 backdrop-blur-[2px]" onclick="closeModal()"></div>
 
     <div class="relative w-full sm:max-w-3xl max-h-[92vh] bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden z-10">
-      <!-- Modal Sticky Header -->
-      <div class="px-5 sm:px-6 pt-5 pb-4 border-b border-slate-200 flex items-start justify-between gap-3 bg-white shrink-0">
-        <div class="space-y-1.5 min-w-0">
-          <div id="modal-badges" class="flex flex-wrap items-center gap-1.5"></div>
-          <h2 id="modal-title" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug"></h2>
+      <!-- Modal Sticky Header (Airy V2.2) -->
+      <div class="px-5 sm:px-7 pt-5 pb-3.5 border-b border-slate-100 flex items-start justify-between gap-3 bg-white shrink-0">
+        <div class="space-y-1 min-w-0">
+          <h2 id="modal-title" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug tracking-tight"></h2>
+          <p id="modal-meta-line" class="text-xs text-slate-500 flex flex-wrap items-center gap-x-2 gap-y-0.5"></p>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
           <button
             id="modal-fav-btn"
             type="button"
-            class="w-9 h-9 rounded-xl border border-slate-200 bg-white hover:bg-amber-50 text-slate-500 flex items-center justify-center text-base transition"
+            class="w-9 h-9 rounded-xl border border-slate-200 bg-white hover:bg-amber-50 text-slate-500 flex items-center justify-center text-base transition cursor-pointer"
             aria-label="收藏活動"
             title="加入／移除常用收藏"
           >☆</button>
           <button
             id="modal-share-btn"
             type="button"
-            class="w-9 h-9 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-600 flex items-center justify-center text-sm transition"
+            class="w-9 h-9 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-600 flex items-center justify-center text-sm transition cursor-pointer"
             aria-label="複製此活動連結"
             title="複製此活動直達連結"
           >🔗</button>
           <button
             type="button"
             onclick="closeModal()"
-            class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition"
+            class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition cursor-pointer"
             aria-label="關閉詳情彈窗"
           >
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1568,23 +1568,23 @@
       </div>
 
       <!-- Modal Scrollable Content -->
-      <div id="modal-body" class="flex-1 overflow-y-auto thin-scroll px-5 sm:px-6 py-5 space-y-5 text-sm leading-relaxed text-slate-700"></div>
+      <div id="modal-body" class="flex-1 overflow-y-auto thin-scroll px-5 sm:px-7 py-6 space-y-6 text-sm leading-relaxed text-slate-700"></div>
 
-      <!-- Modal Sticky Footer -->
-      <div class="px-5 sm:px-6 py-3.5 border-t border-slate-200 bg-slate-50 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 shrink-0">
+      <!-- Modal Sticky Footer (Clean 1-Row) -->
+      <div class="px-5 sm:px-7 py-3.5 border-t border-slate-100 bg-slate-50/90 flex flex-row items-center justify-between gap-2.5 shrink-0">
         <button
           id="modal-copy-md-btn"
           type="button"
-          class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs sm:text-sm font-semibold transition"
+          class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs sm:text-sm font-semibold transition cursor-pointer whitespace-nowrap"
         >
-          <span>📋 一鍵複製完整教案（Markdown格式）</span>
+          <span>📋 複製教案</span>
         </button>
         <button
           id="modal-toggle-basket-btn"
           type="button"
-          class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs sm:text-sm font-bold shadow-sm transition"
+          class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer whitespace-nowrap"
         >
-          <span>＋ 加入今日流程籃</span>
+          <span>＋ 加入流程籃</span>
         </button>
       </div>
     </div>
@@ -15233,7 +15233,7 @@
           priceLabel: "早鳥 US$14（原價 US$32｜1/1起 US$19）",
           salePrice: "US$14",
           originalPrice: "US$32",
-          desc: "一次解鎖全部 4 個主題包其餘 76 個進階活動（全庫共 176 個）＋ 手機 MC 提詞卡 ＋ 智能計劃書 (.docx) ＋ 未來更新",
+          desc: "一次解鎖全部 4 個主題包其餘 76 個進階活動（全庫共 176 個）＋ 手機 MC 提詞卡 ＋ 親子包步驟圖解插圖 ＋ 智能計劃書 (.docx) ＋ 未來更新",
           purchaseUrl: "https://buymeacoffee.com/cobbidea/e/611321"
         },
         parenting: {
@@ -15246,7 +15246,7 @@
           salePrice: "US$5",
           originalPrice: "US$8",
           promoBadge: "🔥 限時首 10 個名額",
-          desc: "親子溝通、情緒連結、默契遊戲與家庭儀式（解鎖 19 個進階・全主題共 29 個）",
+          desc: "親子溝通、情緒連結、默契遊戲與家庭儀式，獨家附「步驟圖解插圖」（解鎖 19 個進階・全主題共 29 個）",
           badgeCls: "bg-orange-100 text-orange-900 border-orange-300",
           purchaseUrl: "https://buymeacoffee.com/cobbidea/e/611317"
         },
@@ -16463,77 +16463,213 @@
     }
 
     // ============================================================================
-    // Featured Expressive Character Illustrations (WebP, Lazy-Loaded) + Minimalist Accents
+    // Full 176-Game Warm Picture-Book Illustrations (24 Cohesive WebPs, Lazy-Loaded)
     // ============================================================================
+    const CARD_ART_META = {
+      art_party_undercover: { src: "./assets/cards/art_party_undercover.webp", bg: "#FDF2F8" },
+      art_party_gift: { src: "./assets/cards/art_party_gift.webp", bg: "#FFF1F2" },
+      art_party_mic: { src: "./assets/cards/art_party_mic.webp", bg: "#FFF7ED" },
+      art_party_taboo: { src: "./assets/cards/art_party_taboo.webp", bg: "#FEF3C7" },
+      art_party_fivesec: { src: "./assets/cards/art_party_fivesec.webp", bg: "#FFFBEB" },
+      art_party_draw: { src: "./assets/cards/art_party_draw.webp", bg: "#FEF9C3" },
+      art_party_cosplay: { src: "./assets/cards/art_party_cosplay.webp", bg: "#FCE7F3" },
+      art_parent_mirror: { src: "./assets/cards/art_parent_mirror.webp", bg: "#FFF7ED" },
+      art_parent_blindfold: { src: "./assets/cards/art_parent_blindfold.webp", bg: "#FEF3C7", pos: "center 0%" },
+      art_parent_back: { src: "./assets/cards/art_parent_back.webp", bg: "#FFFBEB" },
+      art_parent_cards: { src: "./assets/cards/art_parent_cards.webp", bg: "#FFFBEB" },
+      art_parent_cups: { src: "./assets/cards/art_parent_cups.webp", bg: "#FFEDD5" },
+      art_sen_colortap: { src: "./assets/cards/art_sen_colortap.webp", bg: "#F0F9FF", pos: "center 16%" },
+      art_sen_breath: { src: "./assets/cards/art_sen_breath.webp", bg: "#ECFEFF", pos: "center 16%" },
+      art_sen_sensory: { src: "./assets/cards/art_sen_sensory.webp", bg: "#F0FDFA", pos: "center 0%" },
+      art_elderly_dimsum: { src: "./assets/cards/art_elderly_dimsum.webp", bg: "#FFFBEB", pos: "center 16%" },
+      art_elderly_riddle: { src: "./assets/cards/art_elderly_riddle.webp", bg: "#F0FDFA", pos: "center 10%" },
+      art_fellow_share: { src: "./assets/cards/art_fellow_share.webp", bg: "#EEF2FF", pos: "center 16%" },
+      art_fellow_circle: { src: "./assets/cards/art_fellow_circle.webp", bg: "#FFF7ED", pos: "center 18%" },
+      art_classic_rps: { src: "./assets/cards/art_classic_rps.webp", bg: "#FFFBEB", pos: "center 18%" },
+      art_classic_knot: { src: "./assets/cards/art_classic_knot.webp", bg: "#F0FDF4", pos: "center 14%" },
+      art_classic_build: { src: "./assets/cards/art_classic_build.webp", bg: "#FFF7ED", pos: "center 8%" },
+      art_classic_reflect: { src: "./assets/cards/art_classic_reflect.webp", bg: "#F8FAFC", pos: "center 16%" },
+      art_classic_clap: { src: "./assets/cards/art_classic_clap.webp", bg: "#FEFCE8", pos: "center 18%" }
+    };
+
     const EXACT_CARD_ART_MAP = {
-      // 10 Limited-Time Party Games (all 10 illustrated)
-      "party-01": { src: "./assets/cards/art_party_undercover.webp", bg: "#FDF2F8" },
-      "party-02": { src: "./assets/cards/art_party_gift.webp", bg: "#FFF1F2" },
-      "party-03": { src: "./assets/cards/art_party_mic.webp", bg: "#FFF7ED" },
-      "party-04": { src: "./assets/cards/art_party_taboo.webp", bg: "#FEF3C7" },
-      "party-05": { src: "./assets/cards/art_party_fivesec.webp", bg: "#FFFBEB" },
-      "party-06": { src: "./assets/cards/art_party_draw.webp", bg: "#FEF9C3" },
-      "party-07": { src: "./assets/cards/art_party_cosplay.webp", bg: "#FCE7F3" },
-      "party-08": { src: "./assets/cards/art_party_fivesec.webp", bg: "#FFFBEB" },
-      "party-09": { src: "./assets/cards/art_party_undercover.webp", bg: "#FDF2F8" },
-      "party-10": { src: "./assets/cards/art_party_gift.webp", bg: "#FFF1F2" },
-      // 29 Parenting Pack Games (all 29 illustrated)
-      "act-51": { src: "./assets/cards/art_parent_mirror.webp", bg: "#FFF7ED" },
-      "act-57": { src: "./assets/cards/art_parent_mirror.webp", bg: "#FFF7ED" },
-      "act-131": { src: "./assets/cards/art_parent_mirror.webp", bg: "#FFF7ED" },
-      "act-52": { src: "./assets/cards/art_parent_blindfold.webp", bg: "#FEF3C7", pos: "center 0%" },
-      "act-81": { src: "./assets/cards/art_parent_blindfold.webp", bg: "#FEF3C7", pos: "center 0%" },
-      "act-132": { src: "./assets/cards/art_parent_blindfold.webp", bg: "#FEF3C7", pos: "center 0%" },
-      "act-53": { src: "./assets/cards/art_parent_back.webp", bg: "#FFFBEB" },
-      "act-56": { src: "./assets/cards/art_parent_back.webp", bg: "#FFFBEB" },
-      "act-89": { src: "./assets/cards/art_parent_back.webp", bg: "#FFFBEB" },
-      "act-91": { src: "./assets/cards/art_parent_back.webp", bg: "#FFFBEB" },
-      "act-85": { src: "./assets/cards/art_party_mic.webp", bg: "#FFF7ED" },
-      "act-90": { src: "./assets/cards/art_party_draw.webp", bg: "#FEF9C3" },
-      "act-134": { src: "./assets/cards/art_party_draw.webp", bg: "#FEF9C3" },
-      "act-55": { src: "./assets/cards/art_parent_cups.webp", bg: "#FFEDD5" },
-      "act-83": { src: "./assets/cards/art_parent_cups.webp", bg: "#FFEDD5" },
-      "act-87": { src: "./assets/cards/art_parent_cups.webp", bg: "#FFEDD5" },
-      "act-88": { src: "./assets/cards/art_parent_cups.webp", bg: "#FFEDD5" },
-      "act-92": { src: "./assets/cards/art_parent_cups.webp", bg: "#FFEDD5" },
-      "act-136": { src: "./assets/cards/art_parent_cups.webp", bg: "#FFEDD5" },
-      "act-54": { src: "./assets/cards/art_parent_cards.webp", bg: "#FFFBEB" },
-      "act-58": { src: "./assets/cards/art_parent_cards.webp", bg: "#FFFBEB" },
-      "act-82": { src: "./assets/cards/art_parent_cards.webp", bg: "#FFFBEB" },
-      "act-84": { src: "./assets/cards/art_parent_cards.webp", bg: "#FFFBEB" },
-      "act-86": { src: "./assets/cards/art_parent_cards.webp", bg: "#FFFBEB" },
-      "act-133": { src: "./assets/cards/art_parent_cards.webp", bg: "#FFFBEB" },
-      "act-135": { src: "./assets/cards/art_parent_cards.webp", bg: "#FFFBEB" },
-      "act-137": { src: "./assets/cards/art_parent_cards.webp", bg: "#FFFBEB" },
-      "act-138": { src: "./assets/cards/art_parent_cards.webp", bg: "#FFFBEB" },
-      "act-139": { src: "./assets/cards/art_parent_cards.webp", bg: "#FFFBEB" }
+      // 10 Limited-Time Party Games
+      "party-01": "art_party_undercover", "party-02": "art_party_gift", "party-03": "art_party_mic",
+      "party-04": "art_party_taboo", "party-05": "art_party_fivesec", "party-06": "art_party_draw",
+      "party-07": "art_party_cosplay", "party-08": "art_party_fivesec", "party-09": "art_party_undercover",
+      "party-10": "art_party_gift",
+      // 50 Classic Free Games (100% Illustrated)
+      "act-01": "art_classic_rps", "act-02": "art_fellow_share", "act-03": "art_classic_rps",
+      "act-04": "art_party_undercover", "act-05": "art_classic_clap", "act-06": "art_fellow_circle",
+      "act-07": "art_classic_knot", "act-08": "art_classic_clap", "act-09": "art_party_draw",
+      "act-10": "art_classic_build", "act-11": "art_classic_build", "act-12": "art_classic_knot",
+      "act-13": "art_parent_blindfold", "act-14": "art_classic_reflect", "act-15": "art_party_undercover",
+      "act-16": "art_parent_back", "act-17": "art_party_undercover", "act-18": "art_classic_clap",
+      "act-19": "art_classic_reflect", "act-20": "art_fellow_circle", "act-21": "art_fellow_share",
+      "act-22": "art_fellow_share", "act-23": "art_parent_back", "act-24": "art_classic_knot",
+      "act-25": "art_party_taboo", "act-26": "art_party_fivesec", "act-27": "art_party_cosplay",
+      "act-28": "art_classic_build", "act-29": "art_party_undercover", "act-30": "art_fellow_share",
+      "act-31": "art_fellow_share", "act-32": "art_classic_build", "act-33": "art_classic_build",
+      "act-34": "art_classic_knot", "act-35": "art_classic_build", "act-36": "art_classic_knot",
+      "act-37": "art_party_draw", "act-38": "art_classic_reflect", "act-39": "art_classic_reflect",
+      "act-40": "art_classic_reflect", "act-41": "art_classic_reflect", "act-42": "art_sen_breath",
+      "act-43": "art_classic_clap", "act-44": "art_classic_clap", "act-45": "art_classic_rps",
+      "act-46": "art_sen_breath", "act-47": "art_fellow_circle", "act-48": "art_classic_reflect",
+      "act-49": "art_classic_reflect", "act-50": "art_fellow_circle",
+      // 29 Parenting Pack Games
+      "act-51": "art_parent_mirror", "act-57": "art_parent_mirror", "act-131": "art_parent_mirror",
+      "act-52": "art_parent_blindfold", "act-81": "art_parent_blindfold", "act-132": "art_parent_blindfold",
+      "act-53": "art_parent_back", "act-56": "art_parent_back", "act-89": "art_parent_back", "act-91": "art_parent_back",
+      "act-85": "art_party_mic", "act-90": "art_party_draw", "act-134": "art_party_draw",
+      "act-55": "art_parent_cups", "act-83": "art_parent_cups", "act-87": "art_parent_cups",
+      "act-88": "art_parent_cups", "act-92": "art_parent_cups", "act-136": "art_parent_cups",
+      "act-54": "art_parent_cards", "act-58": "art_parent_cards", "act-82": "art_parent_cards",
+      "act-84": "art_parent_cards", "act-86": "art_parent_cards", "act-133": "art_parent_cards",
+      "act-135": "art_parent_cards", "act-137": "art_parent_cards", "act-138": "art_parent_cards", "act-139": "art_parent_cards",
+      // 29 SEN Pack Games (10 trials + 19 locked)
+      "act-59": "art_sen_colortap", "act-62": "art_sen_colortap", "act-93": "art_sen_colortap",
+      "act-95": "art_sen_colortap", "act-101": "art_sen_colortap", "act-104": "art_sen_colortap",
+      "act-140": "art_sen_colortap", "act-141": "art_sen_colortap", "act-143": "art_sen_colortap", "act-146": "art_sen_colortap",
+      "act-61": "art_sen_breath", "act-65": "art_sen_breath", "act-94": "art_sen_breath",
+      "act-96": "art_sen_breath", "act-99": "art_sen_breath", "act-142": "art_sen_breath", "act-148": "art_sen_breath",
+      "act-60": "art_sen_sensory", "act-63": "art_sen_sensory", "act-64": "art_sen_sensory",
+      "act-97": "art_sen_sensory", "act-98": "art_sen_sensory", "act-100": "art_sen_sensory",
+      "act-102": "art_sen_sensory", "act-103": "art_sen_sensory", "act-105": "art_sen_sensory",
+      "act-144": "art_sen_sensory", "act-145": "art_sen_sensory", "act-147": "art_sen_sensory",
+      // 29 Elderly Pack Games (10 trials + 19 locked)
+      "act-66": "art_elderly_dimsum", "act-67": "art_elderly_dimsum", "act-71": "art_elderly_dimsum",
+      "act-73": "art_elderly_dimsum", "act-106": "art_elderly_dimsum", "act-109": "art_elderly_dimsum",
+      "act-110": "art_elderly_dimsum", "act-113": "art_elderly_dimsum", "act-114": "art_elderly_dimsum",
+      "act-116": "art_elderly_dimsum", "act-150": "art_elderly_dimsum", "act-154": "art_elderly_dimsum", "act-156": "art_elderly_dimsum",
+      "act-68": "art_elderly_riddle", "act-69": "art_elderly_riddle", "act-70": "art_elderly_riddle",
+      "act-72": "art_elderly_riddle", "act-107": "art_elderly_riddle", "act-108": "art_elderly_riddle",
+      "act-111": "art_elderly_riddle", "act-112": "art_elderly_riddle", "act-115": "art_elderly_riddle",
+      "act-117": "art_elderly_riddle", "act-149": "art_elderly_riddle", "act-151": "art_elderly_riddle",
+      "act-152": "art_elderly_riddle", "act-153": "art_elderly_riddle", "act-155": "art_elderly_riddle", "act-157": "art_elderly_riddle",
+      // 29 Fellowship Pack Games (10 trials + 19 locked)
+      "act-74": "art_party_taboo", "act-75": "art_fellow_share", "act-77": "art_fellow_share",
+      "act-78": "art_fellow_share", "act-79": "art_party_cosplay", "act-80": "art_classic_build",
+      "act-118": "art_fellow_share", "act-120": "art_fellow_share", "act-121": "art_fellow_share",
+      "act-122": "art_fellow_share", "act-124": "art_party_draw", "act-125": "art_party_taboo",
+      "act-127": "art_fellow_share", "act-128": "art_fellow_share", "act-129": "art_fellow_share",
+      "act-158": "art_fellow_share", "act-159": "art_fellow_share", "act-160": "art_fellow_share",
+      "act-161": "art_party_draw", "act-164": "art_fellow_share", "act-166": "art_fellow_share",
+      "act-76": "art_fellow_circle", "act-119": "art_fellow_circle", "act-123": "art_fellow_circle",
+      "act-126": "art_fellow_circle", "act-130": "art_fellow_circle", "act-162": "art_fellow_circle",
+      "act-163": "art_fellow_circle", "act-165": "art_fellow_circle"
     };
 
     function getFeaturedCardArt(game) {
-      if (!game || !game.id) return null;
-      return EXACT_CARD_ART_MAP[game.id] || null;
+      if (!game) return CARD_ART_META.art_fellow_share;
+      const mappedKey = EXACT_CARD_ART_MAP[game.id];
+      if (mappedKey && CARD_ART_META[mappedKey]) return CARD_ART_META[mappedKey];
+      if (game.pack === "parenting") return CARD_ART_META.art_parent_cards;
+      if (game.pack === "sen") return CARD_ART_META.art_sen_colortap;
+      if (game.pack === "elderly") return CARD_ART_META.art_elderly_dimsum;
+      if (game.pack === "fellowship") return CARD_ART_META.art_fellow_share;
+      const g0 = (game.goal && game.goal[0]) || "";
+      if (g0 === "溫暖收結") return CARD_ART_META.art_fellow_circle;
+      if (g0 === "能量重啟") return CARD_ART_META.art_classic_clap;
+      if (g0 === "信任協作") return CARD_ART_META.art_classic_knot;
+      if (g0 === "壓力與價值觀") return CARD_ART_META.art_classic_reflect;
+      return CARD_ART_META.art_classic_rps;
     }
 
     function getMinimalCardAccent(game) {
-      if (game.pack === "sen") {
-        return { bar: "linear-gradient(90deg,#38BDF8,#14B8A6)", pillCls: "bg-sky-50 text-sky-800 border border-sky-200/80" };
-      }
-      if (game.pack === "elderly") {
-        return { bar: "linear-gradient(90deg,#14B8A6,#F59E0B)", pillCls: "bg-teal-50 text-teal-800 border border-teal-200/80" };
-      }
-      if (game.pack === "fellowship") {
-        return { bar: "linear-gradient(90deg,#6366F1,#F59E0B)", pillCls: "bg-indigo-50 text-indigo-800 border border-indigo-200/80" };
-      }
-      const g0 = (game.goal && game.goal[0]) || "";
-      if (g0 === "溫暖收結") return { bar: "linear-gradient(90deg,#FB7185,#FDBA74)", pillCls: "bg-rose-50 text-rose-800 border border-rose-200/80" };
-      if (g0 === "能量重啟") return { bar: "linear-gradient(90deg,#F59E0B,#FACC15)", pillCls: "bg-amber-50 text-amber-800 border border-amber-200/80" };
-      if (g0 === "團隊溝通" || g0 === "信任協作") return { bar: "linear-gradient(90deg,#10B981,#34D399)", pillCls: "bg-emerald-50 text-emerald-800 border border-emerald-200/80" };
-      if (g0 === "壓力與價值觀") return { bar: "linear-gradient(90deg,#64748B,#0EA5E9)", pillCls: "bg-slate-100 text-slate-700 border border-slate-200/80" };
+      if (game.pack === "sen") return { bar: "linear-gradient(90deg,#38BDF8,#14B8A6)", pillCls: "bg-sky-50 text-sky-800 border border-sky-200/80" };
+      if (game.pack === "elderly") return { bar: "linear-gradient(90deg,#14B8A6,#F59E0B)", pillCls: "bg-teal-50 text-teal-800 border border-teal-200/80" };
+      if (game.pack === "fellowship") return { bar: "linear-gradient(90deg,#6366F1,#F59E0B)", pillCls: "bg-indigo-50 text-indigo-800 border border-indigo-200/80" };
       return { bar: "linear-gradient(90deg,#38BDF8,#818CF8)", pillCls: "bg-sky-50 text-sky-800 border border-sky-200/80" };
     }
 
+    // Parenting Pack Pilot: Step-by-Step Illustrated Action Cards (zero duplicate image within same game)
+    const PARENTING_STEP_ART_OVERRIDES = {
+      "act-51": [
+        { key: "art_parent_mirror", caption: "面對面站／坐好，保持一臂距離與輕鬆眼神" },
+        { key: "art_parent_back", caption: "子女先行領舞，慢慢揮手做動作" },
+        { key: "art_parent_cups", caption: "角色互換：家長放慢節奏，讓孩子跟到" },
+        { key: "art_fellow_circle", caption: "默契同步：唔指定領舞者，眼神連住一齊郁" }
+      ],
+      "act-131": [
+        { key: "art_parent_back", caption: "設定 3–5 米目標點，親子企好起點" },
+        { key: "art_parent_blindfold", caption: "孩子做指揮官發清晰口令，家長照字面行" },
+        { key: "art_parent_mirror", caption: "互換角色：體驗聽指令幾靠準確提示" },
+        { key: "art_parent_cards", caption: "圍圈分享最搞笑嘅「行錯路」瞬間" }
+      ],
+      "act-132": [
+        { key: "art_sen_colortap", caption: "視覺尋寶：坐定定搵藍色同三角形物件" },
+        { key: "art_sen_breath", caption: "聽覺專注：安靜 20 秒數現場有幾種聲" },
+        { key: "art_sen_sensory", caption: "觸覺探索：摸衫、檯面同手掌比較質感" },
+        { key: "art_parent_cards", caption: "親子分享一個平時完全冇留意嘅細節" }
+      ],
+      "act-133": [
+        { key: "art_parent_cards", caption: "導師讀出童年二選一題目" },
+        { key: "art_party_fivesec", caption: "孩子舉 1 或 2 隻手指盲猜，家長亮底牌" },
+        { key: "art_fellow_share", caption: "家長笑住講 20 秒背後故事，再反問孩子" }
+      ],
+      "act-134": [
+        { key: "art_party_draw", caption: "共用一張 A4 紙，由孩子先畫第一筆（10 秒）" },
+        { key: "art_parent_cups", caption: "每 10 秒轉筆接力，輪流加腳加法寶加背景" },
+        { key: "art_parent_back", caption: "合力為怪獸改名同展示大笑拍手" }
+      ],
+      "act-135": [
+        { key: "art_classic_reflect", caption: "喺紙上畫 0–10 溫度計線，或直接舉手指" },
+        { key: "art_parent_cards", caption: "各自標記「最攰嗰日」同「今日此刻」分數" },
+        { key: "art_sen_breath", caption: "問對方：點樣做小事可以幫你升多 +1 分？" }
+      ],
+      "act-136": [
+        { key: "art_parent_cups", caption: "熱身關：自由雙手試疊紙杯感受平衡" },
+        { key: "art_classic_build", caption: "挑戰關：每人只用一隻手合作疊高塔" },
+        { key: "art_parent_mirror", caption: "進階關：全程唔講嘢，靠眼神默契完成" }
+      ],
+      "act-137": [
+        { key: "art_party_taboo", caption: "導師拋出搞笑開場句，點燃想像力" },
+        { key: "art_fellow_share", caption: "順時針一人接一句，限時 10 秒節奏明快" },
+        { key: "art_party_cosplay", caption: "加入「點知唔好彩／好彩」轉折演繹大結局" }
+      ],
+      "act-138": [
+        { key: "art_classic_reflect", caption: "A4 紙對摺兩欄：5 分鐘快充 vs 30 分鐘深充" },
+        { key: "art_parent_cards", caption: "大人同孩子各自寫 3 個零花費充電法" },
+        { key: "art_fellow_circle", caption: "圈出 1 個可以一齊充電嘅活動貼喺當眼處" }
+      ],
+      "act-139": [
+        { key: "art_fellow_share", caption: "導師示範三句具體讚美公式" },
+        { key: "art_classic_reflect", caption: "安靜 1 分鐘寫低觀察到嘅亮點同感受" },
+        { key: "art_parent_blindfold", caption: "望住對方眼神讀出讚美，微笑講「我收到啦」" }
+      ]
+    };
+
+    const PARENTING_STEP_POOL = [
+      "art_parent_mirror", "art_parent_blindfold", "art_parent_back",
+      "art_parent_cups", "art_parent_cards", "art_party_draw",
+      "art_sen_breath", "art_classic_reflect", "art_fellow_circle"
+    ];
+
+    function getParentingStepIllustration(game, stepIdx, stepText) {
+      if (!game || game.pack !== "parenting") return null;
+      const overrides = PARENTING_STEP_ART_OVERRIDES[game.id];
+      if (overrides && overrides[stepIdx]) {
+        const meta = CARD_ART_META[overrides[stepIdx].key] || CARD_ART_META.art_parent_cards;
+        return { ...meta, caption: overrides[stepIdx].caption };
+      }
+      const txt = String(stepText || "");
+      let pick = "";
+      if (/蒙眼|摸手|閉眼|搭手/.test(txt)) pick = "art_parent_blindfold";
+      else if (/畫|寫|紙|卡|貼/.test(txt)) pick = "art_party_draw";
+      else if (/杯|疊|積木|塔|建/.test(txt)) pick = "art_parent_cups";
+      else if (/呼|靜|慢|溫柔/.test(txt)) pick = "art_sen_breath";
+      else if (/分享|圍圈|講|說/.test(txt)) pick = "art_fellow_circle";
+      else pick = PARENTING_STEP_POOL[stepIdx % PARENTING_STEP_POOL.length];
+      // Prevent duplicate image across adjacent steps inside the same game
+      if (stepIdx > 0 && pick === PARENTING_STEP_POOL[(stepIdx - 1) % PARENTING_STEP_POOL.length]) {
+        pick = PARENTING_STEP_POOL[(stepIdx + 1) % PARENTING_STEP_POOL.length];
+      }
+      const meta = CARD_ART_META[pick] || CARD_ART_META.art_parent_cards;
+      return { ...meta, caption: `步驟 ${stepIdx + 1} 動作參考` };
+    }
+
     // ============================================================================
-    // Phone MC Cue-Card Engine (Paid-Pack 76 + Preview-Paid Trial 40)
+    // Phone MC Cue-Card Engine (All 116 Pack + 37 Party/Classic Command = 153 Games)
     // ============================================================================
     const MC_FREE_SHOWCASE_IDS = new Set(["act-133", "act-141", "act-152", "act-160"]);
     const MC_PACK_SHOWCASE_BY_PACK = {
@@ -16541,6 +16677,245 @@
       sen: "act-141",
       elderly: "act-152",
       fellowship: "act-160"
+    };
+    const MC_COMMAND_FREE_IDS = new Set([
+      "party-01","party-02","party-03","party-04","party-05",
+      "party-06","party-07","party-08","party-09","party-10",
+      "act-03","act-05","act-06","act-08","act-12","act-14","act-15","act-16","act-17","act-18",
+      "act-23","act-24","act-26","act-27","act-29","act-30","act-31","act-37","act-38","act-42",
+      "act-43","act-44","act-46","act-47","act-48","act-49","act-50"
+    ]);
+
+    const MC_EXTRA_PROMPT_DECKS = {
+      "party-07": [{
+        groupTitle: "表情包定格處境（10 題）", shortLabel: "爆笑處境", items: [
+          { tag: "處境 1", q: "抽到全場最伏嘅交換禮物，但仲要對住送禮嗰位禮貌微笑！" },
+          { tag: "處境 2", q: "星期五下午 5:59pm，老細突然喺 WhatsApp 搵你：「在嗎？」" },
+          { tag: "處境 3", q: "排隊排咗半個鐘茶餐廳，臨到你時侍應話：「賣晒啦！」" },
+          { tag: "處境 4", q: "你以為自己已經 Mute 咗咪，講完一大輪先發現全場聽到晒！" },
+          { tag: "處境 5", q: "阿媽突然開門入房，叫你：「快啲出嚟幫手影張全家福！」" },
+          { tag: "處境 6", q: "行街遠遠見到似識得嘅人，揮晒手先發現認錯人！" },
+          { tag: "處境 7", q: "搭地鐵最後 1 秒衝入車廂，點知反方向開咗出去！" },
+          { tag: "處境 8", q: "打開雪櫃發現你留咗兩日嘅甜品畀屋企人食咗！" },
+          { tag: "處境 9", q: "啱啱喺餐廳食完埋單，先發現今日仲有「買一送一」優惠！" },
+          { tag: "處境 10", q: "考試／工作開會前 1 分鐘，突然諗起最關鍵嗰句點講！" }
+        ]
+      }],
+      "party-08": [{
+        groupTitle: "3-2-1 同頻齊喊詞庫（10 題）", shortLabel: "齊喊題庫", items: [
+          { tag: "第 1 題", q: "香港宵夜（數 3-2-1 一齊大聲喊！）" },
+          { tag: "第 2 題", q: "茶餐廳必點飲品" },
+          { tag: "第 3 題", q: "最經典嘅香港地標" },
+          { tag: "第 4 題", q: "打邊爐第一樣落嘅配料" },
+          { tag: "第 5 題", q: "細個最愛嘅零食" },
+          { tag: "第 6 題", q: "聖誕交換禮物最常見嘅嘢" },
+          { tag: "第 7 題", q: "搭港鐵最逼嘅一個站" },
+          { tag: "第 8 題", q: "新年必講嘅四字祝賀語" },
+          { tag: "第 9 題", q: "返工／返學最討厭嘅星期幾" },
+          { tag: "第 10 題", q: "放長假最想去嘅旅遊國家" }
+        ]
+      }],
+      "act-05": [{
+        groupTitle: "雨聲交響曲順序指令（7 拍）", shortLabel: "順序波浪", items: [
+          { tag: "1 · 微風", q: "「雙手輕輕搓手掌」", hint: "由左邊逐位掃向右邊，營造起風聲" },
+          { tag: "2 · 毛毛雨", q: "「輪流彈手指」", hint: "眼神帶過全場，冇聲就改用指尖輕點手背" },
+          { tag: "3 · 大雨", q: "「雙手交替拍大腿」", hint: "音量慢慢加大，像雨點越落越密" },
+          { tag: "4 · 雷暴高潮", q: "「雙腳快速輕跺地板（或拍檯）」", hint: "輪椅參加者可改用雙手快拍扶手／拍掌" },
+          { tag: "5 · 漸弱", q: "「轉返雙手拍大腿」", hint: "語速放慢，帶領大家感覺風雨離開" },
+          { tag: "6 · 細雨", q: "「轉返輕輕彈手指」", hint: "眼神柔和，慢慢降低音量" },
+          { tag: "7 · 雨停天晴", q: "「搓手 → 雙手放回大腿，靜止 5 秒」", hint: "享受全場一齊靜落嚟嘅震撼感覺！" }
+        ]
+      }],
+      "act-14": [{
+        groupTitle: "吹氣球壓力句（8 句）", shortLabel: "壓力引子", items: [
+          { tag: "第 1 句", q: "「成日覺得時間唔夠用，做極都仲有下一樣。」", hint: "覺得似自己，就用力吹一啖氣入氣球" },
+          { tag: "第 2 句", q: "「怕令屋企人、上司或者隊友失望。」" },
+          { tag: "第 3 句", q: "「明明好攰，但唔好意思講『我唔得啦』。」" },
+          { tag: "第 4 句", q: "「瞓前仲係度諗聽日有咩未做完。」" },
+          { tag: "第 5 句", q: "「成日唔覺意拎自己同人比較。」" },
+          { tag: "第 6 句", q: "「訊息覆唔切，但又怕唔覆會唔禮貌。」" },
+          { tag: "第 7 句", q: "「有委屈但唔知同邊個講好。」" },
+          { tag: "第 8 句", q: "「好想休息一日，但坐低又會覺得內疚。」" }
+        ]
+      }],
+      "act-18": [{
+        groupTitle: "左右腦醒神節拍口令（6 關）", shortLabel: "節拍指令", items: [
+          { tag: "關 1 · 熱身", q: "左手比「槍」，右手比「OK」→ 拍一下手互換！" },
+          { tag: "關 2 · 提速", q: "連做 5 次互換：拍手！轉！拍手！轉！越快越好！" },
+          { tag: "關 3 · 準備抓手指", q: "左手掌攤開向上，右手食指輕放右邊朋友掌心！" },
+          { tag: "關 4 · 試聽口令", q: "「我講到『烏龜』，右手快閃、左手快捉！」（講假字唔郁）" },
+          { tag: "關 5 · 實戰", q: "讀故事：「朝早行過街市見到……烏賊……烏冬……烏龜！」" },
+          { tag: "關 6 · 收結", q: "同左右鄰座擊掌歡呼：「大腦醒晒！」" }
+        ]
+      }],
+      "act-24": [{
+        groupTitle: "無聲排排企挑戰（6 題）", shortLabel: "排隊指令", items: [
+          { tag: "暖身（可講嘢）", q: "按「今朝搭車嚟呢度花咗幾多分鐘」由短至長排！" },
+          { tag: "經典禁言", q: "按「生日月份與日期（唔計年份）」由 1 月排到 12 月！" },
+          { tag: "生活趣題", q: "按「今朝幾點起身」由最早排到最遲！" },
+          { tag: "飲食題", q: "按「今個禮拜飲咗幾杯凍飲」由少至多排！" },
+          { tag: "姓名題", q: "按「中文姓氏筆劃」由少至多排！" },
+          { tag: "手機題", q: "按「手機而家剩低幾多 % 電量」由低至高排！" }
+        ]
+      }],
+      "act-26": [{
+        groupTitle: "單向摺紙順序指令（6 步）", shortLabel: "照讀指令", items: [
+          { tag: "步驟 1", q: "「請所有人閉上眼睛，雙手拎住張 A4 紙。」", hint: "確認全場閉眼，提醒唔准發問" },
+          { tag: "步驟 2", q: "「將張紙對摺一半。」", hint: "故意唔講直摺定橫摺" },
+          { tag: "步驟 3", q: "「撕走右上角一小塊。」" },
+          { tag: "步驟 4", q: "「將張紙再對摺一次。」" },
+          { tag: "步驟 5", q: "「撕走左下角一小塊，再對摺一次，撕走頂角。」" },
+          { tag: "步驟 6 · 揭曉", q: "「請張開眼，將張紙完全攤開並高舉過頭！」", hint: "望向四周爆笑比較大家嘅作品！" }
+        ]
+      }],
+      "act-30": [{
+        groupTitle: "Yes, And 故事開場句（6 題）", shortLabel: "開場題目", items: [
+          { tag: "主題 1", q: "「我哋決定今個週末去籌備一次超瘋狂嘅週年旅行……」" },
+          { tag: "主題 2", q: "「喺香港開一間全港獨一無二嘅夢想茶餐廳……」" },
+          { tag: "主題 3", q: "「如果學校／公司突然多咗一日免費假期，我哋可以……」" },
+          { tag: "主題 4", q: "「今日朝早喺地鐵執到一個會發光嘅神秘公事包……」" },
+          { tag: "主題 5", q: "「下星期要幫 50 隻貓狗搞一場派對……」" },
+          { tag: "主題 6", q: "「我哋一齊發明一樣拯救都市人失眠嘅小玩意……」" }
+        ]
+      }],
+      "act-38": [{
+        groupTitle: "內心天氣預報選項（6 種）", shortLabel: "天氣隱喻", items: [
+          { tag: "☀️ 晴天", q: "心情輕鬆有電力，好期待今日相聚！" },
+          { tag: "⛅ 多雲間中陽光", q: "有少少掛心嘅事，不過大致都安穩。" },
+          { tag: "🌦️ 毛毛雨", q: "最近有啲攰或輕微失落，想靜靜哋充下電。" },
+          { tag: "🌫️ 大霧", q: "好多嘢仲思考緊，暫時睇唔清方向。" },
+          { tag: "⛈️ 行雷閃電", q: "今日壓力有啲滿，多謝大家包容我。" },
+          { tag: "🌈 雨後彩虹", q: "剛跨過一個挑戰，開始覺得鬆返啲！" }
+        ]
+      }],
+      "act-44": [{
+        groupTitle: "反向指令快速口令（12 連發）", shortLabel: "反向口令", items: [
+          { tag: "口令 1", q: "「舉左手！」", a: "正確動作：舉右手", hint: "進階：導師自己舉左手誤導大家！" },
+          { tag: "口令 2", q: "「舉右手！」", a: "正確動作：舉左手" },
+          { tag: "口令 3", q: "「向上望！」", a: "正確動作：向下望" },
+          { tag: "口令 4", q: "「向下望！」", a: "正確動作：向上望" },
+          { tag: "口令 5", q: "「拍拍手！」", a: "正確動作：雙手攤開唔拍" },
+          { tag: "口令 6", q: "「企起身！」", a: "正確動作：坐低（或坐姿雙手向下按）" },
+          { tag: "口令 7", q: "「望左邊！」", a: "正確動作：望右邊" },
+          { tag: "口令 8", q: "「摸鼻哥！」", a: "正確動作：摸耳仔（事先約定）" },
+          { tag: "口令 9", q: "「雙手放頭！」", a: "正確動作：雙手放膊頭" },
+          { tag: "口令 10", q: "「向前傾！」", a: "正確動作：向後靠椅背" },
+          { tag: "口令 11", q: "「大笑一聲！」", a: "正確動作：扮木頭人靜止" },
+          { tag: "口令 12", q: "「雙手交叉！」", a: "正確動作：雙手高舉張開" }
+        ]
+      }],
+      "act-46": [{
+        groupTitle: "5-4-3-2-1 感官著陸逐句導讀", shortLabel: "正念導讀", items: [
+          { tag: "預備呼吸", q: "「請舒服坐直，雙腳平放地面，鼻吸 4 秒……口呼 6 秒……做兩次。」" },
+          { tag: "5 · 眼看", q: "「環顧四周，搵出 5 樣你見到嘅顏色或者物件，喺心入面逐樣點名。」" },
+          { tag: "4 · 手觸", q: "「留意身體接觸到嘅 4 種觸感：椅背承托、腳底踩地、衫料、手掌溫度。」" },
+          { tag: "3 · 耳聽", q: "「垂低眼神，細心聽呢個空間入面嘅 3 種聲音：冷氣、遠處、自己呼吸。」" },
+          { tag: "2 · 鼻聞 & 1 · 感謝", q: "「留意 2 種氣味（或令你安心嘅味道），最後喺心入面感謝今日嘅自己 1 件事。」" }
+        ]
+      }],
+      "act-50": [{
+        groupTitle: "三段式掌聲煙花口令（3 段）", shortLabel: "掌聲儀式", items: [
+          { tag: "第一重 · 給組員", q: "「望住左右朋友，一齊拍『愛的鼓勵』：啪啪・啪啪啪・啪啪啪啪・啪啪！」" },
+          { tag: "第二重 · 給自己", q: "「雙手豎起拇指，輕拍自己膊頭三下，大聲講：『今日嘅我，做得好好！』」" },
+          { tag: "第三重 · 煙花爆發", q: "「一隻手指 → 兩隻 → 三隻 → 四隻 → 全掌拍！數 3-2-1 雙手向上爆開『咻——啪！』」" }
+        ]
+      }],
+      "act-131": [{
+        groupTitle: "親子口令機器人指令卡（8 題）", shortLabel: "機器人指令", items: [
+          { tag: "暖身 1", q: "「向前行 3 細步，企定！」" },
+          { tag: "暖身 2", q: "「向右轉半圈，揮一揮右手！」" },
+          { tag: "任務 3", q: "「行到空膠樽前面停低，唔可以掂到佢！」" },
+          { tag: "任務 4", q: "「向左橫行 2 大步，再向後退 1 細步！」" },
+          { tag: "爆笑 5", q: "「用超慢動作轉一圈，講一句『收到指令！』」" },
+          { tag: "挑戰 6", q: "「只用口令引導對方拍一下你指定嘅物件！」" },
+          { tag: "角色互換", q: "「時間到！而家換家長做指揮官、孩子變機器人！」" },
+          { tag: "分享時刻", q: "「分享剛才邊一次『行錯路』最好笑，點解會行錯？」" }
+        ]
+      }],
+      "act-140": [{
+        groupTitle: "烏龜・兔子・睡覺口令（8 關）", shortLabel: "快慢口令", items: [
+          { tag: "🐢 烏龜", q: "「烏龜出現！全員超慢動作鬱動，慢到似電影慢鏡！」" },
+          { tag: "😴 定格", q: "「睡覺！即刻停低唔郁，保持姿勢 3 秒！」" },
+          { tag: "🐰 兔子", q: "「兔子彈跳！輕快碎步郁動，記住唔撞到隔離朋友！」" },
+          { tag: "🐢 急煞車", q: "「突然變烏龜！由快轉超慢，感受腳步踩實地面！」" },
+          { tag: "😴 定格", q: "「睡覺！深呼吸一下，靜靜望住導師！」" },
+          { tag: "🐰 進階", q: "「兔子拍手！快步同時輕輕拍手 5 下！」" },
+          { tag: "🐢 進階", q: "「烏龜揮手！慢動作向身邊朋友揮手打招呼！」" },
+          { tag: "😴 溫和收尾", q: "「全員慢慢坐返低，拍拍自己雙腿：『我控制到自己速度！』」" }
+        ]
+      }],
+      "act-143": [{
+        groupTitle: "聽覺過濾迷你故事（6 則）", shortLabel: "聽關鍵詞", items: [
+          { tag: "故事 1 · 目標「貓咪」", q: "「今朝我去公園見到狗狗同白兔，轉角見到一隻白色貓咪喺椅上瞓覺，隔離仲有隻貓咪伸懶腰！」", a: "出現次數：2 次（貓咪）" },
+          { tag: "故事 2 · 目標「藍色」", q: "「今日落雨我拎咗把紅色遮，著藍色波鞋行過綠色郵筒，仲買咗支藍色原子筆。」", a: "出現次數：2 次（藍色）" },
+          { tag: "故事 3 · 目標「蘋果」", q: "「去街市買生果：兩個橙、一袋蘋果、三條蕉，阿婆送多個細蘋果同一個梨！」", a: "出現次數：2 次（蘋果）" },
+          { tag: "故事 4 · 目標「巴士」", q: "「我哋等緊小巴同地鐵，點知一架紅色巴士飛過，再等多陣又嚟咗架雙層巴士！」", a: "出現次數：2 次（巴士）" },
+          { tag: "故事 5 · 目標「微笑」", q: "「入課室見到同學個個精神，阿明對我微笑，老師亦報以一個溫暖微笑！」", a: "出現次數：2 次（微笑）" },
+          { tag: "故事 6 · 進階「雙詞」", q: "聽「魚」或「星」：「昨晚望住星星食魚蛋，海面有小魚游過，天上又見到流星！」", a: "出現次數：4 次（星星/魚蛋/小魚/流星）" }
+        ]
+      }],
+      "act-148": [{
+        groupTitle: "漸進式肌肉放鬆 5 步口令", shortLabel: "放鬆引導", items: [
+          { tag: "1 · 檸檬拳頭", q: "「雙手用力握緊好似揸汁擠檸檬（用力 3 秒）……突然放開變熟意粉（放鬆 5 秒）！」" },
+          { tag: "2 · 龜縮膊頭", q: "「膊頭用力縮上耳仔（3 秒）……呼氣一下成個墜返落嚟（5 秒）！」" },
+          { tag: "3 · 皺皺面頰", q: "「好似食咗粒超酸梅子皺實成塊面（3 秒）……即刻放鬆變舒服微笑（5 秒）！」" },
+          { tag: "4 · 肚仔繃緊", q: "「輕輕吸氣收緊肚仔（3 秒）……慢慢長呼氣，讓肚仔鬆鬆軟軟（5 秒）！」" },
+          { tag: "5 · 腳趾踩沙", q: "「腳趾用力捲實似抓沙（3 秒）……完全鬆開，感受成個身體重重貼實椅面！」" }
+        ]
+      }],
+      "act-151": [{
+        groupTitle: "左右手自猜拳 6 關口令", shortLabel: "健腦口令", items: [
+          { tag: "熱身", q: "「左手出包！右手慢慢諗要出乜嘢贏左手？係呀——剪！」" },
+          { tag: "第 2 關", q: "「左手出剪！右手快啲贏佢——出揼！」" },
+          { tag: "第 3 關", q: "「左手出揼！右手快啲贏佢——出包！」" },
+          { tag: "倒轉玩", q: "「換邊！而家右手出，左手要贏右手！3-2-1 出！」" },
+          { tag: "挑戰平手", q: "「一齊變身打和：左右手出完全一樣！3-2-1！」" },
+          { tag: "爆笑總結", q: "「拍手大笑！頭先腦筋係咪轉咗好多次？做得好犀利！」" }
+        ]
+      }],
+      "act-154": [{
+        groupTitle: "街市蔬果顏色分類王（6 類）", shortLabel: "顏色快答", items: [
+          { tag: "🔴 紅色", q: "1 分鐘內大家一齊講出最多「紅色蔬果」！（3-2-1 開始）", a: "例：番茄、紅蘿蔔、紅椒、士多啤梨、蘋果、紅棗" },
+          { tag: "🟢 綠色", q: "「綠色蔬果」大集合！菜心之外仲有咩？", a: "例：通菜、西蘭花、青瓜、苦瓜、菠菜、蔥、翠玉瓜" },
+          { tag: "🟡 黃色", q: "「黃色蔬果」有邊幾樣？", a: "例：粟米、南瓜、黃椒、香蕉、芒果、檸檬、菠蘿" },
+          { tag: "⚪ 白色", q: "「白色蔬果」考起你未？", a: "例：白蘿蔔、蓮藕、冬瓜、椰菜花、金針菇、洋蔥、雪梨" },
+          { tag: "🟣 紫色", q: "「紫色蔬果」快搶答！", a: "例：茄子、紫薯、紫椰菜、提子、藍莓、火龍果" },
+          { tag: "🍲 加碼題", q: "用頭先講過嘅蔬果，即場夾一碗「今晚最靚老火湯」！", hint: "鼓勵老友記分享各自秘製煲湯配搭" }
+        ]
+      }],
+      "act-155": [{
+        groupTitle: "坐姿十指健康操口令（4 節）", shortLabel: "健康操節拍", items: [
+          { tag: "第 1 節 · 預備", q: "「背脊挺直坐穩，搓熱雙手手掌 10 秒，喚醒手指血液循環！」" },
+          { tag: "第 2 節 · 正數 1–10", q: "「用拇指依次輕點食指→中指→無名指→尾指，邊點邊大聲數 1 到 10！」" },
+          { tag: "第 3 節 · 倒數 10–1", q: "「挑戰腦力！由尾指點返去食指，大聲倒數 10、9、8……到 1！」" },
+          { tag: "第 4 節 · 雙手張開", q: "「雙手五指張開再輕輕握拳做 5 次，最後輕拍自己大腿放鬆收結！」" }
+        ]
+      }],
+      "act-163": [{
+        groupTitle: "感恩 ABC 接力賽引子（8 題）", shortLabel: "字母接力", items: [
+          { tag: "A – C", q: "A（安心瞓覺）、B（巴士準時）、C（Coffee／陪伴）——輪到你接！" },
+          { tag: "D – F", q: "D（Dream／Dinner）、E（Energy）、F（Friends／Family）" },
+          { tag: "G – I", q: "G（Grace／Good news）、H（Home／Hug）、I（Inspiration）" },
+          { tag: "J – L", q: "J（Joy／Joke）、K（Kindness）、L（Laughter／Love）" },
+          { tag: "M – O", q: "M（Music／Morning）、N（Nature）、O（Opportunity）" },
+          { tag: "P – R", q: "P（Peace／Prayer）、Q（Quiet time）、R（Rest／Rain）" },
+          { tag: "S – U", q: "S（Smile／Sunlight）、T（Tea／Thanks）、U（Understanding）" },
+          { tag: "V – Z", q: "V（Voice）、W（Warmth）、Z（Zeal 熱情）——大聲拍手數算完滿！" }
+        ]
+      }]
+    };
+
+    const MC_EXTRA_SIGNS = {
+      "act-140": [
+        { label: "慢動作", icon: "🐢", title: "烏龜慢行", sub: "超慢速度，腳步踩穩", bg: "#0F766E", fg: "#FFFFFF", border: "#5EEAD4" },
+        { label: "輕快", icon: "🐰", title: "兔子快步", sub: "輕快小跳，留意安全", bg: "#EA580C", fg: "#FFFFFF", border: "#FDBA74" },
+        { label: "急煞車", icon: "😴", title: "睡覺定格", sub: "停低唔郁，深呼吸 3 秒", bg: "#1E293B", fg: "#FCD34D", border: "#F59E0B" },
+        { label: "過關", icon: "🎉", title: "自控成功！", sub: "拍拍自己：控制得好好", bg: "#15803D", fg: "#FFFFFF", border: "#86EFAC" }
+      ],
+      "act-44": [
+        { label: "熱身", icon: "✅", title: "正向指令", sub: "講邊邊就做邊邊", bg: "#15803D", fg: "#FFFFFF", border: "#86EFAC" },
+        { label: "核心關", icon: "🔄", title: "唱反調模式", sub: "舉左→舉右 · 向上→向下", bg: "#DC2626", fg: "#FFFFFF", border: "#FCA5A5" }
+      ]
     };
 
     const mcState = {
@@ -16564,19 +16939,18 @@
     function supportsMcCueCard(game) {
       if (!game) return false;
       if (game.isPremium || game.isFreeTrial) return true;
-      return Boolean(game.pack && INDIVIDUAL_PACK_IDS.includes(game.pack));
+      if (game.pack && INDIVIDUAL_PACK_IDS.includes(game.pack)) return true;
+      return MC_COMMAND_FREE_IDS.has(game.id);
     }
 
+    // Unlock 100% full MC cue-card slides for ALL free & free-trial games so users gain confidence before buying
     function canUseFullMcCueCard(game) {
-      if (!game || game.isLocked) return false;
-      if (game.pack && isPackOwned(game.pack)) return true;
-      if (MC_FREE_SHOWCASE_IDS.has(game.id)) return true;
-      return false;
+      return Boolean(game && !game.isLocked);
     }
 
     function extractMcPromptGroups(game) {
-      if (!game || !game.printKit || !Array.isArray(game.printKit.pages)) return [];
-      const pages = game.printKit.pages;
+      if (!game) return [];
+      const pages = game.printKit && Array.isArray(game.printKit.pages) ? game.printKit.pages : [];
       const promptPages = pages.filter((p) => p.type === "prompts" && Array.isArray(p.groups));
       const groups = [];
 
@@ -16607,39 +16981,58 @@
         return groups;
       }
 
-      // Fallback: turn printable cards deck into playable MC draw deck (e.g. act-160 & future unlocked paid packs)
+      // Fallback 1: turn printable cards deck into playable MC draw deck
       const cardPages = pages.filter((p) => p.type === "cards" && Array.isArray(p.cards) && p.cards.length > 0);
-      cardPages.forEach((p, idx) => {
-        const rawTitle = String(p.pageTitle || `卡組 ${idx + 1}`).trim();
-        const shortLabel = rawTitle
-          .replace(/[（(][^）)]*[）)]/g, "")
-          .split("：")[0]
-          .replace(/[與及和的之\s]+$/, "")
-          .trim()
-          .slice(0, 10) || `卡組${idx + 1}`;
-        groups.push({
-          groupTitle: rawTitle,
-          shortLabel,
-          items: p.cards.map((c) => {
-            const parts = [c.title, c.sub, c.body].filter(Boolean);
-            const linesHint = Array.isArray(c.lines) && c.lines.length > 0 ? c.lines.join("｜") : "";
-            return {
-              tag: String(c.badge || (c.icon ? c.icon + " 抽卡" : "抽卡")),
-              q: parts.join("\n"),
-              a: "",
-              hint: linesHint || String(c.footer || "")
-            };
-          })
+      if (cardPages.length > 0) {
+        cardPages.forEach((p, idx) => {
+          const rawTitle = String(p.pageTitle || `卡組 ${idx + 1}`).trim();
+          const shortLabel = rawTitle
+            .replace(/[（(][^）)]*[）)]/g, "")
+            .split("：")[0]
+            .replace(/[與及和的之\s]+$/, "")
+            .trim()
+            .slice(0, 10) || `卡組${idx + 1}`;
+          groups.push({
+            groupTitle: rawTitle,
+            shortLabel,
+            items: p.cards.map((c) => {
+              const parts = [c.title, c.sub, c.body].filter(Boolean);
+              const linesHint = Array.isArray(c.lines) && c.lines.length > 0 ? c.lines.join("｜") : "";
+              return {
+                tag: String(c.badge || (c.icon ? c.icon + " 抽卡" : "抽卡")),
+                q: parts.join("\n"),
+                a: "",
+                hint: linesHint || String(c.footer || "")
+              };
+            })
+          });
         });
-      });
-      return groups;
+        return groups;
+      }
+
+      // Fallback 2: built-in live Cantonese MC command/prompt decks
+      const extra = MC_EXTRA_PROMPT_DECKS[game.id];
+      if (Array.isArray(extra) && extra.length > 0) {
+        return extra.map((g) => ({
+          groupTitle: g.groupTitle,
+          shortLabel: g.shortLabel,
+          items: g.items.map((it) => ({
+            tag: String(it.tag || "口令"),
+            q: String(it.q || ""),
+            a: String(it.a || ""),
+            hint: String(it.hint || "")
+          }))
+        }));
+      }
+      return [];
     }
 
     function extractMcSigns(game) {
-      if (!game || !game.printKit || !Array.isArray(game.printKit.pages)) return [];
+      if (!game) return [];
       const seen = new Set();
       const out = [];
-      game.printKit.pages
+      const pages = game.printKit && Array.isArray(game.printKit.pages) ? game.printKit.pages : [];
+      pages
         .filter((p) => p.type === "signs" && Array.isArray(p.items))
         .forEach((p) => {
           p.items.forEach((it) => {
@@ -16657,6 +17050,9 @@
             });
           });
         });
+      if (out.length === 0 && Array.isArray(MC_EXTRA_SIGNS[game.id])) {
+        return MC_EXTRA_SIGNS[game.id].map((it) => ({ ...it }));
+      }
       return out;
     }
 
@@ -16788,15 +17184,15 @@
 
       const modeBadge = document.getElementById("mc-mode-badge");
       if (modeBadge) {
-        if (isPackOwned(game.pack)) {
+        if (game.pack && isPackOwned(game.pack)) {
           modeBadge.textContent = "👑 會員完整版";
           modeBadge.className = "inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-700 border border-emerald-500/30 whitespace-nowrap shrink-0";
-        } else if (MC_FREE_SHOWCASE_IDS.has(game.id)) {
-          modeBadge.textContent = "🎁 完整試玩";
+        } else if (game.isFreeTrial && !isPackOwned(game.pack)) {
+          modeBadge.textContent = "🎁 完整免費試用";
           modeBadge.className = "inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-800 border border-amber-500/40 whitespace-nowrap shrink-0";
         } else {
-          modeBadge.textContent = "👀 2 頁預覽";
-          modeBadge.className = "inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-500/15 text-slate-600 border border-slate-400/30 whitespace-nowrap shrink-0";
+          modeBadge.textContent = "🎙️ 免費完整版";
+          modeBadge.className = "inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/15 text-sky-800 border border-sky-400/35 whitespace-nowrap shrink-0";
         }
       }
 
@@ -17152,8 +17548,9 @@
           </div>
         `;
       } else if (slide.type === "step") {
+        const stepArt = getParentingStepIllustration(game, slide.stepNum - 1, slide.text);
         card.innerHTML = `
-          <div class="flex flex-col gap-4 flex-1">
+          <div class="flex flex-col gap-3.5 flex-1">
             <div class="flex items-center justify-between gap-2">
               <span class="px-2.5 py-1 rounded-full text-xs font-bold border mc-chip">🪜 步驟 ${slide.stepNum} / ${slide.stepTotal}</span>
               ${slide.recSec ? `
@@ -17163,11 +17560,20 @@
                 </button>
               ` : `<span class="text-xs mc-muted">一次只睇一步</span>`}
             </div>
-            <div class="flex-1 flex items-center py-2">
+            ${stepArt ? `
+              <div class="rounded-2xl overflow-hidden border border-black/10 shrink-0" style="background:${stepArt.bg}">
+                <img src="${stepArt.src}" alt="${escapeHtml(stepArt.caption)}" width="560" height="280" class="w-full h-32 sm:h-36 object-cover block" style="object-position:${stepArt.pos || "center 20%"}" />
+                <div class="px-3 py-1.5 text-[11px] font-semibold bg-amber-50/90 text-amber-950 border-t border-amber-200/60 flex items-center gap-1.5">
+                  <span class="shrink-0">🎨</span>
+                  <span class="truncate">${escapeHtml(stepArt.caption)}</span>
+                </div>
+              </div>
+            ` : ""}
+            <div class="flex-1 flex items-center py-1">
               <p class="mc-body font-bold">${escapeHtml(slide.text)}</p>
             </div>
           </div>
-          <div class="pt-3 mt-4 border-t border-black/10 flex items-center justify-between text-xs mc-muted">
+          <div class="pt-3 mt-3 border-t border-black/10 flex items-center justify-between text-xs mc-muted">
             <span>遇突發按下方「💡 救場」</span>
             <span>${slide.stepNum === slide.stepTotal ? "準備進入互動／收結 →" : `下一步：步驟 ${slide.stepNum + 1}`}</span>
           </div>
@@ -17193,14 +17599,27 @@
         `;
       } else if (slide.type === "done") {
         const inBasket = state.basketIds.includes(game.id);
+        const pk = game.isFreeTrial && !isPackOwned(game.pack) && MEMBER_CONFIG.packs[game.pack] ? MEMBER_CONFIG.packs[game.pack] : null;
         card.innerHTML = `
-          <div class="flex flex-col items-center justify-center text-center gap-4 my-auto py-3">
+          <div class="flex flex-col items-center justify-center text-center gap-3.5 my-auto py-2">
             <div class="text-5xl">🎉</div>
             <div class="space-y-1">
               <h3 class="text-2xl font-extrabold">帶組完成！辛苦晒！</h3>
               <p class="text-xs mc-muted leading-relaxed">已完成《${escapeHtml(game.title)}》全部提詞。</p>
             </div>
-            <div class="w-full space-y-2 pt-2">
+            ${pk ? `
+              <div class="w-full rounded-2xl border border-amber-300/80 bg-amber-50/90 text-slate-900 p-3.5 text-left space-y-2">
+                <p class="text-xs leading-relaxed text-amber-950">
+                  <strong>喜歡呢套《${escapeHtml(pk.short)}》完整提詞體驗？</strong><br/>
+                  解鎖其餘 <strong>19 個進階專屬活動</strong>${game.pack === "parenting" ? "＋獨家步驟圖解插圖" : ""}＋智能計劃書 (.docx)
+                </p>
+                <button type="button" onclick="closeMcCueCard(); openMemberModal('${game.id}', 'buy')"
+                  class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-sm cursor-pointer active:scale-[0.98] transition">
+                  🔓 解鎖《${escapeHtml(pk.short)}》（早鳥 ${escapeHtml(pk.salePrice || "US$5")}）
+                </button>
+              </div>
+            ` : ""}
+            <div class="w-full space-y-2 pt-1">
               <button type="button" onclick="toggleBasket('${game.id}'); renderMcSlide();"
                 class="w-full py-3 rounded-xl border text-sm font-bold cursor-pointer active:scale-[0.98] transition ${inBasket ? "bg-emerald-600 text-white border-emerald-600" : "mc-chip"}">
                 ${inBasket ? "✓ 已加入今日流程籃" : "＋ 加入今日活動流程籃"}
@@ -17440,7 +17859,6 @@
       const inBasket = !isLocked && state.basketIds.includes(game.id);
       const isFav = state.favoriteIds.includes(game.id);
       const hasMc = supportsMcCueCard(game);
-      const isShowcase = MC_FREE_SHOWCASE_IDS.has(game.id) && !isPackOwned(game.pack);
       const hasKit = Boolean(game.printKit || game.hasPrintKit);
       const art = getFeaturedCardArt(game);
 
@@ -17449,31 +17867,22 @@
       if (state.rescueMode) {
         topLeftBadge = `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500 text-white shadow-sm">🆘 救場 #${index + 1}</span>`;
       } else if (isLocked) {
-        topLeftBadge = art
-          ? `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-900/80 text-white backdrop-blur-sm shadow-sm">🔒 ${escapeHtml(packMeta ? packMeta.short : "專題包")}</span>`
-          : `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold border ${packMeta ? packMeta.badgeCls : "bg-slate-100 text-slate-800 border-slate-200"}">🔒 ${escapeHtml(packMeta ? packMeta.short : "專題包")}</span>`;
+        topLeftBadge = `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-900/80 text-white backdrop-blur-sm shadow-sm">🔒 ${escapeHtml(packMeta ? packMeta.short : "專題包")}</span>`;
       } else if (game.isLimitedFree) {
         topLeftBadge = `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-rose-600/90 text-white backdrop-blur-sm shadow-sm">🎄 派對限時免費</span>`;
-      } else if (isShowcase) {
-        topLeftBadge = art
-          ? `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-600/90 text-white backdrop-blur-sm shadow-sm">🎁 試閱・MC 完整試玩</span>`
-          : `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-600 text-white">🎁 試閱・MC 完整試玩</span>`;
       } else if (game.isFreeTrial && !isPackOwned(game.pack)) {
-        topLeftBadge = `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-emerald-800 border border-emerald-200/90 ${art ? "backdrop-blur-sm shadow-sm" : ""}">🎁 ${escapeHtml(packMeta ? packMeta.short : "專題")}試閱</span>`;
+        topLeftBadge = `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-emerald-800 border border-emerald-200/90 backdrop-blur-sm shadow-sm">🎁 ${escapeHtml(packMeta ? packMeta.short : "專題")}試閱</span>`;
       } else if (packMeta && isPackOwned(game.pack)) {
-        topLeftBadge = `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-slate-800 border border-amber-300/90 ${art ? "backdrop-blur-sm shadow-sm" : ""}">👑 ${escapeHtml(packMeta.short)}</span>`;
+        topLeftBadge = `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-slate-800 border border-amber-300/90 backdrop-blur-sm shadow-sm">👑 ${escapeHtml(packMeta.short)}</span>`;
       } else if (Array.isArray(game.goal) && game.goal[0]) {
-        const minAccent = getMinimalCardAccent(game);
-        topLeftBadge = art
-          ? `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/90 text-slate-700 backdrop-blur-sm shadow-sm">${escapeHtml(game.goal[0])}</span>`
-          : `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold ${minAccent.pillCls}">${escapeHtml(game.goal[0])}</span>`;
+        topLeftBadge = `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/90 text-slate-700 backdrop-blur-sm shadow-sm">${escapeHtml(game.goal[0])}</span>`;
       }
 
       // Feature pill on card header
       const bottomRightBadge = hasMc
-        ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-900/80 text-amber-300 backdrop-blur-sm shadow-sm">🎙️ ${isShowcase ? "MC 完整試玩" : "MC 提詞"}</span>`
+        ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-900/80 text-amber-300 backdrop-blur-sm shadow-sm">🎙️ MC 提詞</span>`
         : hasKit
-        ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold ${art ? "bg-white/95 text-emerald-800 backdrop-blur-sm shadow-sm" : "bg-emerald-50 text-emerald-800 border border-emerald-200/80"}">✂️ 附圖卡</span>`
+        ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white/95 text-emerald-800 backdrop-blur-sm shadow-sm">✂️ 附圖卡</span>`
         : "";
 
       const shortDur = String(game.duration || "").replace("分鐘極速", "分").replace("分鐘以上", "分+").replace("分鐘", "分");
@@ -17607,7 +18016,7 @@
                   onclick="openMcCueCard('${game.id}')"
                   class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs font-bold shadow-sm transition cursor-pointer whitespace-nowrap"
                 >
-                  <span>🎙️ ${isShowcase ? "試玩 MC 提詞" : "MC 提詞卡"}</span>
+                  <span>🎙️ MC 提詞卡</span>
                 </button>
                 <button
                   type="button"
@@ -17764,7 +18173,7 @@
     }
 
     // ============================================================================
-    // Detail Modal (社工帶組核心)
+    // Detail Modal (Airy V2.2: Hero Illustration + Breathable Layout + Step Art)
     // ============================================================================
     function openModal(id) {
       const game = getGameById(id);
@@ -17781,224 +18190,236 @@
       }
 
       const modal = document.getElementById("detail-modal");
-      const badgesEl = document.getElementById("modal-badges");
+      const metaLineEl = document.getElementById("modal-meta-line");
       const titleEl = document.getElementById("modal-title");
       const bodyEl = document.getElementById("modal-body");
       const safetyFlags = getSafetyFlags(game.id);
-
-      badgesEl.innerHTML = [
-        `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${getAwkwardnessStyle(game.awkwardness)}">${escapeHtml(game.awkwardness)}</span>`,
-        `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${getMaterialsStyle(game.materialsType)}">${escapeHtml(game.materialsType)}</span>`,
-        ...game.goal.map(
-          (g) =>
-            `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200">${escapeHtml(g)}</span>`
-        )
-      ].join("");
+      const art = getFeaturedCardArt(game);
+      const packMeta = game.pack && MEMBER_CONFIG.packs[game.pack] ? MEMBER_CONFIG.packs[game.pack] : null;
+      const isParenting = game.pack === "parenting";
 
       titleEl.textContent = game.title;
+      const shortDur = String(game.duration || "").replace("分鐘極速", "分").replace("分鐘以上", "分+").replace("分鐘", "分");
+      const shortSize = game.size.length > 1
+        ? `${game.size[0].replace(/\([^)]*\)/, "")}–${game.size[game.size.length - 1].replace(/\([^)]*\)/, "")}`
+        : String(game.size[0] || "").replace(/\([^)]*\)/, "");
+      if (metaLineEl) {
+        metaLineEl.innerHTML = [
+          `<span>⏱ ${escapeHtml(shortDur)}</span>`,
+          `<span>👥 ${escapeHtml(shortSize)}</span>`,
+          `<span>${escapeHtml(game.awkwardness.replace(/\s+/g, ""))}</span>`,
+          `<span>${escapeHtml(game.materialsType)}</span>`
+        ].join(`<span class="text-slate-300">·</span>`);
+      }
 
-      const safetyNoticeBox =
-        safetyFlags.length > 0
-          ? `
-          <div class="rounded-xl bg-rose-50/90 border border-rose-200 p-3.5 text-xs text-rose-950 space-y-1.5">
-            <div class="font-bold text-rose-900 flex items-center gap-1.5">
-              <span>🛡️ 敏感與同意（Consent）安全提示</span>
-            </div>
-            <ul class="space-y-1">
-              ${safetyFlags
-                .map((k) => {
-                  const m = SAFETY_META[k];
-                  return `<li class="flex items-start gap-1.5"><span class="shrink-0">${m.icon}</span><span><strong>${escapeHtml(m.short)}：</strong>${escapeHtml(m.tip)}</span></li>`;
-                })
-                .join("")}
-            </ul>
+      let heroBadge = "";
+      if (game.isLimitedFree) {
+        heroBadge = `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-rose-600/90 text-white backdrop-blur-sm shadow-sm">🎄 派對限時免費</span>`;
+      } else if (game.isFreeTrial && !isPackOwned(game.pack)) {
+        heroBadge = `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-emerald-800 border border-emerald-200/90 backdrop-blur-sm shadow-sm">🎁 ${escapeHtml(packMeta ? packMeta.short : "專題")}試閱</span>`;
+      } else if (packMeta && isPackOwned(game.pack)) {
+        heroBadge = `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-slate-800 border border-amber-300/90 backdrop-blur-sm shadow-sm">👑 ${escapeHtml(packMeta.short)}</span>`;
+      } else if (Array.isArray(game.goal) && game.goal[0]) {
+        heroBadge = `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/90 text-slate-700 backdrop-blur-sm shadow-sm">${escapeHtml(game.goal[0])}</span>`;
+      }
+
+      const hasMc = supportsMcCueCard(game);
+      const promptCount = hasMc ? extractMcPromptGroups(game).reduce((n, g) => n + g.items.length, 0) : 0;
+      const hasKit = Boolean(game.printKit && Array.isArray(game.printKit.pages));
+
+      const actionStripHtml = (hasMc || hasKit)
+        ? `
+          <div class="flex flex-wrap items-center gap-2.5">
+            ${hasMc ? `
+              <button
+                type="button"
+                onclick="closeModal(); openMcCueCard('${game.id}')"
+                class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs sm:text-[13px] font-bold transition cursor-pointer shadow-sm"
+              >
+                <span>🎙️ 開啟 MC 提詞卡</span>
+                ${promptCount > 0 ? `<span class="px-1.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold leading-none">含 ${promptCount} 題</span>` : ""}
+              </button>
+            ` : ""}
+            ${hasKit ? `
+              <button
+                type="button"
+                onclick="openPrintKitModal('${game.id}')"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 text-xs sm:text-[13px] font-bold transition cursor-pointer"
+              >
+                <span>✂️ 列印圖卡（${game.printKit.pages.length} 頁）</span>
+              </button>
+            ` : ""}
           </div>
         `
-          : "";
+        : "";
+
+      const safetyChipsHtml = safetyFlags.length > 0
+        ? `
+          <div class="pt-2 border-t border-slate-200/70 flex flex-wrap items-center gap-1.5">
+            ${safetyFlags.map((k) => {
+              const m = SAFETY_META[k];
+              return m ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-50 border border-rose-200 text-rose-800 text-[11px] font-semibold" title="${escapeHtml(m.tip)}">${m.icon} ${escapeHtml(m.short)}</span>` : "";
+            }).join("")}
+          </div>
+        `
+        : "";
 
       const stepsHtml = game.steps
-        .map(
-          (step, idx) => `
-          <li class="flex items-start gap-2.5">
-            <span class="w-5 h-5 rounded-full bg-[#1E293B] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
-            <span class="text-slate-700">${escapeHtml(step)}</span>
-          </li>
-        `
-        )
+        .map((step, idx) => {
+          const stepArt = isParenting ? getParentingStepIllustration(game, idx, step) : null;
+          if (stepArt) {
+            return `
+              <li class="rounded-2xl border border-amber-200/70 bg-amber-50/25 overflow-hidden sm:flex">
+                <div class="h-36 sm:h-auto sm:w-44 shrink-0 overflow-hidden" style="background:${stepArt.bg}">
+                  <img
+                    src="${stepArt.src}"
+                    alt="${escapeHtml(stepArt.caption)}"
+                    width="560"
+                    height="280"
+                    loading="lazy"
+                    class="w-full h-full object-cover block"
+                    style="object-position:${stepArt.pos || "center 20%"}"
+                  />
+                </div>
+                <div class="p-4 flex flex-col justify-center gap-2 min-w-0 flex-1">
+                  <div class="flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-full bg-[#1E293B] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                    <span class="text-slate-800 leading-relaxed text-[13.5px] sm:text-sm">${escapeHtml(step)}</span>
+                  </div>
+                  <p class="pl-8 text-[11.5px] font-semibold text-amber-800/90 leading-snug">🎨 ${escapeHtml(stepArt.caption)}</p>
+                </div>
+              </li>
+            `;
+          }
+          return `
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-[#1E293B] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+              <span class="text-slate-700 leading-relaxed pt-0.5">${escapeHtml(step)}</span>
+            </li>
+          `;
+        })
         .join("");
 
-      bodyEl.innerHTML = `
-        <!-- 基本參數列 -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 text-xs">
-          <div><span class="font-bold text-slate-500">👥 適合人數：</span><span class="text-slate-800 font-medium">${escapeHtml(game.size.join("、"))}</span></div>
-          <div><span class="font-bold text-slate-500">⏱️ 所需時間：</span><span class="text-slate-800 font-medium">${escapeHtml(game.duration)}</span></div>
-          <div><span class="font-bold text-slate-500">📍 場地限制：</span><span class="text-slate-800 font-medium">${escapeHtml(game.venue.join("、"))}</span></div>
-          <div><span class="font-bold text-slate-500">🧩 對象共融：</span><span class="text-slate-800 font-medium">${escapeHtml(game.audience.join("、"))}</span></div>
-          <div class="sm:col-span-2 pt-1.5 mt-0.5 border-t border-slate-200/80">
-            <span class="font-bold text-slate-500">🎒 物資清單：</span>
-            <span class="text-slate-900 font-semibold">${escapeHtml(game.materialsDetail)}</span>
+      const bottomUpgradeHtml = (game.isFreeTrial && !isPackOwned(game.pack) && packMeta)
+        ? `
+          <div class="rounded-2xl bg-amber-50/90 border border-amber-200 px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+            <div class="text-amber-950 leading-relaxed">
+              <strong>🎁 睇完覺得啱用？</strong>《${escapeHtml(packMeta.short)}》仲有 <strong>19 個進階活動</strong>${isParenting ? "＋獨家步驟圖解插圖" : ""}＋智能計劃書 (.docx)。
+            </div>
+            <button
+              type="button"
+              onclick="closeModal(); openMemberModal('${game.id}', 'buy')"
+              class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold shrink-0 transition cursor-pointer whitespace-nowrap"
+            >
+              🔓 解鎖此包（${escapeHtml(packMeta.salePrice || "US$5")}）
+            </button>
           </div>
+        `
+        : "";
+
+      bodyEl.innerHTML = `
+        <!-- Hero Illustration (Retained Inside Detail Card) -->
+        <div class="relative h-48 sm:h-56 rounded-2xl overflow-hidden shadow-sm" style="background:${art.bg}">
+          <img
+            src="${art.src}"
+            alt="${escapeHtml(game.title)}"
+            width="560"
+            height="280"
+            class="w-full h-full object-cover block"
+            style="object-position:${art.pos || "center 22%"}"
+          />
+          <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-900/30 to-transparent pointer-events-none"></div>
+          ${heroBadge ? `<div class="absolute top-3.5 left-3.5">${heroBadge}</div>` : ""}
         </div>
 
-        ${
-          supportsMcCueCard(game)
-            ? (() => {
-                const isFull = canUseFullMcCueCard(game);
-                const isShowcase = MC_FREE_SHOWCASE_IDS.has(game.id) && !isPackOwned(game.pack);
-                const promptGroupsCount = extractMcPromptGroups(game).reduce((n, g) => n + g.items.length, 0);
-                const badgeText = isPackOwned(game.pack)
-                  ? "👑 會員已解鎖"
-                  : isShowcase
-                  ? "🎁 完整免費試玩"
-                  : "👀 前 2 頁免費預覽";
-                return `
-                  <div class="rounded-2xl bg-[#1E293B] text-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
-                    <div class="space-y-1 min-w-0">
-                      <div class="flex flex-wrap items-center gap-1.5">
-                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-400 text-slate-950">${badgeText}</span>
-                        ${promptGroupsCount > 0 ? `<span class="text-[11px] text-amber-200 font-semibold">含 ${promptGroupsCount} 題現場抽題／舉牌</span>` : ""}
-                      </div>
-                      <div class="text-sm font-bold">📱 手機 MC 現場提詞卡</div>
-                      <p class="text-xs text-slate-300 leading-relaxed">唔駛拎住一頁 A4 密麻麻指引——一頁一頁照讀台詞、即時出題計時${isFull ? "，撳一下即帶。" : "，前 2 頁可即刻試睇。"}</p>
-                    </div>
-                    <button
-                      type="button"
-                      onclick="closeModal(); openMcCueCard('${game.id}')"
-                      class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shrink-0 transition cursor-pointer shadow-sm"
-                    >
-                      <span>🎙️ ${isFull ? "立即開啟提詞卡" : "試睇提詞卡"}</span>
-                    </button>
-                  </div>
-                `;
-              })()
-            : ""
-        }
+        <!-- Airy Lead Summary -->
+        <p class="text-[15px] leading-7 text-slate-600">${escapeHtml(game.summary)}</p>
 
-        ${
-          game.printKit && Array.isArray(game.printKit.pages)
-            ? `
-            <div class="rounded-xl bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 p-4 space-y-2.5 shadow-sm">
-              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5">
-                <div class="space-y-1 min-w-0">
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-600 text-white">✂️ 附可列印 A4 道具包</span>
-                    <span class="text-[11px] font-bold text-emerald-800 bg-white/80 border border-emerald-200 px-2 py-0.5 rounded-full">${escapeHtml(game.printKit.kitType || "圖卡／工作紙")}・共 ${game.printKit.pages.length} 頁 A4</span>
-                  </div>
-                  <div class="text-sm font-bold text-slate-900">${escapeHtml(game.printKit.kitTitle || game.title)}</div>
-                  <p class="text-xs text-slate-700 leading-relaxed">${escapeHtml(game.printKit.summary || "")}</p>
-                </div>
-              </div>
-              <div class="flex flex-wrap items-center gap-2 pt-0.5">
-                <button type="button" onclick="openPrintKitModal('${game.id}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs font-bold transition shadow-sm">
-                  <span>👁️ 預覽道具與圖卡</span>
-                </button>
-                <button type="button" onclick="printActivityKit('${game.id}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-sm">
-                  <span>🖨️ 列印／下載 A4 PDF（剪裁版）</span>
-                </button>
-                <button type="button" onclick="downloadStandalonePrintKitHtml('${game.id}')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-xs font-semibold transition">
-                  <span>💾 離線列印檔</span>
-                </button>
-              </div>
-            </div>
-            `
-            : ""
-        }
+        <!-- Single Horizontal Action Strip -->
+        ${actionStripHtml}
 
-        ${safetyNoticeBox}
-        ${
-          game.isLimitedFree
-            ? `
-            <div class="rounded-xl bg-gradient-to-r from-rose-50 to-amber-50 border border-rose-200 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
-              <div class="text-rose-950 leading-relaxed">
-                <strong>🎄 聖誕・跨年期間限定免費（至 2027 年 1 月 2 日）：</strong>呢個《派對遊戲》活動現正免登入免費開放（連同附送 A4 道具圖卡），歡迎直接分享給朋友、家人或同工開 Party！
-              </div>
-              <button type="button" onclick="openShareModal()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold shrink-0 transition">
-                📤 分享畀朋友一齊玩
-              </button>
-            </div>
-            `
-            : game.isFreeTrial && !isPackOwned(game.pack) && MEMBER_CONFIG.packs[game.pack]
-            ? `
-            <div class="rounded-xl bg-amber-50 border border-amber-200 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
-              <div class="text-amber-950 leading-relaxed">
-                <strong>🎁 免費試閱中：</strong>呢個係《${escapeHtml(MEMBER_CONFIG.packs[game.pack].name)}》10 個免費試閱活動之一。鍾意呢套教案風格？解鎖此包即時睇晒其餘 19 個進階活動（共 29 個）＋智能計劃書 (.docx)！
-              </div>
-              <button type="button" onclick="closeModal(); openMemberModal('${game.id}', 'buy')" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold shrink-0 transition">
-                解鎖此包（${escapeHtml(MEMBER_CONFIG.packs[game.pack].salePrice || "US$5")}・原價 ${escapeHtml(MEMBER_CONFIG.packs[game.pack].originalPrice || "US$8")}）
-              </button>
-            </div>
-            `
-            : ""
-        }
-
-        <!-- 活動目標與簡介 -->
-        <section class="space-y-1.5">
-          <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-            <span>🎯</span><span>活動目標與簡介</span>
-          </h3>
-          <p class="text-slate-700 leading-relaxed">${escapeHtml(game.summary)}</p>
-        </section>
-
-        <!-- Briefing 開場解說與安全契約 -->
-        <section class="space-y-2">
-          <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-            <span>🗣️</span><span>Briefing（開場解說與安全契約）</span>
-          </h3>
-          <div class="rounded-xl bg-slate-800 text-slate-50 p-4 shadow-sm space-y-2.5">
-            <p class="text-sm leading-relaxed font-medium">${escapeHtml(game.briefing)}</p>
-            <div class="pt-2 border-t border-slate-700 text-xs text-slate-300 flex items-start gap-1.5">
-              <span class="shrink-0">🛡️</span>
-              <span>安全契約提醒：開始前向參加者說明「自願參與原則（Challenge by Choice）、尊重身體與分享界線、場內互相尊重不嘲笑」。</span>
-            </div>
+        <!-- Compact Breathable Info Strip -->
+        <div class="rounded-2xl bg-slate-50/90 border border-slate-200/70 px-4 py-3.5 text-xs text-slate-700 space-y-2">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+            <span><strong class="text-slate-500">📍 場地：</strong>${escapeHtml(game.venue.join("、"))}</span>
+            <span><strong class="text-slate-500">🧩 對象：</strong>${escapeHtml(game.audience.join("、"))}</span>
           </div>
-        </section>
-
-        <!-- 玩法步驟與現場變奏 -->
-        <section class="space-y-3">
-          <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-            <span>📋</span><span>玩法步驟與現場變奏</span>
-          </h3>
-          <ol class="space-y-2.5">
-            ${stepsHtml}
-          </ol>
-          <div class="rounded-xl bg-emerald-50/80 border border-emerald-200 p-3.5 text-xs sm:text-[13px] text-emerald-950 space-y-1">
-            <div class="font-bold text-emerald-900">🔄 現場變奏建議（因應人數／時間／共融需要）</div>
-            <p class="leading-relaxed">${escapeHtml(game.variations)}</p>
+          <div class="leading-relaxed">
+            <strong class="text-slate-500">🎒 物資：</strong><span class="text-slate-900 font-medium">${escapeHtml(game.materialsDetail)}</span>
           </div>
-        </section>
+          ${safetyChipsHtml}
+        </div>
 
-        <!-- 4F Debriefing 引導提問框架 -->
+        <!-- Briefing 開場話術 -->
         <section class="space-y-2.5">
           <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-            <span>💡</span><span>Debriefing（4F 引導提問框架）</span>
+            <span>🗣️</span><span>開場話術</span>
           </h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div class="rounded-xl border border-slate-200 bg-white p-3.5 space-y-1">
-              <div class="text-xs font-bold text-slate-500">1. Fact（事實觀察）</div>
-              <p class="text-slate-800 text-[13px] leading-relaxed">${escapeHtml(game.debriefing.fact)}</p>
+          <div class="rounded-2xl bg-slate-800 text-slate-50 p-5 sm:p-6 shadow-sm space-y-3">
+            <p class="text-[15px] leading-7 font-medium">${escapeHtml(game.briefing)}</p>
+            <p class="text-[11.5px] text-slate-300/90 pt-2.5 border-t border-slate-700/80">
+              🛡️ 自願參與 · 尊重身體與分享界線
+            </p>
+          </div>
+        </section>
+
+        <!-- 玩法步驟 (親子包附圖解步驟試點) -->
+        <section class="space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+              <span>📋</span><span>玩法步驟</span>
+            </h3>
+            ${isParenting ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300/80">👑 親子包專屬・圖解步驟</span>` : ""}
+          </div>
+          <ol class="${isParenting ? "space-y-3.5" : "space-y-3.5 pl-0.5"}">
+            ${stepsHtml}
+          </ol>
+        </section>
+
+        <!-- 4F 引導提問 -->
+        <section class="space-y-3">
+          <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+            <span>💡</span><span>4F 引導提問</span>
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="rounded-2xl border border-slate-200/80 bg-white p-4 space-y-1.5">
+              <div class="text-xs font-bold text-slate-500">Fact · 事實</div>
+              <p class="text-slate-800 text-[13.5px] leading-relaxed">${escapeHtml(game.debriefing.fact)}</p>
             </div>
-            <div class="rounded-xl border border-slate-200 bg-white p-3.5 space-y-1">
-              <div class="text-xs font-bold text-amber-700">2. Feeling（情緒感受）</div>
-              <p class="text-slate-800 text-[13px] leading-relaxed">${escapeHtml(game.debriefing.feeling)}</p>
+            <div class="rounded-2xl border border-slate-200/80 bg-white p-4 space-y-1.5">
+              <div class="text-xs font-bold text-amber-700">Feeling · 感受</div>
+              <p class="text-slate-800 text-[13.5px] leading-relaxed">${escapeHtml(game.debriefing.feeling)}</p>
             </div>
-            <div class="rounded-xl border border-slate-200 bg-white p-3.5 space-y-1">
-              <div class="text-xs font-bold text-emerald-700">3. Finding（發現與盲點）</div>
-              <p class="text-slate-800 text-[13px] leading-relaxed">${escapeHtml(game.debriefing.finding)}</p>
+            <div class="rounded-2xl border border-slate-200/80 bg-white p-4 space-y-1.5">
+              <div class="text-xs font-bold text-emerald-700">Finding · 發現</div>
+              <p class="text-slate-800 text-[13.5px] leading-relaxed">${escapeHtml(game.debriefing.finding)}</p>
             </div>
-            <div class="rounded-xl border border-slate-200 bg-white p-3.5 space-y-1">
-              <div class="text-xs font-bold text-slate-800">4. Future（生活／職場應用）</div>
-              <p class="text-slate-800 text-[13px] leading-relaxed">${escapeHtml(game.debriefing.future)}</p>
+            <div class="rounded-2xl border border-slate-200/80 bg-white p-4 space-y-1.5">
+              <div class="text-xs font-bold text-slate-800">Future · 應用</div>
+              <p class="text-slate-800 text-[13.5px] leading-relaxed">${escapeHtml(game.debriefing.future)}</p>
             </div>
           </div>
         </section>
 
-        <!-- 帶組伏位提醒 -->
-        <section class="rounded-xl bg-amber-50 border border-amber-200/90 p-4 space-y-1.5">
-          <h3 class="text-sm font-bold text-amber-950 flex items-center gap-1.5">
-            <span>⚠️</span><span>帶組伏位提醒（Facilitator Notes）</span>
-          </h3>
-          <p class="text-amber-950/90 text-[13px] leading-relaxed">${escapeHtml(game.tips)}</p>
-        </section>
+        <!-- Collapsible Secondary Facilitator Notes -->
+        <details class="group rounded-2xl border border-slate-200/90 bg-slate-50/70 overflow-hidden">
+          <summary class="px-4 py-3.5 text-xs sm:text-[13px] font-bold text-slate-800 flex items-center justify-between gap-2 cursor-pointer list-none select-none hover:bg-slate-100/80 transition">
+            <span>🔄 現場變奏與 ⚠️ 帶組伏位貼士</span>
+            <span class="text-slate-400 transition-transform duration-200 group-open:rotate-180">▾</span>
+          </summary>
+          <div class="px-4 pb-4 pt-2 space-y-3 border-t border-slate-200/70 text-[13px] leading-relaxed">
+            <div class="rounded-xl bg-emerald-50/80 border border-emerald-200/80 p-3.5 text-emerald-950 space-y-1">
+              <div class="text-xs font-bold text-emerald-900">🔄 現場變奏建議</div>
+              <p>${escapeHtml(game.variations)}</p>
+            </div>
+            <div class="rounded-xl bg-amber-50/90 border border-amber-200/80 p-3.5 text-amber-950 space-y-1">
+              <div class="text-xs font-bold text-amber-900">⚠️ 帶組伏位提醒</div>
+              <p>${escapeHtml(game.tips)}</p>
+            </div>
+          </div>
+        </details>
+
+        ${bottomUpgradeHtml}
       `;
 
       updateModalButtons();
@@ -18019,8 +18440,8 @@
         favBtn.onclick = () => toggleFavorite(id);
         favBtn.textContent = isFav ? "★" : "☆";
         favBtn.className = isFav
-          ? "w-9 h-9 rounded-xl border border-amber-300 bg-amber-50 text-amber-500 flex items-center justify-center text-base transition"
-          : "w-9 h-9 rounded-xl border border-slate-200 bg-white hover:bg-amber-50 text-slate-500 flex items-center justify-center text-base transition";
+          ? "w-9 h-9 rounded-xl border border-amber-300 bg-amber-50 text-amber-500 flex items-center justify-center text-base transition cursor-pointer"
+          : "w-9 h-9 rounded-xl border border-slate-200 bg-white hover:bg-amber-50 text-slate-500 flex items-center justify-center text-base transition cursor-pointer";
       }
 
       const shareBtn = document.getElementById("modal-share-btn");
@@ -18039,12 +18460,12 @@
 
       if (inBasket) {
         toggleBtn.className =
-          "inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition";
-        toggleBtn.innerHTML = "<span>✓ 已加入（再撳移除）</span>";
+          "flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer whitespace-nowrap";
+        toggleBtn.innerHTML = "<span>✓ 已加入流程籃</span>";
       } else {
         toggleBtn.className =
-          "inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs sm:text-sm font-bold shadow-sm transition";
-        toggleBtn.innerHTML = "<span>＋ 加入今日流程籃</span>";
+          "flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer whitespace-nowrap";
+        toggleBtn.innerHTML = "<span>＋ 加入流程籃</span>";
       }
     }
 
