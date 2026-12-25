@@ -15252,7 +15252,7 @@
           price: "US$19/年",
           hkdApprox: "約 HK$148",
           durationLabel: "365 日任用・非自動續費",
-          purchaseUrl: ""
+          purchaseUrl: "https://buymeacoffee.com/cobbidea/e/615997"
         },
         monthly: {
           id: "monthly",
@@ -15260,7 +15260,7 @@
           price: "US$5/月",
           hkdApprox: "約 HK$39",
           durationLabel: "30 日任用・非自動續費",
-          purchaseUrl: ""
+          purchaseUrl: "https://buymeacoffee.com/cobbidea/e/615999"
         }
       },
       packs: {
@@ -15459,8 +15459,10 @@
         packs: [],
         hasAllPacks: false,
         unlockedPacks: [],
+        permanentPacks: [],
         planType: "",
         expiresAt: null,
+        passExpired: false,
         lastVerifiedAt: 0
       }
     };
@@ -17002,23 +17004,55 @@
       }
     }
 
-    function isMemberSubscriptionActive() {
+    function getMemberPermanentPacks() {
+      return state.member && Array.isArray(state.member.permanentPacks) ? state.member.permanentPacks : [];
+    }
+
+    function isTimePassActive() {
       if (!state.member || !state.member.loggedIn) return false;
+      const permPacks = getMemberPermanentPacks();
+      if (state.member.planType === "permanent" || permPacks.includes("all")) return true;
       const exp = state.member.expiresAt;
       if (exp !== null && exp !== undefined && exp !== "") {
         const expTs = typeof exp === "number" ? exp : Date.parse(exp);
-        if (Number.isFinite(expTs) && getNowTs() >= expTs) {
-          return false;
+        if (Number.isFinite(expTs)) {
+          return getNowTs() < expTs;
         }
       }
-      return true;
+      // Backward compatibility for legacy records with no planType/expiresAt
+      if (!state.member.planType && (state.member.hasAllPacks || (Array.isArray(state.member.packs) && state.member.packs.includes("all")))) {
+        return true;
+      }
+      return false;
+    }
+
+    function hasFullSiteMemberAccess() {
+      if (!isTimePassActive()) return false;
+      const pt = state.member.planType || "";
+      return Boolean(
+        pt === "permanent" ||
+        pt === "yearly" ||
+        pt === "monthly" ||
+        pt === "single-pack" ||
+        state.member.hasAllPacks ||
+        (Array.isArray(state.member.packs) && state.member.packs.includes("all")) ||
+        getMemberPermanentPacks().includes("all")
+      );
+    }
+
+    function isMemberSubscriptionActive() {
+      if (!state.member || !state.member.loggedIn) return false;
+      if (isTimePassActive()) return true;
+      if (getMemberPermanentPacks().length > 0) return true;
+      if (!state.member.expiresAt && Array.isArray(state.member.packs) && state.member.packs.length > 0) return true;
+      return false;
     }
 
     function hasActiveMemberAccess(game) {
-      if (!game || !isMemberSubscriptionActive()) return false;
-      if (state.member.hasAllPacks || (Array.isArray(state.member.packs) && state.member.packs.includes("all"))) return true;
+      if (!game || !state.member || !state.member.loggedIn) return false;
+      if (hasFullSiteMemberAccess()) return true;
       if (game.pack && isPackOwned(game.pack)) return true;
-      return state.member.planType === "permanent" || state.member.planType === "yearly" || state.member.planType === "monthly";
+      return false;
     }
 
     // Plan C HKT MC access:
@@ -19817,10 +19851,17 @@
     let activeMemberTab = "primary";
 
     function isPackOwned(packId) {
-      if (!isMemberSubscriptionActive()) return false;
-      if (state.member.hasAllPacks || state.member.packs.includes("all")) return true;
-      if (state.member.planType === "permanent" || state.member.planType === "yearly" || state.member.planType === "monthly") return true;
-      return state.member.unlockedPacks.includes(packId) || state.member.packs.includes(packId);
+      if (!state.member || !state.member.loggedIn) return false;
+      if (hasFullSiteMemberAccess()) return true;
+      const permPacks = getMemberPermanentPacks();
+      if (permPacks.includes(packId)) return true;
+      if (Array.isArray(state.member.unlockedPacks) && state.member.unlockedPacks.includes(packId)) {
+        // Respect expiry if timed bonus expired and permanentPacks explicitly lists retained packs
+        if (permPacks.length > 0 && !isTimePassActive()) return false;
+        return true;
+      }
+      if (!state.member.expiresAt && Array.isArray(state.member.packs) && state.member.packs.includes(packId)) return true;
+      return false;
     }
 
     function renderPlanCPromoChrome() {
@@ -19913,11 +19954,7 @@
       const activeMember = isMemberSubscriptionActive();
       const ownsAllFour =
         activeMember &&
-        (state.member.hasAllPacks ||
-          state.member.planType === "permanent" ||
-          state.member.planType === "yearly" ||
-          state.member.planType === "monthly" ||
-          INDIVIDUAL_PACK_IDS.every((id) => isPackOwned(id)));
+        (hasFullSiteMemberAccess() || INDIVIDUAL_PACK_IDS.every((id) => isPackOwned(id)));
 
       if (activeMember) {
         btn.className =
@@ -19976,11 +20013,7 @@
       const postJan1 = isPlanCPostJan1();
       const ownsAllFour =
         isMemberSubscriptionActive() &&
-        (state.member.hasAllPacks ||
-          state.member.planType === "permanent" ||
-          state.member.planType === "yearly" ||
-          state.member.planType === "monthly" ||
-          INDIVIDUAL_PACK_IDS.every((id) => isPackOwned(id)));
+        (hasFullSiteMemberAccess() || INDIVIDUAL_PACK_IDS.every((id) => isPackOwned(id)));
 
       const mainEl = document.getElementById("member-plan-c-main");
       const secDetails = document.getElementById("member-secondary-packs-details");
@@ -20260,18 +20293,29 @@
         document.getElementById("member-unlocked-total").textContent = String(countUnlockedActivities());
         document.getElementById("member-library-total").textContent = String(gamesData.length);
         const planPill = document.getElementById("member-plan-pill");
+        const pt = state.member.planType || "";
+        const permPacks = getMemberPermanentPacks();
+        const exp = state.member.expiresAt ? new Date(typeof state.member.expiresAt === "number" ? state.member.expiresAt : Date.parse(state.member.expiresAt)) : null;
+        const expValid = exp && !Number.isNaN(exp.getTime());
+        const expLabel = expValid ? exp.toLocaleDateString("zh-HK", { timeZone: "Asia/Hong_Kong" }) : "";
+        const timeActive = isTimePassActive();
         if (planPill) {
-          const pt = state.member.planType || "";
-          const exp = state.member.expiresAt ? new Date(typeof state.member.expiresAt === "number" ? state.member.expiresAt : Date.parse(state.member.expiresAt)) : null;
-          const expValid = exp && !Number.isNaN(exp.getTime());
           if (!isMemberSubscriptionActive()) {
             planPill.textContent = "已到期";
             planPill.className = "px-2 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-bold";
-          } else if (pt === "yearly") {
-            planPill.textContent = expValid ? `一年通行證至 ${exp.toLocaleDateString("zh-HK", { timeZone: "Asia/Hong_Kong" })}` : "一年通行證有效";
+          } else if (pt === "permanent" || permPacks.includes("all")) {
+            planPill.textContent = "永久有效";
             planPill.className = "px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-bold";
-          } else if (pt === "monthly") {
-            planPill.textContent = expValid ? `月費通行證至 ${exp.toLocaleDateString("zh-HK", { timeZone: "Asia/Hong_Kong" })}` : "月費通行證有效";
+          } else if (pt === "yearly" && timeActive) {
+            planPill.textContent = expLabel ? `一年通行證至 ${expLabel}` : "一年通行證有效";
+            planPill.className = "px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-bold";
+          } else if (pt === "monthly" && timeActive) {
+            planPill.textContent = expLabel ? `月費通行證至 ${expLabel}` : "月費通行證有效";
+            planPill.className = "px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-bold";
+          } else if (pt === "single-pack") {
+            planPill.textContent = timeActive && expLabel
+              ? `單包永久＋贈送全站至 ${expLabel}`
+              : "已購專題包永久有效";
             planPill.className = "px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-bold";
           } else {
             planPill.textContent = "永久有效";
@@ -20279,10 +20323,19 @@
           }
         }
         const badgesEl = document.getElementById("member-owned-packs-badges");
-        if (state.member.hasAllPacks || state.member.planType === "permanent") {
+        if (pt === "permanent" || permPacks.includes("all") || (!pt && state.member.hasAllPacks)) {
           badgesEl.innerHTML = `<span class="px-2.5 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-amber-950 text-xs font-bold">👑 永久會籍（含現有主題更新）</span>`;
-        } else if (state.member.planType === "yearly" || state.member.planType === "monthly") {
-          badgesEl.innerHTML = `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-bold">🎟️ ${state.member.planType === "yearly" ? "一年通行證" : "月費通行證"}（全站 176 活動＋153 MC 提詞卡）</span>`;
+        } else if (pt === "single-pack") {
+          const permBadges = INDIVIDUAL_PACK_IDS.filter((id) => permPacks.includes(id) || (!permPacks.length && isPackOwned(id))).map((id) => {
+            const pk = MEMBER_CONFIG.packs[id];
+            return `<span class="px-2 py-0.5 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-bold">✅ ${escapeHtml(pk.name)}（永久）</span>`;
+          }).join("");
+          const bonusBadge = timeActive && expLabel
+            ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-amber-950 text-xs font-bold">🎁 舊客贈送 12 個月全站通行證（至 ${escapeHtml(expLabel)}）</span>`
+            : "";
+          badgesEl.innerHTML = permBadges + bonusBadge;
+        } else if ((pt === "yearly" || pt === "monthly") && timeActive) {
+          badgesEl.innerHTML = `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-bold">🎟️ ${pt === "yearly" ? "一年通行證" : "月費通行證"}（全站 176 活動＋153 MC 提詞卡）</span>`;
         } else {
           badgesEl.innerHTML = INDIVIDUAL_PACK_IDS.map((id) => {
             const pk = MEMBER_CONFIG.packs[id];
@@ -20412,8 +20465,10 @@
           packs: data.packs || [],
           hasAllPacks: Boolean(data.hasAllPacks),
           unlockedPacks: data.unlockedPacks || [],
+          permanentPacks: Array.isArray(data.permanentPacks) ? data.permanentPacks : [],
           planType: data.planType || "",
           expiresAt: data.expiresAt || null,
+          passExpired: Boolean(data.passExpired),
           lastVerifiedAt: Date.now()
         };
         safeStorageSet(STORAGE_KEY_MEMBER_TOKEN, data.token);
@@ -20444,8 +20499,10 @@
         state.member.packs = [];
         state.member.hasAllPacks = false;
         state.member.unlockedPacks = [];
+        state.member.permanentPacks = [];
         state.member.planType = "";
         state.member.expiresAt = null;
+        state.member.passExpired = false;
         renderMemberUI();
         return false;
       }
@@ -20469,14 +20526,22 @@
             packs: [],
             hasAllPacks: false,
             unlockedPacks: [],
+            permanentPacks: [],
             planType: "",
             expiresAt: null,
+            passExpired: errData.code === "MEMBERSHIP_EXPIRED",
             lastVerifiedAt: 0
           };
           relockPremiumActivities();
           renderMemberUI();
           renderAll();
-          if (errData.code === "SESSION_REPLACED") {
+          if (errData.code === "MEMBERSHIP_EXPIRED") {
+            openMemberModal(
+              null,
+              "buy",
+              errData.error || "你的通行證已到期（非自動續費）。免費 100 個活動照常使用；如需繼續解鎖全站 176 個活動與 153 個 MC 提詞卡，請重新開通一年或月費通行證。"
+            );
+          } else if (errData.code === "SESSION_REPLACED") {
             openMemberModal(
               null,
               "primary",
@@ -20497,8 +20562,10 @@
             packs: data.packs || [],
             hasAllPacks: Boolean(data.hasAllPacks),
             unlockedPacks: data.unlockedPacks || [],
+            permanentPacks: Array.isArray(data.permanentPacks) ? data.permanentPacks : [],
             planType: data.planType || "",
             expiresAt: data.expiresAt || null,
+            passExpired: Boolean(data.passExpired),
             lastVerifiedAt: Date.now()
           };
           mergeUnlockedActivities(data.activities || []);
@@ -20537,8 +20604,10 @@
         packs: [],
         hasAllPacks: false,
         unlockedPacks: [],
+        permanentPacks: [],
         planType: "",
         expiresAt: null,
+        passExpired: false,
         lastVerifiedAt: 0
       };
       relockPremiumActivities();
@@ -20819,12 +20888,10 @@
     function isPaidMember() {
       return Boolean(
         isMemberSubscriptionActive() &&
-          (state.member.hasAllPacks ||
-            state.member.planType === "permanent" ||
-            state.member.planType === "yearly" ||
-            state.member.planType === "monthly" ||
+          (hasFullSiteMemberAccess() ||
+            getMemberPermanentPacks().length > 0 ||
             (Array.isArray(state.member.unlockedPacks) && state.member.unlockedPacks.length > 0) ||
-            (Array.isArray(state.member.packs) && state.member.packs.length > 0))
+            (!state.member.expiresAt && Array.isArray(state.member.packs) && state.member.packs.length > 0))
       );
     }
 
