@@ -1369,7 +1369,7 @@
         <div class="space-y-1.5">
           <div class="font-bold text-slate-800">🔒 私隱與本機資料說明</div>
           <p class="leading-relaxed text-slate-500">
-            你的「今日活動流程籃」、工作坊資料、物資勾選與常用收藏<strong>全部只儲存於此瀏覽器本機（localStorage）</strong>，不會上傳至任何後端伺服器。如使用公用電腦，離開前可一鍵清除：
+            未登入時，你的「今日活動流程籃」、工作坊資料、物資勾選與常用收藏<strong>只儲存於此瀏覽器本機（localStorage）</strong>。登入會員後，流程籃會自動跨裝置雲端同步（後端 KV 僅使用加鹽雜湊 key，<strong>不會</strong>於流程籃紀錄儲存明文電郵或公開任何用戶資料）。如使用公用電腦，離開前可一鍵清除：
           </p>
           <button
             type="button"
@@ -1611,6 +1611,22 @@
             <span>🎒 今日活動流程籃</span>
           </h2>
           <p id="drawer-stats-subtitle" class="text-xs text-slate-500 mt-0.5">已選 0 個活動｜共約 0 分鐘</p>
+          <div id="drawer-sync-status-row" class="flex flex-wrap items-center gap-1.5 mt-1.5">
+            <span id="drawer-sync-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">🔒 僅存本機（登入會員即跨裝置同步）</span>
+            <button
+              id="drawer-sync-pull-btn"
+              type="button"
+              onclick="pullCloudBasketNow()"
+              class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 transition cursor-pointer"
+              title="即時由雲端重新載入最新流程籃"
+            >🔄 同步雲端</button>
+            <button
+              id="drawer-sync-retry-btn"
+              type="button"
+              onclick="saveBasketToCloud({ immediate: true })"
+              class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-600 hover:bg-rose-700 text-white transition cursor-pointer"
+            >重試儲存</button>
+          </div>
         </div>
         <button
           type="button"
@@ -1631,7 +1647,7 @@
         <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">工作坊基本資料（列印手卡用）</h3>
-            <span class="text-[11px] text-slate-400">🔒 僅存本機</span>
+            <span id="drawer-meta-storage-badge" class="text-[11px] text-slate-400">🔒 僅存本機</span>
           </div>
           <div class="space-y-2.5">
             <div>
@@ -1963,7 +1979,7 @@
         <div id="member-account-view" class="hidden space-y-4">
           <div class="rounded-xl border border-emerald-200 bg-emerald-50/80 p-4 space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold text-emerald-800">✅ 會員已登入（單裝置保護啟用中）</span>
+              <span class="text-xs font-bold text-emerald-800">✅ 會員已登入（最多 2 部裝置・流程籃雲端同步）</span>
               <span id="member-plan-pill" class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-bold">永久有效</span>
             </div>
             <div class="text-sm font-bold text-slate-900 break-all" id="member-account-email"></div>
@@ -2045,7 +2061,7 @@
           <div class="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-[11px] text-slate-700 leading-relaxed space-y-1">
             <div class="font-bold text-slate-900">🔑 購買與開通說明：</div>
             <div>付款時請填寫常用電郵地址 → 返回網站輸入電郵收取 6 位驗證碼 → 輸入即刻解鎖全部 176 個活動及 153 個 MC 提詞卡。</div>
-            <div>• 單裝置保護：每個帳號同一時間限 1 部裝置登入；換機時重新收取驗證碼即可自動切換。</div>
+            <div>• 雙裝置同步保護：每個帳號最多同時登入 2 部裝置（如電腦＋手機），並自動跨裝置同步流程籃；於第 3 部裝置登入時最早登入裝置會自動登出。</div>
           </div>
         </div>
 
@@ -2079,7 +2095,7 @@
           <div class="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-[11px] text-slate-700 leading-relaxed space-y-1">
             <div class="font-bold text-slate-900">🔑 付款與開通說明（非自動續費）：</div>
             <div>全部採用 <strong>Buy Me a Coffee Shop Extra 單次付款</strong>（方便個人或機構報銷，不會自動扣數）。付款後返回本網站輸入同一電郵收取 6 位驗證碼即可開通。</div>
-            <div>• 單裝置保護：每個帳號同一時間限 1 部裝置登入；換機時重新收取驗證碼即可自動切換。</div>
+            <div>• 雙裝置同步保護：每個帳號最多同時登入 2 部裝置（如電腦＋手機），並自動跨裝置同步流程籃；於第 3 部裝置登入時最早登入裝置會自動登出。</div>
             <div>• 舊客保障：已買永久會籍保留永久權限；已買單包舊客保留該包永久權限，並另送 12 個月全站通行證（由 2027-01-01 起計）。</div>
           </div>
         </div>
@@ -15807,12 +15823,14 @@
       }
       persistState();
       renderBasketUI();
+      scheduleBasketCloudSync(300);
     }
 
     function resetCheckedMaterials() {
       state.checkedMaterials = {};
       persistState();
       renderBasketUI();
+      scheduleBasketCloudSync(300);
       showToast("已重設物資核對勾選狀態");
     }
 
@@ -18635,6 +18653,7 @@
       renderCards();
       renderBasketUI();
       renderPrintSheet();
+      scheduleBasketCloudSync(150);
     }
 
     function moveBasketItem(index, delta) {
@@ -18646,6 +18665,7 @@
       persistState();
       renderBasketUI();
       renderPrintSheet();
+      scheduleBasketCloudSync(150);
     }
 
     function removeBasketItem(index) {
@@ -18657,6 +18677,7 @@
       renderPrintSheet();
       if (state.activeModalId) updateModalButtons();
       if (removed) showToast(`已移除「${removed.title}」`);
+      scheduleBasketCloudSync(150);
     }
 
     /**
@@ -18675,6 +18696,7 @@
       renderBasketUI();
       renderPrintSheet();
       if (state.activeModalId) updateModalButtons();
+      scheduleBasketCloudSync(150);
       showToast(`已清空今日流程籃（${clearedCount} 個活動）`, {
         duration: 5000,
         actionLabel: "↩️ 復原",
@@ -18692,6 +18714,7 @@
       renderBasketUI();
       renderPrintSheet();
       if (state.activeModalId) updateModalButtons();
+      scheduleBasketCloudSync(150);
       showToast(`已復原 ${state.basketIds.length} 個流程籃活動！`);
     }
 
@@ -18758,6 +18781,7 @@
 
       // Drawer subtitle
       document.getElementById("drawer-stats-subtitle").textContent = summaryText;
+      if (typeof renderBasketSyncStatus === "function") renderBasketSyncStatus();
 
       // Floating bottom bar
       const floatingBar = document.getElementById("floating-basket-bar");
@@ -19770,6 +19794,7 @@
         state.sessionMeta.notes = notesInput.value;
         persistState();
         renderPrintSheet();
+        scheduleBasketCloudSync(600);
       };
 
       titleInput.addEventListener("input", syncMeta);
@@ -19938,6 +19963,396 @@
       persistState();
       rebuildSearchIndex();
     }
+
+
+    // ============================================================================
+    // Cross-Device Cloud Basket Sync (Optimistic UI + Background Save + Merge)
+    // ============================================================================
+    const basketSync = {
+      status: "local", // "local" | "syncing" | "synced" | "error"
+      dirty: false,
+      inFlight: false,
+      queued: false,
+      seq: 0,
+      timer: null,
+      lastSyncedAt: 0,
+      lastError: ""
+    };
+
+    function filterValidUnlockedBasketIds(ids) {
+      if (!Array.isArray(ids)) return [];
+      const seen = new Set();
+      const out = [];
+      for (const rawId of ids) {
+        const id = String(rawId || "").trim();
+        if (!id || seen.has(id)) continue;
+        const g = getGameById(id);
+        if (!g || g.isLocked) continue;
+        seen.add(id);
+        out.push(id);
+      }
+      return out;
+    }
+
+    function syncMetaInputsFromState() {
+      const titleInput = document.getElementById("meta-title");
+      const dateInput = document.getElementById("meta-date");
+      const timeInput = document.getElementById("meta-time");
+      const notesInput = document.getElementById("meta-notes");
+      if (titleInput) titleInput.value = state.sessionMeta.title || "";
+      if (dateInput) dateInput.value = state.sessionMeta.date || getTodayString();
+      if (timeInput) timeInput.value = state.sessionMeta.time || "";
+      if (notesInput) notesInput.value = state.sessionMeta.notes || "";
+    }
+
+    function renderBasketSyncStatus() {
+      const badge = document.getElementById("drawer-sync-badge");
+      const pullBtn = document.getElementById("drawer-sync-pull-btn");
+      const retryBtn = document.getElementById("drawer-sync-retry-btn");
+      const metaBadge = document.getElementById("drawer-meta-storage-badge");
+
+      const loggedIn = Boolean(state.member && state.member.loggedIn && state.member.token);
+      if (!loggedIn) {
+        if (badge) {
+          badge.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200";
+          badge.textContent = "🔒 僅存本機（登入會員即跨裝置同步）";
+        }
+        if (pullBtn) pullBtn.classList.add("hidden");
+        if (retryBtn) retryBtn.classList.add("hidden");
+        if (metaBadge) {
+          metaBadge.textContent = "🔒 僅存本機";
+          metaBadge.className = "text-[11px] text-slate-400";
+        }
+        return;
+      }
+
+      if (pullBtn) pullBtn.classList.remove("hidden");
+      if (metaBadge) {
+        metaBadge.textContent = "☁️ 雲端同步";
+        metaBadge.className = "text-[11px] text-emerald-700 font-semibold";
+      }
+
+      if (basketSync.status === "syncing") {
+        if (badge) {
+          badge.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-50 text-sky-800 border border-sky-200";
+          badge.textContent = "☁️ 雲端同步中…";
+        }
+        if (retryBtn) retryBtn.classList.add("hidden");
+      } else if (basketSync.status === "error") {
+        if (badge) {
+          badge.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-800 border border-rose-200";
+          badge.textContent = "⚠️ 雲端儲存失敗（已暫存本機）";
+          if (basketSync.lastError) badge.title = basketSync.lastError;
+        }
+        if (retryBtn) retryBtn.classList.remove("hidden");
+      } else {
+        if (badge) {
+          badge.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200";
+          badge.textContent = "☁️ 已雲端同步";
+          badge.title = basketSync.lastSyncedAt ? ("上次同步：" + new Date(basketSync.lastSyncedAt).toLocaleTimeString("zh-HK")) : "已與雲端帳號同步";
+        }
+        if (retryBtn) retryBtn.classList.add("hidden");
+      }
+    }
+
+    function mergeGuestAndCloudBasket(localSnapshot, cloudBasket) {
+      const cloudIds = filterValidUnlockedBasketIds(cloudBasket?.basketIds || []);
+      const localIds = filterValidUnlockedBasketIds(localSnapshot?.basketIds || []);
+      const mergedIds = [...cloudIds];
+      const seen = new Set(cloudIds);
+      for (const id of localIds) {
+        if (!seen.has(id)) {
+          seen.add(id);
+          mergedIds.push(id);
+        }
+      }
+
+      const cMeta = cloudBasket?.sessionMeta && typeof cloudBasket.sessionMeta === "object" ? cloudBasket.sessionMeta : {};
+      const lMeta = localSnapshot?.sessionMeta && typeof localSnapshot.sessionMeta === "object" ? localSnapshot.sessionMeta : {};
+      const mergedMeta = {
+        title: String(cMeta.title || lMeta.title || ""),
+        date: String(cMeta.date || lMeta.date || getTodayString()),
+        time: String(cMeta.time || lMeta.time || ""),
+        notes: String(cMeta.notes || lMeta.notes || "")
+      };
+
+      const cChecked = cloudBasket?.checkedMaterials && typeof cloudBasket.checkedMaterials === "object" ? cloudBasket.checkedMaterials : {};
+      const lChecked = localSnapshot?.checkedMaterials && typeof localSnapshot.checkedMaterials === "object" ? localSnapshot.checkedMaterials : {};
+      const mergedChecked = { ...cChecked, ...lChecked };
+
+      const idsChanged = JSON.stringify(mergedIds) !== JSON.stringify(cloudIds);
+      const metaAddedFromLocal =
+        (!cMeta.title && Boolean(lMeta.title)) ||
+        (!cMeta.time && Boolean(lMeta.time)) ||
+        (!cMeta.notes && Boolean(lMeta.notes));
+      const checkedAddedFromLocal = Object.keys(lChecked).some((k) => Boolean(lChecked[k]) && !cChecked[k]);
+      const needsCloudSave =
+        (cloudBasket === null && (mergedIds.length > 0 || Boolean(mergedMeta.title) || Boolean(mergedMeta.notes))) ||
+        idsChanged ||
+        metaAddedFromLocal ||
+        checkedAddedFromLocal;
+
+      return {
+        basketIds: mergedIds,
+        sessionMeta: mergedMeta,
+        checkedMaterials: mergedChecked,
+        needsCloudSave
+      };
+    }
+
+    function applyCloudBasket(cloudBasket, { isFreshLogin = false, localSnapshot = null } = {}) {
+      if (isFreshLogin) {
+        const snap = localSnapshot || {
+          basketIds: [...state.basketIds],
+          sessionMeta: { ...state.sessionMeta },
+          checkedMaterials: { ...state.checkedMaterials }
+        };
+        const merged = mergeGuestAndCloudBasket(snap, cloudBasket);
+        state.basketIds = merged.basketIds;
+        state.sessionMeta = merged.sessionMeta;
+        state.checkedMaterials = merged.checkedMaterials;
+        syncMetaInputsFromState();
+        persistState();
+
+        if (merged.needsCloudSave) {
+          basketSync.seq += 1;
+          basketSync.dirty = true;
+          basketSync.status = "syncing";
+          renderBasketSyncStatus();
+          return saveBasketToCloud({ immediate: true });
+        }
+        basketSync.dirty = false;
+        basketSync.status = "synced";
+        basketSync.lastError = "";
+        basketSync.lastSyncedAt = Number(cloudBasket?.updatedAt) || Date.now();
+        renderBasketSyncStatus();
+        return Promise.resolve(true);
+      }
+
+      // Existing session refresh / visibilitychange / manual pull
+      if (basketSync.dirty) {
+        return saveBasketToCloud({ immediate: true });
+      }
+
+      if (cloudBasket === null) {
+        if (state.basketIds.length > 0 || (state.sessionMeta.title || "").trim() || (state.sessionMeta.notes || "").trim()) {
+          basketSync.seq += 1;
+          basketSync.dirty = true;
+          basketSync.status = "syncing";
+          renderBasketSyncStatus();
+          return saveBasketToCloud({ immediate: true });
+        }
+        basketSync.dirty = false;
+        basketSync.status = "synced";
+        basketSync.lastError = "";
+        basketSync.lastSyncedAt = Date.now();
+        renderBasketSyncStatus();
+        return Promise.resolve(true);
+      }
+
+      const cMeta = cloudBasket.sessionMeta && typeof cloudBasket.sessionMeta === "object" ? cloudBasket.sessionMeta : {};
+      state.basketIds = filterValidUnlockedBasketIds(cloudBasket.basketIds || []);
+      state.sessionMeta = {
+        title: String(cMeta.title || ""),
+        date: String(cMeta.date || getTodayString()),
+        time: String(cMeta.time || ""),
+        notes: String(cMeta.notes || "")
+      };
+      state.checkedMaterials = cloudBasket.checkedMaterials && typeof cloudBasket.checkedMaterials === "object"
+        ? { ...cloudBasket.checkedMaterials }
+        : {};
+      syncMetaInputsFromState();
+      persistState();
+      basketSync.dirty = false;
+      basketSync.status = "synced";
+      basketSync.lastError = "";
+      basketSync.lastSyncedAt = Number(cloudBasket.updatedAt) || Date.now();
+      renderBasketSyncStatus();
+      return Promise.resolve(true);
+    }
+
+    function scheduleBasketCloudSync(delayMs = 150) {
+      if (!state.member || !state.member.loggedIn || !state.member.token) {
+        basketSync.status = "local";
+        renderBasketSyncStatus();
+        return;
+      }
+      basketSync.seq += 1;
+      basketSync.dirty = true;
+      basketSync.status = "syncing";
+      basketSync.lastError = "";
+      renderBasketSyncStatus();
+      if (basketSync.timer) {
+        clearTimeout(basketSync.timer);
+      }
+      basketSync.timer = setTimeout(() => {
+        basketSync.timer = null;
+        saveBasketToCloud({ immediate: true });
+      }, delayMs);
+    }
+
+    async function saveBasketToCloud({ immediate = false, keepalive = false } = {}) {
+      if (!state.member || !state.member.loggedIn || !state.member.token) return false;
+      const apiBase = getMemberApiBase();
+      if (!apiBase || apiBase.includes("REPLACE-WITH-YOUR-WORKER")) return false;
+
+      if (basketSync.timer) {
+        clearTimeout(basketSync.timer);
+        basketSync.timer = null;
+      }
+      if (basketSync.inFlight && !keepalive) {
+        basketSync.queued = true;
+        return false;
+      }
+
+      const sentSeq = basketSync.seq;
+      const payload = {
+        basketIds: filterValidUnlockedBasketIds(state.basketIds),
+        sessionMeta: {
+          title: String(state.sessionMeta.title || ""),
+          date: String(state.sessionMeta.date || ""),
+          time: String(state.sessionMeta.time || ""),
+          notes: String(state.sessionMeta.notes || "")
+        },
+        checkedMaterials: { ...state.checkedMaterials }
+      };
+
+      basketSync.inFlight = true;
+      basketSync.status = "syncing";
+      renderBasketSyncStatus();
+
+      try {
+        const resp = await fetch(`${apiBase}/api/basket`, {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${state.member.token}`
+          },
+          body: JSON.stringify(payload),
+          keepalive: Boolean(keepalive)
+        });
+
+        if (resp.status === 401 || resp.status === 403) {
+          const errData = await resp.json().catch(() => ({}));
+          safeStorageRemove(STORAGE_KEY_MEMBER_TOKEN);
+          const savedEmail = state.member.email || safeStorageGet(STORAGE_KEY_MEMBER_EMAIL, "");
+          state.member = {
+            loggedIn: false,
+            email: savedEmail,
+            token: "",
+            packs: [],
+            hasAllPacks: false,
+            unlockedPacks: [],
+            permanentPacks: [],
+            planType: "",
+            expiresAt: null,
+            passExpired: errData.code === "MEMBERSHIP_EXPIRED",
+            lastVerifiedAt: 0
+          };
+          basketSync.dirty = false;
+          basketSync.status = "local";
+          basketSync.queued = false;
+          basketSync.lastError = errData.error || "登入已失效";
+          relockPremiumActivities();
+          renderMemberUI();
+          renderAll();
+          showToast("⚠️ 流程籃雲端儲存失敗：登入已失效，請重新驗證登入。", { duration: 6000 });
+          if (errData.code === "SESSION_REPLACED") {
+            openMemberModal(
+              null,
+              "primary",
+              "⚠️ 此帳號已達 2 部裝置上限並於新裝置登入，此裝置已自動登出，剛才修改已暫存本機。"
+            );
+          }
+          return false;
+        }
+
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok || !data.ok) {
+          const msg = data.error || `HTTP ${resp.status}`;
+          basketSync.dirty = true;
+          basketSync.status = "error";
+          basketSync.lastError = msg;
+          renderBasketSyncStatus();
+          showToast("⚠️ 流程籃雲端儲存失敗（已暫存本機），請檢查網絡後重試。", {
+            duration: 6000,
+            actionLabel: "🔄 重試",
+            onAction: () => saveBasketToCloud({ immediate: true })
+          });
+          return false;
+        }
+
+        if (basketSync.seq === sentSeq) {
+          basketSync.dirty = false;
+          basketSync.status = "synced";
+          basketSync.lastError = "";
+          basketSync.lastSyncedAt = Number(data.basket?.updatedAt) || Date.now();
+          renderBasketSyncStatus();
+        }
+        return true;
+      } catch (e) {
+        basketSync.dirty = true;
+        basketSync.status = "error";
+        basketSync.lastError = (e && e.message) ? e.message : "網絡連線失敗";
+        renderBasketSyncStatus();
+        showToast("⚠️ 流程籃雲端儲存失敗（已暫存本機），請檢查網絡後重試。", {
+          duration: 6000,
+          actionLabel: "🔄 重試",
+          onAction: () => saveBasketToCloud({ immediate: true })
+        });
+        return false;
+      } finally {
+        basketSync.inFlight = false;
+        if (basketSync.queued && state.member && state.member.loggedIn && state.member.token) {
+          basketSync.queued = false;
+          saveBasketToCloud({ immediate: true });
+        }
+      }
+    }
+
+    async function pullCloudBasketNow() {
+      if (!state.member || !state.member.loggedIn || !state.member.token) {
+        showToast("請先登入會員帳號以同步雲端流程籃。");
+        return false;
+      }
+      const apiBase = getMemberApiBase();
+      basketSync.status = "syncing";
+      renderBasketSyncStatus();
+      try {
+        const resp = await fetch(`${apiBase}/api/basket`, {
+          method: "GET",
+          headers: { Authorization: `Bearer ${state.member.token}` }
+        });
+        if (resp.status === 401 || resp.status === 403) {
+          await syncMemberSession(false);
+          return false;
+        }
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok || !data.ok) {
+          throw new Error(data.error || `HTTP ${resp.status}`);
+        }
+        await applyCloudBasket(data.basket ?? null, { isFreshLogin: false });
+        renderAll();
+        showToast(`☁️ 已從雲端同步流程籃（${state.basketIds.length} 個活動）`);
+        return true;
+      } catch (e) {
+        basketSync.status = "error";
+        basketSync.lastError = (e && e.message) ? e.message : "網絡連線失敗";
+        renderBasketSyncStatus();
+        showToast("⚠️ 無法由雲端載入流程籃，請檢查網絡後再試。", {
+          duration: 5000,
+          actionLabel: "🔄 重試",
+          onAction: () => pullCloudBasketNow()
+        });
+        return false;
+      }
+    }
+
+    window.addEventListener("pagehide", () => {
+      if (basketSync.dirty && state.member && state.member.loggedIn && state.member.token) {
+        saveBasketToCloud({ immediate: true, keepalive: true });
+      }
+    });
 
     function renderMemberUI() {
       renderPlanCPromoChrome();
@@ -20474,13 +20889,20 @@
         safeStorageSet(STORAGE_KEY_MEMBER_TOKEN, data.token);
         safeStorageSet(STORAGE_KEY_MEMBER_EMAIL, data.email);
 
+        const preLoginBasketSnap = {
+          basketIds: [...state.basketIds],
+          sessionMeta: { ...state.sessionMeta },
+          checkedMaterials: { ...state.checkedMaterials }
+        };
         mergeUnlockedActivities(data.activities || []);
+        applyCloudBasket(data.basket ?? null, { isFreshLogin: true, localSnapshot: preLoginBasketSnap });
         document.getElementById("member-otp-input").value = "";
         document.getElementById("member-otp-step").classList.add("hidden");
         renderMemberUI();
         renderAll();
         closeMemberModal();
-        showToast(`👑 登入成功！已解鎖共 ${countUnlockedActivities()} 個活動（單裝置保護啟用中）`, { duration: 4000 });
+        const syncedBasketMsg = state.basketIds.length > 0 ? `｜已同步 ${state.basketIds.length} 個流程籃活動` : "";
+        showToast(`👑 登入成功！已解鎖共 ${countUnlockedActivities()} 個活動${syncedBasketMsg}（支援電腦＋手機同步）`, { duration: 4000 });
         trackEvent("member_login_success", { packs: (data.packs || []).join(",") });
       } catch (e) {
         setMemberFeedback("驗證連線失敗，請稍後再試。", false);
@@ -20545,7 +20967,7 @@
             openMemberModal(
               null,
               "primary",
-              "⚠️ 此帳號已在另一裝置登入（每個帳號同一時間只限 1 部裝置使用），此裝置已自動登出。如為本人換機，可重新收取驗證碼登入。"
+              "⚠️ 此帳號已達 2 部裝置上限並於新裝置登入，此裝置已自動登出。如為本人換機，可重新收取驗證碼登入。"
             );
           } else if (!silent) {
             showToast(errData.error || "登入已過期，請重新驗證登入。");
@@ -20569,6 +20991,7 @@
             lastVerifiedAt: Date.now()
           };
           mergeUnlockedActivities(data.activities || []);
+          applyCloudBasket(data.basket ?? null, { isFreshLogin: false });
           renderMemberUI();
           renderAll();
           if (!document.getElementById("member-modal").classList.contains("hidden")) {
@@ -20596,6 +21019,14 @@
           headers: { Authorization: `Bearer ${token}` }
         }).catch(() => {});
       }
+      if (basketSync.timer) {
+        clearTimeout(basketSync.timer);
+        basketSync.timer = null;
+      }
+      basketSync.dirty = false;
+      basketSync.queued = false;
+      basketSync.status = "local";
+      basketSync.lastError = "";
       safeStorageRemove(STORAGE_KEY_MEMBER_TOKEN);
       state.member = {
         loggedIn: false,
@@ -20621,7 +21052,7 @@
 
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible" && state.member.loggedIn) {
-        if (Date.now() - state.member.lastVerifiedAt > 30000) {
+        if (Date.now() - state.member.lastVerifiedAt > 15000) {
           syncMemberSession(true);
         }
       }
@@ -20785,6 +21216,7 @@
       renderBasketUI();
       renderPrintSheet();
       openDrawer();
+      scheduleBasketCloudSync(150);
       trackEvent("apply_preset", { preset_id: preset.id, preset_title: preset.title });
 
       if (hadItems) {
@@ -20816,6 +21248,7 @@
       renderBasketUI();
       renderPrintSheet();
       if (state.activeModalId) updateModalButtons();
+      scheduleBasketCloudSync(150);
       showToast(`已復原原本流程籃（${state.basketIds.length} 個活動）`);
     }
 
@@ -21594,6 +22027,7 @@
       renderPrintSheet();
       closeProposalModal();
       openDrawer();
+      scheduleBasketCloudSync(150);
       showToast(`已將計劃書的 ${ids.length} 個活動同步至「今日流程籃」！`);
     }
 
