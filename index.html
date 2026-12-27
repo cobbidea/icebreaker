@@ -755,7 +755,7 @@
     <!-- TEST PREVIEW BANNER (test branch only) -->
     <div id="test-preview-banner" class="bg-indigo-700 text-white border-b border-indigo-500/60">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-1.5 flex items-center justify-between gap-2 text-xs">
-        <span class="font-bold leading-snug">🧪 測試預覽版（未上線正式站）｜新增 6 大實戰分類共 120 個活動（全數暫列付費待審批・全庫共 296 個）</span>
+        <span class="font-bold leading-snug">🧪 測試預覽版（未上線正式站）｜全庫 296 個活動（含 120 個新活動＋MC 提詞故事與可編輯增減頁數・統一零物資）</span>
         <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full bg-white/15 border border-white/25 text-[10px] font-bold shrink-0">TEST BRANCH</span>
       </div>
     </div>
@@ -802,6 +802,15 @@
 
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <span id="header-library-badge" class="hidden">共 296 個活動</span>
+          <a
+            id="header-landing-link"
+            href="./landing.html"
+            class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-bold transition whitespace-nowrap"
+            title="瀏覽《帶組百寶袋》完整功能介紹 Landing Page"
+          >
+            <span aria-hidden="true">✨</span>
+            <span>功能介紹</span>
+          </a>
           <a
             id="header-about-link"
             href="./about.html"
@@ -984,7 +993,7 @@
     <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6 space-y-4 sm:space-y-5">
 
       <!-- Quick Theme / Category Strip (Borderless, Single Horizontal Row) -->
-      <nav aria-label="快捷主題分類" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5 -mx-1 px-1" id="quick-theme-strip"></nav>
+      <nav aria-label="快捷主題分類" class="flex items-center gap-2 overflow-x-auto md:overflow-visible md:flex-wrap no-scrollbar py-0.5 -mx-1 px-1" id="quick-theme-strip"></nav>
 
       <!-- Collapsible Desktop 7-Dimension Filter Panel (Starts Collapsed for Clean Above-the-Fold UX) -->
       <section id="desktop-filter-panel" aria-label="進階多維度篩選" class="hidden md:hidden bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6 space-y-4">
@@ -1069,6 +1078,10 @@
           </div>
         </div>
         <div id="member-banner-actions" class="flex items-center gap-2 shrink-0">
+          <a
+            href="./landing.html"
+            class="sm:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-bold transition whitespace-nowrap"
+          >✨ 功能</a>
           <button
             type="button"
             onclick="openMemberModal(null, 'buy')"
@@ -1712,6 +1725,7 @@
             </button>
           </div>
 
+          <p id="drawer-drag-hint" class="hidden text-[11px] text-slate-500 font-medium px-0.5">💡 按住左側「⋮⋮」可用滑鼠或手指上下拖曳調整次序</p>
           <div id="drawer-items-list" class="space-y-2.5"></div>
 
           <!-- Empty Basket State -->
@@ -2493,6 +2507,8 @@
               class="w-8 h-8 rounded-xl border mc-chip text-[11px] font-bold cursor-pointer active:scale-95 transition">A+</button>
             <button id="mc-theme-btn" type="button" onclick="toggleMcDarkStage()" aria-label="切換深色舞台模式" title="深色舞台模式"
               class="w-8 h-8 rounded-xl border mc-chip text-sm cursor-pointer active:scale-95 transition">🌙</button>
+            <button id="mc-edit-toggle-btn" type="button" onclick="toggleMcEditMode()" aria-label="編輯及增減提詞卡頁數" title="編輯／增減提詞卡頁數"
+              class="hidden w-8 h-8 rounded-xl border mc-chip text-sm cursor-pointer active:scale-95 transition">✏️</button>
             <button id="mc-wakelock-btn" type="button" onclick="toggleMcWakeLock()" aria-label="保持螢幕常亮" title="保持螢幕常亮"
               class="w-8 h-8 rounded-xl border mc-chip text-sm cursor-pointer active:scale-95 transition">☀️</button>
           </div>
@@ -2517,6 +2533,17 @@
           <button type="button" onclick="resetMcTimer()" aria-label="重設計時"
             class="px-2 py-1 rounded-lg text-[11px] font-bold border mc-chip cursor-pointer active:scale-95 transition">↺</button>
         </div>
+      </div>
+
+      <!-- Custom Edit Toolbar (Shown in Edit Mode) -->
+      <div id="mc-edit-toolbar" class="hidden mx-3.5 mt-2 rounded-xl border border-amber-400/50 bg-amber-50/95 text-slate-900 px-2.5 py-2 flex items-center justify-between gap-1.5 flex-wrap shrink-0">
+        <div class="flex items-center gap-1 flex-wrap">
+          <button type="button" onclick="mcAddSlideAfterCurrent()" class="px-2 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-bold cursor-pointer hover:bg-slate-800">＋ 加一頁</button>
+          <button type="button" onclick="mcDeleteCurrentSlide()" class="px-2 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-bold cursor-pointer hover:bg-rose-700">🗑️ 刪此頁</button>
+          <button type="button" onclick="mcMoveCurrentSlide(-1)" class="px-2 py-1 rounded-lg bg-white border border-slate-300 text-slate-700 text-[11px] font-bold cursor-pointer hover:bg-slate-100" title="前移此頁">↑</button>
+          <button type="button" onclick="mcMoveCurrentSlide(1)" class="px-2 py-1 rounded-lg bg-white border border-slate-300 text-slate-700 text-[11px] font-bold cursor-pointer hover:bg-slate-100" title="後移此頁">↓</button>
+        </div>
+        <button type="button" onclick="mcResetCustomDeck()" class="px-2 py-1 rounded-lg bg-white border border-amber-300 text-amber-900 text-[11px] font-bold cursor-pointer hover:bg-amber-100">↺ 還原預設</button>
       </div>
 
       <!-- Main Swipeable Cue-Card Stage -->
@@ -19419,7 +19446,7 @@
       {
         key: "scenario",
         label: "實用場景",
-        options: ["全部", "無物資遊戲", "Poker card 遊戲", "車上遊戲", "飯桌遊戲", "戶外唔怕大風活動", "打散組員分組遊戲"]
+        options: ["全部", "Poker card 遊戲", "車上遊戲", "飯桌遊戲", "戶外唔怕大風活動", "打散組員分組遊戲"]
       }
     ];
 
@@ -19520,11 +19547,11 @@
       "中班(9-20人)": (g) => g.size.includes("中班(9-20人)"),
       "大組(21-40人)": (g) => g.size.includes("大組(21-40人)"),
       "全場(40+)": (g) => g.size.includes("全場(40+)"),
-      "無物資": (g) => (Array.isArray(g.scenario) && g.scenario.includes("無物資遊戲")) || g.materialsType === "零物資",
-      "無物資遊戲": (g) => Array.isArray(g.scenario) && g.scenario.includes("無物資遊戲"),
-      "零道具": (g) => (Array.isArray(g.scenario) && g.scenario.includes("無物資遊戲")) || g.materialsType === "零物資",
-      "冇道具": (g) => (Array.isArray(g.scenario) && g.scenario.includes("無物資遊戲")) || g.materialsType === "零物資",
-      "空手": (g) => (Array.isArray(g.scenario) && g.scenario.includes("無物資遊戲")) || g.materialsType === "零物資",
+      "無物資": (g) => g.materialsType === "零物資",
+      "無物資遊戲": (g) => g.materialsType === "零物資",
+      "零道具": (g) => g.materialsType === "零物資",
+      "冇道具": (g) => g.materialsType === "零物資",
+      "空手": (g) => g.materialsType === "零物資",
       "poker": (g) => Array.isArray(g.scenario) && g.scenario.includes("Poker card 遊戲"),
       "pokercard": (g) => Array.isArray(g.scenario) && g.scenario.includes("Poker card 遊戲"),
       "pokercard遊戲": (g) => Array.isArray(g.scenario) && g.scenario.includes("Poker card 遊戲"),
@@ -20572,7 +20599,11 @@
         if (goal && validOption("goal", goal)) state.filters.goal = goal;
 
         const scenario = params.get("scenario");
-        if (scenario && validOption("scenario", scenario)) state.filters.scenario = scenario;
+        if (scenario === "無物資遊戲" || scenario === "零物資遊戲") {
+          state.filters.materialsType = "零物資";
+        } else if (scenario && validOption("scenario", scenario)) {
+          state.filters.scenario = scenario;
+        }
 
         const sort = params.get("sort");
         if (sort === "duration_asc" || sort === "awk_asc") state.sortBy = sort;
@@ -20817,7 +20848,6 @@
         { key: "fellowship", label: "✨ 團契", active: !state.rescueMode && state.filters.audience === "基督教／學校團契" },
         { key: "zero", label: "🙌 零物資", active: !state.rescueMode && state.filters.materialsType === "零物資" },
         { key: "kit", label: "✂️ 列印圖卡", active: !state.rescueMode && state.printKitOnly },
-        { key: "sc_no_props", label: "⚡ 無物資遊戲", active: !state.rescueMode && state.filters.scenario === "無物資遊戲" },
         { key: "sc_poker", label: "🃏 Poker card", active: !state.rescueMode && state.filters.scenario === "Poker card 遊戲" },
         { key: "sc_bus", label: "🚌 車上遊戲", active: !state.rescueMode && state.filters.scenario === "車上遊戲" },
         { key: "sc_dining", label: "🍽️ 飯桌遊戲", active: !state.rescueMode && state.filters.scenario === "飯桌遊戲" },
@@ -20855,7 +20885,6 @@
       } else {
         // Clear audience/goal/material/scenario preset toggles for crisp single-tap switching
         const scenarioMap = {
-          sc_no_props: "無物資遊戲",
           sc_poker: "Poker card 遊戲",
           sc_bus: "車上遊戲",
           sc_dining: "飯桌遊戲",
@@ -20917,7 +20946,19 @@
       art_classic_knot: { src: "./assets/cards/art_classic_knot.webp", bg: "#F0FDF4", pos: "center 14%" },
       art_classic_build: { src: "./assets/cards/art_classic_build.webp", bg: "#FFF7ED", pos: "center 8%" },
       art_classic_reflect: { src: "./assets/cards/art_classic_reflect.webp", bg: "#F8FAFC", pos: "center 16%" },
-      art_classic_clap: { src: "./assets/cards/art_classic_clap.webp", bg: "#FEFCE8", pos: "center 18%" }
+      art_classic_clap: { src: "./assets/cards/art_classic_clap.webp", bg: "#FEFCE8", pos: "center 18%" },
+      // 11 Brand-New Retreat Expansion Watercolor Illustrations
+      art_noprops_finger: { src: "./assets/cards/art_noprops_finger.webp", bg: "#FFFBEB", pos: "center 18%" },
+      art_noprops_cowboy: { src: "./assets/cards/art_noprops_cowboy.webp", bg: "#FEFCE8", pos: "center 18%" },
+      art_noprops_mime: { src: "./assets/cards/art_noprops_mime.webp", bg: "#FFF7ED", pos: "center 18%" },
+      art_noprops_trust: { src: "./assets/cards/art_noprops_trust.webp", bg: "#F0FDF4", pos: "center 16%" },
+      art_poker_forehead: { src: "./assets/cards/art_poker_forehead.webp", bg: "#ECFDF5", pos: "center 18%" },
+      art_poker_trade: { src: "./assets/cards/art_poker_trade.webp", bg: "#FFFBEB", pos: "center 16%" },
+      art_poker_table: { src: "./assets/cards/art_poker_table.webp", bg: "#F0FDF4", pos: "center 20%" },
+      art_poker_tower: { src: "./assets/cards/art_poker_tower.webp", bg: "#FFF7ED", pos: "center 18%" },
+      art_bus_vote: { src: "./assets/cards/art_bus_vote.webp", bg: "#F0F9FF", pos: "center 16%" },
+      art_bus_window: { src: "./assets/cards/art_bus_window.webp", bg: "#ECFEFF", pos: "center 18%" },
+      art_bus_whisper: { src: "./assets/cards/art_bus_whisper.webp", bg: "#FFFBEB", pos: "center 18%" }
     };
 
     const EXACT_CARD_ART_MAP = {
@@ -20984,7 +21025,55 @@
       "act-161": "art_party_draw", "act-164": "art_fellow_share", "act-166": "art_fellow_share",
       "act-76": "art_fellow_circle", "act-119": "art_fellow_circle", "act-123": "art_fellow_circle",
       "act-126": "art_fellow_circle", "act-130": "art_fellow_circle", "act-162": "art_fellow_circle",
-      "act-163": "art_fellow_circle", "act-165": "art_fellow_circle"
+      "act-163": "art_fellow_circle", "act-165": "art_fellow_circle",
+      // 20 No-Props Expansion Games (ext-01..ext-20)
+      "ext-01": "art_noprops_finger", "ext-02": "art_noprops_cowboy", "ext-03": "art_classic_rps",
+      "ext-04": "art_noprops_mime", "ext-05": "art_classic_knot", "ext-06": "art_parent_mirror",
+      "ext-07": "art_party_undercover", "ext-08": "art_elderly_riddle", "ext-09": "art_party_taboo",
+      "ext-10": "art_party_fivesec", "ext-11": "art_party_mic", "ext-12": "art_party_cosplay",
+      "ext-13": "art_parent_blindfold", "ext-14": "art_noprops_mime", "ext-15": "art_sen_sensory",
+      "ext-16": "art_noprops_trust", "ext-17": "art_classic_reflect", "ext-18": "art_fellow_share",
+      "ext-19": "art_party_cosplay", "ext-20": "art_classic_clap",
+      // 20 Poker Card Games (ext-21..ext-40)
+      "ext-21": "art_poker_forehead", "ext-22": "art_poker_trade", "ext-23": "art_poker_table",
+      "ext-24": "art_poker_table", "ext-25": "art_parent_cards", "ext-26": "art_party_undercover",
+      "ext-27": "art_sen_colortap", "ext-28": "art_poker_trade", "ext-29": "art_noprops_finger",
+      "ext-30": "art_parent_blindfold", "ext-31": "art_poker_trade", "ext-32": "art_poker_forehead",
+      "ext-33": "art_party_undercover", "ext-34": "art_parent_cards", "ext-35": "art_poker_tower",
+      "ext-36": "art_elderly_riddle", "ext-37": "art_poker_trade", "ext-38": "art_party_taboo",
+      "ext-39": "art_party_cosplay", "ext-40": "art_fellow_share",
+      // 20 Tour Bus Games (ext-41..ext-60)
+      "ext-41": "art_bus_vote", "ext-42": "art_bus_whisper", "ext-43": "art_bus_window",
+      "ext-44": "art_elderly_riddle", "ext-45": "art_bus_vote", "ext-46": "art_bus_whisper",
+      "ext-47": "art_bus_whisper", "ext-48": "art_party_mic", "ext-49": "art_sen_breath",
+      "ext-50": "art_bus_window", "ext-51": "art_bus_vote", "ext-52": "art_bus_window",
+      "ext-53": "art_classic_clap", "ext-54": "art_fellow_share", "ext-55": "art_bus_window",
+      "ext-56": "art_classic_reflect", "ext-57": "art_bus_vote", "ext-58": "art_sen_breath",
+      "ext-59": "art_classic_reflect", "ext-60": "art_fellow_circle",
+      // 20 Dining Table Games (ext-61..ext-80)
+      "ext-61": "art_elderly_dimsum", "ext-62": "art_elderly_riddle", "ext-63": "art_party_draw",
+      "ext-64": "art_party_taboo", "ext-65": "art_parent_cards", "ext-66": "art_elderly_dimsum",
+      "ext-67": "art_party_fivesec", "ext-68": "art_party_undercover", "ext-69": "art_party_cosplay",
+      "ext-70": "art_elderly_dimsum", "ext-71": "art_fellow_share", "ext-72": "art_party_taboo",
+      "ext-73": "art_party_gift", "ext-74": "art_party_undercover", "ext-75": "art_elderly_riddle",
+      "ext-76": "art_poker_table", "ext-77": "art_party_draw", "ext-78": "art_sen_sensory",
+      "ext-79": "art_classic_reflect", "ext-80": "art_fellow_circle",
+      // 20 Outdoor Windproof Games (ext-81..ext-100)
+      "ext-81": "art_classic_clap", "ext-82": "art_noprops_cowboy", "ext-83": "art_noprops_mime",
+      "ext-84": "art_noprops_trust", "ext-85": "art_classic_build", "ext-86": "art_sen_colortap",
+      "ext-87": "art_fellow_circle", "ext-88": "art_classic_knot", "ext-89": "art_parent_cups",
+      "ext-90": "art_parent_blindfold", "ext-91": "art_classic_build", "ext-92": "art_noprops_cowboy",
+      "ext-93": "art_classic_knot", "ext-94": "art_parent_back", "ext-95": "art_classic_rps",
+      "ext-96": "art_noprops_cowboy", "ext-97": "art_sen_colortap", "ext-98": "art_noprops_finger",
+      "ext-99": "art_classic_rps", "ext-100": "art_classic_clap",
+      // 20 Regrouping Games (ext-101..ext-120)
+      "ext-101": "art_poker_trade", "ext-102": "art_fellow_circle", "ext-103": "art_classic_rps",
+      "ext-104": "art_elderly_dimsum", "ext-105": "art_parent_back", "ext-106": "art_poker_trade",
+      "ext-107": "art_noprops_finger", "ext-108": "art_party_cosplay", "ext-109": "art_classic_clap",
+      "ext-110": "art_bus_window", "ext-111": "art_noprops_mime", "ext-112": "art_elderly_dimsum",
+      "ext-113": "art_fellow_circle", "ext-114": "art_noprops_cowboy", "ext-115": "art_party_undercover",
+      "ext-116": "art_sen_colortap", "ext-117": "art_parent_cards", "ext-118": "art_poker_table",
+      "ext-119": "art_classic_knot", "ext-120": "art_party_gift"
     };
 
     function getFeaturedCardArt(game) {
@@ -21369,8 +21458,205 @@
       timerRemaining: 60,
       timerInterval: null,
       timerDone: false,
-      wakeLock: null
+      wakeLock: null,
+      editMode: false
     };
+    const STORAGE_KEY_MC_CUSTOM = "facilitator_toolkit_mc_custom_v1";
+
+    function loadAllMcCustomDecks() {
+      const d = safeStorageGet(STORAGE_KEY_MC_CUSTOM, {});
+      return d && typeof d === "object" ? d : {};
+    }
+    function getMcCustomDeck(gameId) {
+      if (!gameId) return null;
+      const all = loadAllMcCustomDecks();
+      return all[gameId] || null;
+    }
+    function saveMcCustomDeck(gameId, data) {
+      if (!gameId) return;
+      const all = loadAllMcCustomDecks();
+      all[gameId] = data;
+      safeStorageSet(STORAGE_KEY_MC_CUSTOM, all);
+      updateMcCustomIndicator(gameId);
+    }
+    function deleteMcCustomDeck(gameId) {
+      if (!gameId) return;
+      const all = loadAllMcCustomDecks();
+      delete all[gameId];
+      safeStorageSet(STORAGE_KEY_MC_CUSTOM, all);
+      updateMcCustomIndicator(gameId);
+    }
+    function updateMcCustomIndicator(gameId) {
+      const badge = document.getElementById("mc-mode-badge");
+      if (!badge || !gameId) return;
+      if (getMcCustomDeck(gameId)) {
+        badge.textContent = "✏️ 已自訂";
+        badge.className = "inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/20 text-indigo-800 border border-indigo-400/40 whitespace-nowrap shrink-0";
+      }
+    }
+    function ensureMcCustomSnapshot() {
+      const game = getGameById(mcState.gameId);
+      if (!game) return null;
+      let custom = getMcCustomDeck(game.id);
+      if (!custom) {
+        const clonedSlides = JSON.parse(JSON.stringify(mcState.slides));
+        const clonedPrompts = JSON.parse(JSON.stringify(extractBaseMcPromptGroups(game)));
+        custom = { slides: clonedSlides, promptGroups: clonedPrompts, updatedAt: Date.now() };
+      }
+      return custom;
+    }
+    function persistCurrentMcCustomDeck() {
+      const game = getGameById(mcState.gameId);
+      if (!game) return;
+      const cur = getMcCustomDeck(game.id);
+      const promptGroups = cur && Array.isArray(cur.promptGroups)
+        ? cur.promptGroups
+        : JSON.parse(JSON.stringify(extractBaseMcPromptGroups(game)));
+      saveMcCustomDeck(game.id, {
+        slides: JSON.parse(JSON.stringify(mcState.slides)),
+        promptGroups,
+        updatedAt: Date.now()
+      });
+    }
+    function toggleMcEditMode() {
+      const game = getGameById(mcState.gameId);
+      if (!game || !canUseFullMcCueCard(game)) return;
+      mcState.editMode = !mcState.editMode;
+      const tb = document.getElementById("mc-edit-toolbar");
+      const btn = document.getElementById("mc-edit-toggle-btn");
+      if (tb) tb.classList.toggle("hidden", !mcState.editMode);
+      if (btn) {
+        btn.className = mcState.editMode
+          ? "w-8 h-8 rounded-xl border mc-chip-active text-sm cursor-pointer active:scale-95 transition"
+          : "w-8 h-8 rounded-xl border mc-chip text-sm cursor-pointer active:scale-95 transition";
+      }
+      renderMcSlide();
+    }
+    function mcAddSlideAfterCurrent() {
+      const insertAt = Math.min(mcState.slides.length, mcState.slideIdx + 1);
+      const newSlide = {
+        type: "custom",
+        label: "📝 自訂頁",
+        title: "自訂提詞頁",
+        badge: "📝 自訂提詞",
+        text: "喺呢度寫入你想補講嘅重點、時間安排、見證或轉場說話。",
+        recSec: null
+      };
+      mcState.slides.splice(insertAt, 0, newSlide);
+      mcState.slideIdx = insertAt;
+      persistCurrentMcCustomDeck();
+      renderMcSlide();
+      showToast("已新增 1 頁自訂提詞卡");
+    }
+    function mcDeleteCurrentSlide() {
+      if (mcState.slides.length <= 1) {
+        showToast("最少需要保留 1 頁提詞卡");
+        return;
+      }
+      mcState.slides.splice(mcState.slideIdx, 1);
+      if (mcState.slideIdx >= mcState.slides.length) {
+        mcState.slideIdx = mcState.slides.length - 1;
+      }
+      persistCurrentMcCustomDeck();
+      renderMcSlide();
+      showToast("已刪除此頁提詞卡");
+    }
+    function mcMoveCurrentSlide(delta) {
+      const target = mcState.slideIdx + delta;
+      if (target < 0 || target >= mcState.slides.length) return;
+      const tmp = mcState.slides[mcState.slideIdx];
+      mcState.slides[mcState.slideIdx] = mcState.slides[target];
+      mcState.slides[target] = tmp;
+      mcState.slideIdx = target;
+      persistCurrentMcCustomDeck();
+      renderMcSlide();
+    }
+    function mcResetCustomDeck() {
+      const game = getGameById(mcState.gameId);
+      if (!game) return;
+      deleteMcCustomDeck(game.id);
+      mcState.slides = buildBaseMcSlides(game);
+      mcState.slideIdx = 0;
+      mcState.activeGroupIdx = -1;
+      mcState.usedPromptKeys = new Set();
+      mcState.answerRevealed = false;
+      const flat = getMcFlatPrompts(game, -1);
+      if (flat.length > 0) {
+        mcState.currentPromptKey = flat[0].key;
+        mcState.usedPromptKeys.add(flat[0].key);
+      } else {
+        mcState.currentPromptKey = null;
+      }
+      showToast("已還原此活動嘅預設提詞卡");
+      renderMcSlide();
+    }
+    function mcUpdateSlideField(field, value) {
+      const slide = mcState.slides[mcState.slideIdx];
+      if (!slide) return;
+      if (field === "recSec") {
+        const n = parseInt(value, 10);
+        slide.recSec = Number.isFinite(n) && n >= 5 && n <= 3600 ? n : null;
+      } else {
+        slide[field] = value;
+      }
+      persistCurrentMcCustomDeck();
+      if (field === "label") {
+        const counter = document.getElementById("mc-slide-counter");
+        if (counter) counter.textContent = `${mcState.slideIdx + 1} / ${mcState.slides.length}`;
+      }
+    }
+    function mcUpdatePromptItem(gi, ii, field, value) {
+      const game = getGameById(mcState.gameId);
+      if (!game) return;
+      const custom = ensureMcCustomSnapshot();
+      if (!custom || !custom.promptGroups[gi] || !custom.promptGroups[gi].items[ii]) return;
+      custom.promptGroups[gi].items[ii][field] = value;
+      custom.updatedAt = Date.now();
+      saveMcCustomDeck(game.id, custom);
+    }
+    function mcAddPromptItem() {
+      const game = getGameById(mcState.gameId);
+      if (!game) return;
+      const custom = ensureMcCustomSnapshot();
+      if (!custom) return;
+      let gi = mcState.activeGroupIdx >= 0 && custom.promptGroups[mcState.activeGroupIdx] ? mcState.activeGroupIdx : 0;
+      if (!custom.promptGroups[gi]) {
+        custom.promptGroups.push({ groupTitle: "自訂題目／故事", shortLabel: "自訂題庫", items: [] });
+        gi = custom.promptGroups.length - 1;
+      }
+      const nextNum = custom.promptGroups[gi].items.length + 1;
+      custom.promptGroups[gi].items.push({
+        tag: `自訂 ${nextNum}`,
+        q: "喺呢度輸入新題目、故事或現場口令…",
+        a: "",
+        hint: ""
+      });
+      const ii = custom.promptGroups[gi].items.length - 1;
+      custom.updatedAt = Date.now();
+      saveMcCustomDeck(game.id, custom);
+      mcState.currentPromptKey = `${gi}-${ii}`;
+      mcState.usedPromptKeys.add(mcState.currentPromptKey);
+      mcState.answerRevealed = false;
+      renderMcSlide();
+      showToast("已新增 1 條自訂題目／故事");
+    }
+    function mcDeleteCurrentPromptItem(gi, ii) {
+      const game = getGameById(mcState.gameId);
+      if (!game) return;
+      const custom = ensureMcCustomSnapshot();
+      if (!custom || !custom.promptGroups[gi] || !custom.promptGroups[gi].items[ii]) return;
+      custom.promptGroups[gi].items.splice(ii, 1);
+      if (custom.promptGroups[gi].items.length === 0 && custom.promptGroups.length > 1) {
+        custom.promptGroups.splice(gi, 1);
+        mcState.activeGroupIdx = -1;
+      }
+      custom.updatedAt = Date.now();
+      saveMcCustomDeck(game.id, custom);
+      const flat = getMcFlatPrompts(game, mcState.activeGroupIdx);
+      mcState.currentPromptKey = flat.length > 0 ? flat[0].key : null;
+      renderMcSlide();
+      showToast("已刪除此條題目／故事");
+    }
 
     function supportsMcCueCard(game) {
       if (!game) return false;
@@ -21462,6 +21748,27 @@
 
     function extractMcPromptGroups(game) {
       if (!game) return [];
+      const custom = getMcCustomDeck(game.id);
+      if (custom && Array.isArray(custom.promptGroups) && custom.promptGroups.length > 0) {
+        return custom.promptGroups;
+      }
+      return extractBaseMcPromptGroups(game);
+    }
+
+    function extractBaseMcPromptGroups(game) {
+      if (!game) return [];
+      if (Array.isArray(game.mcPrompts) && game.mcPrompts.length > 0) {
+        return game.mcPrompts.map((g) => ({
+          groupTitle: String(g.groupTitle || "題庫").trim(),
+          shortLabel: String(g.shortLabel || "題組").trim(),
+          items: (Array.isArray(g.items) ? g.items : []).map((it) => ({
+            tag: String(it.tag || "題目"),
+            q: String(it.q || ""),
+            a: String(it.a || ""),
+            hint: String(it.hint || "")
+          }))
+        }));
+      }
       const pages = game.printKit && Array.isArray(game.printKit.pages) ? game.printKit.pages : [];
       const promptPages = pages.filter((p) => p.type === "prompts" && Array.isArray(p.groups));
       const groups = [];
@@ -21541,6 +21848,17 @@
 
     function extractMcSigns(game) {
       if (!game) return [];
+      if (Array.isArray(game.mcSigns) && game.mcSigns.length > 0) {
+        return game.mcSigns.map((it) => ({
+          label: String(it.label || "舉牌"),
+          icon: String(it.icon || "📺"),
+          title: String(it.title || ""),
+          sub: String(it.sub || ""),
+          bg: String(it.bg || "#0B1221"),
+          fg: String(it.fg || "#FFFFFF"),
+          border: String(it.border || "rgba(255,255,255,0.2)")
+        }));
+      }
       const seen = new Set();
       const out = [];
       const pages = game.printKit && Array.isArray(game.printKit.pages) ? game.printKit.pages : [];
@@ -21584,6 +21902,17 @@
     }
 
     function buildMcSlides(game) {
+      const isFull = canUseFullMcCueCard(game);
+      if (isFull && game) {
+        const custom = getMcCustomDeck(game.id);
+        if (custom && Array.isArray(custom.slides) && custom.slides.length > 0) {
+          return JSON.parse(JSON.stringify(custom.slides));
+        }
+      }
+      return buildBaseMcSlides(game);
+    }
+
+    function buildBaseMcSlides(game) {
       const isFull = canUseFullMcCueCard(game);
       const deck = [
         { type: "prep", label: "🎬 準備", title: "開場前 10 秒 Check" },
@@ -21693,6 +22022,14 @@
       mcState.usedPromptKeys = new Set();
       mcState.answerRevealed = false;
       mcState.promptTab = "prompts";
+      mcState.editMode = false;
+      const editBtnEl = document.getElementById("mc-edit-toggle-btn");
+      const editBarEl = document.getElementById("mc-edit-toolbar");
+      if (editBtnEl) {
+        editBtnEl.classList.toggle("hidden", !canUseFullMcCueCard(game));
+        editBtnEl.className = (canUseFullMcCueCard(game) ? "" : "hidden ") + "w-8 h-8 rounded-xl border mc-chip text-sm cursor-pointer active:scale-95 transition";
+      }
+      if (editBarEl) editBarEl.classList.add("hidden");
 
       const flat = getMcFlatPrompts(game, -1);
       if (flat.length > 0) {
@@ -21728,6 +22065,7 @@
       document.getElementById("mc-cue-modal").classList.remove("hidden");
       syncBodyScrollLock();
       renderMcSlide();
+      updateMcCustomIndicator(game.id);
       trackEvent("open_mc_cue_card", {
         activity_id: game.id,
         pack: game.pack || "free",
@@ -21743,6 +22081,9 @@
       const modal = document.getElementById("mc-cue-modal");
       if (modal) modal.classList.add("hidden");
       mcState.gameId = null;
+      mcState.editMode = false;
+      const editBarEl = document.getElementById("mc-edit-toolbar");
+      if (editBarEl) editBarEl.classList.add("hidden");
       syncBodyScrollLock();
     }
 
@@ -21995,6 +22336,9 @@
 
       if (slide.type === "prep") {
         const safetyFlags = getSafetyFlags(game.id);
+        const memoBlock = mcState.editMode
+          ? `<div class="space-y-1.5"><label class="text-xs font-bold text-amber-700">✏️ 自訂準備備忘錄</label><textarea oninput="mcUpdateSlideField('customNote', this.value)" rows="3" placeholder="例：提醒場務早 10 分鐘擺凳、預留 2 份後備物資…" class="w-full rounded-xl border border-slate-300 bg-white text-slate-900 p-2.5 text-sm leading-relaxed outline-none focus:border-amber-500">${escapeHtml(slide.customNote || "")}</textarea></div>`
+          : (slide.customNote ? `<div class="rounded-xl bg-amber-500/10 border border-amber-400/35 px-3 py-2 text-xs leading-relaxed">📝 <strong>自訂備忘：</strong>${escapeHtml(slide.customNote)}</div>` : "");
         card.innerHTML = `
           <div class="flex flex-col gap-4">
             <div class="flex items-center justify-between gap-2">
@@ -22009,6 +22353,7 @@
               <div class="flex items-start gap-2"><span class="shrink-0">📍</span><div><strong>場地：</strong>${escapeHtml(game.venue.join(" / "))}</div></div>
             </div>
             ${safetyFlags.length > 0 ? `<div class="rounded-xl bg-rose-500/10 border border-rose-400/35 px-3 py-2 text-xs text-rose-700 leading-relaxed">🛡️ <strong>安全提醒：</strong>${safetyFlags.map((k) => SAFETY_META[k] ? escapeHtml(SAFETY_META[k].short) : "").filter(Boolean).join("、")}（開始前請徵詢自願參與同意）</div>` : ""}
+            ${memoBlock}
           </div>
           <div class="pt-3.5 mt-4 border-t border-black/10 flex items-center justify-between text-xs mc-muted">
             <span>共 ${total} 張提詞卡</span>
@@ -22016,15 +22361,25 @@
           </div>
         `;
       } else if (slide.type === "briefing") {
+        const bText = slide.text !== undefined ? slide.text : (game.briefing || "");
         card.innerHTML = `
           <div class="flex flex-col gap-4 flex-1">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-full text-xs font-bold border mc-chip">🎙️ MC 開場台詞</span>
-              <span class="text-xs font-bold text-amber-600">可直接照讀</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold border mc-chip">${escapeHtml(slide.label || "🎙️ MC 開場台詞")}</span>
+              <span class="text-xs font-bold text-amber-600">${mcState.editMode ? "編輯中・自動儲存" : "可直接照讀"}</span>
             </div>
-            <div class="mc-quote flex-1 rounded-2xl p-4 flex items-center">
-              <p class="mc-body font-bold">${escapeHtml(game.briefing)}</p>
-            </div>
+            ${mcState.editMode ? `
+              <div class="flex-1 flex flex-col gap-2">
+                <label class="text-[11px] font-bold mc-muted">頁籤名稱</label>
+                <input type="text" value="${escapeHtml(slide.label || "🎙️ 開場台詞")}" oninput="mcUpdateSlideField('label', this.value)" class="w-full rounded-xl border border-slate-300 bg-white text-slate-900 px-3 py-2 text-xs font-bold outline-none focus:border-amber-500" />
+                <label class="text-[11px] font-bold mc-muted mt-1">開場台詞全文</label>
+                <textarea oninput="mcUpdateSlideField('text', this.value)" rows="7" class="flex-1 w-full rounded-2xl border border-slate-300 bg-white text-slate-900 p-3 text-sm leading-relaxed outline-none focus:border-amber-500">${escapeHtml(bText)}</textarea>
+              </div>
+            ` : `
+              <div class="mc-quote flex-1 rounded-2xl p-4 flex items-center">
+                <p class="mc-body font-bold whitespace-pre-line">${escapeHtml(bText)}</p>
+              </div>
+            `}
             <div class="text-xs mc-muted leading-relaxed px-1">
               🛡️ 安全契約提醒：自願參與、尊重身體與分享界線、場內互相尊重不嘲笑。
             </div>
@@ -22071,30 +22426,47 @@
           </div>
         `;
       } else if (slide.type === "step") {
-        const stepArt = getParentingStepIllustration(game, slide.stepNum - 1, slide.text);
+        const stepArt = getParentingStepIllustration(game, (slide.stepNum || 1) - 1, slide.text);
         card.innerHTML = `
           <div class="flex flex-col gap-3.5 flex-1">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-full text-xs font-bold border mc-chip">🪜 步驟 ${slide.stepNum} / ${slide.stepTotal}</span>
-              ${slide.recSec ? `
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold border mc-chip">${escapeHtml(slide.label || `🪜 步驟 ${slide.stepNum}`)}</span>
+              ${!mcState.editMode && slide.recSec ? `
                 <button type="button" onclick="setMcTimerPreset(${slide.recSec}); toggleMcTimer();"
                   class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-700 border border-amber-500/35 cursor-pointer active:scale-95 transition">
                   ⏱ 即開 ${slide.recSec >= 60 ? Math.round(slide.recSec / 60) + " 分" : slide.recSec + " 秒"}倒數
                 </button>
-              ` : `<span class="text-xs mc-muted">一次只睇一步</span>`}
+              ` : `<span class="text-xs mc-muted">${mcState.editMode ? "編輯中・自動儲存" : "一次只睇一步"}</span>`}
             </div>
-            ${stepArt ? `
-              <div class="rounded-2xl overflow-hidden border border-black/10 shrink-0" style="background:${stepArt.bg}">
-                <img src="${stepArt.src}" alt="${escapeHtml(stepArt.caption)}" width="560" height="280" class="w-full h-32 sm:h-36 object-cover block" style="object-position:${stepArt.pos || "center 20%"}" />
-                <div class="px-3 py-1.5 text-[11px] font-semibold bg-amber-50/90 text-amber-950 border-t border-amber-200/60 flex items-center gap-1.5">
-                  <span class="shrink-0">🎨</span>
-                  <span class="truncate">${escapeHtml(stepArt.caption)}</span>
+            ${mcState.editMode ? `
+              <div class="flex-1 flex flex-col gap-2">
+                <div class="grid grid-cols-3 gap-2">
+                  <div class="col-span-2">
+                    <label class="text-[11px] font-bold mc-muted">頁籤名稱</label>
+                    <input type="text" value="${escapeHtml(slide.label || "")}" oninput="mcUpdateSlideField('label', this.value)" class="w-full rounded-xl border border-slate-300 bg-white text-slate-900 px-3 py-1.5 text-xs font-bold outline-none focus:border-amber-500" />
+                  </div>
+                  <div>
+                    <label class="text-[11px] font-bold mc-muted">倒數(秒)</label>
+                    <input type="number" min="0" max="3600" value="${slide.recSec || ""}" placeholder="選填" oninput="mcUpdateSlideField('recSec', this.value)" class="w-full rounded-xl border border-slate-300 bg-white text-slate-900 px-2.5 py-1.5 text-xs font-bold outline-none focus:border-amber-500" />
+                  </div>
                 </div>
+                <label class="text-[11px] font-bold mc-muted">步驟內容</label>
+                <textarea oninput="mcUpdateSlideField('text', this.value)" rows="7" class="flex-1 w-full rounded-2xl border border-slate-300 bg-white text-slate-900 p-3 text-sm leading-relaxed outline-none focus:border-amber-500">${escapeHtml(slide.text || "")}</textarea>
               </div>
-            ` : ""}
-            <div class="flex-1 flex items-center py-1">
-              <p class="mc-body font-bold">${escapeHtml(slide.text)}</p>
-            </div>
+            ` : `
+              ${stepArt ? `
+                <div class="rounded-2xl overflow-hidden border border-black/10 shrink-0" style="background:${stepArt.bg}">
+                  <img src="${stepArt.src}" alt="${escapeHtml(stepArt.caption)}" width="560" height="280" class="w-full h-32 sm:h-36 object-cover block" style="object-position:${stepArt.pos || "center 20%"}" />
+                  <div class="px-3 py-1.5 text-[11px] font-semibold bg-amber-50/90 text-amber-950 border-t border-amber-200/60 flex items-center gap-1.5">
+                    <span class="shrink-0">🎨</span>
+                    <span class="truncate">${escapeHtml(stepArt.caption)}</span>
+                  </div>
+                </div>
+              ` : ""}
+              <div class="flex-1 flex items-center py-1">
+                <p class="mc-body font-bold whitespace-pre-line">${escapeHtml(slide.text)}</p>
+              </div>
+            `}
           </div>
           <div class="pt-3 mt-3 border-t border-black/10 flex items-center justify-between text-xs mc-muted">
             <span>遇突發按下方「💡 救場」</span>
@@ -22105,19 +22477,42 @@
         renderMcPromptSlide(card, game);
       } else if (slide.type === "signs") {
         renderMcSignsSlide(card, game, false);
-      } else if (slide.type === "debrief") {
+      } else if (slide.type === "debrief" || slide.type === "custom") {
+        const badgeTxt = slide.badge || slide.label || "📝 自訂提詞";
         card.innerHTML = `
           <div class="flex flex-col gap-4 flex-1">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-full text-xs font-bold border mc-chip">💬 ${escapeHtml(slide.badge)}</span>
-              <span class="text-xs mc-muted">引導提問</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold border mc-chip">${escapeHtml(badgeTxt)}</span>
+              ${!mcState.editMode && slide.recSec ? `
+                <button type="button" onclick="setMcTimerPreset(${slide.recSec}); toggleMcTimer();"
+                  class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-700 border border-amber-500/35 cursor-pointer active:scale-95 transition">
+                  ⏱ 即開 ${slide.recSec >= 60 ? Math.round(slide.recSec / 60) + " 分" : slide.recSec + " 秒"}倒數
+                </button>
+              ` : `<span class="text-xs mc-muted">${mcState.editMode ? "編輯中・自動儲存" : (slide.type === "custom" ? "自訂提詞頁" : "引導提問")}</span>`}
             </div>
-            <div class="flex-1 flex items-center py-2">
-              <p class="mc-body font-bold">${escapeHtml(slide.text)}</p>
-            </div>
+            ${mcState.editMode ? `
+              <div class="flex-1 flex flex-col gap-2">
+                <div class="grid grid-cols-3 gap-2">
+                  <div class="col-span-2">
+                    <label class="text-[11px] font-bold mc-muted">標題／標籤</label>
+                    <input type="text" value="${escapeHtml(badgeTxt)}" oninput="mcUpdateSlideField('badge', this.value); mcUpdateSlideField('label', this.value);" class="w-full rounded-xl border border-slate-300 bg-white text-slate-900 px-3 py-1.5 text-xs font-bold outline-none focus:border-amber-500" />
+                  </div>
+                  <div>
+                    <label class="text-[11px] font-bold mc-muted">倒數(秒)</label>
+                    <input type="number" min="0" max="3600" value="${slide.recSec || ""}" placeholder="選填" oninput="mcUpdateSlideField('recSec', this.value)" class="w-full rounded-xl border border-slate-300 bg-white text-slate-900 px-2.5 py-1.5 text-xs font-bold outline-none focus:border-amber-500" />
+                  </div>
+                </div>
+                <label class="text-[11px] font-bold mc-muted">內容</label>
+                <textarea oninput="mcUpdateSlideField('text', this.value)" rows="7" class="flex-1 w-full rounded-2xl border border-slate-300 bg-white text-slate-900 p-3 text-sm leading-relaxed outline-none focus:border-amber-500">${escapeHtml(slide.text || "")}</textarea>
+              </div>
+            ` : `
+              <div class="flex-1 flex items-center py-2">
+                <p class="mc-body font-bold whitespace-pre-line">${escapeHtml(slide.text || "")}</p>
+              </div>
+            `}
           </div>
           <div class="pt-3 mt-4 border-t border-black/10 text-xs mc-muted">
-            💡 讀完記得停 3–5 秒靜默，畀參加者慢慢諗先有人舉手。
+            ${slide.type === "custom" ? "💡 呢一頁由你自訂並已自動儲存在此裝置。" : "💡 讀完記得停 3–5 秒靜默，畀參加者慢慢諗先有人舉手。"}
           </div>
         `;
       } else if (slide.type === "done") {
@@ -22264,17 +22659,40 @@
 
           ${pillsHtml}
 
-          <div class="mc-subbox flex-1 rounded-2xl border p-4 flex flex-col justify-center gap-2.5 text-center">
-            ${current ? `
-              <div class="flex items-center justify-center gap-1.5 flex-wrap">
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-700 border border-amber-500/30">${escapeHtml(current.tag)}</span>
-                <span class="text-[11px] mc-muted">${escapeHtml(current.shortLabel)}</span>
+          ${mcState.editMode && current ? (() => {
+            const [egi, eii] = String(current.key || "0-0").split("-").map((n) => parseInt(n, 10));
+            return `
+              <div class="mc-subbox flex-1 rounded-2xl border p-3 flex flex-col gap-2 text-left">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-bold text-amber-700">✏️ 編輯此題／故事（即時儲存）</span>
+                  <div class="flex items-center gap-1">
+                    <button type="button" onclick="mcAddPromptItem()" class="px-2 py-1 rounded-lg bg-slate-900 text-white text-[10px] font-bold cursor-pointer">＋ 加一題</button>
+                    <button type="button" onclick="mcDeleteCurrentPromptItem(${egi}, ${eii})" class="px-2 py-1 rounded-lg bg-rose-600 text-white text-[10px] font-bold cursor-pointer">刪此題</button>
+                  </div>
+                </div>
+                <input type="text" value="${escapeHtml(current.tag || "")}" placeholder="標籤（例：故事 1｜暗號：飲茶）" oninput="mcUpdatePromptItem(${egi}, ${eii}, 'tag', this.value)" class="w-full rounded-lg border border-slate-300 bg-white text-slate-900 px-2.5 py-1.5 text-xs font-bold outline-none focus:border-amber-500" />
+                <textarea rows="5" placeholder="題目或完整照讀故事…" oninput="mcUpdatePromptItem(${egi}, ${eii}, 'q', this.value)" class="w-full rounded-lg border border-slate-300 bg-white text-slate-900 p-2 text-xs leading-relaxed outline-none focus:border-amber-500">${escapeHtml(current.q || "")}</textarea>
+                <textarea rows="2" placeholder="標準答案／謎底／湯底（選填）" oninput="mcUpdatePromptItem(${egi}, ${eii}, 'a', this.value)" class="w-full rounded-lg border border-slate-300 bg-white text-slate-900 p-2 text-xs leading-relaxed outline-none focus:border-amber-500">${escapeHtml(current.a || "")}</textarea>
+                <input type="text" value="${escapeHtml(current.hint || "")}" placeholder="導師提示／陷阱位（選填）" oninput="mcUpdatePromptItem(${egi}, ${eii}, 'hint', this.value)" class="w-full rounded-lg border border-slate-300 bg-white text-slate-900 px-2.5 py-1.5 text-xs outline-none focus:border-amber-500" />
               </div>
-              <p class="mc-question font-extrabold leading-snug whitespace-pre-line">${escapeHtml(current.q)}</p>
-            ` : `<p class="text-sm mc-muted">此分類暫無題目</p>`}
-          </div>
-
-          ${answerHtml}
+            `;
+          })() : `
+            <div class="mc-subbox flex-1 rounded-2xl border p-4 flex flex-col justify-center gap-2.5 ${current && String(current.q || "").length > 65 ? "text-left" : "text-center"}">
+              ${current ? `
+                <div class="flex items-center ${String(current.q || "").length > 65 ? "justify-start" : "justify-center"} gap-1.5 flex-wrap">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-700 border border-amber-500/30">${escapeHtml(current.tag)}</span>
+                  <span class="text-[11px] mc-muted">${escapeHtml(current.shortLabel)}</span>
+                </div>
+                <p class="${String(current.q || "").length > 65 ? "mc-body font-semibold leading-relaxed" : "mc-question font-extrabold leading-snug"} whitespace-pre-line">${escapeHtml(current.q)}</p>
+              ` : `
+                <div class="text-center space-y-2">
+                  <p class="text-sm mc-muted">此分類暫無題目</p>
+                  ${mcState.editMode ? `<button type="button" onclick="mcAddPromptItem()" class="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold cursor-pointer">＋ 新增第一題／故事</button>` : ""}
+                </div>
+              `}
+            </div>
+            ${answerHtml}
+          `}
 
           <div class="grid grid-cols-2 gap-2">
             <button type="button" onclick="mcDrawRandomPrompt()"
@@ -23042,6 +23460,116 @@
       scheduleBasketCloudSync(150);
     }
 
+    function reorderBasketItem(fromIdx, toIdx) {
+      if (fromIdx === toIdx) return;
+      if (fromIdx < 0 || fromIdx >= state.basketIds.length) return;
+      if (toIdx < 0 || toIdx >= state.basketIds.length) return;
+      const [moved] = state.basketIds.splice(fromIdx, 1);
+      state.basketIds.splice(toIdx, 0, moved);
+      persistState();
+      renderBasketUI();
+      renderPrintSheet();
+      scheduleBasketCloudSync(150);
+    }
+
+    let basketDragBound = false;
+    function initBasketDragAndDrop() {
+      if (basketDragBound) return;
+      const listEl = document.getElementById("drawer-items-list");
+      if (!listEl) return;
+      basketDragBound = true;
+
+      let active = null;
+
+      function clearDropHighlights() {
+        listEl.querySelectorAll("[data-basket-item-idx]").forEach((el) => {
+          el.classList.remove("border-t-4", "border-t-amber-500", "border-b-4", "border-b-amber-500", "opacity-40");
+        });
+      }
+
+      listEl.addEventListener("pointerdown", (e) => {
+        const handle = e.target.closest("[data-drag-handle='1']");
+        if (!handle) return;
+        const row = handle.closest("[data-basket-item-idx]");
+        if (!row) return;
+        if (state.basketIds.length < 2) return;
+        e.preventDefault();
+        const fromIdx = parseInt(row.getAttribute("data-basket-item-idx"), 10);
+        const rect = row.getBoundingClientRect();
+        const ghost = row.cloneNode(true);
+        ghost.style.position = "fixed";
+        ghost.style.left = rect.left + "px";
+        ghost.style.top = rect.top + "px";
+        ghost.style.width = rect.width + "px";
+        ghost.style.zIndex = "9999";
+        ghost.style.pointerEvents = "none";
+        ghost.style.opacity = "0.94";
+        ghost.style.transform = "scale(1.02)";
+        ghost.style.boxShadow = "0 14px 30px rgba(15,23,42,0.22)";
+        document.body.appendChild(ghost);
+        row.classList.add("opacity-40");
+        try { handle.setPointerCapture(e.pointerId); } catch (_) {}
+
+        active = {
+          pointerId: e.pointerId,
+          handle,
+          fromIdx,
+          toIdx: fromIdx,
+          offsetY: e.clientY - rect.top,
+          ghost
+        };
+      });
+
+      window.addEventListener("pointermove", (e) => {
+        if (!active || e.pointerId !== active.pointerId) return;
+        e.preventDefault();
+        active.ghost.style.top = (e.clientY - active.offsetY) + "px";
+
+        const scrollParent = listEl.closest(".overflow-y-auto");
+        if (scrollParent) {
+          const spRect = scrollParent.getBoundingClientRect();
+          if (e.clientY < spRect.top + 48) scrollParent.scrollTop -= 10;
+          else if (e.clientY > spRect.bottom - 48) scrollParent.scrollTop += 10;
+        }
+
+        const rows = Array.from(listEl.querySelectorAll("[data-basket-item-idx]"));
+        rows.forEach((el) => el.classList.remove("border-t-4", "border-t-amber-500", "border-b-4", "border-b-amber-500"));
+        let targetIdx = active.fromIdx;
+        let placed = false;
+        for (const el of rows) {
+          const r = el.getBoundingClientRect();
+          const idx = parseInt(el.getAttribute("data-basket-item-idx"), 10);
+          if (e.clientY < r.top + r.height / 2) {
+            targetIdx = idx > active.fromIdx ? idx - 1 : idx;
+            el.classList.add("border-t-4", "border-t-amber-500");
+            placed = true;
+            break;
+          }
+        }
+        if (!placed && rows.length > 0) {
+          targetIdx = rows.length - 1;
+          rows[rows.length - 1].classList.add("border-b-4", "border-b-amber-500");
+        }
+        active.toIdx = targetIdx;
+      }, { passive: false });
+
+      function finishDrag(e) {
+        if (!active) return;
+        if (e && e.pointerId !== undefined && e.pointerId !== active.pointerId) return;
+        const { fromIdx, toIdx, ghost, handle, pointerId } = active;
+        active = null;
+        try { handle.releasePointerCapture(pointerId); } catch (_) {}
+        if (ghost && ghost.parentNode) ghost.parentNode.removeChild(ghost);
+        clearDropHighlights();
+        if (fromIdx !== toIdx) {
+          reorderBasketItem(fromIdx, toIdx);
+          showToast("已調整活動順序");
+        }
+      }
+      window.addEventListener("pointerup", finishDrag);
+      window.addEventListener("pointercancel", finishDrag);
+    }
+
     function removeBasketItem(index) {
       const removed = getGameById(state.basketIds[index]);
       state.basketIds.splice(index, 1);
@@ -23214,18 +23742,29 @@
       if (count === 0) {
         listEl.innerHTML = "";
         emptyEl.classList.remove("hidden");
+        const dh = document.getElementById("drawer-drag-hint");
+        if (dh) dh.classList.add("hidden");
         matBox.classList.add("hidden");
         return;
       }
 
       emptyEl.classList.add("hidden");
+      const dragHintEl = document.getElementById("drawer-drag-hint");
+      if (dragHintEl) dragHintEl.classList.toggle("hidden", count < 2);
 
       listEl.innerHTML = games
         .map((game, idx) => {
           const isFirst = idx === 0;
           const isLast = idx === games.length - 1;
           return `
-            <div class="rounded-xl border border-slate-200 bg-white p-3 flex items-start gap-2.5 shadow-sm">
+            <div data-basket-item-idx="${idx}" data-basket-id="${game.id}" class="rounded-xl border border-slate-200 bg-white p-3 flex items-start gap-2 shadow-sm transition-opacity">
+              <button
+                type="button"
+                data-drag-handle="1"
+                title="按住拖曳調位"
+                aria-label="按住拖曳調整「${escapeHtml(game.title)}」次序"
+                class="touch-none cursor-grab active:cursor-grabbing w-6 h-10 -ml-1 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 shrink-0 select-none text-sm font-extrabold"
+              >⋮⋮</button>
               <div class="w-7 h-7 rounded-lg bg-[#1E293B] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
                 ${String(idx + 1).padStart(2, "0")}
               </div>
@@ -24195,6 +24734,8 @@
             return;
           }
           if (signEl && !signEl.classList.contains("hidden")) return;
+          const activeTag = (document.activeElement && document.activeElement.tagName || "").toLowerCase();
+          if (activeTag === "input" || activeTag === "textarea" || activeTag === "select") return;
           if (e.key === "ArrowRight") { mcNextSlide(); return; }
           if (e.key === "ArrowLeft") { mcPrevSlide(); return; }
           return;
@@ -27084,6 +27625,7 @@
     hydrateState();
     const initialActivityId = hydrateFromURL();
     bindEvents();
+    initBasketDragAndDrop();
     renderMemberUI();
     renderAll();
     updateFloatingPositions();

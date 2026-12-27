@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<!--
+  Copyright (c) 2026 帶組百寶袋 (cobbidea). All Rights Reserved.
+  本檔案之程式碼、介面設計、版面排版及原創教案內容均受版權保護，未經版權持有人書面授權，禁止複製、修改、轉載、建立鏡像站點或作任何商業用途。
+-->
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>帶組百寶袋｜現場帶組系統功能介紹 — 296 個活動・手機 MC 提詞・拖曳排程</title>
+  <meta name="description" content="專為香港社工、教師、團契與營會導師打造的現場帶組系統：296 個實戰活動（100 個永久免費）、手機 MC 提詞故事與可自訂增減頁數、流程籃滑鼠手指拖曳排程及跨裝置雲端同步。" />
+  <meta name="author" content="cobbidea" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #FAF8F4;
+      --bg-surface: #FFFFFF;
+      --bg-warm: #F3EFE6;
+      --ink-900: #0F172A;
+      --ink-800: #1E293B;
+      --ink-600: #475569;
+      --ink-500: #64748B;
+      --line: #E5DFD3;
+      --line-strong: #D4CCBD;
+      --accent: #D97706;
+      --accent-soft: #FEF3C7;
+      --accent-bright: #F59E0B;
+      --emerald: #0F766E;
+      --emerald-soft: #CCFBF1;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 14px 36px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.14);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: var(--bg-paper);
+      color: var(--ink-800);
+      font-family: "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Test Preview Bar */
+    .preview-ribbon {
+      background: #3730A3;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 16px;
+      text-align: center;
+      letter-spacing: 0.01em;
+    }
+
+    /* Sticky Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 248, 244, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 68px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink-900);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--ink-500);
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 26px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-600);
+    }
+    .nav-links a:hover { color: var(--ink-900); }
+    .nav-cta-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.16s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: translateY(1px) scale(0.99); }
+    .btn-primary {
+      background: var(--ink-800);
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(30, 41, 59, 0.18);
+    }
+    .btn-primary:hover {
+      background: var(--ink-900);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.24);
+    }
+    .btn-amber {
+      background: var(--accent-bright);
+      color: var(--ink-900);
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.25);
+    }
+    .btn-amber:hover {
+      background: #FBBF24;
+      transform: translateY(-1px);
+    }
+    .btn-ghost {
+      background: var(--bg-surface);
+      color: var(--ink-800);
+      border-color: var(--line-strong);
+    }
+    .btn-ghost:hover {
+      background: var(--bg-warm);
+      border-color: var(--ink-500);
+    }
+    .btn-sm { padding: 9px 16px; font-size: 13px; border-radius: 12px; }
+    .btn-lg { padding: 14px 26px; font-size: 15px; border-radius: 15px; }
+
+    /* Hero Section */
+    .hero {
+      padding: 52px 0 64px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #FAF8F4 0%, #F4EFE5 100%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .hero-eyebrow {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      margin: 0 0 12px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4.4vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--ink-900);
+      letter-spacing: -0.02em;
+    }
+    .hero-desc {
+      margin: 20px 0 0;
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--ink-600);
+      max-width: 560px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .hero-stats {
+      margin-top: 34px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line-strong);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .stat-num {
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      font-weight: 800;
+      color: var(--ink-900);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    .stat-label {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--ink-600);
+      font-weight: 500;
+    }
+
+    /* Hero Product Mockup */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 480px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .mockup-cue {
+      background: #142033;
+      color: #F8FAFC;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .mockup-cue-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #CBD5E1;
+      margin-bottom: 14px;
+    }
+    .mockup-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.18);
+      color: #FCD34D;
+      font-weight: 700;
+      font-size: 11px;
+    }
+    .mockup-cue-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin: 0 0 10px;
+    }
+    .mockup-story-box {
+      background: rgba(255, 255, 255, 0.07);
+      border-left: 3px solid var(--accent-bright);
+      border-radius: 10px;
+      padding: 13px 14px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #E2E8F0;
+    }
+    .mockup-cue-controls {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .mockup-cue-controls span {
+      padding: 8px 6px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #F8FAFC;
+    }
+    .mockup-cue-controls span.hi {
+      background: var(--accent-bright);
+      color: var(--ink-900);
+    }
+
+    .mockup-basket {
+      background: var(--bg-surface);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-md);
+    }
+    .mockup-basket-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-600);
+      margin-bottom: 10px;
+    }
+    .basket-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 11px;
+      background: var(--bg-paper);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      margin-top: 7px;
+    }
+    .basket-row:first-of-type { margin-top: 0; }
+    .drag-dots {
+      color: var(--ink-500);
+      font-weight: 800;
+      letter-spacing: -1px;
+      user-select: none;
+    }
+    .basket-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--ink-800);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .basket-name {
+      flex: 1;
+      font-weight: 700;
+      color: var(--ink-900);
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .basket-time {
+      font-size: 11px;
+      color: var(--ink-500);
+      flex-shrink: 0;
+    }
+
+    /* Section Base */
+    section.band {
+      padding: 72px 0;
+    }
+    section.band-alt {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 40px;
+    }
+    .section-head.center {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+    .section-kicker {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.55rem, 3vw, 2.25rem);
+      font-weight: 800;
+      color: var(--ink-900);
+      line-height: 1.28;
+      letter-spacing: -0.015em;
+    }
+    .section-head p {
+      margin: 12px 0 0;
+      font-size: 15px;
+      color: var(--ink-600);
+      line-height: 1.72;
+    }
+
+    /* Pain -> Solution Comparison */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .compare-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .compare-card .before {
+      font-size: 13.5px;
+      color: var(--ink-500);
+      text-decoration: line-through;
+      margin: 0 0 10px;
+    }
+    .compare-card .after {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink-900);
+      margin: 0 0 8px;
+      line-height: 1.4;
+    }
+    .compare-card p.note {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-600);
+      line-height: 1.65;
+    }
+
+    /* Feature Grid */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+    .feature-item {
+      background: var(--bg-paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .feature-item:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--line-strong);
+    }
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--line-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .feature-item h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink-900);
+      line-height: 1.35;
+    }
+    .feature-item p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-600);
+      line-height: 1.72;
+    }
+    .feature-meta {
+      margin-top: 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--emerald);
+    }
+
+    /* 6 Scenario Showcase Cards */
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .scenario-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .scenario-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .scenario-img-wrap {
+      aspect-ratio: 2 / 1;
+      overflow: hidden;
+      background: var(--bg-warm);
+    }
+    .scenario-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .scenario-card:hover .scenario-img-wrap img { transform: scale(1.04); }
+    .scenario-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .scenario-count {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .scenario-body h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink-900);
+    }
+    .scenario-body p {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      color: var(--ink-600);
+      line-height: 1.65;
+      flex: 1;
+    }
+    .scenario-link {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-900);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .scenario-link:hover { color: var(--accent); }
+
+    /* Pricing Comparison */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .price-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-lg);
+      padding: 30px 26px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+    }
+    .price-card.featured {
+      background: var(--ink-800);
+      color: #F8FAFC;
+      border-color: var(--ink-800);
+      box-shadow: var(--shadow-lg);
+    }
+    .price-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink-900);
+    }
+    .price-card.featured .price-name { color: #FCD34D; }
+    .price-amount {
+      margin: 12px 0 4px;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink-900);
+    }
+    .price-card.featured .price-amount { color: #FFFFFF; }
+    .price-sub {
+      font-size: 13px;
+      color: var(--ink-500);
+      margin: 0 0 20px;
+    }
+    .price-card.featured .price-sub { color: #CBD5E1; }
+    .price-list {
+      list-style: none;
+      margin: 0 0 26px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      flex: 1;
+    }
+    .price-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      line-height: 1.5;
+    }
+    .price-list li span.check {
+      color: var(--emerald);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .price-card.featured .price-list li span.check { color: #FCD34D; }
+
+    /* FAQ Accordion */
+    .faq-list {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .faq-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .faq-btn {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-900);
+      cursor: pointer;
+    }
+    .faq-btn:hover { background: var(--bg-paper); }
+    .faq-icon {
+      font-size: 18px;
+      color: var(--ink-500);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+    .faq-item[data-open="true"] .faq-icon { transform: rotate(45deg); color: var(--accent); }
+    .faq-panel {
+      display: none;
+      padding: 0 22px 20px;
+      font-size: 14px;
+      color: var(--ink-600);
+      line-height: 1.75;
+    }
+    .faq-item[data-open="true"] .faq-panel { display: block; }
+
+    /* Founder Trust Strip */
+    .founder-card {
+      background: var(--bg-warm);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-lg);
+      padding: 34px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .founder-card h3 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink-900);
+    }
+    .founder-card p {
+      margin: 10px 0 0;
+      font-size: 14.5px;
+      color: var(--ink-600);
+      max-width: 680px;
+      line-height: 1.78;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      background: var(--bg-surface);
+      padding: 36px 0 42px;
+      font-size: 13px;
+      color: var(--ink-500);
+    }
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      justify-content: space-between;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-weight: 600;
+      color: var(--ink-600);
+    }
+    .footer-links a:hover { color: var(--ink-900); }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .compare-grid { grid-template-columns: repeat(3, 1fr); }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .scenario-grid { grid-template-columns: repeat(2, 1fr); }
+      .founder-card { flex-direction: row; align-items: center; justify-content: space-between; padding: 40px 42px; }
+      .footer-inner { flex-direction: row; align-items: center; }
+    }
+    @media (min-width: 900px) {
+      .nav-links { display: flex; }
+      .hero { padding: 72px 0 84px; }
+      .hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 56px; }
+      .feature-grid { grid-template-columns: repeat(3, 1fr); }
+      .scenario-grid { grid-template-columns: repeat(3, 1fr); }
+      .pricing-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-ribbon">🧪 測試預覽版（未上線正式站）｜呢頁係全新 Landing Page 樣板，方便你驗收排版同功能介紹</div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand">
+        <img src="./favicon.svg" alt="帶組百寶袋標誌" />
+        <div>
+          <div class="brand-title">帶組百寶袋</div>
+          <div class="brand-sub">Cobb Ideology · 現場帶組系統</div>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="頁面導覽">
+        <a href="#features">核心功能</a>
+        <a href="#scenarios">6 大場景</a>
+        <a href="#pricing">方案對比</a>
+        <a href="#faq">常見問題</a>
+        <a href="./about.html">創辦人</a>
+      </nav>
+      <div class="nav-cta-group">
+        <a href="./index.html" class="btn btn-primary btn-sm">打開活動工具 →</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-eyebrow">專為香港社工・教師・團契・營會導師而設</p>
+          <h1>開組前 10 分鐘排好流程，<br />拎起手機照讀就帶得成個場。</h1>
+          <p class="hero-desc">
+            唔再臨急開組前喺 WhatsApp 群組瘋狂搵舊遊戲。由 296 個經前線實測整理嘅活動出發，
+            配齊可直接照讀嘅 <strong>手機 MC 提詞卡＋故事題庫</strong>、<strong>拖曳式流程籃</strong>、<strong>跨裝置雲端同步</strong>同 <strong>Word 計劃書匯出</strong>。
+          </p>
+          <div class="hero-actions">
+            <a href="./index.html" class="btn btn-primary btn-lg">免費即用 100 個活動 →</a>
+            <a href="#features" class="btn btn-ghost btn-lg">查看全部功能</a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <div class="stat-num">296 個</div>
+              <div class="stat-label">實戰帶組活動（100 個免費）</div>
+            </div>
+            <div>
+              <div class="stat-num">10 分鐘</div>
+              <div class="stat-label">篩選排好整節流程與物資</div>
+            </div>
+            <div>
+              <div class="stat-num">20+ 年</div>
+              <div class="stat-label">前線主領經驗監督把關</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="手機 MC 提詞卡及流程籃介面預覽">
+          <div class="mockup-cue">
+            <div class="mockup-cue-top">
+              <span class="mockup-pill">🎲 現場出題機 · 故事 1 / 5</span>
+              <span>✏️ 已支援自訂增減頁數</span>
+            </div>
+            <p class="mockup-cue-title">閃電捉手指（暗號：飲茶）</p>
+            <div class="mockup-story-box">
+              「星期日朝早阿媽話唔去飲水、唔想飲湯，叫我落樓買杯凍紅茶……行過茶記聞到陣陣點心香，佢突然回頭大笑講：『不如入去飲茶！』」
+            </div>
+            <div class="mockup-cue-controls">
+              <span>← 上一頁</span>
+              <span>＋ 加減頁數</span>
+              <span class="hi">下一則故事 →</span>
+            </div>
+          </div>
+
+          <div class="mockup-basket">
+            <div class="mockup-basket-head">
+              <span>📋 今日活動流程籃（雲端已同步）</span>
+              <span>約 45–55 分鐘</span>
+            </div>
+            <div class="basket-row">
+              <span class="drag-dots" aria-hidden="true">⋮⋮</span>
+              <span class="basket-num">01</span>
+              <span class="basket-name">閃電捉手指（香港故事暗號反應王）</span>
+              <span class="basket-time">10-15分</span>
+            </div>
+            <div class="basket-row">
+              <span class="drag-dots" aria-hidden="true">⋮⋮</span>
+              <span class="basket-num">02</span>
+              <span class="basket-name">額頭印第安牌局：睇人易、睇自己難</span>
+              <span class="basket-time">15-20分</span>
+            </div>
+            <div class="basket-row">
+              <span class="drag-dots" aria-hidden="true">⋮⋮</span>
+              <span class="basket-num">03</span>
+              <span class="basket-name">最後一啖甜・三句敬茶感謝禮</span>
+              <span class="basket-time">10-15分</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pain vs Solution -->
+    <section class="band">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">點解要做呢個系統？</p>
+          <h2>帶組最攰嘅從來唔係玩，係臨場備課同救場。</h2>
+        </div>
+        <div class="compare-grid">
+          <div class="compare-card">
+            <p class="before">「上網搵 10 篇網誌，搵完先知要買道具、唔啱場地。」</p>
+            <h3 class="after">8 維度＋實用場景精準篩選</h3>
+            <p class="note">按人數、時長、場地、尷尬度、零物資／道具、對象與實用場景（旅遊巴／飯桌／防風戶外／打散分組）3 秒搵到即用活動。</p>
+          </div>
+          <div class="compare-card">
+            <p class="before">「遊戲玩法寫兩句，臨場先醒起冇故事、冇海龜湯題目照讀。」</p>
+            <h3 class="after">手機 MC 提詞卡＋完整題庫</h3>
+            <p class="note">自帶香港廣東話故事、海龜湯湯面湯底、24 點車牌算式與倒數計時，仲可以隨時修訂字眼同增減頁數。</p>
+          </div>
+          <div class="compare-card">
+            <p class="before">「電腦排好rundown，返到營地用手機完全睇唔到。」</p>
+            <h3 class="after">拖曳排程＋跨裝置同步</h3>
+            <p class="note">手指或滑鼠一拉即調位，自動計總時間兼合併物資清單，登入後電腦與手機流程籃實時同步。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 Core Features -->
+    <section id="features" class="band band-alt">
+      <div class="container">
+        <div class="section-head center">
+          <p class="section-kicker">核心功能一覽</p>
+          <h2>從備課、帶場到寫報告，一套工具搞掂晒。</h2>
+          <p>每個功能都由真實退修營、教會團契、社區中心同學校帶組現場嘅需要打磨出嚟。</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-item">
+            <div class="feature-icon">🔍</div>
+            <h3>296 個活動精準篩選</h3>
+            <p>支援中英文同義詞即時搜尋（例：<code>poker</code>、<code>啤牌</code>、<code>旅遊巴</code>、<code>飯枱</code>、<code>零物資</code>），統一無物資／零物資分類，電腦版全分類一眼睇晒。</p>
+            <div class="feature-meta">✓ 100 個活動永久免費免登入</div>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-icon">🎙️</div>
+            <h3>手機 MC 提詞卡＋故事庫</h3>
+            <p>全螢幕大字照讀、深色舞台護眼模式、內置倒數鐘與全螢幕大字舉牌。所有新活動齊備現成題目、陷阱故事同謎底，現場唔再乾等。</p>
+            <div class="feature-meta">✓ 支援字體放大與螢幕常亮</div>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-icon">✏️</div>
+            <h3>自訂修訂＋增減提詞頁數</h3>
+            <p>按今場參加者年齡或教會／學校用語，即時修改開場白、題目與故事；自由「＋ 加一頁」、「🗑️ 刪此頁」、前後調序並自動儲存，隨時可一鍵還原預設。</p>
+            <div class="feature-meta">✓ 每隻活動獨立保存修改紀錄</div>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-icon">📋</div>
+            <h3>流程籃拖曳調位＋雲端同步</h3>
+            <p>用滑鼠或手機手指按住「⋮⋮」即可上下拖曳排序，自動加轉場時間估算總時長、自動合併同類物資核對表，支援電腦＋手機雙裝置同步。</p>
+            <div class="feature-meta">✓ 保留一鍵複製文字與列印手卡</div>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-icon">🆘</div>
+            <h3>一鍵冷場緊急救場</h3>
+            <p>臨時多咗 10 分鐘或者嘉賓遲到？撳「救場」即刻隨機抽出 3 個零物資、低尷尬安全牌活動，無需準備即刻開波。</p>
+            <div class="feature-meta">✓ 適合營會與講座突發轉場</div>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-icon">📝</div>
+            <h3>A4 道具圖卡與 Word 計劃書</h3>
+            <p>過半重點活動附可直接列印裁剪嘅 A4 道具包，會員更可輸入時間、人數與場地，一鍵生成完整 Session Plan / Rundown Word (<code>.docx</code>) 檔案。</p>
+            <div class="feature-meta">✓ 省卻交表同排版時間</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 Practical Scenarios Showcase -->
+    <section id="scenarios" class="band">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">退修實戰大擴充</p>
+          <h2>新增 6 大高頻帶組場景，全部配齊專屬玩法與插圖。</h2>
+          <p>唔再得傳統大廳圍圈破冰：無論係旅遊巴上、酒樓圍餐、大風海濱草地定係打散熟人小圈子，撳一下即刻篩出。</p>
+        </div>
+
+        <div class="scenario-grid">
+          <a href="./index.html?supplies=none" class="scenario-card">
+            <div class="scenario-img-wrap">
+              <img src="./assets/cards/art_noprops_finger.webp" alt="零物資遊戲水彩插圖" loading="lazy" />
+            </div>
+            <div class="scenario-body">
+              <div class="scenario-count">統一分類・含 +20 個全新無物資活動</div>
+              <h3>🙌 零物資遊戲</h3>
+              <p>企喺度或坐低空手即刻玩，統一收納「無物資」同「零物資」。涵蓋閃電捉手指故事、牛仔快槍手、合體家電啞劇、不倒翁信任搖擺圈。</p>
+              <span class="scenario-link">即睇零物資活動 →</span>
+            </div>
+          </a>
+
+          <a href="./index.html?scenario=Poker+card+%E9%81%8A%E6%88%B2" class="scenario-card">
+            <div class="scenario-img-wrap">
+              <img src="./assets/cards/art_poker_forehead.webp" alt="Poker card 遊戲水彩插圖" loading="lazy" />
+            </div>
+            <div class="scenario-body">
+              <div class="scenario-count">全新 20 個・非賭博帶組玩法</div>
+              <h3>🃏 Poker card 遊戲</h3>
+              <p>一副撲克牌玩足全日退修：額頭印第安溝通局、四花色資源交易所、紅黑信任博弈、Joker 潛伏者推理、牌塔風暴與祝福牌局。</p>
+              <span class="scenario-link">即睇 Poker card 遊戲 →</span>
+            </div>
+          </a>
+
+          <a href="./index.html?scenario=%E8%BB%8A%E4%B8%8A%E9%81%8A%E6%88%B2" class="scenario-card">
+            <div class="scenario-img-wrap">
+              <img src="./assets/cards/art_bus_vote.webp" alt="旅遊巴車上遊戲水彩插圖" loading="lazy" />
+            </div>
+            <div class="scenario-body">
+              <div class="scenario-count">全新 20 個・扣安全帶坐定定</div>
+              <h3>🚌 車上遊戲</h3>
+              <p>嚴守安全與控音量，唔嘈司機又唔易暈車：全民公投、跨排耳語情報局、沿途街景尋寶、車牌 24 點（附已驗算答案）與抗暈車慢呼吸。</p>
+              <span class="scenario-link">即睇車上遊戲 →</span>
+            </div>
+          </a>
+
+          <a href="./index.html?scenario=%E9%A3%AF%E6%A1%8C%E9%81%8A%E6%88%B2" class="scenario-card">
+            <div class="scenario-img-wrap">
+              <img src="./assets/cards/art_elderly_dimsum.webp" alt="飯桌遊戲水彩插圖" loading="lazy" />
+            </div>
+            <div class="scenario-body">
+              <div class="scenario-count">全新 20 個・邊食邊玩唔阻上菜</div>
+              <h3>🍽️ 飯桌遊戲</h3>
+              <p>專為酒樓圓檯、茶餐廳長檯與愛筵設計：餐牌估價、筷子套摺紙、茶記暗號真定假、零血腥桌邊海龜湯（5 篇完整湯面湯底）與敬茶收結。</p>
+              <span class="scenario-link">即睇飯桌遊戲 →</span>
+            </div>
+          </a>
+
+          <a href="./index.html?scenario=%E6%88%B6%E5%A4%96%E5%94%94%E6%80%95%E5%A4%A7%E9%A2%A8%E6%B4%BB%E5%8B%95" class="scenario-card">
+            <div class="scenario-img-wrap">
+              <img src="./assets/cards/art_classic_knot.webp" alt="戶外唔怕大風活動水彩插圖" loading="lazy" />
+            </div>
+            <div class="scenario-body">
+              <div class="scenario-count">全新 20 個・零紙張氣球怕風物資</div>
+              <h3>🌬️ 戶外唔怕大風</h3>
+              <p>海濱大草地同操場照玩無阻：靠手勢與哨聲帶動，涵蓋風球大變身、指南針快閃陣、粗繩盲砌幾何、呼拉圈井字棋與滿水樽保齡。</p>
+              <span class="scenario-link">即睇戶外防風活動 →</span>
+            </div>
+          </a>
+
+          <a href="./index.html?scenario=%E6%89%93%E6%95%A3%E7%B5%84%E5%93%A1%E5%88%86%E7%B5%84%E9%81%8A%E6%88%B2" class="scenario-card">
+            <div class="scenario-img-wrap">
+              <img src="./assets/cards/art_poker_trade.webp" alt="打散組員分組遊戲水彩插圖" loading="lazy" />
+            </div>
+            <div class="scenario-body">
+              <div class="scenario-count">全新 20 個・告別 1-2-3-4 報數</div>
+              <h3>🔀 打散組員分組</h3>
+              <p>自然拆散熟人小圈子兼清楚教你控人數均等：手機電量蛇形法、二進制猜拳分流、茶餐廳拼檯、港鐵四線配對與金句斷句盲配。</p>
+              <span class="scenario-link">即睇打散分組方法 →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="band band-alt">
+      <div class="container">
+        <div class="section-head center">
+          <p class="section-kicker">方案透明・無自動續費</p>
+          <h2>先免費試用到順手，覺得幫到手先解鎖進階庫。</h2>
+          <p>所有方案皆為單次付款、非自動續費；電郵 6 位驗證碼免記密碼登入，支援電腦＋手機 2 部裝置同步。</p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div class="price-name">免費版</div>
+            <div class="price-amount">US$0</div>
+            <p class="price-sub">無需註冊・打開即用</p>
+            <ul class="price-list">
+              <li><span class="check">✓</span><span>永久免費 100 個實戰文字教案</span></li>
+              <li><span class="check">✓</span><span>多維度與實用場景即時搜尋篩選</span></li>
+              <li><span class="check">✓</span><span>流程籃本機拖曳排序與列印手卡</span></li>
+              <li><span class="check">✓</span><span>一鍵冷場緊急救場功能</span></li>
+            </ul>
+            <a href="./index.html" class="btn btn-ghost">免費開始使用</a>
+          </div>
+
+          <div class="price-card featured">
+            <div class="price-name">🔥 早鳥永久會籍（12/31 絕版）</div>
+            <div class="price-amount">US$14</div>
+            <p class="price-sub">約 HK$109・單次付款・非自動續費</p>
+            <ul class="price-list">
+              <li><span class="check">✓</span><span>解鎖全部活動教案與進階專題包</span></li>
+              <li><span class="check">✓</span><span>完整手機 MC 提詞卡＋故事／題庫</span></li>
+              <li><span class="check">✓</span><span>提詞卡自訂修訂與增減頁數功能</span></li>
+              <li><span class="check">✓</span><span>流程籃跨裝置雲端同步（電腦＋手機）</span></li>
+              <li><span class="check">✓</span><span>智能活動計劃書與 Word (.docx) 匯出</span></li>
+            </ul>
+            <a href="./index.html" class="btn btn-amber">前往工具了解與開通 →</a>
+          </div>
+
+          <div class="price-card">
+            <div class="price-name">彈性通行證（2027 起主力）</div>
+            <div class="price-amount">US$5–19</div>
+            <p class="price-sub">月費 US$5（30 日）／年證 US$19（365 日）</p>
+            <ul class="price-list">
+              <li><span class="check">✓</span><span>同樣單次付款、絕不自動扣款</span></li>
+              <li><span class="check">✓</span><span>有效期內解鎖全站會員功能與更新</span></li>
+              <li><span class="check">✓</span><span>到期後仍可保留 100 個免費教案</span></li>
+              <li><span class="check">✓</span><span>適合偶爾帶營會或短期項目導師</span></li>
+            </ul>
+            <a href="./index.html" class="btn btn-ghost">返回工具查看詳情</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="band">
+      <div class="container">
+        <div class="section-head center">
+          <p class="section-kicker">常見問題</p>
+          <h2>使用前你可能會想知嘅事</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item" data-open="true">
+            <button type="button" class="faq-btn" onclick="toggleFaq(this)">
+              <span>唔使註冊都用得到免費版嗎？</span>
+              <span class="faq-icon">＋</span>
+            </button>
+            <div class="faq-panel">可以。打開工具主頁即可免費瀏覽、搜尋同將 100 個免費活動加入流程籃、拖曳排序及列印 A4 導師手卡，完全唔使留任何個人資料。</div>
+          </div>
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-btn" onclick="toggleFaq(this)">
+              <span>手機 MC 提詞卡我改過嘅內容同新增頁數，會唔會影響原版？</span>
+              <span class="faq-icon">＋</span>
+            </button>
+            <div class="faq-panel">唔會。所有修訂、新增頁數同自訂故事題目只會獨立儲存喺你目前使用嘅瀏覽器裝置入面，唔會破壞原本教案；隨時按「還原預設」就可以一秒恢復原版。</div>
+          </div>
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-btn" onclick="toggleFaq(this)">
+              <span>電腦排好嘅流程籃，點樣帶去營地用手機睇？</span>
+              <span class="faq-icon">＋</span>
+            </button>
+            <div class="faq-panel">會員只需喺電腦同手機用同一購買電郵＋6 位驗證碼登入（最多支援 2 部裝置同時登入），電腦排好嘅流程籃次序與物資勾選會自動同步到手機；未登入用戶亦可使用「複製文字」或「分享篩選連結」。</div>
+          </div>
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-btn" onclick="toggleFaq(this)">
+              <span>呢 120 個新遊戲幾時決定免費定付費？</span>
+              <span class="faq-icon">＋</span>
+            </button>
+            <div class="faq-panel">目前為測試預覽版，全部 120 個新活動暫列為付費供創辦人內部試玩與審查，確定免費／付費分配並正式驗收後，先會同步上線正式站。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Founder Trust Strip -->
+    <section class="band" style="padding-top: 12px;">
+      <div class="container">
+        <div class="founder-card">
+          <div>
+            <h3>由 2002 年帶組現場出發，AI 協作 × 人工把關。</h3>
+            <p>
+              創辦人 cobbidea 自 2002 年畢業以來一直深耕營會、教會、團契與各類小組活動創作與主領，
+              將前線實戰需要結合 AI 效率整理成系統，並逐項把關內容安全、廣東話口語自然度與場地可行性。
+            </p>
+          </div>
+          <a href="./about.html" class="btn btn-ghost" style="flex-shrink:0;">認識創辦人故事 →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 帶組百寶袋 (cobbidea). All Rights Reserved.</div>
+      <div class="footer-links">
+        <a href="./index.html">活動工具</a>
+        <a href="./about.html">關於創辦人</a>
+        <a href="#features">核心功能</a>
+        <a href="#pricing">方案對比</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleFaq(btn) {
+      const item = btn.closest(".faq-item");
+      if (!item) return;
+      const isOpen = item.getAttribute("data-open") === "true";
+      item.setAttribute("data-open", isOpen ? "false" : "true");
+    }
+  </script>
+</body>
+</html>
