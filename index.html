@@ -766,8 +766,8 @@
         <div class="flex items-center gap-2 min-w-0">
           <span id="top-promo-badge" class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] sm:text-[11px] font-extrabold shrink-0 whitespace-nowrap">🔥 12/31 絕版</span>
           <span id="top-promo-text" class="font-medium text-amber-50 text-[11px] sm:text-xs leading-snug truncate">
-            <span class="sm:hidden"><strong class="text-white">早鳥永久 US$14</strong>（12/31 絕版）・MC 任用到 12/31</span>
-            <span class="hidden sm:inline">早鳥永久會籍 <strong class="text-white">US$14</strong>，12 月 31 日絕版，之後只賣一年通行證。全站 MC 提詞卡免費任用到 12/31；派對遊戲用到 1/2。</span>
+            <span class="sm:hidden"><strong class="text-white">早鳥永久 US$14</strong>（12/31 絕版）・買斷終身任用</span>
+            <span class="hidden sm:inline">早鳥永久會籍 <strong class="text-white">US$14</strong>（12 月 31 日絕版，之後改售一年通行證）｜<strong>一次買斷終身任用全站活動、MC 提詞卡、派對遊戲及日後更新！</strong></span>
           </span>
         </div>
         <div id="top-promo-actions" class="flex items-center gap-1.5 shrink-0">
@@ -1073,7 +1073,7 @@
               現場帶組系統｜開組前 10 分鐘排好流程，手機提詞照讀，冷場有救場
             </h2>
             <p id="member-banner-desc" class="text-[11px] sm:text-xs text-slate-500 mt-0.5 leading-snug">
-              早鳥永久會籍 US$14，12 月 31 日絕版，之後只賣一年通行證。全站 MC 提詞卡免費任用到 12/31；派對遊戲用到 1/2。
+              早鳥永久會籍 US$14（12 月 31 日絕版，之後只賣一年通行證）：一次買斷終身任用全站活動、手機 MC 提詞卡＋故事庫、自訂增減頁數、跨裝置流程籃同步及 Word 計劃書！
             </p>
           </div>
         </div>
@@ -2082,7 +2082,7 @@
 
           <div class="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-[11px] text-slate-700 leading-relaxed space-y-1">
             <div class="font-bold text-slate-900">🔑 購買與開通說明：</div>
-            <div>付款時請填寫常用電郵地址 → 返回網站輸入電郵收取 6 位驗證碼 → 輸入即刻解鎖全部 176 個活動及 153 個 MC 提詞卡。</div>
+            <div>付款時請填寫常用電郵地址 → 返回網站輸入電郵收取 6 位驗證碼 → 輸入即刻終身解鎖全站活動、MC 提詞卡＋故事題庫、自訂頁數及 Word 計劃書。</div>
             <div>• 雙裝置同步保護：每個帳號最多同時登入 2 部裝置（如電腦＋手機），並自動跨裝置同步流程籃；於第 3 部裝置登入時最早登入裝置會自動登出。</div>
           </div>
         </div>
@@ -2098,17 +2098,22 @@
           <!-- Main Plan C Pricing Cards (Rendered by renderPackStorePanels()) -->
           <div id="member-plan-c-main"></div>
 
-          <!-- Pre-Jan 1 Secondary Collapsed Single Packs (Hidden permanently from 2027-01-01 HKT) -->
-          <details id="member-secondary-packs-details" class="rounded-xl border border-slate-200 bg-slate-50/70 overflow-hidden">
-            <summary class="px-3.5 py-2.5 text-xs font-semibold text-slate-600 hover:text-slate-900 flex items-center justify-between gap-2 cursor-pointer select-none list-none">
-              <span>或按需要單買「獨立主題包」（早鳥 US$5・12/31 下架，點擊展開）</span>
-              <span class="text-slate-400">▾</span>
-            </summary>
-            <div class="px-3.5 pb-3.5 pt-2 border-t border-slate-200/70 space-y-2.5">
-              <div id="member-focused-pack-box" class="hidden"></div>
-              <div id="member-individual-packs-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          <!-- Buy Me a Coffee Pay-What-You-Want Support Row -->
+          <div class="rounded-xl border border-amber-200 bg-amber-50/70 px-3.5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="text-xs text-amber-950 leading-relaxed min-w-0">
+              <div class="font-bold">☕ 隨喜支持（Pay What You Want）</div>
+              <div class="text-[11px] text-amber-900/90">如果免費版已經幫你救過場或慳返備課時間，歡迎隨喜請我飲杯咖啡支持繼續開發！</div>
             </div>
-          </details>
+            <a
+              href="https://www.buymeacoffee.com/cobbidea"
+              target="_blank"
+              rel="noopener noreferrer"
+              onclick="trackEvent('click_bmc_support', { source: 'member_modal' })"
+              class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-amber-100 border border-amber-300 text-amber-950 text-xs font-bold shrink-0 transition whitespace-nowrap"
+            >
+              <span>☕ 隨喜請飲咖啡</span>
+            </a>
+          </div>
 
           <!-- Post-Jan 1 Free Interactive MC Demos (Rendered dynamically) -->
           <div id="member-demo-links-box" class="hidden"></div>
@@ -2164,7 +2169,7 @@
         <!-- Paid Membership Status Banner -->
         <div id="proposal-gate-banner" class="rounded-xl border border-amber-300 bg-amber-50 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
           <div class="text-amber-950 leading-relaxed">
-            <strong>🔒 此為付費會員專屬工具：</strong>你可先填寫參數並預覽時間表框架；登入付費會員帳號（早鳥永久會籍 US$14，12/31 絕版；1/1 起一年通行證 US$19／月費 US$5）即可即時解鎖<strong>完整 Session Plan、單節換活動、一鍵複製貼上及下載 Word (.docx) 檔案</strong>！
+            <strong>🔒 此為付費會員專屬工具：</strong>你可先填寫參數並預覽時間表框架；登入付費會員帳號（早鳥永久會籍 US$14 買斷終身任用・12/31 絕版；1/1 起改售一年通行證 US$19／月費 US$5）即可即時解鎖<strong>完整 Session Plan、單節換活動、一鍵複製貼上及下載 Word (.docx) 檔案</strong>！
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
             <button type="button" onclick="openMemberModalFromProposal('buy')" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold transition">🛒 立即解鎖</button>
@@ -21668,7 +21673,7 @@
     function getPlanCPricingShortLabel() {
       return isPlanCPostJan1()
         ? "一年通行證 US$19／月費 US$5（非自動續費）"
-        : "早鳥永久會籍 US$14（12/31 絕版）";
+        : "早鳥永久會籍 US$14（終身任用・12/31 絕版）";
     }
 
     function openPlanCPassLink(passKey) {
@@ -22051,7 +22056,7 @@
           modeBadge.textContent = "🎄 派對免費至 1/2";
           modeBadge.className = "inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/15 text-rose-700 border border-rose-400/35 whitespace-nowrap shrink-0";
         } else {
-          modeBadge.textContent = "🎁 免費任用至 12/31";
+          modeBadge.textContent = "🎁 限時免費試用至 12/31";
           modeBadge.className = "inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-800 border border-amber-500/40 whitespace-nowrap shrink-0";
         }
       }
@@ -22399,13 +22404,13 @@
             <div class="space-y-1.5">
               <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border mc-chip">👀 2 頁預覽完結</span>
               <h3 class="text-xl font-extrabold leading-snug">解鎖完整「手機 MC 提詞卡」</h3>
-              <p class="text-xs mc-muted leading-relaxed">呢個活動屬於《${escapeHtml(pk ? pk.name : "付費專題包")}》</p>
+              <p class="text-xs mc-muted leading-relaxed">呢個活動及完整互動提詞屬於<strong>《帶組百寶袋》全站永久會籍</strong></p>
             </div>
             <div class="mc-subbox w-full rounded-2xl border p-3.5 text-left space-y-1.5 text-xs leading-relaxed">
-              <div>✓ 逐頁大字照讀全部玩法步驟＋智能倒數</div>
-              <div>✓ 即場抽題機／揭曉答案／全螢幕大字舉牌</div>
-              <div>✓ 4F 解說逐題發問＋冷場救場貼士</div>
-              <div>✓ 解鎖同主題全部 <strong>19 個進階教案</strong>（共 29 個）</div>
+              <div>✓ 逐頁大字照讀全部步驟＋故事／海龜湯／24 點題庫</div>
+              <div>✓ 自由修訂提詞內容與增減頁數（自動儲存）</div>
+              <div>✓ 電腦＋手機跨裝置同步流程籃＋拖曳調位</div>
+              <div>✓ 一次買斷<strong>終身任用</strong>全庫進階教案＋Word 計劃書</div>
             </div>
             <div class="w-full space-y-2 pt-1">
               <button type="button" onclick="closeMcCueCard(); openMemberModal('${game.id}', 'buy')"
@@ -22529,11 +22534,11 @@
               <div class="w-full rounded-2xl border border-amber-300/80 bg-amber-50/90 text-slate-900 p-3.5 text-left space-y-2">
                 <p class="text-xs leading-relaxed text-amber-950">
                   <strong>喜歡呢套《${escapeHtml(pk.short)}》完整提詞體驗？</strong><br/>
-                  解鎖其餘 <strong>19 個進階專屬活動</strong>${game.pack === "parenting" ? "＋獨家步驟圖解插圖" : ""}＋智能計劃書 (.docx)
+                  一次買斷<strong>終身任用</strong>全站進階活動、自訂提詞頁數、跨裝置同步${game.pack === "parenting" ? "＋獨家步驟圖解插圖" : ""}＋智能計劃書 (.docx)
                 </p>
                 <button type="button" onclick="closeMcCueCard(); openMemberModal('${game.id}', 'buy')"
                   class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-sm cursor-pointer active:scale-[0.98] transition">
-                  🔓 解鎖全部 176 活動＋MC 提詞卡（${escapeHtml(getPlanCPricingShortLabel())}）
+                  🔓 解鎖全站活動＋MC 提詞卡（${escapeHtml(getPlanCPricingShortLabel())}）
                 </button>
               </div>
             ` : ""}
@@ -24818,7 +24823,7 @@
           topBar.className = "bg-gradient-to-r from-[#7F1D1D] via-[#991B1B] to-[#1E293B] text-white border-b border-amber-400/25";
           if (badgeEl) badgeEl.textContent = "🔥 12/31 絕版";
           if (textEl) {
-            textEl.innerHTML = `<span class="sm:hidden"><strong class="text-white">早鳥永久 US$14</strong>（12/31 絕版）・MC 任用到 12/31</span><span class="hidden sm:inline">早鳥永久會籍 <strong class="text-white">US$14</strong>，12 月 31 日絕版，之後只賣一年通行證。全站 MC 提詞卡免費任用到 12/31；派對遊戲用到 1/2。</span>`;
+            textEl.innerHTML = `<span class="sm:hidden"><strong class="text-white">早鳥永久 US$14</strong>（12/31 絕版）・買斷終身任用</span><span class="hidden sm:inline">早鳥永久會籍 <strong class="text-white">US$14</strong>（12 月 31 日絕版，之後改售一年通行證）｜<strong>一次買斷終身任用全站活動、MC 提詞卡、派對遊戲及日後更新！</strong></span>`;
           }
           if (actionsEl) {
             actionsEl.innerHTML = `
@@ -25306,7 +25311,7 @@
             bannerTitle.textContent = `已解鎖：${ownedNames}（可用 ${countUnlockedActivities()} / ${gamesData.length}）`;
             bannerDesc.innerHTML = postJan1
               ? `可用同一電郵（<strong>${escapeHtml(state.member.email)}</strong>）開通一年通行證 US$19／月費 US$5 解鎖全站。`
-              : `可用同一電郵（<strong>${escapeHtml(state.member.email)}</strong>）升級早鳥永久會籍 US$14（12/31 絕版）。`;
+              : `可用同一電郵（<strong>${escapeHtml(state.member.email)}</strong>）升級早鳥永久會籍 US$14（一次買斷終身任用・12/31 絕版）。`;
             bannerActions.innerHTML = `
               <button type="button" onclick="openMemberModal(null, 'buy')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold shadow-sm transition whitespace-nowrap cursor-pointer">${postJan1 ? "查看通行證" : "升級永久 US$14"}</button>
               <button type="button" onclick="refreshMemberActivities()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition whitespace-nowrap cursor-pointer">同步</button>
@@ -25324,8 +25329,9 @@
           bannerTitle.textContent = "現場帶組系統｜開組前 10 分鐘排好流程，手機提詞照讀，冷場有救場";
           bannerDesc.innerHTML = postJan1
             ? "一年通行證 US$19（非自動續費）／月費 US$5。100 個活動永久免費，MC 提詞卡留 2 個示範。"
-            : "早鳥永久會籍 US$14，12 月 31 日絕版，之後只賣一年通行證。全站 MC 提詞卡免費任用到 12/31；派對遊戲用到 1/2。";
+            : "早鳥永久會籍 US$14（12 月 31 日絕版，之後只賣一年通行證）：一次買斷終身任用全站活動、手機 MC 提詞卡＋故事庫、自訂增減頁數、跨裝置流程籃同步及 Word 計劃書！";
           bannerActions.innerHTML = `
+            <a href="./landing.html" class="sm:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-bold transition whitespace-nowrap">✨ 功能</a>
             <button type="button" onclick="openMemberModal(null, 'buy')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold shadow-sm transition whitespace-nowrap cursor-pointer">${postJan1 ? "查看通行證" : "早鳥永久 US$14"}</button>
             <button type="button" onclick="openMemberModal(null, 'primary')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition whitespace-nowrap cursor-pointer">會員登入</button>
           `;
@@ -25346,16 +25352,13 @@
         (hasFullSiteMemberAccess() || INDIVIDUAL_PACK_IDS.every((id) => isPackOwned(id)));
 
       const mainEl = document.getElementById("member-plan-c-main");
-      const secDetails = document.getElementById("member-secondary-packs-details");
       const demoBox = document.getElementById("member-demo-links-box");
-      const focusedBox = document.getElementById("member-focused-pack-box");
-      const gridEl = document.getElementById("member-individual-packs-grid");
       const eyebrowEl = document.getElementById("member-modal-eyebrow");
 
       if (eyebrowEl) {
         eyebrowEl.innerHTML = postJan1
           ? `<span>🎙️ 現場帶組系統・非自動續費通行證</span>`
-          : `<span>🔥 早鳥永久會籍 US$14・2026-12-31 絕版</span>`;
+          : `<span>🔥 早鳥永久會籍 US$14・終身任用（12/31 絕版）</span>`;
       }
 
       if (mainEl) {
@@ -25363,7 +25366,7 @@
           mainEl.innerHTML = `
             <div class="rounded-2xl border border-emerald-300 bg-emerald-50/80 p-4 text-xs text-emerald-950 space-y-1">
               <div class="font-bold text-sm text-emerald-900">✅ 你已擁有完整全站權限</div>
-              <p class="leading-relaxed">全部 176 個活動、153 個手機 MC 提詞卡、親子步驟圖解及智能計劃書 (.docx) 均已解鎖。</p>
+              <p class="leading-relaxed">全站實戰活動、手機 MC 提詞卡＋故事題庫、自由增減頁數、跨裝置流程籃同步、親子步驟圖解及智能計劃書 (.docx) 均已解鎖。</p>
             </div>
           `;
         } else if (!postJan1) {
@@ -25371,7 +25374,7 @@
           mainEl.innerHTML = `
             <div id="member-all-bundle-box" class="rounded-2xl border-2 border-amber-400 bg-gradient-to-br from-amber-50 to-white p-4 space-y-3 shadow-sm">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="inline-block px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-extrabold">🔥 最後機會・12/31 23:59 HKT 絕版停售</span>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-extrabold">🔥 12/31 23:59 HKT 絕版・之後改售一年通行證</span>
                 <span class="text-[11px] font-bold text-slate-500">${escapeHtml(perm.hkdApprox)}</span>
               </div>
               <div class="flex items-baseline justify-between gap-2">
@@ -25381,13 +25384,16 @@
                   <span class="text-[11px] text-slate-500 ml-1">單次</span>
                 </div>
               </div>
-              <p class="text-xs text-slate-700 leading-relaxed">
-                早鳥永久會籍 US$14，12 月 31 日絕版，之後只賣一年通行證。全站 MC 提詞卡免費任用到 12/31；派對遊戲用到 1/2。
-              </p>
-              <ul class="text-xs text-slate-700 space-y-1 bg-white/80 rounded-xl border border-amber-200/80 p-3">
-                <li>✓ 現有 <strong>176 個實戰活動</strong>＋<strong>153 個手機 MC 提詞卡</strong></li>
-                <li>✓ 親子步驟圖解插圖＋智能計劃書 (.docx) 生成器</li>
-                <li>✓ 包含<strong>現有主題更新</strong>（非自動續費，只涵蓋現有產品與主題更新）</li>
+              <div class="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-800 leading-relaxed">
+                ✓ 一次買斷<strong>終身任用</strong>全站活動、MC 提詞卡、派對遊戲及所有會員功能（單次付款、非自動續費，絕非只用到 12/31 或 1/2！）
+              </div>
+              <ul class="text-xs text-slate-700 space-y-1.5 bg-white/90 rounded-xl border border-amber-200/80 p-3 leading-relaxed">
+                <li>✓ <strong>手機 MC 提詞卡</strong>＋現成故事／海龜湯／24 點題庫</li>
+                <li>✓ <strong>自由修訂與增減提詞頁數</strong>（自動儲存於你裝置）</li>
+                <li>✓ <strong>電腦＋手機跨裝置流程籃雲端同步</strong>＋拖曳調位</li>
+                <li>✓ <strong>智能活動計劃書 &amp; Word (.docx)</strong> 一鍵匯出</li>
+                <li>✓ <strong>A4 可列印道具圖卡包</strong>＋親子步驟圖解插圖</li>
+                <li>✓ <strong>全庫進階實戰活動</strong>一次買斷終身任用＋持續更新</li>
               </ul>
               <a
                 id="buy-link-all"
@@ -25397,7 +25403,7 @@
                 onclick="trackEvent('click_buy_pack', { pack: 'all', plan: 'permanent' })"
                 class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-extrabold text-center shadow-sm transition"
               >
-                <span>☕ 早鳥永久會籍 US$14（12/31 絕版）</span>
+                <span>☕ 早鳥永久買斷 US$14（終身任用・12/31 絕版）</span>
               </a>
             </div>
           `;
@@ -25454,73 +25460,10 @@
                   </button>
                 </div>
               </div>
-              <p class="text-[11px] text-slate-500 text-center">永久會籍及單主題包已於 2027-01-01 絕版停售；舊客照用原電郵登入即可保留既有權限。</p>
+              <p class="text-[11px] text-slate-500 text-center">早鳥永久會籍已於 2027-01-01 絕版停售；舊客照用原電郵登入即可保留既有永久權限。</p>
             </div>
           `;
         }
-      }
-
-      // Secondary Single Packs: ONLY visible collapsed before 2027-01-01 HKT
-      if (secDetails) {
-        if (postJan1 || ownsAllFour) {
-          secDetails.classList.add("hidden");
-          secDetails.open = false;
-        } else {
-          secDetails.classList.remove("hidden");
-          secDetails.open = Boolean(focusedPackId && MEMBER_CONFIG.packs[focusedPackId] && !isPackOwned(focusedPackId));
-        }
-      }
-
-      if (focusedBox) {
-        if (!postJan1 && focusedPackId && MEMBER_CONFIG.packs[focusedPackId] && !isPackOwned(focusedPackId)) {
-          const pk = MEMBER_CONFIG.packs[focusedPackId];
-          focusedBox.classList.remove("hidden");
-          focusedBox.innerHTML = `
-            <div class="rounded-xl border border-slate-300 bg-slate-900 text-white p-3.5 space-y-2">
-              <div class="flex items-center justify-between gap-2 text-[11px]">
-                <span class="font-bold text-amber-300">🎯 針對你點擊的活動</span>
-                <span class="text-slate-300">12/31 下架</span>
-              </div>
-              <div class="text-xs font-bold">${pk.icon} 單買《${escapeHtml(pk.name)}》（${escapeHtml(pk.salePrice)}）</div>
-              <a
-                href="${escapeHtml(pk.purchaseUrl)}"
-                target="_blank"
-                rel="noopener noreferrer"
-                onclick="trackEvent('click_buy_pack', { pack: '${pk.id}', source: 'focused' })"
-                class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-white hover:bg-slate-100 text-slate-950 text-xs font-bold transition"
-              >
-                <span>☕ 單買《${escapeHtml(pk.short)}》${escapeHtml(pk.salePrice)}</span>
-                <span class="line-through text-slate-400 text-[11px] font-normal">${escapeHtml(pk.originalPrice)}</span>
-              </a>
-            </div>
-          `;
-        } else {
-          focusedBox.classList.add("hidden");
-          focusedBox.innerHTML = "";
-        }
-      }
-
-      if (gridEl && !postJan1) {
-        gridEl.innerHTML = INDIVIDUAL_PACK_IDS.map((id) => {
-          const pk = MEMBER_CONFIG.packs[id];
-          const owned = isPackOwned(id);
-          return `
-            <div class="rounded-xl border ${owned ? "border-emerald-300 bg-emerald-50/70" : "border-slate-200 bg-white"} p-3 flex flex-col justify-between gap-2">
-              <div class="space-y-1">
-                <div class="flex items-center justify-between gap-1.5">
-                  <span class="text-xs font-bold text-slate-900">${pk.icon} ${escapeHtml(pk.short)}</span>
-                  <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold shrink-0 ${owned ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-600"}">${owned ? "✓ 已解鎖" : pk.count + " 進階"}</span>
-                </div>
-                <p class="text-[11px] text-slate-600 leading-snug">${escapeHtml(pk.desc)}</p>
-              </div>
-              ${
-                owned
-                  ? `<div class="text-[11px] font-bold text-emerald-800">✅ 永久擁有（含現有主題更新）</div>`
-                  : `<a href="${escapeHtml(pk.purchaseUrl)}" target="_blank" rel="noopener noreferrer" onclick="trackEvent('click_buy_pack', { pack: '${pk.id}', source: 'grid' })" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs font-bold transition"><span>☕ 單買 ${escapeHtml(pk.salePrice || "US$5")}</span><span class="line-through text-slate-300 text-[11px] font-normal">${escapeHtml(pk.originalPrice || "US$8")}</span></a>`
-              }
-            </div>
-          `;
-        }).join("");
       }
 
       if (demoBox) {
@@ -25608,8 +25551,8 @@
             ? MEMBER_CONFIG.packs[focusedPackId].name
             : "付費專題資訊包";
           ctxEl.innerHTML = isPlanCPostJan1()
-            ? `🔒 「<strong>${escapeHtml(g.title)}</strong>」屬於進階內容（<strong>《${escapeHtml(pkName)}》</strong>）。開通一年通行證 US$19／月費 US$5（非自動續費）即可解鎖全部 176 個活動與 153 個 MC 提詞卡！`
-            : `🔒 「<strong>${escapeHtml(g.title)}</strong>」屬於 <strong>《${escapeHtml(pkName)}》</strong>進階教案。開通早鳥永久會籍 US$14（12/31 絕版）即可一次解鎖全部 176 個活動與 153 個 MC 提詞卡！`;
+            ? `🔒 「<strong>${escapeHtml(g.title)}</strong>」屬於會員進階內容（<strong>《${escapeHtml(pkName)}》</strong>）。開通一年通行證 US$19／月費 US$5（非自動續費）即可解鎖全站活動與手機 MC 提詞卡！`
+            : `🔒 「<strong>${escapeHtml(g.title)}</strong>」屬於會員進階內容。開通早鳥永久會籍 US$14（12/31 絕版），即可一次買斷<strong>終身任用</strong>全站活動、手機 MC 提詞卡＋故事庫、自訂增減頁數、跨裝置同步與 Word 計劃書！`;
           ctxEl.classList.remove("hidden");
         } else {
           ctxEl.classList.add("hidden");
