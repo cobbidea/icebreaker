@@ -4526,7 +4526,15 @@
       art_senior_brain: { src: "./assets/cards/art_senior_brain.webp", bg: "#F0FDFA", pos: "center 18%" },
       art_caregiver: { src: "./assets/cards/art_caregiver.webp", bg: "#FFF1F2", pos: "center 18%" },
       art_whatsapp: { src: "./assets/cards/art_whatsapp.webp", bg: "#ECFDF5", pos: "center 18%" },
-      art_game_night: { src: "./assets/cards/art_game_night.webp", bg: "#FFFBEB", pos: "center 18%" }
+      art_game_night: { src: "./assets/cards/art_game_night.webp", bg: "#FFFBEB", pos: "center 18%" },
+      art_kindergarten: { src: "./assets/cards/art_kindergarten.webp", bg: "#FFFBEB", pos: "center 18%" },
+      art_primary_school: { src: "./assets/cards/art_primary_school.webp", bg: "#F0FDF4", pos: "center 18%" },
+      art_secondary_school: { src: "./assets/cards/art_secondary_school.webp", bg: "#EEF2FF", pos: "center 18%" },
+      art_university: { src: "./assets/cards/art_university.webp", bg: "#F0F9FF", pos: "center 18%" },
+      art_solo: { src: "./assets/cards/art_solo.webp", bg: "#FFF7ED", pos: "center 18%" },
+      art_airplane: { src: "./assets/cards/art_airplane.webp", bg: "#F0F9FF", pos: "center 18%" },
+      art_ball_games: { src: "./assets/cards/art_ball_games.webp", bg: "#F0FDF4", pos: "center 18%" },
+      art_countryside: { src: "./assets/cards/art_countryside.webp", bg: "#ECFDF5", pos: "center 18%" }
     };
 
     const EXACT_CARD_ART_MAP = {
@@ -4693,27 +4701,20 @@
       if (gl.includes("記憶力")) return CARD_ART_META.art_memory;
       if (gl.includes("互相認識") || gl.includes("破冰認識")) return CARD_ART_META.art_getknow;
       if (sc.includes("紙筆")) return CARD_ART_META.art_paperpen;
-      if (sc.includes("飛機")) {
-        return pickArtFromPool(game.id, ["art_bus_window", "art_bus_vote", "art_bus_whisper"]);
-      }
-      if (sc.includes("一個人")) {
-        return pickArtFromPool(game.id, ["art_classic_reflect", "art_sen_breath", "art_party_draw"]);
-      }
-      if (sc.includes("球類")) {
-        return pickArtFromPool(game.id, ["art_fitness", "art_teamgame", "art_beach"]);
-      }
-      if (sc.includes("郊野")) {
-        return pickArtFromPool(game.id, ["art_campfire", "art_fitness", "art_fellow_circle"]);
-      }
+      if (sc.includes("飛機")) return CARD_ART_META.art_airplane;
+      if (sc.includes("一個人")) return CARD_ART_META.art_solo;
+      if (sc.includes("球類")) return CARD_ART_META.art_ball_games;
+      if (sc.includes("郊野")) return CARD_ART_META.art_countryside;
       if (sc.includes("Zoom／線上視像")) {
         return pickArtFromPool(game.id, ["art_whatsapp", "art_bus_vote", "art_party_fivesec"]);
       }
       if (sc.includes("Poker card 遊戲")) {
         return pickArtFromPool(game.id, ["art_poker_table", "art_poker_trade", "art_poker_forehead", "art_poker_tower"]);
       }
-      if (au.includes("幼稚園") || au.includes("幼兒(2-6歲)")) {
-        return pickArtFromPool(game.id, ["art_toddler_move", "art_sensory", "art_parachute"]);
-      }
+      if (au.includes("幼稚園") || au.includes("幼兒(2-6歲)")) return CARD_ART_META.art_kindergarten;
+      if (au.includes("小學")) return CARD_ART_META.art_primary_school;
+      if (au.includes("中學")) return CARD_ART_META.art_secondary_school;
+      if (au.includes("大學")) return CARD_ART_META.art_university;
       return pickArtFromPool(game.id, ["art_classic_rps", "art_classic_clap", "art_fellow_circle", "art_game_night", "art_noprops_mime", "art_parent_back"]);
     }
 
