@@ -4676,6 +4676,10 @@
       if (sc.includes("大學迎新營")) return CARD_ART_META.art_ocamp;
       if (sc.includes("嘉年華攤位")) return CARD_ART_META.art_carnival;
       if (sc.includes("經典桌遊")) return pickArtFromPool(game.id, ["art_boardgame", "art_game_night"]);
+      if (sc.includes("飛機")) return CARD_ART_META.art_airplane;
+      if (sc.includes("一個人")) return CARD_ART_META.art_solo;
+      if (sc.includes("球類")) return CARD_ART_META.art_ball_games;
+      if (sc.includes("郊野")) return CARD_ART_META.art_countryside;
       if (gl.includes("幼兒律動")) return CARD_ART_META.art_toddler_move;
       if (gl.includes("感統")) return CARD_ART_META.art_sensory;
       if (gl.includes("兒童理財")) return CARD_ART_META.art_kids_money;
@@ -4691,6 +4695,10 @@
       if (au.includes("夫妻")) return CARD_ART_META.art_couple_married;
       if (au.includes("戀人")) return CARD_ART_META.art_lovers;
       if (au.includes("跨代")) return CARD_ART_META.art_intergen;
+      if (au.includes("幼稚園") || au.includes("幼兒(2-6歲)")) return CARD_ART_META.art_kindergarten;
+      if (au.includes("小學")) return CARD_ART_META.art_primary_school;
+      if (au.includes("中學")) return CARD_ART_META.art_secondary_school;
+      if (au.includes("大學")) return CARD_ART_META.art_university;
       if (gl.includes("領袖培訓")) return CARD_ART_META.art_leadership;
       if (gl.includes("解難")) return CARD_ART_META.art_puzzle;
       if (gl.includes("體能")) return CARD_ART_META.art_fitness;
@@ -4701,20 +4709,12 @@
       if (gl.includes("記憶力")) return CARD_ART_META.art_memory;
       if (gl.includes("互相認識") || gl.includes("破冰認識")) return CARD_ART_META.art_getknow;
       if (sc.includes("紙筆")) return CARD_ART_META.art_paperpen;
-      if (sc.includes("飛機")) return CARD_ART_META.art_airplane;
-      if (sc.includes("一個人")) return CARD_ART_META.art_solo;
-      if (sc.includes("球類")) return CARD_ART_META.art_ball_games;
-      if (sc.includes("郊野")) return CARD_ART_META.art_countryside;
       if (sc.includes("Zoom／線上視像")) {
         return pickArtFromPool(game.id, ["art_whatsapp", "art_bus_vote", "art_party_fivesec"]);
       }
       if (sc.includes("Poker card 遊戲")) {
         return pickArtFromPool(game.id, ["art_poker_table", "art_poker_trade", "art_poker_forehead", "art_poker_tower"]);
       }
-      if (au.includes("幼稚園") || au.includes("幼兒(2-6歲)")) return CARD_ART_META.art_kindergarten;
-      if (au.includes("小學")) return CARD_ART_META.art_primary_school;
-      if (au.includes("中學")) return CARD_ART_META.art_secondary_school;
-      if (au.includes("大學")) return CARD_ART_META.art_university;
       return pickArtFromPool(game.id, ["art_classic_rps", "art_classic_clap", "art_fellow_circle", "art_game_night", "art_noprops_mime", "art_parent_back"]);
     }
 
