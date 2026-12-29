@@ -4494,7 +4494,39 @@
       art_bus_vote: { src: "./assets/cards/art_bus_vote.webp", bg: "#F0F9FF", pos: "center 16%" },
       art_bus_window: { src: "./assets/cards/art_bus_window.webp", bg: "#ECFEFF", pos: "center 18%" },
       art_bus_whisper: { src: "./assets/cards/art_bus_whisper.webp", bg: "#FFFBEB", pos: "center 18%" },
-      art_toddler_move: { src: "./assets/cards/art_toddler_move.webp", bg: "#FFFBEB", pos: "center 18%" }
+      art_toddler_move: { src: "./assets/cards/art_toddler_move.webp", bg: "#FFFBEB", pos: "center 18%" },
+      art_sensory: { src: "./assets/cards/art_sensory.webp", bg: "#F0FDFA", pos: "center 18%" },
+      art_kids_money: { src: "./assets/cards/art_kids_money.webp", bg: "#FFFBEB", pos: "center 18%" },
+      art_teen_money: { src: "./assets/cards/art_teen_money.webp", bg: "#FFF7ED", pos: "center 18%" },
+      art_adult_money: { src: "./assets/cards/art_adult_money.webp", bg: "#F0FDF4", pos: "center 18%" },
+      art_senior_money: { src: "./assets/cards/art_senior_money.webp", bg: "#FFFBEB", pos: "center 18%" },
+      art_reaction: { src: "./assets/cards/art_reaction.webp", bg: "#FEF3C7", pos: "center 18%" },
+      art_focus: { src: "./assets/cards/art_focus.webp", bg: "#F8FAFC", pos: "center 18%" },
+      art_getknow: { src: "./assets/cards/art_getknow.webp", bg: "#FFF7ED", pos: "center 18%" },
+      art_memory: { src: "./assets/cards/art_memory.webp", bg: "#FEFCE8", pos: "center 18%" },
+      art_parachute: { src: "./assets/cards/art_parachute.webp", bg: "#F0FDF4", pos: "center 18%" },
+      art_beach: { src: "./assets/cards/art_beach.webp", bg: "#ECFEFF", pos: "center 18%" },
+      art_water: { src: "./assets/cards/art_water.webp", bg: "#F0F9FF", pos: "center 18%" },
+      art_boardgame: { src: "./assets/cards/art_boardgame.webp", bg: "#FFFBEB", pos: "center 18%" },
+      art_emotion: { src: "./assets/cards/art_emotion.webp", bg: "#FDF2F8", pos: "center 18%" },
+      art_carnival: { src: "./assets/cards/art_carnival.webp", bg: "#FFF1F2", pos: "center 18%" },
+      art_ocamp: { src: "./assets/cards/art_ocamp.webp", bg: "#EEF2FF", pos: "center 18%" },
+      art_night: { src: "./assets/cards/art_night.webp", bg: "#EEF2FF", pos: "center 18%" },
+      art_campfire: { src: "./assets/cards/art_campfire.webp", bg: "#FFF7ED", pos: "center 18%" },
+      art_paperpen: { src: "./assets/cards/art_paperpen.webp", bg: "#FEFCE8", pos: "center 18%" },
+      art_fitness: { src: "./assets/cards/art_fitness.webp", bg: "#F0FDF4", pos: "center 18%" },
+      art_teamgame: { src: "./assets/cards/art_teamgame.webp", bg: "#FEF3C7", pos: "center 18%" },
+      art_couple_married: { src: "./assets/cards/art_couple_married.webp", bg: "#FFF1F2", pos: "center 18%" },
+      art_lovers: { src: "./assets/cards/art_lovers.webp", bg: "#FCE7F3", pos: "center 18%" },
+      art_intergen: { src: "./assets/cards/art_intergen.webp", bg: "#FFFBEB", pos: "center 18%" },
+      art_minority: { src: "./assets/cards/art_minority.webp", bg: "#F0FDFA", pos: "center 18%" },
+      art_world: { src: "./assets/cards/art_world.webp", bg: "#F0F9FF", pos: "center 18%" },
+      art_leadership: { src: "./assets/cards/art_leadership.webp", bg: "#EEF2FF", pos: "center 18%" },
+      art_puzzle: { src: "./assets/cards/art_puzzle.webp", bg: "#FFF7ED", pos: "center 18%" },
+      art_senior_brain: { src: "./assets/cards/art_senior_brain.webp", bg: "#F0FDFA", pos: "center 18%" },
+      art_caregiver: { src: "./assets/cards/art_caregiver.webp", bg: "#FFF1F2", pos: "center 18%" },
+      art_whatsapp: { src: "./assets/cards/art_whatsapp.webp", bg: "#ECFDF5", pos: "center 18%" },
+      art_game_night: { src: "./assets/cards/art_game_night.webp", bg: "#FFFBEB", pos: "center 18%" }
     };
 
     const EXACT_CARD_ART_MAP = {
@@ -4627,55 +4659,62 @@
       const sc = Array.isArray(game.scenario) ? game.scenario : [];
       const gl = Array.isArray(game.goal) ? game.goal : [];
       const au = Array.isArray(game.audience) ? game.audience : [];
-      if (gl.includes("幼兒律動")) {
-        return CARD_ART_META.art_toddler_move;
+      if (sc.includes("彩虹傘")) return CARD_ART_META.art_parachute;
+      if (sc.includes("沙灘")) return CARD_ART_META.art_beach;
+      if (sc.includes("水上")) return CARD_ART_META.art_water;
+      if (sc.includes("WhatsApp 遊戲")) return CARD_ART_META.art_whatsapp;
+      if (sc.includes("營火會")) return CARD_ART_META.art_campfire;
+      if (sc.includes("晚上遊戲")) return CARD_ART_META.art_night;
+      if (sc.includes("大學迎新營")) return CARD_ART_META.art_ocamp;
+      if (sc.includes("嘉年華攤位")) return CARD_ART_META.art_carnival;
+      if (sc.includes("經典桌遊")) return pickArtFromPool(game.id, ["art_boardgame", "art_game_night"]);
+      if (gl.includes("幼兒律動")) return CARD_ART_META.art_toddler_move;
+      if (gl.includes("感統")) return CARD_ART_META.art_sensory;
+      if (gl.includes("兒童理財")) return CARD_ART_META.art_kids_money;
+      if (gl.includes("青少年理財")) return CARD_ART_META.art_teen_money;
+      if (gl.includes("成人理財")) return CARD_ART_META.art_adult_money;
+      if (gl.includes("長者理財")) return CARD_ART_META.art_senior_money;
+      if (gl.includes("長者防腦退化") || gl.includes("長者認知訓練")) {
+        return pickArtFromPool(game.id, ["art_senior_brain", "art_elderly_dimsum", "art_elderly_riddle"]);
       }
+      if (au.includes("照顧者")) return CARD_ART_META.art_caregiver;
+      if (au.includes("少數族裔")) return CARD_ART_META.art_minority;
+      if (gl.includes("世界公民")) return CARD_ART_META.art_world;
+      if (au.includes("夫妻")) return CARD_ART_META.art_couple_married;
+      if (au.includes("戀人")) return CARD_ART_META.art_lovers;
+      if (au.includes("跨代")) return CARD_ART_META.art_intergen;
+      if (gl.includes("領袖培訓")) return CARD_ART_META.art_leadership;
+      if (gl.includes("解難")) return CARD_ART_META.art_puzzle;
+      if (gl.includes("體能")) return CARD_ART_META.art_fitness;
+      if (gl.includes("組隊比賽")) return CARD_ART_META.art_teamgame;
+      if (gl.includes("情緒")) return CARD_ART_META.art_emotion;
+      if (gl.includes("反應")) return CARD_ART_META.art_reaction;
+      if (gl.includes("專注")) return CARD_ART_META.art_focus;
+      if (gl.includes("記憶力")) return CARD_ART_META.art_memory;
+      if (gl.includes("互相認識") || gl.includes("破冰認識")) return CARD_ART_META.art_getknow;
+      if (sc.includes("紙筆")) return CARD_ART_META.art_paperpen;
       if (sc.includes("飛機")) {
-        return pickArtFromPool(game.id, ["art_bus_window", "art_bus_vote", "art_bus_whisper", "art_sen_breath"]);
+        return pickArtFromPool(game.id, ["art_bus_window", "art_bus_vote", "art_bus_whisper"]);
       }
       if (sc.includes("一個人")) {
-        return pickArtFromPool(game.id, ["art_classic_reflect", "art_sen_breath", "art_party_draw", "art_elderly_riddle"]);
+        return pickArtFromPool(game.id, ["art_classic_reflect", "art_sen_breath", "art_party_draw"]);
       }
       if (sc.includes("球類")) {
-        return pickArtFromPool(game.id, ["art_classic_clap", "art_parent_cups", "art_noprops_cowboy", "art_classic_knot"]);
+        return pickArtFromPool(game.id, ["art_fitness", "art_teamgame", "art_beach"]);
       }
       if (sc.includes("郊野")) {
-        return pickArtFromPool(game.id, ["art_fellow_circle", "art_noprops_trust", "art_classic_knot", "art_bus_window"]);
+        return pickArtFromPool(game.id, ["art_campfire", "art_fitness", "art_fellow_circle"]);
       }
-      if (sc.includes("彩虹傘") || gl.includes("感統") || au.includes("幼稚園") || au.includes("幼兒(2-6歲)")) {
-        return pickArtFromPool(game.id, ["art_toddler_move", "art_sen_sensory", "art_sen_colortap", "art_sen_breath", "art_parent_mirror", "art_parent_cups", "art_classic_clap"]);
+      if (sc.includes("Zoom／線上視像")) {
+        return pickArtFromPool(game.id, ["art_whatsapp", "art_bus_vote", "art_party_fivesec"]);
       }
-      if (sc.includes("沙灘") || sc.includes("水上") || gl.includes("體能") || gl.includes("組隊比賽")) {
-        return pickArtFromPool(game.id, ["art_classic_knot", "art_classic_rps", "art_parent_back", "art_noprops_cowboy", "art_classic_clap"]);
+      if (sc.includes("Poker card 遊戲")) {
+        return pickArtFromPool(game.id, ["art_poker_table", "art_poker_trade", "art_poker_forehead", "art_poker_tower"]);
       }
-      if (sc.includes("經典桌遊") || sc.includes("Poker card 遊戲") || sc.includes("嘉年華攤位")) {
-        return pickArtFromPool(game.id, ["art_poker_table", "art_poker_trade", "art_poker_forehead", "art_poker_tower", "art_party_undercover", "art_parent_cups"]);
+      if (au.includes("幼稚園") || au.includes("幼兒(2-6歲)")) {
+        return pickArtFromPool(game.id, ["art_toddler_move", "art_sensory", "art_parachute"]);
       }
-      if (sc.includes("WhatsApp 遊戲") || sc.includes("Zoom／線上視像")) {
-        return pickArtFromPool(game.id, ["art_bus_vote", "art_party_fivesec", "art_party_taboo", "art_party_cosplay", "art_bus_whisper"]);
-      }
-      if (sc.includes("大學迎新營") || sc.includes("晚上遊戲") || sc.includes("營火會")) {
-        return pickArtFromPool(game.id, ["art_fellow_circle", "art_party_mic", "art_noprops_trust", "art_party_undercover", "art_classic_knot", "art_party_gift"]);
-      }
-      if (sc.includes("紙筆")) {
-        return pickArtFromPool(game.id, ["art_party_draw", "art_parent_cards", "art_classic_reflect", "art_elderly_riddle"]);
-      }
-      if (gl.some((x) => x.includes("理財"))) {
-        return pickArtFromPool(game.id, ["art_poker_trade", "art_classic_build", "art_parent_cards", "art_bus_vote", "art_elderly_dimsum"]);
-      }
-      if (gl.includes("長者防腦退化") || gl.includes("長者認知訓練") || au.includes("長者・輪椅友善") || au.includes("跨代")) {
-        return pickArtFromPool(game.id, ["art_elderly_dimsum", "art_elderly_riddle", "art_fellow_share", "art_parent_mirror", "art_bus_window"]);
-      }
-      if (au.includes("夫妻") || au.includes("戀人") || au.includes("照顧者") || gl.includes("情緒")) {
-        return pickArtFromPool(game.id, ["art_fellow_share", "art_classic_reflect", "art_sen_breath", "art_parent_cards", "art_fellow_circle"]);
-      }
-      if (gl.includes("反應") || gl.includes("專注") || gl.includes("記憶力")) {
-        return pickArtFromPool(game.id, ["art_noprops_finger", "art_noprops_cowboy", "art_sen_colortap", "art_party_fivesec", "art_noprops_mime"]);
-      }
-      if (gl.includes("解難") || gl.includes("領袖培訓") || gl.includes("世界公民")) {
-        return pickArtFromPool(game.id, ["art_classic_build", "art_poker_tower", "art_classic_knot", "art_bus_vote", "art_noprops_trust"]);
-      }
-      return pickArtFromPool(game.id, ["art_classic_rps", "art_classic_clap", "art_fellow_circle", "art_party_cosplay", "art_noprops_mime", "art_parent_back"]);
+      return pickArtFromPool(game.id, ["art_classic_rps", "art_classic_clap", "art_fellow_circle", "art_game_night", "art_noprops_mime", "art_parent_back"]);
     }
 
     function getMinimalCardAccent(game) {
