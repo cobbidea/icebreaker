@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<!--
+  Copyright (c) 2026 帶組百寶袋 (cobbidea). All Rights Reserved.
+  本檔案之程式碼、介面設計、版面排版及原創教案內容均受版權保護，未經版權持有人書面授權，禁止複製、修改、轉載、建立鏡像站點或作任何商業用途。
+-->
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>帶組百寶袋｜1,000+ 免費香港集體遊戲・乜場都配到，拎機照帶就專業！</title>
+  <meta name="description" content="1,000+ 免費原創香港破冰與帶組流程，全場景通用、秒速配對。涵蓋幼稚園／小學／中學／大學、一個人、飛機、球類、郊野、零物資、幼兒律動、感統、全齡理財、彩虹傘、沙灘水上、桌遊、迎新營、營火會、長者防腦退化、照顧者與 WhatsApp 遊戲；免登入全免費附手機 MC 提詞卡、A4 道具圖卡及 Word 計劃書。" />
+  <meta name="author" content="cobbidea" />
+  <meta name="copyright" content="© 2026 帶組百寶袋 (cobbidea). All Rights Reserved." />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #F6F7F9;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --ink-950: #0F172A;
+      --ink-800: #1E293B;
+      --ink-600: #475569;
+      --ink-500: #64748B;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --amber-50: #FFFBEB;
+      --amber-200: #FDE68A;
+      --amber-400: #FBBF24;
+      --amber-500: #F59E0B;
+      --amber-700: #B45309;
+      --emerald-50: #ECFDF5;
+      --emerald-200: #A7F3D0;
+      --emerald-700: #047857;
+      --rose-50: #FFF1F2;
+      --rose-700: #BE123C;
+      --radius-xl: 22px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 16px 38px rgba(15, 23, 42, 0.09);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: var(--bg-canvas);
+      color: var(--ink-800);
+      font-family: "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Open Free Ribbon */
+    .preview-ribbon {
+      background: #065F46;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 14px;
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    /* Sticky Header (aligned with index.html) */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      height: 60px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      box-shadow: var(--shadow-xs);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink-950);
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--ink-500);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 22px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-600);
+    }
+    .nav-links a:hover { color: var(--ink-950); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.14s ease, background-color 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      white-space: nowrap;
+      text-align: center;
+    }
+    .btn:active { transform: scale(0.985); }
+    .btn-dark {
+      background: var(--ink-800);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(30, 41, 59, 0.16);
+    }
+    .btn-dark:hover { background: var(--ink-950); }
+    .btn-amber {
+      background: var(--amber-400);
+      color: var(--ink-950);
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.24);
+    }
+    .btn-amber:hover { background: #FCD34D; }
+    .btn-outline {
+      background: var(--bg-surface);
+      color: var(--ink-800);
+      border-color: var(--border-strong);
+    }
+    .btn-outline:hover {
+      background: var(--bg-subtle);
+      border-color: var(--ink-500);
+    }
+    .btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 11px; }
+    .btn-block { width: 100%; }
+
+    /* Hero */
+    .hero {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 36px 0 34px;
+    }
+    .hero-wrap {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .hero-kicker {
+      display: inline-block;
+      margin: 0 0 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--emerald-700);
+      background: var(--emerald-50);
+      border: 1px solid var(--emerald-200);
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.75rem, 5.2vw, 2.95rem);
+      font-weight: 800;
+      line-height: 1.24;
+      color: var(--ink-950);
+      letter-spacing: -0.02em;
+    }
+    .hero-sub {
+      margin: 16px auto 0;
+      max-width: 640px;
+      font-size: clamp(15px, 2.6vw, 17px);
+      color: var(--ink-600);
+      line-height: 1.72;
+      font-weight: 500;
+    }
+    .hero-cta-row {
+      margin-top: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      justify-content: center;
+    }
+    .hero-trust-line {
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: var(--ink-500);
+      font-weight: 600;
+    }
+
+    /* Section Spacing */
+    .section { padding: 40px 0; }
+    .section-head { margin-bottom: 22px; }
+    .section-head.center { text-align: center; max-width: 700px; margin-left: auto; margin-right: auto; }
+    .section-label {
+      margin: 0 0 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--amber-700);
+      letter-spacing: 0.04em;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.38rem, 3.6vw, 1.95rem);
+      font-weight: 800;
+      color: var(--ink-950);
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+    }
+    .section-head p {
+      margin: 8px 0 0;
+      font-size: 14.5px;
+      color: var(--ink-600);
+      line-height: 1.65;
+    }
+
+    /* Quick-Try Emergency Preview Widget */
+    .try-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+      padding: 18px;
+    }
+    .try-tabs {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .try-tab {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 14px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--bg-canvas);
+      color: var(--ink-600);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .try-tab:hover { border-color: var(--border-strong); color: var(--ink-950); }
+    .try-tab[aria-selected="true"] {
+      background: var(--ink-800);
+      border-color: var(--ink-800);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .try-preview {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: stretch;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--bg-canvas);
+    }
+    .try-preview > * { min-width: 0; }
+    .try-art {
+      aspect-ratio: 2 / 1;
+      overflow: hidden;
+      background: var(--bg-subtle);
+    }
+    .try-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+    .try-content {
+      padding: 0 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .try-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-600);
+    }
+    .try-meta span {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+    }
+    .try-meta span.free-tag {
+      background: var(--emerald-50);
+      border-color: var(--emerald-200);
+      color: var(--emerald-700);
+    }
+    .try-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ink-950);
+      line-height: 1.3;
+    }
+    .try-summary {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-600);
+      line-height: 1.65;
+    }
+    .try-steps {
+      margin: 2px 0 0;
+      padding: 12px 14px;
+      border-radius: 13px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--ink-800);
+    }
+    .try-steps-head {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--amber-700);
+    }
+    .try-steps ol {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .try-steps-fade {
+      font-size: 12px;
+      color: var(--emerald-700);
+      font-weight: 700;
+      border-top: 1px dashed var(--border-strong);
+      padding-top: 7px;
+    }
+    .try-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    /* Pain vs Solution Comparison */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .compare-grid > * { min-width: 0; }
+    .compare-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .compare-before {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--ink-500);
+      background: var(--rose-50);
+      border-radius: 11px;
+      padding: 9px 12px;
+      line-height: 1.5;
+    }
+    .compare-before strong { color: var(--rose-700); flex-shrink: 0; }
+    .compare-after {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--ink-950);
+      background: var(--emerald-50);
+      border: 1px solid var(--emerald-200);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+    .compare-after span.ok { color: var(--emerald-700); flex-shrink: 0; }
+
+    /* Free Open Features */
+    .member-band {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .perks-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .perks-grid > * { min-width: 0; }
+    .perk-card {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .perk-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      box-shadow: var(--shadow-xs);
+    }
+    .perk-card h3 {
+      margin: 4px 0 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--ink-950);
+      line-height: 1.35;
+    }
+    .perk-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-600);
+      line-height: 1.65;
+    }
+    .perk-tag {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--emerald-700);
+    }
+
+    /* Open Free + Buy Me a Coffee Support Section */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+    .plans-grid > * { min-width: 0; }
+    .plan-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .plan-card.highlight {
+      border: 2px solid var(--emerald-700);
+      background: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 45%);
+      box-shadow: var(--shadow-md);
+    }
+    .plan-card.coffee-card {
+      border: 2px solid var(--amber-400);
+      background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 45%);
+      box-shadow: var(--shadow-sm);
+    }
+    .plan-badge {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: var(--emerald-700);
+      color: #FFFFFF;
+    }
+    .plan-badge.coffee {
+      background: var(--amber-400);
+      color: var(--ink-950);
+    }
+    .plan-name {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink-950);
+    }
+    .plan-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .plan-price {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--ink-950);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+    .plan-price-note {
+      font-size: 12.5px;
+      color: var(--ink-500);
+      font-weight: 600;
+    }
+    .plan-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 13.5px;
+      color: var(--ink-800);
+      flex: 1;
+    }
+    .plan-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.5;
+    }
+    .plan-list li span.mark {
+      flex-shrink: 0;
+      font-weight: 800;
+      color: var(--emerald-700);
+    }
+    .plan-foot-note {
+      margin: 0;
+      font-size: 11.5px;
+      color: var(--ink-500);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    /* SEO & Shareable Filter Shortcuts */
+    .shortcuts-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 22px 18px;
+    }
+    .shortcuts-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 14px;
+    }
+    .shortcut-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-canvas);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-800);
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .shortcut-chip:hover {
+      background: var(--ink-800);
+      border-color: var(--ink-800);
+      color: #FFFFFF;
+    }
+
+    /* Founder Note */
+    .founder-strip {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .founder-strip p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-600);
+      line-height: 1.7;
+    }
+    .founder-strip strong { color: var(--ink-950); }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-surface);
+      padding: 24px 0 36px;
+      font-size: 12.5px;
+      color: var(--ink-500);
+    }
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: space-between;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-weight: 600;
+      color: var(--ink-600);
+    }
+    .footer-links a:hover { color: var(--ink-950); }
+
+    @media (min-width: 640px) {
+      .container { padding: 0 24px; }
+      .hero { padding: 54px 0 46px; }
+      .hero-cta-row { flex-direction: row; }
+      .try-box { padding: 24px; }
+      .try-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .try-actions { flex-direction: row; }
+      .compare-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+      .perks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .plans-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+      .founder-strip { flex-direction: row; align-items: center; justify-content: space-between; padding: 24px 28px; }
+      .footer-inner { flex-direction: row; align-items: center; }
+    }
+    @media (min-width: 900px) {
+      .nav-links { display: flex; }
+      .section { padding: 56px 0; }
+      .try-preview { grid-template-columns: 380px 1fr; align-items: stretch; }
+      .try-art { aspect-ratio: auto; min-height: 270px; }
+      .try-content { padding: 20px 22px; }
+      .perks-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-ribbon">🎉 全站 1,000+ 原創實戰遊戲、MC 提詞卡、A4 圖卡與 Word 計劃書全面免費開放！免註冊即用</div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand">
+        <img src="./favicon.svg" alt="帶組百寶袋標誌" />
+        <div style="min-width:0;">
+          <div class="brand-title">帶組百寶袋</div>
+          <div class="brand-sub">Cobb Ideology · 現場帶組系統</div>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="頁面導覽">
+        <a href="#quick-try">急救試玩</a>
+        <a href="#compare">點解好用</a>
+        <a href="#features">全免費神器</a>
+        <a href="#support">隨喜支持</a>
+        <a href="#shortcuts">全場景捷徑</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="./index.html" class="btn btn-dark btn-sm">進入遊戲庫 →</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-wrap">
+        <p class="hero-kicker">全場景通用・秒速配對｜1,000+ 免費香港原創帶組流程</p>
+        <h1>乜場都配到，唔使查書打稿，拎機照帶就專業！</h1>
+        <p class="hero-sub">1,000+ 破冰與帶組流程全面免費開放，臨急被點名都唔騰雞；手機跟住行，零準備一樣穩陣。</p>
+        <div class="hero-cta-row">
+          <a href="./index.html" class="btn btn-dark">即刻試揀啱玩 Game</a>
+          <a href="#support" class="btn btn-amber">☕ 隨喜支持創辦人</a>
+        </div>
+        <p class="hero-trust-line">免註冊即用全部遊戲教案・手機 MC 提詞卡・Word (.docx) 計劃書・150+ 套 A4 道具圖卡</p>
+      </div>
+    </section>
+
+    <!-- Lightweight Quick-Try Preview Widget -->
+    <section id="quick-try" class="section" aria-label="急救試玩預覽">
+      <div class="container">
+        <div class="section-head center">
+          <p class="section-label">急救試玩預覽</p>
+          <h2>唔使開戶，即撳一個情境睇下有幾即食</h2>
+          <p>撳一下即睇摘要同開波步驟，啱用即入主庫免費開完整教案、4F 解說同 MC 提詞卡。</p>
+        </div>
+
+        <div class="try-box">
+          <div class="try-tabs" role="tablist" aria-label="選擇急救情境">
+            <button type="button" class="try-tab" role="tab" aria-selected="true" data-try-key="seated" onclick="selectTryScenario('seated')">
+              <span>🚌</span><span>坐定定／車廂禮堂急救</span>
+            </button>
+            <button type="button" class="try-tab" role="tab" aria-selected="false" data-try-key="zero" onclick="selectTryScenario('zero')">
+              <span>🧊</span><span>零物資即刻醒神破冰</span>
+            </button>
+            <button type="button" class="try-tab" role="tab" aria-selected="false" data-try-key="dining" onclick="selectTryScenario('dining')">
+              <span>🍽️</span><span>飯桌／圍坐爆笑暖場</span>
+            </button>
+          </div>
+
+          <div id="try-preview-card" class="try-preview" aria-live="polite">
+            <div class="try-art">
+              <img id="try-img" src="./assets/cards/art_classic_clap.webp" alt="雨聲交響曲插圖" />
+            </div>
+            <div class="try-content">
+              <div class="try-meta">
+                <span class="free-tag">✓ 免費全開放</span>
+                <span id="try-dur">⏱ 5 分鐘極速</span>
+                <span id="try-mat">🙌 零物資</span>
+                <span id="try-awk">🟢 零尷尬</span>
+              </div>
+              <h3 id="try-title" class="try-title">雨聲交響曲（Rainstorm）</h3>
+              <p id="try-summary" class="try-summary">全體坐著跟隨領袖像波浪般依序做出搓手、彈指、拍大腿、跺腳等動作，模擬暴風雨由弱轉強再轉晴的震撼音效。</p>
+              <div class="try-steps">
+                <div class="try-steps-head">前段流程預覽</div>
+                <ol id="try-steps-list">
+                  <li>全員坐定，導師站在最左側開始「搓手掌（微風）」，眼神與手勢慢慢向右掃過全場，全場依次加入搓手。</li>
+                  <li>第二輪掃過全場轉為「輪流彈指（毛毛雨）」；第三輪轉為「雙手輪流拍大腿（大雨）」；第四輪加入「雙腳同時大力跺地（雷暴高潮）」。</li>
+                </ol>
+                <div class="try-steps-fade">✓ 入主庫即免費睇齊開場白、4F 反思提問、倒數計時同 MC 照讀提詞卡！</div>
+              </div>
+              <div class="try-actions">
+                <a id="try-open-link" href="./index.html?activity=act-05" class="btn btn-dark btn-sm">打開主庫睇完整教案 →</a>
+                <a href="./index.html" class="btn btn-outline btn-sm">瀏覽全部 1,000+ 活動</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pain vs Solution Comparison -->
+    <section id="compare" class="section" style="padding-top: 8px;">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-label">點解前線同工會轉用？</p>
+          <h2>唔再臨急抱佛腳，由備課到收結快十倍</h2>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-card">
+            <div class="compare-before"><strong>舊：</strong><span>上網查書搵到眼花，結果要買一堆道具、唔啱場地。</span></div>
+            <div class="compare-after"><span class="ok">✓</span><span>揀場即中：全場景秒速篩選配對，零物資、彩虹傘、沙灘、迎新營一撳即出。</span></div>
+          </div>
+          <div class="compare-card">
+            <div class="compare-before"><strong>舊：</strong><span>開 Word 望住白紙腦空空，臨時被點名驚冷場又怕唔夠時間。</span></div>
+            <div class="compare-after"><span class="ok">✓</span><span>手機照跟：拖曳流程籃自動計時兼合併物資，開組拎起手機 MC 提詞照讀。</span></div>
+          </div>
+          <div class="compare-card">
+            <div class="compare-before"><strong>舊：</strong><span>逐句打稿寫故事、搵題目同反思提問，搞到半夜仲未收工。</span></div>
+            <div class="compare-after"><span class="ok">✓</span><span>解說現成：連故事、題庫、謎底、4F 反思提問同 Word 計劃書都幫你備齊。</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- All-Free Superpowers -->
+    <section id="features" class="section member-band">
+      <div class="container">
+        <div class="section-head center">
+          <p class="section-label">全部工具免費任用</p>
+          <h2>唔止搵到遊戲，係幫你成個場「帶到掂」</h2>
+          <p>由 2 歲幼兒律動到長者防腦退化、由 WhatsApp 線上到大學迎新營——以下 6 大帶組神器現已全面免費開放。</p>
+        </div>
+
+        <div class="perks-grid">
+          <article class="perk-card">
+            <div class="perk-icon">🎙️</div>
+            <h3>手機 MC 提詞卡＋現成故事題庫</h3>
+            <p>逐頁大字照讀、深色護眼舞台模式、內置倒數鐘與全螢幕大字舉牌。連陷阱故事、海龜湯、理財情景與問答題庫全部現成，唔使再自己搵題。</p>
+            <div class="perk-tag">✓ 全面免費開放</div>
+          </article>
+
+          <article class="perk-card">
+            <div class="perk-icon">✏️</div>
+            <h3>自由修訂內容＋增減頁數</h3>
+            <p>按現場對象即時改開場白、步驟與倒數秒數；隨時「＋ 加一頁」、「刪此頁」、調頁次或加自訂故事，獨立自動儲喺你部機，仲可一鍵還原預設。</p>
+            <div class="perk-tag">貼合每場教會／學校／企業用語</div>
+          </article>
+
+          <article class="perk-card">
+            <div class="perk-icon">📋</div>
+            <h3>拖曳排程流程籃＋自動計時</h3>
+            <p>用滑鼠或手機手指按住「⋮⋮」即拉即調位，自動計總時間與合併物資核對表，一鍵列印 A4 導師手卡；已登記用戶更支援電腦＋手機雲端同步。</p>
+            <div class="perk-tag">10 分鐘排好成節 Rundown</div>
+          </article>
+
+          <article class="perk-card">
+            <div class="perk-icon">📝</div>
+            <h3>智能活動計劃書 (.docx) 一鍵出</h3>
+            <p>輸入總時長、人數、場地同物資限制，自動幫你砌好完整 Session Plan 同 Rundown，免費直接複製貼上或匯出標準 Word 檔交表。</p>
+            <div class="perk-tag">✓ 免收費直接下載 .docx</div>
+          </article>
+
+          <article class="perk-card">
+            <div class="perk-icon">✂️</div>
+            <h3>150+ 套 A4 道具圖卡包</h3>
+            <p>需要道具嘅活動附即印即剪 A4 圖卡、提示牌同工作紙，重點親子活動更有步驟插圖參考，開組前印好就出發。</p>
+            <div class="perk-tag">零設計零搵圖，拎起即印</div>
+          </article>
+
+          <article class="perk-card">
+            <div class="perk-icon">🌏</div>
+            <h3>1,000+ 原創全場景資料庫</h3>
+            <p>涵蓋幼稚園／小學／中學／大學、一個人、飛機、球類、郊野、幼兒律動、感統、全齡理財、彩虹傘、沙灘水上、桌遊、嘉年華、大學迎新營、營火會、少數族裔、世界公民、照顧者、跨代及 WhatsApp 遊戲。</p>
+            <div class="perk-tag">持續更新・香港社工地道廣東話</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Open Access + Buy Me a Coffee Support -->
+    <section id="support" class="section">
+      <div class="container">
+        <div class="section-head center">
+          <p class="section-label">100% 免費開放・隨喜支持</p>
+          <h2>唔設收費牆，先幫到你帶好每一次小組最緊要</h2>
+          <p>現階段所有遊戲、MC 提詞卡、A4 道具圖卡及 Word 計劃書全部免費任用。如果呢個工具幫你救過場或慳返幾粒鐘備課時間，歡迎隨喜請創辦人飲杯咖啡。</p>
+        </div>
+
+        <div class="plans-grid">
+          <!-- Free Open Access -->
+          <div class="plan-card highlight">
+            <span class="plan-badge">✓ 現已全面開放</span>
+            <h3 class="plan-name">🎒 帶組百寶袋完整版</h3>
+            <div class="plan-price-row">
+              <span class="plan-price">US$0</span>
+              <span class="plan-price-note">免註冊・即開即用</span>
+            </div>
+            <ul class="plan-list">
+              <li><span class="mark">✓</span><span><strong>全部 1,000+ 原創實戰遊戲</strong>完整廣東話教案與 4F 反思</span></li>
+              <li><span class="mark">✓</span><span><strong>全站手機 MC 提詞卡</strong>＋自由修訂與增減頁數</span></li>
+              <li><span class="mark">✓</span><span><strong>智能活動計劃書 &amp; Word (.docx)</strong> 無限次免費匯出</span></li>
+              <li><span class="mark">✓</span><span><strong>150+ 套 A4 道具圖卡包</strong>＋流程籃拖曳排程</span></li>
+              <li><span class="mark">✓</span><span>一鍵冷場緊急救場＋分享篩選連結畀同工</span></li>
+            </ul>
+            <a href="./index.html" class="btn btn-dark btn-block">即刻開始免費搵 Game →</a>
+          </div>
+
+          <!-- Pay What You Want Support -->
+          <div class="plan-card coffee-card">
+            <span class="plan-badge coffee">☕ Pay What You Want</span>
+            <h3 class="plan-name">Buy Me a Coffee 隨喜支持</h3>
+            <div class="plan-price-row">
+              <span class="plan-price">隨喜</span>
+              <span class="plan-price-note">自由心意・無壓力</span>
+            </div>
+            <ul class="plan-list">
+              <li><span class="mark">✓</span><span>幫你臨急救場、搞掂營會或者慳返半晚寫計劃書時間？</span></li>
+              <li><span class="mark">✓</span><span>歡迎透過 Buy Me a Coffee 自由決定支持金額</span></li>
+              <li><span class="mark">✓</span><span>你的每一杯咖啡都直接支持整理更多免費香港帶組資源與伺服器營運</span></li>
+              <li><span class="mark">✓</span><span>也歡迎將網站分享畀同工、導師、教會及學校老師一齊用！</span></li>
+            </ul>
+            <a href="https://www.buymeacoffee.com/cobbidea" target="_blank" rel="noopener noreferrer" class="btn btn-amber btn-block">☕ 隨喜請我飲杯咖啡</a>
+            <p class="plan-foot-note">所有功能已免費開放；隨喜支持純屬自願心意。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Filter-Parameterized Shortcut Links (SEO & Shareable) -->
+    <section id="shortcuts" class="section" style="padding-top: 8px;">
+      <div class="container">
+        <div class="shortcuts-box">
+          <p class="section-label" style="margin-bottom: 4px;">全場景一鍵直達</p>
+          <h2 style="margin: 0; font-size: 20px; font-weight: 800; color: var(--ink-950);">今日帶咩場？撳一條捷徑直接篩好傳畀同工</h2>
+          <div class="shortcuts-grid">
+            <a href="./index.html?supplies=none" class="shortcut-chip">🙌 零物資即玩</a>
+            <a href="./index.html?goal=%E4%BA%92%E7%9B%B8%E8%AA%8D%E8%AD%98" class="shortcut-chip">🤝 互相認識</a>
+            <a href="./index.html?goal=%E5%8F%8D%E6%87%89" class="shortcut-chip">⚡ 反應</a>
+            <a href="./index.html?goal=%E5%B0%88%E6%B3%A8" class="shortcut-chip">🎯 專注</a>
+            <a href="./index.html?goal=%E8%A8%98%E6%86%B6%E5%8A%9B" class="shortcut-chip">🧠 記憶力</a>
+            <a href="./index.html?goal=%E6%83%85%E7%B7%92" class="shortcut-chip">💛 情緒</a>
+            <a href="./index.html?goal=%E5%B9%BC%E5%85%92%E5%BE%8B%E5%8B%95" class="shortcut-chip">🎵 幼兒律動</a>
+            <a href="./index.html?goal=%E6%84%9F%E7%B5%B1" class="shortcut-chip">🌈 感統</a>
+            <a href="./index.html?goal=%E5%85%92%E7%AB%A5%E7%90%86%E8%B2%A1" class="shortcut-chip">🐷 兒童理財</a>
+            <a href="./index.html?goal=%E9%9D%92%E5%B0%91%E5%B9%B4%E7%90%86%E8%B2%A1" class="shortcut-chip">💳 青少年理財</a>
+            <a href="./index.html?goal=%E6%88%90%E4%BA%BA%E7%90%86%E8%B2%A1" class="shortcut-chip">📊 成人理財</a>
+            <a href="./index.html?goal=%E9%95%B7%E8%80%85%E7%90%86%E8%B2%A1" class="shortcut-chip">🛡️ 長者理財防騙</a>
+            <a href="./index.html?scenario=%E5%BD%A9%E8%99%B9%E5%82%98" class="shortcut-chip">☂️ 彩虹傘</a>
+            <a href="./index.html?scenario=%E6%B2%99%E7%81%98" class="shortcut-chip">🏖️ 沙灘</a>
+            <a href="./index.html?scenario=%E6%B0%B4%E4%B8%8A" class="shortcut-chip">💦 水上遊戲</a>
+            <a href="./index.html?scenario=%E7%B6%93%E5%85%B8%E6%A1%8C%E9%81%8A" class="shortcut-chip">🎲 經典桌遊</a>
+            <a href="./index.html?scenario=%E5%98%89%E5%B9%B4%E8%8F%AF%E6%94%A4%E4%BD%8D" class="shortcut-chip">🎪 嘉年華攤位</a>
+            <a href="./index.html?scenario=%E5%A4%A7%E5%AD%B8%E8%BF%8E%E6%96%B0%E7%87%9F" class="shortcut-chip">🎓 大學迎新營</a>
+            <a href="./index.html?scenario=%E6%99%9A%E4%B8%8A%E9%81%8A%E6%88%B2" class="shortcut-chip">🌙 晚上遊戲</a>
+            <a href="./index.html?scenario=%E7%87%9F%E7%81%AB%E6%9C%83" class="shortcut-chip">🔥 營火會</a>
+            <a href="./index.html?scenario=%E7%B4%99%E7%AD%86" class="shortcut-chip">✏️ 紙筆遊戲</a>
+            <a href="./index.html?goal=%E9%AB%94%E8%83%BD" class="shortcut-chip">🏃 體能</a>
+            <a href="./index.html?goal=%E7%B5%84%E9%9A%8A%E6%AF%94%E8%B3%BD" class="shortcut-chip">🏆 組隊比賽</a>
+            <a href="./index.html?goal=%E9%A0%98%E8%A2%96%E5%9F%B9%E8%A8%93" class="shortcut-chip">🧭 領袖培訓</a>
+            <a href="./index.html?goal=%E8%A7%A3%E9%9B%A3" class="shortcut-chip">🧩 解難</a>
+            <a href="./index.html?goal=%E4%B8%96%E7%95%8C%E5%85%AC%E6%B0%91" class="shortcut-chip">🌍 世界公民</a>
+            <a href="./index.html?audience=%E5%A4%AB%E5%A6%BB" class="shortcut-chip">💍 夫妻</a>
+            <a href="./index.html?audience=%E6%88%80%E4%BA%BA" class="shortcut-chip">💞 戀人</a>
+            <a href="./index.html?audience=%E8%B7%A8%E4%BB%A3" class="shortcut-chip">👵🧒 跨代共融</a>
+            <a href="./index.html?audience=%E5%B0%91%E6%95%B8%E6%97%8F%E8%A3%94" class="shortcut-chip">🤝 少數族裔共融</a>
+            <a href="./index.html?goal=%E9%95%B7%E8%80%85%E9%98%B2%E8%85%A6%E9%80%80%E5%8C%96" class="shortcut-chip">🧠 長者防腦退化</a>
+            <a href="./index.html?audience=%E7%85%A7%E9%A1%A7%E8%80%85" class="shortcut-chip">💚 照顧者喘息</a>
+            <a href="./index.html?scenario=WhatsApp+%E9%81%8A%E6%88%B2" class="shortcut-chip">💬 WhatsApp 遊戲</a>
+            <a href="./index.html?scenario=Poker+card+%E9%81%8A%E6%88%B2" class="shortcut-chip">🃏 Poker card</a>
+            <a href="./index.html?scenario=%E8%BB%8A%E4%B8%8A%E9%81%8A%E6%88%B2" class="shortcut-chip">🚌 車上遊戲</a>
+            <a href="./index.html?scenario=%E9%A3%AF%E6%A1%8C%E9%81%8A%E6%88%B2" class="shortcut-chip">🍽️ 飯桌遊戲</a>
+            <a href="./index.html?scenario=%E6%88%B6%E5%A4%96%E5%94%94%E6%80%95%E5%A4%A7%E9%A2%A8%E6%B4%BB%E5%8B%95" class="shortcut-chip">🌬️ 戶外唔怕大風</a>
+            <a href="./index.html?scenario=%E6%89%93%E6%95%A3%E7%B5%84%E5%93%A1%E5%88%86%E7%B5%84%E9%81%8A%E6%88%B2" class="shortcut-chip">🔀 打散分組</a>
+            <a href="./index.html?audience=%E5%B9%BC%E7%A8%9A%E5%9C%92" class="shortcut-chip">🧸 幼稚園</a>
+            <a href="./index.html?audience=%E5%B0%8F%E5%AD%B8" class="shortcut-chip">📚 小學</a>
+            <a href="./index.html?audience=%E4%B8%AD%E5%AD%B8" class="shortcut-chip">🎧 中學</a>
+            <a href="./index.html?audience=%E5%A4%A7%E5%AD%B8" class="shortcut-chip">🎓 大學</a>
+            <a href="./index.html?scenario=%E4%B8%80%E5%80%8B%E4%BA%BA" class="shortcut-chip">🧘 一個人</a>
+            <a href="./index.html?scenario=%E9%A3%9B%E6%A9%9F" class="shortcut-chip">✈️ 飛機／機場</a>
+            <a href="./index.html?scenario=%E7%90%83%E9%A1%9E" class="shortcut-chip">⚽ 球類遊戲</a>
+            <a href="./index.html?scenario=%E9%83%8A%E9%87%8E" class="shortcut-chip">⛰️ 郊野行山</a>
+            <a href="./index.html?emergency=1" class="shortcut-chip">🆘 緊急救場</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Founder Trust Strip -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="founder-strip">
+          <p><strong>由 2002 年帶組現場出發，AI 協作 × 人工把關。</strong>創辦人 cobbidea 逾 20 年營會、教會、團契與各類小組實戰主領經驗，親身審查安全界線、廣東話自然度與場地可行性。</p>
+          <a href="./about.html" class="btn btn-outline btn-sm" style="flex-shrink:0;">認識創辦人 →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div style="line-height:1.6;">© 2026 帶組百寶袋（cobbidea）. All Rights Reserved. 本網站介面、程式碼、原創插畫及教案內容均受版權保護，僅供個人帶組及教學參考；未經書面授權，禁止複製、轉載、二次分發、建立鏡像站點或作任何商業用途。</div>
+      <div class="footer-links">
+        <a href="./index.html">主活動庫</a>
+        <a href="#quick-try">急救試玩</a>
+        <a href="#support">隨喜支持</a>
+        <a href="./about.html">關於創辦人</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const TRY_SCENARIOS = {
+      seated: {
+        id: "act-05",
+        img: "./assets/cards/art_classic_clap.webp",
+        alt: "雨聲交響曲插圖",
+        dur: "⏱ 5 分鐘極速",
+        mat: "🙌 零物資",
+        awk: "🟢 零尷尬",
+        title: "雨聲交響曲（Rainstorm）",
+        summary: "全體坐著跟隨領袖像波浪般依序做出搓手、彈指、拍大腿、跺腳等動作，模擬暴風雨由弱轉強再轉晴的震撼音效。",
+        steps: [
+          "全員坐定，導師站在最左側開始「搓手掌（微風）」，眼神與手勢慢慢向右掃過全場，全場依次加入搓手。",
+          "第二輪掃過全場轉為「輪流彈指（毛毛雨）」；第三輪轉為「雙手輪流拍大腿（大雨）」；第四輪加入「雙腳同時大力跺地（雷暴高潮）」。"
+        ]
+      },
+      zero: {
+        id: "act-18",
+        img: "./assets/cards/art_noprops_finger.webp",
+        alt: "左右腦醒神操插圖",
+        dur: "⏱ 5 分鐘極速",
+        mat: "🙌 零物資",
+        awk: "🟢 零尷尬",
+        title: "左右腦醒神操（一分鐘拍子機）",
+        summary: "專治午飯後「飯氣攻心」與長時間講座疲倦！透過手腳左右不同步的趣味手指操，3 分鐘內笑聲爆場並瞬間喚醒大腦。",
+        steps: [
+          "第一關（熱身）：左手比「槍（指住右手）」，右手比「8／OK（或拳頭）」，拍一下手左右即時互換，連做 5 次。",
+          "第二關（經典抓手指）：左手手掌向上，右手食指輕放右邊朋友掌心。導師講故事聽到指定關鍵字（例如「水」字），左手立刻捉、右手立刻閃！"
+        ]
+      },
+      dining: {
+        id: "party-05",
+        img: "./assets/cards/art_party_fivesec.webp",
+        alt: "五秒快問快答插圖",
+        dur: "⏱ 10-15 分鐘",
+        mat: "🙌 零物資",
+        awk: "🟢 零尷尬",
+        title: "五秒快問快答（香港派對急才賽）",
+        summary: "經典《5 Second Rule》港式爆笑版！主持讀出一條超貼地題目（例：「講出 3 樣拆交換禮物最唔想收到嘅嘢！」），玩家必須喺 5 秒內衝口而出 3 個答案。",
+        steps: [
+          "圍圈坐定或分兩隊輪流派代表作答；由主持（或全場一齊舉手）負責大聲倒數「5、4、3、2、1、叮！」。",
+          "主持唸完題目最後一個字即刻計時，作答者必須在 5 秒內講出 3 個不同答案（容許搞笑但需全場點頭接納）。"
+        ]
+      }
+    };
+
+    function selectTryScenario(key) {
+      const data = TRY_SCENARIOS[key];
+      if (!data) return;
+      document.querySelectorAll(".try-tab").forEach((btn) => {
+        btn.setAttribute("aria-selected", String(btn.getAttribute("data-try-key") === key));
+      });
+      const img = document.getElementById("try-img");
+      img.src = data.img;
+      img.alt = data.alt;
+      document.getElementById("try-dur").textContent = data.dur;
+      document.getElementById("try-mat").textContent = data.mat;
+      document.getElementById("try-awk").textContent = data.awk;
+      document.getElementById("try-title").textContent = data.title;
+      document.getElementById("try-summary").textContent = data.summary;
+      document.getElementById("try-steps-list").innerHTML = data.steps.map((s) => `<li>${s}</li>`).join("");
+      document.getElementById("try-open-link").href = `./index.html?activity=${encodeURIComponent(data.id)}`;
+    }
+  </script>
+</body>
+</html>
