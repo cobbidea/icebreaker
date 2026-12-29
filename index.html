@@ -21,7 +21,7 @@
   <meta name="author" content="cobbidea" />
   <meta name="copyright" content="© 2026 帶組百寶袋 (cobbidea). All Rights Reserved." />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta name="robots" content="noindex, nofollow" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://cobbidea.github.io/icebreaker/" />
   <link rel="alternate" type="text/markdown" title="LLMs.txt for AI Agents" href="https://cobbidea.github.io/icebreaker/llms.txt" />
   <link rel="alternate" type="application/json" title="Free Public Activities JSON" href="https://cobbidea.github.io/icebreaker/free-activities.json" />
@@ -752,14 +752,6 @@
 
   <!-- ==================== MAIN INTERACTIVE APP SHELL ==================== -->
   <div id="app-shell" class="min-h-screen flex flex-col pb-20">
-
-    <!-- TEST PREVIEW BANNER (test branch only) -->
-    <div id="test-preview-banner" class="bg-indigo-700 text-white border-b border-indigo-500/60">
-      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-1.5 flex items-center justify-between gap-2 text-xs">
-        <span class="font-bold leading-snug">🧪 測試預覽版（未上線正式站）｜全庫 1047 個免費活動（覆蓋 40 個新主題・全面免費開放 MC 提詞卡、Word 計劃書及 152 套 A4 圖卡）</span>
-        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full bg-white/15 border border-white/25 text-[10px] font-bold shrink-0">TEST BRANCH</span>
-      </div>
-    </div>
 
     <!-- Plan C Countdown & Party Games Top Ribbon (Controlled by HKT Date Switch) -->
     <div id="party-top-promo-bar" class="bg-gradient-to-r from-[#065F46] via-[#047857] to-[#1E293B] text-white border-b border-emerald-400/25">
@@ -3028,7 +3020,7 @@
     }
 
     const MEMBER_CONFIG = {
-      apiBase: "https://icebreaker-member-api-test.cobbidea.workers.dev", // TEST BRANCH ONLY
+      apiBase: "https://icebreaker-member-api.cobbidea.workers.dev",
       passes: {
         permanent: {
           id: "permanent",
