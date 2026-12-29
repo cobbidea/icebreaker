@@ -3151,7 +3151,7 @@
       return MEMBER_CONFIG.apiBase.replace(/\/+$/, "");
     }
 
-    const INITIAL_PUBLIC_GAMES = gamesData.map((g) => ({ ...g }));
+    let INITIAL_PUBLIC_GAMES = [];
 
     /**
      * Normalize full-width characters -> half-width, lowercase English, and unify material synonyms (e.g. A4白紙/A4 紙 -> a4紙).
@@ -8486,6 +8486,7 @@
     }
 
     function mergeUnlockedActivities(entitledList) {
+      if (SITE_OPEN_FREE_MODE) return;
       const byId = new Map();
       INITIAL_PUBLIC_GAMES.forEach((g) => byId.set(g.id, { ...g }));
       (entitledList || []).forEach((item) => {
@@ -8502,6 +8503,7 @@
     }
 
     function relockPremiumActivities() {
+      if (SITE_OPEN_FREE_MODE) return;
       gamesData = INITIAL_PUBLIC_GAMES.map((g) => ({ ...g }));
       state.basketIds = state.basketIds.filter((id) => {
         const g = getGameById(id);
@@ -11275,6 +11277,8 @@
         const loaded = await res.json();
         if (Array.isArray(loaded)) {
           gamesData = loaded;
+          INITIAL_PUBLIC_GAMES = gamesData.map((g) => ({ ...g }));
+          rebuildSearchIndex();
         }
       } catch (err) {
         console.error("Failed to load games-all.json:", err);
