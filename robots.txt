@@ -1,4 +1,4 @@
-# 帶組百寶袋 robots.txt — 歡迎搜尋引擎與 AI 搜尋／Agent 索引公開頁面與免費資源
+# 玩咩 PlayMeh（原帶組百寶袋）robots.txt — 歡迎搜尋引擎與 AI 搜尋／Agent 索引公開頁面與免費資源
 User-agent: *
 Allow: /
 

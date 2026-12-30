@@ -1,4 +1,4 @@
-# 帶組百寶袋｜香港社工及培訓活動引導搜尋器
+# 玩咩 PlayMeh（原帶組百寶袋）｜最強中文破冰・團康・小組遊戲庫
 
 🌐 **線上使用：** https://cobbidea.github.io/icebreaker/
 
@@ -8,9 +8,9 @@
 
 ## © 版權聲明 / Copyright Notice（All Rights Reserved）
 
-**Copyright © 2026 cobbidea（帶組百寶袋）. All Rights Reserved.**
+**Copyright © 2026 cobbidea（玩咩 PlayMeh／原帶組百寶袋）. All Rights Reserved.**
 
-本儲存庫（Repository）僅供 GitHub Pages 託管部署《帶組百寶袋》網頁應用程式，**並非開源專案（Not Open Source）**，亦不授予任何 MIT、Apache、GPL 或其他開源授權。
+本儲存庫（Repository）僅供 GitHub Pages 託管部署《玩咩 PlayMeh（原帶組百寶袋）》網頁應用程式，**並非開源專案（Not Open Source）**，亦不授予任何 MIT、Apache、GPL 或其他開源授權。
 
 - 網站之原始碼、版面設計、互動功能、文案、原創／整理之廣東話引導話術（Briefing）、4F Debriefing 提問及教案資料均受版權保護。
 - 歡迎香港社工、教師及培訓導師透過官方網站作**個人現場帶組及教學使用**，或透過分享連結推薦予同工。

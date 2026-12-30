@@ -1,26 +1,57 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+    <linearGradient id="pmBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#1E293B"/>
       <stop offset="100%" stop-color="#0F172A"/>
     </linearGradient>
-    <linearGradient id="gold" x1="16" y1="22" x2="48" y2="52" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FCD34D"/>
-      <stop offset="100%" stop-color="#F59E0B"/>
+    <linearGradient id="pmWool" x1="16" y1="12" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#F5EFE0"/>
     </linearGradient>
   </defs>
-  <!-- Rounded app badge -->
-  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bg)"/>
-  <!-- Toolkit Handle -->
-  <path d="M23 23V18C23 15.8 24.8 14 27 14H37C39.2 14 41 15.8 41 18V23" stroke="#FCD34D" stroke-width="3.6" stroke-linecap="round"/>
-  <!-- Toolkit Bag Body -->
-  <rect x="13" y="22" width="38" height="28" rx="8" fill="#F8FAFC"/>
-  <!-- Top Flap -->
-  <path d="M13 30C13 25.6 16.6 22 21 22H43C47.4 22 51 25.6 51 30V32.5C51 34.4 49.4 36 47.5 36H16.5C14.6 36 13 34.4 13 32.5V30Z" fill="url(#gold)"/>
-  <!-- Center Clasp -->
-  <rect x="27.5" y="31" width="9" height="8.5" rx="3" fill="#1E293B"/>
-  <circle cx="32" cy="35.2" r="1.8" fill="#FCD34D"/>
-  <!-- Mint Sparkle (Facilitation Idea) -->
-  <circle cx="49" cy="15" r="5" fill="#10B981"/>
-  <path d="M49 12.2V17.8M46.2 15H51.8" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Rounded dark slate app badge -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#pmBg)"/>
+  <!-- Subtle inner border glow -->
+  <rect x="3" y="3" width="58" height="58" rx="15" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+  <!-- Cute droopy charcoal ears (behind wool) -->
+  <ellipse cx="14.5" cy="30.5" rx="6.5" ry="4.2" transform="rotate(-18 14.5 30.5)" fill="#334155"/>
+  <ellipse cx="49.5" cy="30.5" rx="6.5" ry="4.2" transform="rotate(18 49.5 30.5)" fill="#334155"/>
+  <ellipse cx="14.8" cy="30.8" rx="3.4" ry="1.9" transform="rotate(-18 14.8 30.8)" fill="#FCA5A5" opacity="0.55"/>
+  <ellipse cx="49.2" cy="30.8" rx="3.4" ry="1.9" transform="rotate(18 49.2 30.8)" fill="#FCA5A5" opacity="0.55"/>
+  <!-- Fluffy cloud-like wool body/halo -->
+  <g fill="url(#pmWool)">
+    <circle cx="32" cy="18.5" r="9.5"/>
+    <circle cx="22.5" cy="22.5" r="8.5"/>
+    <circle cx="41.5" cy="22.5" r="8.5"/>
+    <circle cx="18.5" cy="33" r="7.5"/>
+    <circle cx="45.5" cy="33" r="7.5"/>
+    <circle cx="22.5" cy="42.5" r="7.8"/>
+    <circle cx="41.5" cy="42.5" r="7.8"/>
+    <circle cx="32" cy="44" r="9.2"/>
+    <rect x="18" y="21" width="28" height="24" rx="10"/>
+  </g>
+  <!-- Warm charcoal sheep face -->
+  <ellipse cx="32" cy="32.5" rx="13.5" ry="11.8" fill="#1E293B"/>
+  <!-- Top tuft of cream wool overhanging forehead -->
+  <circle cx="26.5" cy="21.5" r="4.8" fill="#FFFDF7"/>
+  <circle cx="32.5" cy="19.8" r="5.6" fill="#FFFDF7"/>
+  <circle cx="38.2" cy="21.8" r="4.5" fill="#FFFDF7"/>
+  <!-- Friendly sparkling eyes -->
+  <circle cx="26.8" cy="31.5" r="2.3" fill="#FFFDF7"/>
+  <circle cx="37.2" cy="31.5" r="2.3" fill="#FFFDF7"/>
+  <circle cx="27.5" cy="30.7" r="0.85" fill="#0F172A"/>
+  <circle cx="37.9" cy="30.7" r="0.85" fill="#0F172A"/>
+  <!-- Soft rosy cheeks -->
+  <ellipse cx="22.8" cy="35.3" rx="2.4" ry="1.4" fill="#FB7185" opacity="0.5"/>
+  <ellipse cx="41.2" cy="35.3" rx="2.4" ry="1.4" fill="#FB7185" opacity="0.5"/>
+  <!-- Tiny Y-smile / snout -->
+  <path d="M29.4 35.6C30.3 36.8 31.2 37.3 32 37.3C32.8 37.3 33.7 36.8 34.6 35.6" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="34.5" r="1.1" fill="#FDE68A"/>
+  <!-- Golden amber collar + playful bowtie -->
+  <path d="M25.5 47.6L32 50.6L25.5 53.6C24.9 53.9 24.2 53.4 24.2 52.8V48.4C24.2 47.8 24.9 47.3 25.5 47.6Z" fill="#FBBF24"/>
+  <path d="M38.5 47.6L32 50.6L38.5 53.6C39.1 53.9 39.8 53.4 39.8 52.8V48.4C39.8 47.8 39.1 47.3 38.5 47.6Z" fill="#F59E0B"/>
+  <circle cx="32" cy="50.6" r="2.2" fill="#FEF3C7" stroke="#D97706" stroke-width="0.9"/>
+  <!-- Mint green idea sparkle badge -->
+  <circle cx="50.5" cy="14" r="5.5" fill="#10B981" stroke="#0F172A" stroke-width="1.5"/>
+  <path d="M50.5 11.2V16.8M47.7 14H53.3" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
 </svg>
