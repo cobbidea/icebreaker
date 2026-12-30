@@ -161,18 +161,23 @@
     }
 
     /* Buttons */
+    :root {
+      --ux-ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --ux-dur: 240ms;
+    }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
+      min-height: 46px;
       padding: 12px 20px;
       border-radius: 14px;
       font-size: 14.5px;
       font-weight: 800;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: transform 0.14s ease, background-color 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      transition: transform 220ms var(--ux-ease), background-color 220ms var(--ux-ease), box-shadow 220ms var(--ux-ease), border-color 220ms var(--ux-ease);
       white-space: nowrap;
       text-align: center;
     }
@@ -198,7 +203,7 @@
       background: var(--bg-subtle);
       border-color: var(--ink-500);
     }
-    .btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 11px; }
+    .btn-sm { min-height: 44px; padding: 10px 15px; font-size: 13px; border-radius: 12px; }
     .btn-block { width: 100%; }
 
     /* Hero */
@@ -299,6 +304,7 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
+      min-height: 44px;
       padding: 11px 14px;
       border-radius: 13px;
       border: 1px solid var(--border);
@@ -307,7 +313,7 @@
       font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      transition: background-color 220ms var(--ux-ease), color 220ms var(--ux-ease), border-color 220ms var(--ux-ease), transform 220ms var(--ux-ease);
     }
     .try-tab:hover { border-color: var(--border-strong); color: var(--ink-950); }
     .try-tab[aria-selected="true"] {
@@ -627,14 +633,15 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 8px 13px;
+      min-height: 44px;
+      padding: 9px 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--bg-canvas);
       font-size: 12.5px;
       font-weight: 700;
       color: var(--ink-800);
-      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+      transition: background-color 220ms var(--ux-ease), border-color 220ms var(--ux-ease), color 220ms var(--ux-ease);
     }
     .shortcut-chip:hover {
       background: var(--ink-800);
@@ -696,8 +703,153 @@
       .founder-strip { flex-direction: row; align-items: center; justify-content: space-between; padding: 24px 28px; }
       .footer-inner { flex-direction: row; align-items: center; }
     }
+    /* Breadcrumbs, Mobile Hamburger Menu, Tooltips, Ken Burns, Reduced Motion */
+    .breadcrumb-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 0 0;
+      font-size: 12px;
+      color: var(--ink-500);
+    }
+    .breadcrumb-bar a {
+      color: var(--ink-600);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+    }
+    .breadcrumb-bar a:hover { color: var(--ink-950); text-decoration: underline; }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--ink-800);
+      cursor: pointer;
+      transition: background-color 200ms var(--ux-ease), border-color 200ms var(--ux-ease);
+    }
+    .mobile-menu-btn:hover { background: var(--bg-subtle); border-color: var(--border-strong); }
+
+    .mobile-nav-drawer {
+      display: none;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .mobile-nav-drawer.open { display: grid; gap: 8px; }
+    .mobile-nav-drawer a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--bg-canvas);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-800);
+      transition: background-color 200ms var(--ux-ease);
+    }
+    .mobile-nav-drawer a:hover { background: var(--bg-subtle); }
+
+    @keyframes uxKenBurns {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      100% { transform: scale(1.06) translate3d(-1.2%, -0.8%, 0); }
+    }
+    .ux-ken-burns {
+      animation: uxKenBurns 16s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+    .try-preview.ux-fade {
+      animation: uxTryFade 240ms var(--ux-ease);
+    }
+    @keyframes uxTryFade {
+      from { opacity: 0.45; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .jargon-tip {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-left: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--ink-600);
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: help;
+      vertical-align: middle;
+    }
+    .jargon-tip::after {
+      content: "";
+      position: absolute;
+      inset: -12px;
+    }
+    .landing-tooltip {
+      position: fixed;
+      z-index: 90;
+      max-width: 260px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: #0F172A;
+      color: #FFFFFF;
+      font-size: 12px;
+      line-height: 1.5;
+      box-shadow: var(--shadow-md);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 180ms var(--ux-ease), transform 180ms var(--ux-ease);
+    }
+    .landing-tooltip.show { opacity: 1; transform: translateY(0); }
+    .landing-tooltip.hidden { display: none; }
+
+    .landing-toast {
+      position: fixed;
+      top: 72px;
+      right: 16px;
+      z-index: 95;
+      max-width: 320px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #0F172A;
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(-6px);
+      pointer-events: none;
+      transition: opacity 220ms var(--ux-ease), transform 220ms var(--ux-ease);
+    }
+    .landing-toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .ux-ken-burns { animation: none !important; transform: none !important; }
+    }
+
     @media (min-width: 900px) {
       .nav-links { display: flex; }
+      .mobile-menu-btn, .mobile-nav-drawer { display: none !important; }
       .section { padding: 56px 0; }
       .try-preview { grid-template-columns: 380px 1fr; align-items: stretch; }
       .try-art { aspect-ratio: auto; min-height: 270px; }
@@ -707,7 +859,7 @@
   </style>
 </head>
 <body>
-  <div class="preview-ribbon">🎉 全站 1,000+ 原創實戰遊戲、MC 提詞卡、A4 圖卡與 Word 計劃書全面免費開放！免註冊即用</div>
+  <div class="preview-ribbon">🎉 全站 1,131 個原創實戰遊戲、MC 提詞卡、152 套 A4 圖卡與 Word 計劃書全面免費開放！免註冊即用</div>
 
   <header class="site-header">
     <div class="container nav-inner">
@@ -727,17 +879,38 @@
       </nav>
       <div class="nav-actions">
         <a href="./index.html" class="btn btn-dark btn-sm">進入遊戲庫 →</a>
+        <button id="landing-menu-btn" type="button" class="mobile-menu-btn" aria-label="開啟頁面選單" aria-expanded="false" aria-controls="landing-mobile-nav" onclick="toggleLandingMenu()">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
       </div>
     </div>
+    <nav id="landing-mobile-nav" class="mobile-nav-drawer" aria-label="手機頁面導覽">
+      <a href="#quick-try" onclick="toggleLandingMenu(false)">⚡ 急救試玩預覽</a>
+      <a href="#compare" onclick="toggleLandingMenu(false)">✨ 點解好用</a>
+      <a href="#features" onclick="toggleLandingMenu(false)">🧰 6 大全免費神器</a>
+      <a href="#support" onclick="toggleLandingMenu(false)">☕ 隨喜支持創辦人</a>
+      <a href="#shortcuts" onclick="toggleLandingMenu(false)">🗂️ 全場景捷徑</a>
+      <a href="./about.html">👤 關於創辦人</a>
+      <a href="./index.html" style="background:#1E293B;color:#FFFFFF;">🎒 進入 1,131 個遊戲庫 →</a>
+    </nav>
   </header>
 
   <main>
     <!-- Hero -->
     <section class="hero">
-      <div class="container hero-wrap">
-        <p class="hero-kicker">全場景通用・秒速配對｜1,000+ 免費香港原創帶組流程</p>
+      <div class="container">
+        <nav class="breadcrumb-bar" aria-label="麵包屑導覽">
+          <a href="./index.html">首頁（1,131 個活動庫）</a>
+          <span aria-hidden="true">›</span>
+          <span style="color:var(--ink-950);font-weight:700;" aria-current="page">功能介紹</span>
+        </nav>
+      </div>
+      <div class="container hero-wrap" style="padding-top:14px;">
+        <p class="hero-kicker">全場景通用・秒速配對｜1,131 個免費香港原創帶組流程</p>
         <h1>乜場都配到，唔使查書打稿，拎機照帶就專業！</h1>
-        <p class="hero-sub">1,000+ 破冰與帶組流程全面免費開放，臨急被點名都唔騰雞；手機跟住行，零準備一樣穩陣。</p>
+        <p class="hero-sub">1,131 個破冰與帶組流程全面免費開放，臨急被點名都唔騰雞；手機跟住行，零準備一樣穩陣。</p>
         <div class="hero-cta-row">
           <a href="./index.html" class="btn btn-dark">即刻試揀啱玩 Game</a>
           <a href="#support" class="btn btn-amber">☕ 隨喜支持創辦人</a>
@@ -770,7 +943,7 @@
 
           <div id="try-preview-card" class="try-preview" aria-live="polite">
             <div class="try-art">
-              <img id="try-img" src="./assets/cards/art_classic_clap.webp" alt="雨聲交響曲插圖" />
+              <img id="try-img" class="ux-ken-burns" src="./assets/cards/art_classic_clap.webp" alt="雨聲交響曲插圖" />
             </div>
             <div class="try-content">
               <div class="try-meta">
@@ -858,7 +1031,7 @@
           <article class="perk-card">
             <div class="perk-icon">📝</div>
             <h3>智能活動計劃書 (.docx) 一鍵出</h3>
-            <p>輸入總時長、人數、場地同物資限制，自動幫你砌好完整 Session Plan 同 Rundown，免費直接複製貼上或匯出標準 Word 檔交表。</p>
+            <p>輸入總時長、人數、場地同物資限制，自動幫你砌好完整 Session Plan 同 Rundown<button type="button" class="jargon-tip" aria-label="解釋 Rundown" data-tip="Rundown 即活動流程跑程表，列明每個時段的開始/結束時間、目的與所需物資。">i</button> 及 4F 反思<button type="button" class="jargon-tip" aria-label="解釋 4F 反思" data-tip="4F 引導思考法：Fact（事實）→ Feeling（感受）→ Finding（發現）→ Future（應用）。">i</button>，免費直接複製貼上或匯出標準 Word 檔交表。</p>
             <div class="perk-tag">✓ 免收費直接下載 .docx</div>
           </article>
 
@@ -1077,7 +1250,79 @@
       document.getElementById("try-summary").textContent = data.summary;
       document.getElementById("try-steps-list").innerHTML = data.steps.map((s) => `<li>${s}</li>`).join("");
       document.getElementById("try-open-link").href = `./index.html?activity=${encodeURIComponent(data.id)}`;
+      const card = document.getElementById("try-preview-card");
+      if (card) {
+        card.classList.remove("ux-fade");
+        void card.offsetWidth;
+        card.classList.add("ux-fade");
+      }
+      showLandingToast(`已切換預覽：「${data.title}」`);
     }
+
+    function toggleLandingMenu(forceState) {
+      const nav = document.getElementById("landing-mobile-nav");
+      const btn = document.getElementById("landing-menu-btn");
+      if (!nav || !btn) return;
+      const open = typeof forceState === "boolean" ? forceState : !nav.classList.contains("open");
+      nav.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", String(open));
+    }
+
+    let landingToastTimer = null;
+    function showLandingToast(msg) {
+      const el = document.getElementById("landing-toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(landingToastTimer);
+      landingToastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    (function initLandingTooltips() {
+      const tip = document.getElementById("landing-tooltip");
+      if (!tip) return;
+      let pinned = null;
+      const show = (anchor) => {
+        const txt = anchor.getAttribute("data-tip");
+        if (!txt) return;
+        tip.textContent = txt;
+        tip.classList.remove("hidden");
+        const r = anchor.getBoundingClientRect();
+        const tr = tip.getBoundingClientRect();
+        const left = Math.max(12, Math.min(window.innerWidth - tr.width - 12, r.left + r.width / 2 - tr.width / 2));
+        let top = r.bottom + 8;
+        if (top + tr.height > window.innerHeight - 12) top = Math.max(12, r.top - tr.height - 8);
+        tip.style.left = `${left}px`;
+        tip.style.top = `${top}px`;
+        tip.classList.add("show");
+      };
+      const hide = () => { tip.classList.remove("show"); tip.classList.add("hidden"); pinned = null; };
+      document.addEventListener("pointerenter", (e) => {
+        if (e.pointerType === "touch") return;
+        const el = e.target.closest && e.target.closest(".jargon-tip");
+        if (el) show(el);
+      }, true);
+      document.addEventListener("pointerleave", (e) => {
+        if (e.pointerType === "touch") return;
+        const el = e.target.closest && e.target.closest(".jargon-tip");
+        if (el && el !== pinned) hide();
+      }, true);
+      document.addEventListener("click", (e) => {
+        const el = e.target.closest && e.target.closest(".jargon-tip");
+        if (el) {
+          e.preventDefault();
+          if (pinned === el) hide();
+          else { pinned = el; show(el); }
+        } else if (pinned) {
+          hide();
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { hide(); toggleLandingMenu(false); }
+      });
+    })();
   </script>
+  <div id="landing-tooltip" role="tooltip" class="landing-tooltip hidden"></div>
+  <div id="landing-toast" role="status" aria-live="polite" class="landing-toast"></div>
 </body>
 </html>

@@ -131,6 +131,9 @@
       #floating-basket-bar,
       #bmc-floating-btn,
       #back-to-top-btn,
+      #mobile-nav-drawer,
+      #ux-ptr-indicator,
+      #ux-floating-tooltip,
       #toast-container {
         display: none !important;
       }
@@ -741,7 +744,143 @@
     }
     .mc-timer-done { animation: mcTimerPulse 1s ease-in-out infinite; }
     .mc-sheet-panel {
-      transition: transform 0.2s ease-out;
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ==================== UI/UX 15-PRINCIPLE POLISH ==================== */
+    :root {
+      --ux-ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --ux-dur: 240ms;
+    }
+
+    .ux-smooth,
+    .modal-backdrop,
+    .drawer-panel,
+    #mobile-nav-panel {
+      transition: transform var(--ux-dur) var(--ux-ease),
+                  opacity var(--ux-dur) var(--ux-ease),
+                  background-color 200ms var(--ux-ease),
+                  border-color 200ms var(--ux-ease),
+                  box-shadow 220ms var(--ux-ease);
+    }
+
+    /* Ken Burns subtle living motion for featured hero image */
+    @keyframes uxKenBurnsHero {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      100% { transform: scale(1.06) translate3d(-1.2%, -0.8%, 0); }
+    }
+    .ux-ken-burns {
+      animation: uxKenBurnsHero 16s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+    .group:hover .card-art-img {
+      transform: scale(1.045) translate3d(0, -1%, 0);
+      transition: transform 300ms var(--ux-ease);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .ux-ken-burns {
+        animation: none !important;
+        transform: none !important;
+      }
+      .group:hover .card-art-img {
+        transform: none !important;
+      }
+    }
+
+    /* Touch target helpers (>=44px interactive area) */
+    .ux-tap-44 {
+      min-width: 44px;
+      min-height: 44px;
+    }
+    .ux-tap-h44 {
+      min-height: 44px;
+    }
+
+    /* Inline jargon info tooltip trigger (visual 20px, tap hit area >=44px) */
+    .ux-tip-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      border: 1px solid #CBD5E1;
+      background: #F1F5F9;
+      color: #475569;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: help;
+      vertical-align: middle;
+      transition: background-color 200ms var(--ux-ease), color 200ms var(--ux-ease), border-color 200ms var(--ux-ease);
+    }
+    .ux-tip-btn::after {
+      content: "";
+      position: absolute;
+      inset: -12px;
+    }
+    .ux-tip-btn:hover,
+    .ux-tip-btn:focus-visible {
+      background: #1E293B;
+      border-color: #1E293B;
+      color: #FFFFFF;
+      outline: none;
+    }
+
+    /* Toast Undo countdown progress bar */
+    @keyframes uxToastDrain {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
+    }
+    .ux-toast-progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: #FBBF24;
+      transform-origin: left center;
+      animation: uxToastDrain var(--toast-ms, 5000ms) linear forwards;
+    }
+
+    /* Skeleton loading shimmer */
+    @keyframes uxShimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .ux-skeleton {
+      background: linear-gradient(90deg, #E2E8F0 25%, #F1F5F9 50%, #E2E8F0 75%);
+      background-size: 200% 100%;
+      animation: uxShimmer 1.3s var(--ux-ease) infinite;
+    }
+
+    /* Pull-to-refresh indicator & spinning refresh icon */
+    @keyframes uxSpin {
+      to { transform: rotate(360deg); }
+    }
+    .ux-spinning {
+      animation: uxSpin 0.8s linear infinite;
+    }
+
+    /* Floating Tooltip Popover */
+    #ux-floating-tooltip {
+      transition: opacity 180ms var(--ux-ease), transform 180ms var(--ux-ease);
+    }
+    #ux-floating-tooltip[data-open="false"] {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    #ux-floating-tooltip[data-open="true"] {
+      opacity: 1;
+      transform: translateY(0);
     }
 
   </style>
@@ -768,7 +907,7 @@
             href="https://www.buymeacoffee.com/cobbidea"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold transition cursor-pointer whitespace-nowrap"
+            class="inline-flex items-center justify-center gap-1 min-h-[44px] px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold ux-smooth cursor-pointer whitespace-nowrap"
           >
             <span>☕ 請飲咖啡</span>
           </a>
@@ -792,7 +931,8 @@
           <a
             id="header-landing-link"
             href="./landing.html"
-            class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-bold transition whitespace-nowrap"
+            class="hidden sm:inline-flex items-center gap-1 min-h-[44px] px-3 py-2 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-bold ux-smooth whitespace-nowrap"
+            data-ux-tip="瀏覽《帶組百寶袋》完整功能介紹"
             title="瀏覽《帶組百寶袋》完整功能介紹 Landing Page"
           >
             <span aria-hidden="true">✨</span>
@@ -801,7 +941,8 @@
           <a
             id="header-about-link"
             href="./about.html"
-            class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold transition"
+            class="hidden lg:inline-flex items-center gap-1.5 min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold ux-smooth"
+            data-ux-tip="認識創辦人 cobbidea 與質素審查承諾"
             title="認識創辦人 cobbidea 與質素審查承諾"
           >
             <span aria-hidden="true">👤</span>
@@ -811,7 +952,8 @@
             id="header-share-btn"
             type="button"
             onclick="openShareModal()"
-            class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold transition"
+            class="hidden sm:inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold ux-smooth cursor-pointer"
+            data-ux-tip="分享《帶組百寶袋》畀同工"
             title="分享《帶組百寶袋》畀同工"
             aria-label="分享《帶組百寶袋》"
           >
@@ -822,19 +964,22 @@
             id="header-member-btn"
             type="button"
             onclick="openMemberModal()"
-            class="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-950 text-xs sm:text-[13px] font-bold transition shadow-sm whitespace-nowrap"
-            title="會員登入或開通《帶組百寶袋》會籍／通行證"
+            class="hidden sm:inline-flex items-center gap-1.5 min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs sm:text-[13px] font-semibold ux-smooth whitespace-nowrap cursor-pointer"
+            data-ux-tip="電郵登入後跨裝置雲端同步流程籃與收藏"
+            title="跨裝置雲端同步流程籃與收藏"
           >
             <span id="header-member-icon" aria-hidden="true">☁️</span>
-            <span id="header-member-label" class="hidden sm:inline">雲端同步</span>
-            <span id="header-member-label-mobile" class="sm:hidden">同步</span>
+            <span id="header-member-label">雲端同步</span>
+            <span id="header-member-label-mobile" class="sr-only">同步</span>
           </button>
           <button
             id="header-fav-btn"
             type="button"
             onclick="toggleFavoritesFilter()"
-            class="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-amber-50 text-slate-700 text-xs font-semibold transition"
+            class="inline-flex items-center justify-center gap-1 sm:gap-1.5 min-h-[44px] min-w-[44px] px-2.5 sm:px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-amber-50 text-slate-700 text-xs font-semibold ux-smooth cursor-pointer"
             aria-pressed="false"
+            aria-label="只顯示已收藏的常用活動"
+            data-ux-tip="只顯示已收藏的常用活動"
             title="只顯示已收藏的常用活動"
           >
             <span id="header-fav-icon" aria-hidden="true">☆</span>
@@ -845,14 +990,29 @@
             id="header-basket-btn"
             type="button"
             onclick="openDrawer()"
-            class="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs sm:text-[13px] font-semibold shadow-sm transition-colors"
+            class="inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-2.5 sm:px-3 py-2 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs sm:text-[13px] font-semibold shadow-sm ux-smooth cursor-pointer"
             aria-label="開啟今日活動流程籃"
+            data-ux-tip="開啟今日活動流程籃（排順序、計時與印手卡）"
           >
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
             </svg>
             <span class="hidden sm:inline">流程籃</span>
             <span id="header-basket-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-xs font-bold bg-amber-400 text-slate-900">0</span>
+          </button>
+          <button
+            id="mobile-nav-menu-btn"
+            type="button"
+            onclick="openMobileNavDrawer()"
+            class="sm:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 ux-smooth cursor-pointer shrink-0"
+            aria-label="開啟更多選單"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+            data-ux-tip="更多頁面與工具"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
           </button>
         </div>
       </div>
@@ -874,14 +1034,15 @@
               type="text"
               autocomplete="off"
               placeholder="搜尋活動、對象或物資…"
-              class="w-full pl-10 pr-9 py-2 sm:py-2.5 rounded-2xl border border-slate-200/90 bg-white focus:border-slate-400 focus:ring-2 focus:ring-slate-200/70 text-sm text-slate-800 placeholder:text-slate-400 outline-none shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition"
+              class="w-full min-h-[44px] pl-10 pr-11 py-2 sm:py-2.5 rounded-2xl border border-slate-200/90 bg-white focus:border-slate-400 focus:ring-2 focus:ring-slate-200/70 text-sm text-slate-800 placeholder:text-slate-400 outline-none shadow-[0_1px_2px_rgba(15,23,42,0.03)] ux-smooth"
             />
             <button
               id="clear-search-btn"
               type="button"
               onclick="clearSearch()"
-              class="hidden absolute inset-y-0 right-2 px-1.5 items-center text-slate-400 hover:text-slate-600"
+              class="hidden absolute inset-y-0 right-0 w-11 min-h-[44px] items-center justify-center text-slate-400 hover:text-slate-700 cursor-pointer"
               aria-label="清除搜尋關鍵字"
+              data-ux-tip="清除搜尋關鍵字"
             >
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -895,7 +1056,7 @@
             onclick="toggleDesktopFilterPanel()"
             aria-expanded="false"
             aria-controls="desktop-filter-panel"
-            class="hidden md:inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs sm:text-[13px] font-semibold shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition shrink-0 whitespace-nowrap cursor-pointer"
+            class="hidden md:inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs sm:text-[13px] font-semibold shadow-[0_1px_2px_rgba(15,23,42,0.03)] ux-smooth shrink-0 whitespace-nowrap cursor-pointer"
           >
             <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
@@ -908,8 +1069,9 @@
             id="open-proposal-btn"
             type="button"
             onclick="openProposalModal()"
-            class="hidden lg:inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white text-xs sm:text-[13px] font-bold shadow-sm transition shrink-0 whitespace-nowrap cursor-pointer"
-            title="付費會員專享：自動生成活動計劃書與 Word (.docx)"
+            class="hidden lg:inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white text-xs sm:text-[13px] font-bold shadow-sm ux-smooth shrink-0 whitespace-nowrap cursor-pointer"
+            data-ux-tip="免費自動生成活動計劃書、5 欄 Rundown 與 Word (.docx)"
+            title="免費自動生成活動計劃書、5 欄 Rundown 與 Word (.docx)"
           >
             <span aria-hidden="true">📝</span>
             <span>計劃書</span>
@@ -919,7 +1081,8 @@
             id="rescue-btn"
             type="button"
             onclick="triggerEmergencyRescue()"
-            class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white text-xs sm:text-[13px] font-bold shadow-sm transition shrink-0 whitespace-nowrap cursor-pointer"
+            class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 py-2 sm:py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white text-xs sm:text-[13px] font-bold shadow-sm ux-smooth shrink-0 whitespace-nowrap cursor-pointer"
+            data-ux-tip="隨機抽出 3 個零物資、低尷尬安全牌活動"
             title="隨機抽出 3 個零物資安全牌活動"
           >
             <span aria-hidden="true">🆘</span>
@@ -934,7 +1097,7 @@
               id="mobile-filter-open-btn"
               type="button"
               onclick="openMobileFilterDrawer()"
-              class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 shadow-sm shrink-0"
+              class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 shadow-sm shrink-0 ux-smooth cursor-pointer"
               aria-haspopup="dialog"
               aria-controls="mobile-filter-drawer"
             >
@@ -943,14 +1106,14 @@
               </svg>
               <span id="mobile-filter-btn-label">篩選</span>
             </button>
-            <span id="mobile-sticky-count" class="text-xs font-semibold text-slate-600 truncate">296 個活動</span>
+            <span id="mobile-sticky-count" class="text-xs font-semibold text-slate-600 truncate">1131 個活動</span>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button
               id="mobile-quick-reset-btn"
               type="button"
               onclick="resetAllFilters()"
-              class="hidden text-xs font-semibold text-slate-600 hover:text-slate-900 px-2 py-1 rounded-lg bg-slate-200/80"
+              class="hidden inline-flex items-center justify-center min-h-[44px] px-2.5 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 rounded-xl bg-slate-200/80 ux-smooth cursor-pointer"
             >
               重設
             </button>
@@ -958,18 +1121,21 @@
               id="mobile-open-proposal-btn"
               type="button"
               onclick="openProposalModal()"
-              class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-700 hover:text-indigo-900 px-2 py-1 rounded-xl border border-indigo-200 bg-indigo-50"
-              title="付費會員專享：自動生成活動計劃書與 .docx"
+              class="inline-flex items-center justify-center gap-1 min-h-[44px] px-2.5 py-2 text-xs font-semibold text-indigo-700 hover:text-indigo-900 rounded-xl border border-indigo-200 bg-indigo-50 ux-smooth cursor-pointer whitespace-nowrap"
+              data-ux-tip="免費自動生成活動計劃書與 Word (.docx)"
+              title="免費自動生成活動計劃書、5 欄 Rundown 與 Word (.docx)"
             >
               <span>📝 計劃書</span>
             </button>
             <button
               type="button"
               onclick="copyCurrentFilterUrl()"
-              class="text-xs font-medium text-slate-600 hover:text-slate-900 px-2 py-1 rounded-xl border border-slate-200 bg-white"
+              class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-2.5 py-2 text-xs font-medium text-slate-600 hover:text-slate-900 rounded-xl border border-slate-200 bg-white ux-smooth cursor-pointer"
+              aria-label="複製目前篩選連結"
+              data-ux-tip="複製目前搜尋及篩選連結"
               title="複製目前搜尋及篩選連結"
             >
-              🔗 分享
+              🔗
             </button>
           </div>
         </div>
@@ -978,6 +1144,11 @@
 
     <!-- Main Container -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6 space-y-4 sm:space-y-5">
+
+      <!-- Pull-to-Refresh Indicator (Mobile Touch Gesture) -->
+      <div id="ux-ptr-indicator" aria-live="polite" class="md:hidden overflow-hidden flex items-center justify-center text-xs font-bold text-slate-600 ux-smooth" style="height:0;opacity:0;">
+        <span id="ux-ptr-label" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm">↓ 下拉更新活動列表</span>
+      </div>
 
       <!-- Quick Theme / Category Strip + Expandable All-Themes Directory -->
       <div class="space-y-2.5">
@@ -1067,25 +1238,22 @@
             </p>
           </div>
         </div>
-        <div id="member-banner-actions" class="flex items-center gap-2 shrink-0">
+        <div id="member-banner-actions" class="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onclick="toggleAllThemesDirectory()"
+            class="inline-flex items-center justify-center gap-1 min-h-[44px] px-3.5 py-2 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs font-bold shadow-sm ux-smooth whitespace-nowrap cursor-pointer"
+          >
+            <span>📂 瀏覽全部主題</span>
+          </button>
           <a
-            href="./landing.html"
-            class="sm:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-bold transition whitespace-nowrap"
-          >✨ 功能</a>
-          <button
-            type="button"
-            onclick="openMemberModal(null, 'buy')"
-            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold shadow-sm transition whitespace-nowrap cursor-pointer"
+            href="https://www.buymeacoffee.com/cobbidea"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-1 min-h-[44px] px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold shadow-sm ux-smooth whitespace-nowrap"
           >
-            <span>早鳥永久 US$14</span>
-          </button>
-          <button
-            type="button"
-            onclick="openMemberModal(null, 'primary')"
-            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition whitespace-nowrap cursor-pointer"
-          >
-            <span>會員登入</span>
-          </button>
+            <span>☕ 隨喜支持</span>
+          </a>
         </div>
       </section>
 
@@ -1095,7 +1263,10 @@
         <div id="presets-row" class="flex items-center gap-2"></div>
       </div>
 
-      <!-- Clean Results Summary + Quick Feature Toggles + Sort -->
+      <!-- Dynamic Breadcrumbs (Shown when filtered / searching / in Rescue or Favorites mode) -->
+      <nav id="catalog-breadcrumb" aria-label="麵包屑導覽" class="hidden flex-wrap items-center gap-1.5 text-xs text-slate-500 pt-1"></nav>
+
+      <!-- Clean Results Summary + Quick Feature Toggles + Refresh + Sort -->
       <div class="flex flex-wrap items-center justify-between gap-2.5 pt-1">
         <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 min-w-0">
           <span id="result-count-text" class="text-sm font-bold text-slate-800">1131 個活動</span>
@@ -1106,8 +1277,9 @@
             id="mccue-only-toggle"
             type="button"
             onclick="toggleMcCueOnly()"
-            class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-amber-50 hover:border-amber-300 text-xs font-semibold text-slate-700 transition cursor-pointer"
-            title="只顯示支援「手機 MC 現場提詞卡」嘅付費及試閱活動"
+            class="hidden md:inline-flex items-center gap-1.5 min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-amber-50 hover:border-amber-300 text-xs font-semibold text-slate-700 ux-smooth cursor-pointer"
+            data-ux-tip="只顯示支援手機 MC 提詞卡嘅活動（全面免費）"
+            title="只顯示支援手機 MC 提詞卡嘅活動（全面免費）"
           >
             <span>🎙️ MC 提詞</span>
           </button>
@@ -1115,16 +1287,30 @@
             id="printkit-only-toggle"
             type="button"
             onclick="togglePrintKitOnly()"
-            class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-emerald-50 hover:border-emerald-300 text-xs font-semibold text-slate-700 transition cursor-pointer"
+            class="hidden md:inline-flex items-center gap-1.5 min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-emerald-50 hover:border-emerald-300 text-xs font-semibold text-slate-700 ux-smooth cursor-pointer"
+            data-ux-tip="只顯示內附 A4 可列印圖卡／工作紙／題庫嘅活動"
             title="只顯示內附 A4 可列印圖卡／工作紙／題庫嘅活動"
           >
             <span>✂️ 列印圖卡</span>
+          </button>
+          <button
+            id="desktop-refresh-btn"
+            type="button"
+            onclick="refreshActivityCatalog()"
+            class="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-600 hover:text-slate-900 ux-smooth cursor-pointer shrink-0"
+            aria-label="重新整理活動列表"
+            data-ux-tip="重新整理活動列表並檢查最新內容"
+            title="重新整理活動列表"
+          >
+            <svg id="desktop-refresh-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
           </button>
           <label for="sort-select" class="sr-only">排序方式</label>
           <select
             id="sort-select"
             onchange="setSortBy(this.value)"
-            class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 outline-none focus:border-slate-400 cursor-pointer"
+            class="min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 outline-none focus:border-slate-400 cursor-pointer ux-smooth"
           >
             <option value="default">排序：預設</option>
             <option value="duration_asc">時間：短至長</option>
@@ -1137,14 +1323,20 @@
       <section aria-label="活動列表" class="space-y-8">
         <div id="activity-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-7 lg:gap-8"></div>
 
-        <!-- Batch Load More Bar & Scroll Sentinel -->
-        <div id="load-more-wrapper" class="hidden pt-2 text-center space-y-2">
+        <!-- Batch Load More Bar, Progress Indicator & Scroll Sentinel -->
+        <div id="load-more-wrapper" class="hidden pt-2 text-center space-y-3">
           <div id="load-more-sentinel" class="h-1 w-full"></div>
+          <div id="catalog-progress-wrap" class="max-w-sm mx-auto space-y-1.5">
+            <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden" role="progressbar" aria-label="活動載入進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="catalog-progress-bar">
+              <div id="catalog-progress-fill" class="h-full rounded-full bg-[#1E293B] ux-smooth" style="width: 0%;"></div>
+            </div>
+            <p id="catalog-progress-text" class="text-[11px] font-semibold text-slate-500"></p>
+          </div>
           <button
             id="load-more-btn"
             type="button"
             onclick="loadMoreCards()"
-            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs sm:text-sm font-semibold shadow-sm transition"
+            class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs sm:text-sm font-semibold shadow-sm ux-smooth cursor-pointer"
           >
             載入更多活動
           </button>
@@ -1331,16 +1523,16 @@
             📚 展開檢視精選免費公開實戰活動文字索引（全庫 1,131 個活動已全面免費開放）
           </summary>
           <ul class="mt-3.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-2 text-[11px] text-slate-600">
-                        <li><a href="?activity=party-01" class="hover:text-slate-900 hover:underline font-medium text-rose-800">🎄 誰是聖誕臥底（香港派對臥底局）</a> <span class="text-slate-400">(15-20分鐘・簡單文具・限時免費至 1/2)</span></li>
-            <li><a href="?activity=party-02" class="hover:text-slate-900 hover:underline font-medium text-rose-800">🎄 爆笑搶禮物大作戰（交換禮物升級版）</a> <span class="text-slate-400">(20-30分鐘・需備道具・限時免費至 1/2)</span></li>
-            <li><a href="?activity=party-03" class="hover:text-slate-900 hover:underline font-medium text-rose-800">🎄 香港金曲前奏猜歌王（派對搶咪大亂鬥）</a> <span class="text-slate-400">(15-20分鐘・需備道具・限時免費至 1/2)</span></li>
-            <li><a href="?activity=party-04" class="hover:text-slate-900 hover:underline font-medium text-rose-800">🎄 禁忌字大爆炸（派對傾偈地雷）</a> <span class="text-slate-400">(15-20分鐘・簡單文具・限時免費至 1/2)</span></li>
-            <li><a href="?activity=party-05" class="hover:text-slate-900 hover:underline font-medium text-rose-800">🎄 五秒快問快答（香港派對急才賽）</a> <span class="text-slate-400">(10-15分鐘・零物資・限時免費至 1/2)</span></li>
-            <li><a href="?activity=party-06" class="hover:text-slate-900 hover:underline font-medium text-rose-800">🎄 靈魂畫手傳真機（爆笑畫畫接龍）</a> <span class="text-slate-400">(20-30分鐘・簡單文具・限時免費至 1/2)</span></li>
-            <li><a href="?activity=party-07" class="hover:text-slate-900 hover:underline font-medium text-rose-800">🎄 表情包真人 Cosplay（三秒定格演技賽）</a> <span class="text-slate-400">(10-15分鐘・零物資・限時免費至 1/2)</span></li>
-            <li><a href="?activity=party-08" class="hover:text-slate-900 hover:underline font-medium text-rose-800">🎄 同頻腦電波（3-2-1 派對默契齊喊）</a> <span class="text-slate-400">(10-15分鐘・零物資・限時免費至 1/2)</span></li>
-            <li><a href="?activity=party-09" class="hover:text-slate-900 hover:underline font-medium text-rose-800">🎄 真心話大冒險・零尷尬溫馨派對版</a> <span class="text-slate-400">(15-20分鐘・簡單文具・限時免費至 1/2)</span></li>
-            <li><a href="?activity=party-10" class="hover:text-slate-900 hover:underline font-medium text-rose-800">🎄 年度高光頒獎禮（聖誕／跨年派對爆笑收結）</a> <span class="text-slate-400">(10-15分鐘・簡單文具・限時免費至 1/2)</span></li>
+                        <li><a href="?activity=party-01" class="hover:text-slate-900 hover:underline font-medium text-rose-800">🎄 誰是聖誕臥底（香港派對臥底局）</a> <span class="text-slate-400">(15-20分鐘・簡單文具・免費開放)</span></li>
+            <li><a href="?activity=party-02" class="hover:text-slate-900 hover:underline font-medium text-rose-800">🎄 爆笑搶禮物大作戰（交換禮物升級版）</a> <span class="text-slate-400">(20-30分鐘・需備道具・免費開放)</span></li>
+            <li><a href="?activity=party-03" class="hover:text-slate-900 hover:underline font-medium text-rose-800">🎄 香港金曲前奏猜歌王（派對搶咪大亂鬥）</a> <span class="text-slate-400">(15-20分鐘・需備道具・免費開放)</span></li>
+            <li><a href="?activity=party-04" class="hover:text-slate-900 hover:underline font-medium text-rose-800">🎄 禁忌字大爆炸（派對傾偈地雷）</a> <span class="text-slate-400">(15-20分鐘・簡單文具・免費開放)</span></li>
+            <li><a href="?activity=party-05" class="hover:text-slate-900 hover:underline font-medium text-rose-800">🎄 五秒快問快答（香港派對急才賽）</a> <span class="text-slate-400">(10-15分鐘・零物資・免費開放)</span></li>
+            <li><a href="?activity=party-06" class="hover:text-slate-900 hover:underline font-medium text-rose-800">🎄 靈魂畫手傳真機（爆笑畫畫接龍）</a> <span class="text-slate-400">(20-30分鐘・簡單文具・免費開放)</span></li>
+            <li><a href="?activity=party-07" class="hover:text-slate-900 hover:underline font-medium text-rose-800">🎄 表情包真人 Cosplay（三秒定格演技賽）</a> <span class="text-slate-400">(10-15分鐘・零物資・免費開放)</span></li>
+            <li><a href="?activity=party-08" class="hover:text-slate-900 hover:underline font-medium text-rose-800">🎄 同頻腦電波（3-2-1 派對默契齊喊）</a> <span class="text-slate-400">(10-15分鐘・零物資・免費開放)</span></li>
+            <li><a href="?activity=party-09" class="hover:text-slate-900 hover:underline font-medium text-rose-800">🎄 真心話大冒險・零尷尬溫馨派對版</a> <span class="text-slate-400">(15-20分鐘・簡單文具・免費開放)</span></li>
+            <li><a href="?activity=party-10" class="hover:text-slate-900 hover:underline font-medium text-rose-800">🎄 年度高光頒獎禮（聖誕／跨年派對爆笑收結）</a> <span class="text-slate-400">(10-15分鐘・簡單文具・免費開放)</span></li>
             <li><a href="?activity=act-01" class="hover:text-slate-900 hover:underline font-medium text-slate-800">進化論（Evolution 猜拳進化）</a> <span class="text-slate-400">(10-15分鐘・零物資)</span></li>
             <li><a href="?activity=act-02" class="hover:text-slate-900 hover:underline font-medium text-slate-800">名字記憶滾雪球（Name Chain）</a> <span class="text-slate-400">(10-15分鐘・零物資)</span></li>
             <li><a href="?activity=act-03" class="hover:text-slate-900 hover:underline font-medium text-slate-800">尋找同路人（口頭版 Human Bingo）</a> <span class="text-slate-400">(10-15分鐘・零物資)</span></li>
@@ -1626,9 +1818,10 @@
     <div class="modal-backdrop fixed inset-0 bg-slate-900/55 backdrop-blur-[2px]" onclick="closeModal()"></div>
 
     <div class="relative w-full sm:max-w-3xl max-h-[92vh] bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden z-10">
-      <!-- Modal Sticky Header (Airy V2.2) -->
-      <div class="px-5 sm:px-7 pt-5 pb-3.5 border-b border-slate-100 flex items-start justify-between gap-3 bg-white shrink-0">
+      <!-- Modal Sticky Header (Airy V2.2 + Breadcrumb + 44px Targets) -->
+      <div class="px-5 sm:px-7 pt-4 pb-3.5 border-b border-slate-100 flex items-start justify-between gap-3 bg-white shrink-0">
         <div class="space-y-1 min-w-0">
+          <nav id="modal-breadcrumb" aria-label="活動位置麵包屑" class="flex flex-wrap items-center gap-1 text-[11px] text-slate-500 mb-0.5"></nav>
           <h2 id="modal-title" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug tracking-tight"></h2>
           <p id="modal-meta-line" class="text-xs text-slate-500 flex flex-wrap items-center gap-x-2 gap-y-0.5"></p>
         </div>
@@ -1636,22 +1829,25 @@
           <button
             id="modal-fav-btn"
             type="button"
-            class="w-9 h-9 rounded-xl border border-slate-200 bg-white hover:bg-amber-50 text-slate-500 flex items-center justify-center text-base transition cursor-pointer"
+            class="w-11 h-11 rounded-xl border border-slate-200 bg-white hover:bg-amber-50 text-slate-500 flex items-center justify-center text-base ux-smooth cursor-pointer"
             aria-label="收藏活動"
+            data-ux-tip="加入／移除常用收藏"
             title="加入／移除常用收藏"
           >☆</button>
           <button
             id="modal-share-btn"
             type="button"
-            class="w-9 h-9 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-600 flex items-center justify-center text-sm transition cursor-pointer"
+            class="w-11 h-11 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-600 flex items-center justify-center text-sm ux-smooth cursor-pointer"
             aria-label="複製此活動連結"
+            data-ux-tip="複製此活動直達連結"
             title="複製此活動直達連結"
           >🔗</button>
           <button
             type="button"
             onclick="closeModal()"
-            class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition cursor-pointer"
+            class="w-11 h-11 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center ux-smooth cursor-pointer"
             aria-label="關閉詳情彈窗"
+            data-ux-tip="關閉詳情 (Esc)"
           >
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -1668,14 +1864,14 @@
         <button
           id="modal-copy-md-btn"
           type="button"
-          class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs sm:text-sm font-semibold transition cursor-pointer whitespace-nowrap"
+          class="inline-flex items-center justify-center gap-1.5 min-h-[46px] px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs sm:text-sm font-semibold ux-smooth cursor-pointer whitespace-nowrap"
         >
           <span>📋 複製教案</span>
         </button>
         <button
           id="modal-toggle-basket-btn"
           type="button"
-          class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer whitespace-nowrap"
+          class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 min-h-[46px] px-6 py-2.5 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs sm:text-sm font-bold shadow-sm ux-smooth cursor-pointer whitespace-nowrap"
         >
           <span>＋ 加入流程籃</span>
         </button>
@@ -1721,8 +1917,9 @@
         <button
           type="button"
           onclick="closeDrawer()"
-          class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition"
+          class="w-11 h-11 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center ux-smooth cursor-pointer shrink-0"
           aria-label="關閉流程籃"
+          data-ux-tip="關閉流程籃 (Esc)"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -1731,64 +1928,64 @@
       </div>
 
       <!-- Drawer Scrollable Body -->
-      <div class="flex-1 overflow-y-auto thin-scroll p-5 space-y-5">
+      <div class="flex-1 overflow-y-auto thin-scroll p-5 space-y-7">
 
         <!-- Workshop Metadata Form -->
-        <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 space-y-3">
+        <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">工作坊基本資料（列印手卡用）</h3>
-            <span id="drawer-meta-storage-badge" class="text-[11px] text-slate-400">🔒 僅存本機</span>
+            <span id="drawer-meta-storage-badge" class="text-[11px] font-semibold text-emerald-700">✓ 自動儲存</span>
           </div>
-          <div class="space-y-2.5">
+          <div class="space-y-3">
             <div>
-              <label for="meta-title" class="block text-xs font-medium text-slate-600 mb-1">工作坊／活動名稱</label>
+              <label for="meta-title" class="block text-xs font-medium text-slate-700 mb-1">工作坊／活動名稱</label>
               <input
                 id="meta-title"
                 type="text"
                 placeholder="例：中三領袖訓練日營・破冰與團隊協作"
-                class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm text-slate-800 placeholder:text-slate-400 focus:border-slate-400 outline-none"
+                class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm text-slate-800 placeholder:text-slate-400 focus:border-slate-400 outline-none ux-smooth"
               />
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label for="meta-date" class="block text-xs font-medium text-slate-600 mb-1">活動日期</label>
+                <label for="meta-date" class="block text-xs font-medium text-slate-700 mb-1">活動日期</label>
                 <input
                   id="meta-date"
                   type="date"
-                  class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm text-slate-800 focus:border-slate-400 outline-none"
+                  class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm text-slate-800 focus:border-slate-400 outline-none ux-smooth"
                 />
               </div>
               <div>
-                <label for="meta-time" class="block text-xs font-medium text-slate-600 mb-1">時段（選填）</label>
+                <label for="meta-time" class="block text-xs font-medium text-slate-700 mb-1">時段（選填）</label>
                 <input
                   id="meta-time"
                   type="text"
                   placeholder="例：14:00-16:00"
-                  class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm text-slate-800 placeholder:text-slate-400 focus:border-slate-400 outline-none"
+                  class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm text-slate-800 placeholder:text-slate-400 focus:border-slate-400 outline-none ux-smooth"
                 />
               </div>
             </div>
             <div>
-              <label for="meta-notes" class="block text-xs font-medium text-slate-600 mb-1">對象／場地備註</label>
+              <label for="meta-notes" class="block text-xs font-medium text-slate-700 mb-1">對象／場地備註</label>
               <input
                 id="meta-notes"
                 type="text"
                 placeholder="例：24人｜中心活動室A"
-                class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm text-slate-800 placeholder:text-slate-400 focus:border-slate-400 outline-none"
+                class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm text-slate-800 placeholder:text-slate-400 focus:border-slate-400 outline-none ux-smooth"
               />
             </div>
           </div>
         </div>
 
         <!-- Selected Activities List -->
-        <div class="space-y-2.5">
+        <div class="space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">已編排流程順序</h3>
             <button
               id="clear-basket-btn"
               type="button"
               onclick="clearBasket()"
-              class="hidden text-xs font-semibold text-rose-600 hover:text-rose-700 hover:underline"
+              class="hidden inline-flex items-center min-h-[44px] px-2 text-xs font-semibold text-rose-600 hover:text-rose-700 hover:underline cursor-pointer"
             >
               清空全部
             </button>
@@ -1831,7 +2028,7 @@
           id="drawer-print-btn"
           type="button"
           onclick="printSessionPlan()"
-          class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-sm font-bold shadow-sm transition disabled:opacity-45 disabled:cursor-not-allowed disabled:hover:bg-[#1E293B]"
+          class="w-full inline-flex items-center justify-center gap-2 min-h-[46px] px-4 py-3 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-sm font-bold shadow-sm ux-smooth cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed disabled:hover:bg-[#1E293B]"
         >
           <span>🖨️ 列印 / 匯出 A4 導師手卡 PDF</span>
         </button>
@@ -1839,7 +2036,7 @@
           id="drawer-printkits-btn"
           type="button"
           onclick="printBasketPrintKits()"
-          class="hidden w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition"
+          class="hidden w-full inline-flex items-center justify-center gap-2 min-h-[46px] px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm ux-smooth cursor-pointer"
         >
           <span id="drawer-printkits-label">✂️ 列印本節附帶道具包</span>
         </button>
@@ -1847,16 +2044,16 @@
           id="drawer-docx-btn"
           type="button"
           onclick="exportBasketToDocx()"
-          class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition disabled:opacity-45 disabled:cursor-not-allowed"
+          class="w-full inline-flex items-center justify-center gap-2 min-h-[46px] px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm ux-smooth cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
         >
           <span>📄 匯出 Word 活動計劃書 (.docx)</span>
-          <span class="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[10px] font-extrabold">👑 會員</span>
+          <span class="px-1.5 py-0.5 rounded bg-emerald-300 text-slate-950 text-[10px] font-extrabold">免費</span>
         </button>
         <button
           id="drawer-copy-btn"
           type="button"
           onclick="copyFullSessionText()"
-          class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-sm font-semibold transition disabled:opacity-45 disabled:cursor-not-allowed disabled:hover:bg-white"
+          class="w-full inline-flex items-center justify-center gap-2 min-h-[46px] px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-sm font-semibold ux-smooth cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed disabled:hover:bg-white"
         >
           <span>📋 複製整份流程表文字（WhatsApp／計劃書適用）</span>
         </button>
@@ -1928,11 +2125,11 @@
           此操作會清除此瀏覽器本機儲存的：<strong>今日活動流程籃、工作坊名稱／日期／備註、物資核對勾選狀態、已收藏活動清單</strong>。此操作不可復原，適合於公用電腦使用完畢後執行。
         </p>
       </div>
-      <div class="flex items-center justify-end gap-2 pt-1">
+      <div class="flex items-center gap-2.5 pt-1">
         <button
           type="button"
           onclick="closeClearDataConfirm()"
-          class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold transition"
+          class="flex-1 min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold ux-smooth cursor-pointer"
         >
           取消
         </button>
@@ -1940,12 +2137,69 @@
           id="confirm-clear-all-data-btn"
           type="button"
           onclick="confirmClearAllLocalData()"
-          class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm transition"
+          class="flex-1 min-h-[44px] px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm ux-smooth cursor-pointer"
         >
           確定清除
         </button>
       </div>
     </div>
+  </div>
+
+  <!-- ==================== MOBILE HAMBURGER NAVIGATION DRAWER ==================== -->
+  <div
+    id="mobile-nav-drawer"
+    class="hidden fixed inset-0 z-50 flex justify-end sm:hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-label="網站選單"
+  >
+    <div class="fixed inset-0 bg-slate-900/50 backdrop-blur-[2px]" onclick="closeMobileNavDrawer()"></div>
+    <nav id="mobile-nav-panel" class="relative w-full max-w-xs bg-white h-full shadow-2xl flex flex-col z-10 ux-smooth">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img src="./favicon.svg" alt="" class="w-8 h-8 rounded-xl shrink-0" />
+          <div class="min-w-0">
+            <div class="text-sm font-bold text-slate-900 truncate">帶組百寶袋</div>
+            <div class="text-[11px] text-slate-500 truncate">更多頁面與工具</div>
+          </div>
+        </div>
+        <button
+          type="button"
+          onclick="closeMobileNavDrawer()"
+          class="w-11 h-11 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center ux-smooth cursor-pointer shrink-0"
+          aria-label="關閉選單"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-4 space-y-2">
+        <a href="./landing.html" class="flex items-center gap-3 min-h-[46px] px-3.5 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-900 text-sm font-bold ux-smooth">
+          <span aria-hidden="true">✨</span><span>功能介紹（Landing Page）</span>
+        </a>
+        <a href="./about.html" class="flex items-center gap-3 min-h-[46px] px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-800 text-sm font-semibold ux-smooth">
+          <span aria-hidden="true">👤</span><span>關於創辦人與審查標準</span>
+        </a>
+        <button type="button" onclick="closeMobileNavDrawer(); openProposalModal();" class="w-full flex items-center gap-3 min-h-[46px] px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-800 text-sm font-semibold ux-smooth text-left cursor-pointer">
+          <span aria-hidden="true">📝</span><span>智能活動計劃書 (.docx)</span>
+        </button>
+        <button type="button" onclick="closeMobileNavDrawer(); openMemberModal();" class="w-full flex items-center gap-3 min-h-[46px] px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-800 text-sm font-semibold ux-smooth text-left cursor-pointer">
+          <span aria-hidden="true">☁️</span><span id="mobile-nav-member-label">雲端同步登入</span>
+        </button>
+        <button type="button" onclick="closeMobileNavDrawer(); openShareModal();" class="w-full flex items-center gap-3 min-h-[46px] px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-800 text-sm font-semibold ux-smooth text-left cursor-pointer">
+          <span aria-hidden="true">📤</span><span>分享畀同工</span>
+        </button>
+        <button type="button" onclick="closeMobileNavDrawer(); refreshActivityCatalog();" class="w-full flex items-center gap-3 min-h-[46px] px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-800 text-sm font-semibold ux-smooth text-left cursor-pointer">
+          <span aria-hidden="true">🔄</span><span>重新整理活動列表</span>
+        </button>
+      </div>
+      <div class="p-4 border-t border-slate-200 bg-slate-50">
+        <a href="https://www.buymeacoffee.com/cobbidea" target="_blank" rel="noopener noreferrer" onclick="trackEvent('click_bmc_support', { source: 'mobile_menu' })" class="w-full inline-flex items-center justify-center gap-2 min-h-[46px] px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-bold shadow-sm ux-smooth">
+          <span>☕ 隨喜請創辦人飲杯咖啡</span>
+        </a>
+      </div>
+    </nav>
   </div>
 
   <!-- ==================== SHARE MODAL ==================== -->
@@ -2224,8 +2478,9 @@
         <button
           type="button"
           onclick="closeProposalModal()"
-          class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center shrink-0 transition"
+          class="w-11 h-11 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center shrink-0 ux-smooth cursor-pointer"
           aria-label="關閉計劃書生成器"
+          data-ux-tip="關閉計劃書生成器 (Esc)"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -2235,46 +2490,60 @@
 
       <!-- Scrollable Body -->
       <div class="flex-1 overflow-y-auto thin-scroll p-4 sm:p-6 space-y-5 bg-slate-50/70">
-        <!-- Paid Membership Status Banner -->
-        <div id="proposal-gate-banner" class="rounded-xl border border-amber-300 bg-amber-50 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-          <div class="text-amber-950 leading-relaxed">
-            <strong>🔒 此為付費會員專屬工具：</strong>你可先填寫參數並預覽時間表框架；登入付費會員帳號（早鳥永久會籍 US$14 買斷終身任用・12/31 絕版；1/1 起改售一年通行證 US$19／月費 US$5）即可即時解鎖<strong>完整 Session Plan、單節換活動、一鍵複製貼上及下載 Word (.docx) 檔案</strong>！
+        <!-- 3-Step Visual Progress Indicator -->
+        <div id="proposal-step-progress" class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:px-5 space-y-2.5 shadow-sm">
+          <div class="flex items-center justify-between gap-2 text-[11px] sm:text-xs font-bold">
+            <span id="proposal-step-1" class="text-indigo-700 flex items-center gap-1.5">① 設定參數</span>
+            <span id="proposal-step-2" class="text-slate-400 flex items-center gap-1.5">② 預覽與微調 Rundown</span>
+            <span id="proposal-step-3" class="text-slate-400 flex items-center gap-1.5">③ 匯出 Word／複製</span>
           </div>
-          <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <button type="button" onclick="openMemberModalFromProposal('buy')" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold transition">🛒 立即解鎖</button>
-            <button type="button" onclick="openMemberModalFromProposal('primary')" class="px-3 py-1.5 rounded-lg bg-[#1E293B] hover:bg-[#0F172A] text-white font-bold transition">🔑 會員登入</button>
+          <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden" role="progressbar" aria-label="計劃書生成進度" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" id="proposal-progress-bar">
+            <div id="proposal-progress-fill" class="h-full rounded-full bg-indigo-600 ux-smooth" style="width: 33%;"></div>
           </div>
         </div>
 
-        <!-- Parameter Form -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4 shadow-sm">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm font-bold text-slate-900">1️⃣ 設定活動參數</h3>
-            <span class="text-[11px] text-slate-500">系統將按「破冰 → 核心體驗 →（小休）→ 深化 → 收結」自動排程</span>
+        <!-- Status Banner (Honest Free-Mode Default) -->
+        <div id="proposal-gate-banner" class="rounded-xl border border-emerald-200 bg-emerald-50/90 p-3 text-xs text-emerald-900 flex items-center justify-between gap-2">
+          <span>🎉 <strong>全面免費開放：</strong>系統會從全站免費活動自動配搭，支援無限次一鍵複製與下載標準 Word (.docx) 計劃書！</span>
+        </div>
+
+        <!-- Parameter Form (Grouped by Law of Proximity) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 space-y-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+              <span>1️⃣ 設定活動參數</span>
+              <button type="button" class="ux-tip-btn" aria-label="什麼是 Rundown" data-ux-tip="Rundown 即活動流程跑程表，按「破冰 → 核心體驗 →（小休）→ 深化 → 收結」自動計算各時段起訖時間。">i</button>
+            </h3>
+            <div class="flex items-center gap-2">
+              <span id="proposal-autosave-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-semibold">✓ 草稿自動儲存</span>
+              <button type="button" onclick="resetProposalDraft()" class="inline-flex items-center min-h-[36px] px-2.5 rounded-lg text-[11px] font-semibold text-slate-500 hover:text-rose-600 hover:bg-rose-50 ux-smooth cursor-pointer">重設草稿</button>
+            </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            <div class="sm:col-span-2 lg:col-span-2">
-              <label for="proposal-title" class="block text-xs font-bold text-slate-700 mb-1">活動／工作坊名稱</label>
-              <input id="proposal-title" type="text" placeholder="例：青少年團隊建立與溝通體驗工作坊" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-900 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none" />
-            </div>
-            <div>
-              <label for="proposal-org" class="block text-xs font-bold text-slate-700 mb-1">舉辦機構／負責社工（選填）</label>
-              <input id="proposal-org" type="text" placeholder="例：綜合青少年服務中心／陳姑娘" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-900 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none" />
-            </div>
+          <!-- Group 1: Basic Event Info -->
+          <div class="space-y-3">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">基本活動資料</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              <div class="sm:col-span-2 lg:col-span-2">
+                <label for="proposal-title" class="block text-xs font-bold text-slate-700 mb-1">活動／工作坊名稱</label>
+                <input id="proposal-title" type="text" placeholder="例：青少年團隊建立與溝通體驗工作坊" class="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-900 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none ux-smooth" />
+              </div>
+              <div>
+                <label for="proposal-org" class="block text-xs font-bold text-slate-700 mb-1">舉辦機構／負責社工（選填）</label>
+                <input id="proposal-org" type="text" placeholder="例：綜合青少年服務中心／陳姑娘" class="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-900 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none ux-smooth" />
+              </div>
 
-            <div>
-              <label for="proposal-date" class="block text-xs font-bold text-slate-700 mb-1">活動日期</label>
-              <input id="proposal-date" type="date" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-900 focus:border-indigo-500 outline-none" />
-            </div>
-            <div>
-              <label for="proposal-start-time" class="block text-xs font-bold text-slate-700 mb-1">開始時間</label>
-              <input id="proposal-start-time" type="time" value="14:00" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-900 focus:border-indigo-500 outline-none" />
-            </div>
-            <div>
-              <label for="proposal-duration" class="block text-xs font-bold text-slate-700 mb-1">活動總時長（分鐘）</label>
-              <div class="flex items-center gap-1.5">
-                <select id="proposal-duration" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-900 focus:border-indigo-500 outline-none">
+              <div>
+                <label for="proposal-date" class="block text-xs font-bold text-slate-700 mb-1">活動日期</label>
+                <input id="proposal-date" type="date" class="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-900 focus:border-indigo-500 outline-none ux-smooth" />
+              </div>
+              <div>
+                <label for="proposal-start-time" class="block text-xs font-bold text-slate-700 mb-1">開始時間</label>
+                <input id="proposal-start-time" type="time" value="14:00" class="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-900 focus:border-indigo-500 outline-none ux-smooth" />
+              </div>
+              <div>
+                <label for="proposal-duration" class="block text-xs font-bold text-slate-700 mb-1">活動總時長（分鐘）</label>
+                <select id="proposal-duration" class="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-900 focus:border-indigo-500 outline-none ux-smooth">
                   <option value="60">60 分鐘（1 小時）</option>
                   <option value="90">90 分鐘（1.5 小時）</option>
                   <option value="120" selected>120 分鐘（2 小時）</option>
@@ -2283,106 +2552,116 @@
                 </select>
               </div>
             </div>
+          </div>
 
-            <div>
-              <label for="proposal-size" class="block text-xs font-bold text-slate-700 mb-1">人數規模</label>
-              <select id="proposal-size" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-900 focus:border-indigo-500 outline-none">
-                <option value="小組(4-8人)">小組 (4–8 人)</option>
-                <option value="中班(9-20人)" selected>中班 (9–20 人)</option>
-                <option value="大組(21-40人)">大組 (21–40 人)</option>
-                <option value="全場(40+)">全場 (40 人以上)</option>
-                <option value="百人講座(100+)">百人講座 (100 人以上)</option>
-              </select>
-            </div>
-            <div>
-              <label for="proposal-venue" class="block text-xs font-bold text-slate-700 mb-1">場地環境（室內／戶外）</label>
-              <select id="proposal-venue" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-900 focus:border-indigo-500 outline-none">
-                <option value="室內坐定定">室內坐定定（課室／會議室）</option>
-                <option value="室內空地" selected>室內空地（活動室／禮堂）</option>
-                <option value="戶外草地">戶外草地／營地</option>
-              </select>
-            </div>
-            <div>
-              <label for="proposal-materials" class="block text-xs font-bold text-slate-700 mb-1">物資準備限制</label>
-              <select id="proposal-materials" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-900 focus:border-indigo-500 outline-none">
-                <option value="零物資">零物資（免預備任何道具）</option>
-                <option value="簡單文具" selected>可備簡單文具（紙筆／便利貼）</option>
-                <option value="不限">可備道具（不限物資）</option>
-              </select>
-            </div>
+          <!-- Group 2: Audience, Venue & Safety -->
+          <div class="space-y-3">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">對象、場地與安全界線</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              <div>
+                <label for="proposal-size" class="block text-xs font-bold text-slate-700 mb-1">人數規模</label>
+                <select id="proposal-size" class="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-900 focus:border-indigo-500 outline-none ux-smooth">
+                  <option value="小組(4-8人)">小組 (4–8 人)</option>
+                  <option value="中班(9-20人)" selected>中班 (9–20 人)</option>
+                  <option value="大組(21-40人)">大組 (21–40 人)</option>
+                  <option value="全場(40+)">全場 (40 人以上)</option>
+                  <option value="百人講座(100+)">百人講座 (100 人以上)</option>
+                </select>
+              </div>
+              <div>
+                <label for="proposal-venue" class="block text-xs font-bold text-slate-700 mb-1">場地環境（室內／戶外）</label>
+                <select id="proposal-venue" class="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-900 focus:border-indigo-500 outline-none ux-smooth">
+                  <option value="室內坐定定">室內坐定定（課室／會議室）</option>
+                  <option value="室內空地" selected>室內空地（活動室／禮堂）</option>
+                  <option value="戶外草地">戶外草地／營地</option>
+                </select>
+              </div>
+              <div>
+                <label for="proposal-materials" class="block text-xs font-bold text-slate-700 mb-1">物資準備限制</label>
+                <select id="proposal-materials" class="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-900 focus:border-indigo-500 outline-none ux-smooth">
+                  <option value="零物資">零物資（免預備任何道具）</option>
+                  <option value="簡單文具" selected>可備簡單文具（紙筆／便利貼）</option>
+                  <option value="不限">可備道具（不限物資）</option>
+                </select>
+              </div>
 
-            <div>
-              <label for="proposal-audience" class="block text-xs font-bold text-slate-700 mb-1">對象年齡／共融組別</label>
-              <select id="proposal-audience" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-900 focus:border-indigo-500 outline-none">
-                <option value="兒童青少年" selected>兒童／青少年（中學生・大專）</option>
-                <option value="成人職場">成人／企業職場團隊</option>
-                <option value="親子家庭">親子家庭</option>
-                <option value="SEN 友善">SEN 友善（專注／感官支援）</option>
-                <option value="幼兒(2-6歲)">幼兒（2–6 歲）</option>
-                <option value="幼稚園">幼稚園（K1–K3）</option>
-                <option value="小學">小學（P1–P6）</option>
-                <option value="中學">中學（F1–F6）</option>
-                <option value="大學">大學（院系／宿舍／學會）</option>
-                <option value="大學迎新營">大學迎新營（O-Camp）</option>
-                <option value="夫妻">夫妻／婚姻工作坊</option>
-                <option value="戀人">戀人／情侶拍拖</option>
-                <option value="跨代">跨代共融</option>
-                <option value="長者・輪椅友善">長者・輪椅友善</option>
-                <option value="照顧者">照顧者喘息支援</option>
-                <option value="少數族裔">少數族裔共融</option>
-                <option value="基督教／學校團契">基督教／學校團契</option>
-                <option value="全年齡">全年齡／混合組別</option>
-              </select>
-            </div>
-            <div>
-              <label for="proposal-awkwardness" class="block text-xs font-bold text-slate-700 mb-1">最高可接受能量／尷尬度</label>
-              <select id="proposal-awkwardness" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-900 focus:border-indigo-500 outline-none">
-                <option value="零尷尬">只選 🟢 零尷尬（慢熱／保守組）</option>
-                <option value="微熱身" selected>🟢 零尷尬 ＋ 🟡 微熱身（最穩陣）</option>
-                <option value="不限">不限（含 🔴 高能量動態遊戲）</option>
-              </select>
-            </div>
-            <div class="flex flex-col justify-end">
-              <div class="text-xs font-bold text-slate-700 mb-1.5">流程自動配置</div>
-              <div class="flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-700">
-                <label class="inline-flex items-center gap-1 cursor-pointer">
-                  <input id="proposal-opt-checkin" type="checkbox" checked class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
-                  <span>報到契約(10m)</span>
+              <div>
+                <label for="proposal-audience" class="block text-xs font-bold text-slate-700 mb-1">對象年齡／共融組別</label>
+                <select id="proposal-audience" class="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-900 focus:border-indigo-500 outline-none ux-smooth">
+                  <option value="兒童青少年" selected>兒童／青少年（中學生・大專）</option>
+                  <option value="成人職場">成人／企業職場團隊</option>
+                  <option value="親子家庭">親子家庭</option>
+                  <option value="SEN 友善">SEN 友善（專注／感官支援）</option>
+                  <option value="幼兒(2-6歲)">幼兒（2–6 歲）</option>
+                  <option value="幼稚園">幼稚園（K1–K3）</option>
+                  <option value="小學">小學（P1–P6）</option>
+                  <option value="中學">中學（F1–F6）</option>
+                  <option value="大學">大學（院系／宿舍／學會）</option>
+                  <option value="大學迎新營">大學迎新營（O-Camp）</option>
+                  <option value="夫妻">夫妻／婚姻工作坊</option>
+                  <option value="戀人">戀人／情侶拍拖</option>
+                  <option value="跨代">跨代共融</option>
+                  <option value="長者・輪椅友善">長者・輪椅友善</option>
+                  <option value="照顧者">照顧者喘息支援</option>
+                  <option value="少數族裔">少數族裔共融</option>
+                  <option value="基督教／學校團契">基督教／學校團契</option>
+                  <option value="全年齡">全年齡／混合組別</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label for="proposal-awkwardness" class="flex items-center gap-1.5 text-xs font-bold text-slate-700 mb-1">
+                  <span>最高可接受能量／尷尬度</span>
+                  <button type="button" class="ux-tip-btn" aria-label="解釋尷尬度分級" data-ux-tip="🟢 零尷尬：免個人表現、坐定定即玩；🟡 微熱身：輕微互動與小組討論；🔴 高能量：肢體動態或角色扮演。">i</button>
                 </label>
-                <label class="inline-flex items-center gap-1 cursor-pointer">
-                  <input id="proposal-opt-break" type="checkbox" checked class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
-                  <span>中場小休(10m)</span>
-                </label>
-                <label class="inline-flex items-center gap-1 cursor-pointer">
-                  <input id="proposal-opt-wrapup" type="checkbox" checked class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
-                  <span>問卷合照(5m)</span>
-                </label>
+                <select id="proposal-awkwardness" class="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-900 focus:border-indigo-500 outline-none ux-smooth">
+                  <option value="零尷尬">只選 🟢 零尷尬（慢熱／保守組）</option>
+                  <option value="微熱身" selected>🟢 零尷尬 ＋ 🟡 微熱身（最穩陣）</option>
+                  <option value="不限">不限（含 🔴 高能量動態遊戲）</option>
+                </select>
               </div>
             </div>
           </div>
 
-          <!-- Core Goals Multi-Select -->
-          <div class="space-y-1.5 pt-1">
-            <div class="text-xs font-bold text-slate-700">核心主題目標（可複選，系統會優先配搭相關活動）</div>
-            <div id="proposal-goals-group" class="flex flex-wrap gap-1.5 text-xs">
-              <label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer"><input type="checkbox" value="破冰認識" checked class="rounded text-indigo-600" /><span>破冰認識</span></label>
-              <label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer"><input type="checkbox" value="團隊溝通" checked class="rounded text-indigo-600" /><span>團隊溝通</span></label>
-              <label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer"><input type="checkbox" value="信任協作" checked class="rounded text-indigo-600" /><span>信任協作</span></label>
-              <label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer"><input type="checkbox" value="壓力與價值觀" class="rounded text-indigo-600" /><span>壓力與價值觀</span></label>
-              <label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer"><input type="checkbox" value="能量重啟" class="rounded text-indigo-600" /><span>能量重啟</span></label>
-              <label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer"><input type="checkbox" value="溫暖收結" checked class="rounded text-indigo-600" /><span>溫暖收結</span></label>
-              <label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer"><input type="checkbox" value="長者認知訓練" class="rounded text-indigo-600" /><span>長者認知訓練</span></label>
-              <label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer"><input type="checkbox" value="信仰與生命反思" class="rounded text-indigo-600" /><span>信仰與生命反思</span></label>
+          <!-- Group 3: Auto Slots & Goals -->
+          <div class="space-y-4">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">流程自動配置與核心目標</div>
+            <div class="flex flex-wrap gap-2 text-xs text-slate-700">
+              <label class="inline-flex items-center gap-2 min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer ux-smooth">
+                <input id="proposal-opt-checkin" type="checkbox" checked class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+                <span>報到契約 (10m)</span>
+              </label>
+              <label class="inline-flex items-center gap-2 min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer ux-smooth">
+                <input id="proposal-opt-break" type="checkbox" checked class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+                <span>中場小休 (10m)</span>
+              </label>
+              <label class="inline-flex items-center gap-2 min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer ux-smooth">
+                <input id="proposal-opt-wrapup" type="checkbox" checked class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+                <span>問卷合照 (5m)</span>
+              </label>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="text-xs font-bold text-slate-700">核心主題目標（可複選，系統會優先配搭相關活動）</div>
+              <div id="proposal-goals-group" class="flex flex-wrap gap-2 text-xs">
+                <label class="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer ux-smooth"><input type="checkbox" value="破冰認識" checked class="rounded text-indigo-600" /><span>破冰認識</span></label>
+                <label class="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer ux-smooth"><input type="checkbox" value="團隊溝通" checked class="rounded text-indigo-600" /><span>團隊溝通</span></label>
+                <label class="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer ux-smooth"><input type="checkbox" value="信任協作" checked class="rounded text-indigo-600" /><span>信任協作</span></label>
+                <label class="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer ux-smooth"><input type="checkbox" value="壓力與價值觀" class="rounded text-indigo-600" /><span>壓力與價值觀</span></label>
+                <label class="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer ux-smooth"><input type="checkbox" value="能量重啟" class="rounded text-indigo-600" /><span>能量重啟</span></label>
+                <label class="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer ux-smooth"><input type="checkbox" value="溫暖收結" checked class="rounded text-indigo-600" /><span>溫暖收結</span></label>
+                <label class="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer ux-smooth"><input type="checkbox" value="長者認知訓練" class="rounded text-indigo-600" /><span>長者認知訓練</span></label>
+                <label class="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer ux-smooth"><input type="checkbox" value="信仰與生命反思" class="rounded text-indigo-600" /><span>信仰與生命反思</span></label>
+              </div>
             </div>
           </div>
 
-          <!-- Generate CTA -->
-          <div class="pt-1 flex flex-wrap items-center gap-2">
+          <!-- Generate CTA (Fitts's Law: large primary action directly below last step) -->
+          <div class="pt-1 flex flex-col sm:flex-row sm:items-center gap-2.5">
             <button
               id="proposal-generate-btn"
               type="button"
               onclick="generateProposalPlan()"
-              class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm ux-smooth cursor-pointer"
             >
               <span>⚡ 生成完整活動計劃書 &amp; Rundown</span>
             </button>
@@ -2390,7 +2669,7 @@
               id="proposal-from-basket-btn"
               type="button"
               onclick="generateProposalFromBasket()"
-              class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold transition"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[46px] px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold ux-smooth cursor-pointer"
             >
               <span>📋 改用目前「今日流程籃」生成</span>
             </button>
@@ -2412,7 +2691,7 @@
             type="button"
             onclick="syncProposalToBasket()"
             disabled
-            class="px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold transition disabled:opacity-40 disabled:cursor-not-allowed"
+            class="min-h-[44px] px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold ux-smooth cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
           >
             📥 匯入流程籃
           </button>
@@ -2421,7 +2700,7 @@
             type="button"
             onclick="copyProposalPlainText()"
             disabled
-            class="px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold transition disabled:opacity-40 disabled:cursor-not-allowed"
+            class="min-h-[44px] px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold ux-smooth cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
           >
             💬 複製純文字
           </button>
@@ -2430,7 +2709,7 @@
             type="button"
             onclick="copyProposalRichText()"
             disabled
-            class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition disabled:opacity-40 disabled:cursor-not-allowed"
+            class="min-h-[44px] px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm ux-smooth cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
           >
             📋 複製貼上（Word／Docs）
           </button>
@@ -2439,7 +2718,7 @@
             type="button"
             onclick="downloadProposalDocx()"
             disabled
-            class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition disabled:opacity-40 disabled:cursor-not-allowed"
+            class="min-h-[44px] px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm ux-smooth cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
           >
             📄 下載 Word (.docx)
           </button>
@@ -2450,6 +2729,7 @@
 
   <!-- ==================== SINGLE-TOAST NOTIFICATION ==================== -->
   <div id="toast-container" class="fixed top-20 right-4 left-4 sm:left-auto z-[60] flex justify-end pointer-events-none" aria-live="polite"></div>
+  <div id="ux-floating-tooltip" role="tooltip" data-open="false" class="hidden fixed z-[80] max-w-[260px] px-3 py-2 rounded-xl bg-slate-900/95 text-white text-xs leading-relaxed shadow-xl border border-slate-700/80 pointer-events-none"></div>
 
   <!-- ==================== A4 PRINT-ONLY FACILITATOR SHEET ==================== -->
   
@@ -3323,6 +3603,8 @@
       basketIds: [],
       checkedMaterials: {},
       lastClearedSnapshot: null,
+      lastFilterSnapshot: null,
+      savedScrollY: null,
       sessionMeta: {
         title: "",
         date: getTodayString(),
@@ -3833,7 +4115,21 @@
       const idx = state.favoriteIds.indexOf(id);
       if (idx >= 0) {
         state.favoriteIds.splice(idx, 1);
-        showToast(`已取消收藏「${game.title}」`);
+        const removedIdx = idx;
+        showToast(`已取消收藏「${game.title}」`, {
+          duration: 5000,
+          actionLabel: "↩️ 復原",
+          onAction: () => {
+            if (!state.favoriteIds.includes(id)) {
+              state.favoriteIds.splice(Math.min(removedIdx, state.favoriteIds.length), 0, id);
+              persistState();
+              renderFilters();
+              renderCards();
+              if (state.activeModalId === id) updateModalButtons();
+              showToast(`★ 已復原收藏「${game.title}」`);
+            }
+          }
+        });
       } else {
         state.favoriteIds.push(id);
         showToast(`★ 已收藏常用活動：「${game.title}」`);
@@ -3846,6 +4142,27 @@
     }
 
     function resetAllFilters(silent = false) {
+      const hadActive = Boolean(
+        state.keyword.trim() ||
+        state.rescueMode ||
+        state.favoritesOnly ||
+        state.printKitOnly ||
+        state.mcCueOnly ||
+        state.sortBy !== "default" ||
+        countActiveFilters() > 0
+      );
+      if (hadActive && !silent) {
+        state.lastFilterSnapshot = {
+          keyword: state.keyword,
+          filters: { ...state.filters },
+          rescueMode: state.rescueMode,
+          rescueIds: [...state.rescueIds],
+          favoritesOnly: state.favoritesOnly,
+          printKitOnly: state.printKitOnly,
+          mcCueOnly: state.mcCueOnly,
+          sortBy: state.sortBy
+        };
+      }
       state.keyword = "";
       state.rescueMode = false;
       state.rescueIds = [];
@@ -3863,7 +4180,38 @@
       if (sortEl) sortEl.value = "default";
       syncStateToURL();
       renderAll();
-      if (!silent) showToast("已重設全部搜尋與篩選條件");
+      if (!silent) {
+        if (hadActive && state.lastFilterSnapshot) {
+          showToast("已重設全部搜尋與篩選條件", {
+            duration: 5000,
+            actionLabel: "↩️ 復原篩選",
+            onAction: undoResetFilters
+          });
+        } else {
+          showToast("目前已是預設顯示全部活動");
+        }
+      }
+    }
+
+    function undoResetFilters() {
+      const snap = state.lastFilterSnapshot;
+      if (!snap) return;
+      state.keyword = snap.keyword;
+      state.filters = { ...snap.filters };
+      state.rescueMode = snap.rescueMode;
+      state.rescueIds = [...snap.rescueIds];
+      state.favoritesOnly = snap.favoritesOnly;
+      state.printKitOnly = snap.printKitOnly;
+      state.mcCueOnly = snap.mcCueOnly;
+      state.sortBy = snap.sortBy;
+      state.lastFilterSnapshot = null;
+      const searchEl = document.getElementById("search-input");
+      if (searchEl) searchEl.value = state.keyword;
+      const sortEl = document.getElementById("sort-select");
+      if (sortEl) sortEl.value = state.sortBy;
+      syncStateToURL();
+      renderAll();
+      showToast("已復原原本搜尋與篩選條件");
     }
 
     function clearSearch() {
@@ -3969,7 +4317,9 @@
       const proposalModalOpen = !document.getElementById("proposal-modal").classList.contains("hidden");
       const mcModalEl = document.getElementById("mc-cue-modal");
       const mcModalOpen = mcModalEl && !mcModalEl.classList.contains("hidden");
-      if (modalOpen || drawerOpen || mobileFilterOpen || clearConfirmOpen || memberModalOpen || shareModalOpen || presetConfirmOpen || proposalModalOpen || mcModalOpen) {
+      const mobileNavEl = document.getElementById("mobile-nav-drawer");
+      const mobileNavOpen = mobileNavEl && !mobileNavEl.classList.contains("hidden");
+      if (modalOpen || drawerOpen || mobileFilterOpen || clearConfirmOpen || memberModalOpen || shareModalOpen || presetConfirmOpen || proposalModalOpen || mcModalOpen || mobileNavOpen) {
         document.body.classList.add("overflow-hidden");
       } else {
         document.body.classList.remove("overflow-hidden");
@@ -4205,13 +4555,13 @@
         headerFavBtn.setAttribute("aria-pressed", String(state.favoritesOnly));
         if (state.favoritesOnly) {
           headerFavBtn.className =
-            "inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl border border-amber-400 bg-amber-100 text-amber-950 text-xs sm:text-sm font-bold transition shadow-sm";
+            "inline-flex items-center justify-center gap-1 sm:gap-1.5 min-h-[44px] min-w-[44px] px-2.5 sm:px-3 py-2 rounded-xl border border-amber-400 bg-amber-100 text-amber-950 text-xs sm:text-sm font-bold ux-smooth shadow-sm cursor-pointer";
           headerFavIcon.textContent = "★";
           headerFavCount.className =
             "inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[11px] font-bold bg-amber-500 text-white";
         } else {
           headerFavBtn.className =
-            "inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-amber-50 text-slate-700 text-xs sm:text-sm font-semibold transition";
+            "inline-flex items-center justify-center gap-1 sm:gap-1.5 min-h-[44px] min-w-[44px] px-2.5 sm:px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-amber-50 text-slate-700 text-xs sm:text-sm font-semibold ux-smooth cursor-pointer";
           headerFavIcon.textContent = state.favoriteIds.length > 0 ? "★" : "☆";
           headerFavCount.className =
             "inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700";
@@ -4301,6 +4651,7 @@
       }
 
       renderQuickThemeStrip();
+      renderCatalogBreadcrumb();
 
       // Rescue banner visibility
       const rescueBanner = document.getElementById("rescue-banner");
@@ -6652,7 +7003,9 @@
       } else if (isLocked) {
         topLeftBadge = `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-900/80 text-white backdrop-blur-sm shadow-sm">🔒 ${escapeHtml(packMeta ? packMeta.short : "專題包")}</span>`;
       } else if (game.isLimitedFree) {
-        topLeftBadge = `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-rose-600/90 text-white backdrop-blur-sm shadow-sm">🎄 派對限時免費</span>`;
+        topLeftBadge = SITE_OPEN_FREE_MODE
+          ? `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-600/90 text-white backdrop-blur-sm shadow-sm">🎄 派對精選</span>`
+          : `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-rose-600/90 text-white backdrop-blur-sm shadow-sm">🎄 派對限時免費</span>`;
       } else if (game.isFreeTrial && !isPackOwned(game.pack)) {
         topLeftBadge = `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-emerald-800 border border-emerald-200/90 backdrop-blur-sm shadow-sm">🎁 ${escapeHtml(packMeta ? packMeta.short : "專題")}試閱</span>`;
       } else if (packMeta && isPackOwned(game.pack)) {
@@ -6724,11 +7077,12 @@
             <button
               type="button"
               onclick="toggleFavorite('${game.id}', event)"
-              class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full flex items-center justify-center text-sm transition cursor-pointer backdrop-blur-sm shadow-sm ${favBtnCls}"
+              class="ux-fav-hit absolute top-1 right-1 w-11 h-11 flex items-center justify-center cursor-pointer"
               aria-label="${isFav ? "取消收藏" : "收藏活動"}"
               aria-pressed="${isFav}"
+              data-ux-tip="${isFav ? "已收藏（點擊取消）" : "收藏到常用清單"}"
               title="${isFav ? "已收藏（點擊取消）" : "收藏到常用清單"}"
-            >${isFav ? "★" : "☆"}</button>
+            ><span class="w-8 h-8 rounded-full flex items-center justify-center text-sm ux-smooth backdrop-blur-sm shadow-sm ${favBtnCls}">${isFav ? "★" : "☆"}</span></button>
             ${bottomRightBadge ? `<div class="absolute bottom-2.5 right-3">${bottomRightBadge}</div>` : ""}
           </div>
         `
@@ -6743,11 +7097,12 @@
             <button
               type="button"
               onclick="toggleFavorite('${game.id}', event)"
-              class="w-8 h-8 rounded-full flex items-center justify-center text-sm transition cursor-pointer shrink-0 ${favBtnCls}"
+              class="ux-fav-hit w-11 h-11 -mr-1.5 -mt-1 flex items-center justify-center cursor-pointer shrink-0"
               aria-label="${isFav ? "取消收藏" : "收藏活動"}"
               aria-pressed="${isFav}"
+              data-ux-tip="${isFav ? "已收藏（點擊取消）" : "收藏到常用清單"}"
               title="${isFav ? "已收藏（點擊取消）" : "收藏到常用清單"}"
-            >${isFav ? "★" : "☆"}</button>
+            ><span class="w-8 h-8 rounded-full flex items-center justify-center text-sm ux-smooth ${favBtnCls}">${isFav ? "★" : "☆"}</span></button>
           </div>
         `;
 
@@ -6799,22 +7154,23 @@
                 <button
                   type="button"
                   onclick="openMcCueCard('${game.id}')"
-                  class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl ${mcUnlocked ? "bg-[#1E293B] hover:bg-[#0F172A] text-white" : "bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300"} text-xs font-bold shadow-sm transition cursor-pointer whitespace-nowrap"
+                  class="flex-1 inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 py-2.5 rounded-xl ${mcUnlocked ? "bg-[#1E293B] hover:bg-[#0F172A] text-white" : "bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300"} text-xs font-bold shadow-sm ux-smooth cursor-pointer whitespace-nowrap"
                 >
                   <span>${mcUnlocked ? "🎙️ MC 提詞卡" : "🔒 MC 提詞卡"}</span>
                 </button>
                 <button
                   type="button"
                   onclick="openModal('${game.id}')"
-                  class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition shrink-0 cursor-pointer"
+                  class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold ux-smooth shrink-0 cursor-pointer"
                 >
                   <span>教案</span>
                 </button>
                 <button
                   type="button"
                   onclick="toggleBasket('${game.id}')"
+                  data-ux-tip="${inBasket ? "再撳由流程籃移除" : "加入今日流程籃"}"
                   title="${inBasket ? "再撳移除" : "加入今日流程籃"}"
-                  class="px-2.5 py-2.5 rounded-xl text-xs font-bold transition shrink-0 cursor-pointer ${
+                  class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-3 py-2.5 rounded-xl text-xs font-bold ux-smooth shrink-0 cursor-pointer ${
                     inBasket
                       ? "bg-emerald-600 hover:bg-emerald-700 text-white"
                       : "border border-slate-200 bg-white hover:bg-slate-50 text-slate-700"
@@ -6827,15 +7183,16 @@
                 <button
                   type="button"
                   onclick="openModal('${game.id}')"
-                  class="flex-1 inline-flex items-center justify-center gap-1 px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition cursor-pointer"
+                  class="flex-1 inline-flex items-center justify-center gap-1 min-h-[44px] px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold ux-smooth cursor-pointer"
                 >
                   <span>查看教案</span>
                 </button>
                 <button
                   type="button"
                   onclick="toggleBasket('${game.id}')"
+                  data-ux-tip="${inBasket ? "再撳即可由今日流程籃移除" : "加入今日活動流程籃"}"
                   title="${inBasket ? "再撳即可由今日流程籃移除" : "加入今日活動流程籃"}"
-                  class="flex-1 inline-flex items-center justify-center gap-1 px-3 py-2.5 rounded-xl text-xs font-bold transition shadow-sm cursor-pointer ${
+                  class="flex-1 inline-flex items-center justify-center gap-1 min-h-[44px] px-3 py-2.5 rounded-xl text-xs font-bold ux-smooth shadow-sm cursor-pointer ${
                     inBasket
                       ? "bg-emerald-600 hover:bg-emerald-700 text-white"
                       : "bg-[#1E293B] hover:bg-[#0F172A] text-white"
@@ -6926,9 +7283,16 @@
       grid.innerHTML = slice.map((game, index) => buildCardHtml(game, index)).join("");
 
       const remaining = list.length - visibleCount;
+      const pct = list.length > 0 ? Math.round((visibleCount / list.length) * 100) : 100;
+      const progBar = document.getElementById("catalog-progress-bar");
+      const progFill = document.getElementById("catalog-progress-fill");
+      const progText = document.getElementById("catalog-progress-text");
+      if (progBar) progBar.setAttribute("aria-valuenow", String(pct));
+      if (progFill) progFill.style.width = `${pct}%`;
+      if (progText) progText.textContent = `已瀏覽 ${visibleCount} / ${list.length} 個活動（${pct}%）`;
       if (remaining > 0) {
         loadMoreWrap.classList.remove("hidden");
-        loadMoreBtn.textContent = `顯示更多活動（已顯示 ${visibleCount} / ${list.length}，尚餘 ${remaining} 個）`;
+        loadMoreBtn.textContent = `顯示更多活動（尚餘 ${remaining} 個）`;
       } else {
         loadMoreWrap.classList.add("hidden");
       }
@@ -6967,6 +7331,9 @@
         openMemberModal(id, "buy");
         return;
       }
+      if (state.activeModalId === null) {
+        state.savedScrollY = window.scrollY;
+      }
       state.activeModalId = id;
       syncStateToURL();
       trackEvent("view_activity", { activity_id: game.id, activity_title: game.title, pack: game.pack || "free", is_free_trial: Boolean(game.isFreeTrial) });
@@ -6992,14 +7359,39 @@
         metaLineEl.innerHTML = [
           `<span>⏱ ${escapeHtml(shortDur)}</span>`,
           `<span>👥 ${escapeHtml(shortSize)}</span>`,
-          `<span>${escapeHtml(game.awkwardness.replace(/\s+/g, ""))}</span>`,
+          `<span class="inline-flex items-center gap-1">${escapeHtml(game.awkwardness.replace(/\s+/g, ""))}<button type="button" class="ux-tip-btn" aria-label="解釋尷尬度" data-ux-tip="🟢 零尷尬：免個人表現；🟡 微熱身：輕微小組互動；🔴 高能量：肢體動態或角色扮演。">i</button></span>`,
           `<span>${escapeHtml(game.materialsType)}</span>`
         ].join(`<span class="text-slate-300">·</span>`);
       }
 
+      const modalBc = document.getElementById("modal-breadcrumb");
+      if (modalBc) {
+        const crumbs = [];
+        crumbs.push(`<button type="button" onclick="closeModal(); resetAllFilters();" class="hover:text-slate-900 hover:underline font-medium cursor-pointer">全部活動</button>`);
+        let catLabel = "";
+        let catField = "";
+        let catVal = "";
+        if (Array.isArray(game.scenario) && game.scenario[0]) {
+          catLabel = game.scenario[0]; catField = "scenario"; catVal = game.scenario[0];
+        } else if (Array.isArray(game.goal) && game.goal[0]) {
+          catLabel = game.goal[0]; catField = "goal"; catVal = game.goal[0];
+        } else if (Array.isArray(game.audience) && game.audience[0]) {
+          catLabel = game.audience[0]; catField = "audience"; catVal = game.audience[0];
+        }
+        if (catLabel) {
+          crumbs.push(`<span aria-hidden="true" class="text-slate-300">›</span>`);
+          crumbs.push(`<button type="button" onclick="jumpFromBreadcrumb('${escapeJsStr(catField)}', '${escapeJsStr(catVal)}')" class="hover:text-slate-900 hover:underline font-medium cursor-pointer">${escapeHtml(catLabel)}</button>`);
+        }
+        crumbs.push(`<span aria-hidden="true" class="text-slate-300">›</span>`);
+        crumbs.push(`<span class="text-slate-700 font-semibold truncate max-w-[160px] sm:max-w-[260px]" aria-current="page">${escapeHtml(game.title)}</span>`);
+        modalBc.innerHTML = crumbs.join("");
+      }
+
       let heroBadge = "";
       if (game.isLimitedFree) {
-        heroBadge = `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-rose-600/90 text-white backdrop-blur-sm shadow-sm">🎄 派對限時免費</span>`;
+        heroBadge = SITE_OPEN_FREE_MODE
+          ? `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-600/90 text-white backdrop-blur-sm shadow-sm">🎄 派對精選</span>`
+          : `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-rose-600/90 text-white backdrop-blur-sm shadow-sm">🎄 派對限時免費</span>`;
       } else if (game.isFreeTrial && !isPackOwned(game.pack)) {
         heroBadge = `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-emerald-800 border border-emerald-200/90 backdrop-blur-sm shadow-sm">🎁 ${escapeHtml(packMeta ? packMeta.short : "專題")}試閱</span>`;
       } else if (packMeta && isPackOwned(game.pack)) {
@@ -7111,7 +7503,7 @@
             alt="${escapeHtml(game.title)}"
             width="560"
             height="280"
-            class="w-full h-full object-cover block"
+            class="ux-ken-burns w-full h-full object-cover block"
             style="object-position:${art.pos || "center 22%"}"
           />
           <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-900/30 to-transparent pointer-events-none"></div>
@@ -7166,6 +7558,7 @@
         <section class="space-y-3">
           <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
             <span>💡</span><span>4F 引導提問</span>
+            <button type="button" class="ux-tip-btn" aria-label="解釋 4F 引導思考法" data-ux-tip="4F 係經典反思框架：Fact（事實觀察）→ Feeling（感受體驗）→ Finding（發現領悟）→ Future（未來應用）。">i</button>
           </h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div class="rounded-2xl border border-slate-200/80 bg-white p-4 space-y-1.5">
@@ -7246,21 +7639,26 @@
 
       if (inBasket) {
         toggleBtn.className =
-          "flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer whitespace-nowrap";
+          "flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 min-h-[46px] px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm ux-smooth cursor-pointer whitespace-nowrap";
         toggleBtn.innerHTML = "<span>✓ 已加入流程籃</span>";
       } else {
         toggleBtn.className =
-          "flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer whitespace-nowrap";
+          "flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 min-h-[46px] px-6 py-2.5 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs sm:text-sm font-bold shadow-sm ux-smooth cursor-pointer whitespace-nowrap";
         toggleBtn.innerHTML = "<span>＋ 加入流程籃</span>";
       }
     }
 
     function closeModal() {
       const modal = document.getElementById("detail-modal");
+      const restoreY = typeof state.savedScrollY === "number" ? state.savedScrollY : null;
       modal.classList.add("hidden");
       state.activeModalId = null;
+      state.savedScrollY = null;
       syncStateToURL();
       syncBodyScrollLock();
+      if (restoreY !== null) {
+        requestAnimationFrame(() => window.scrollTo({ top: restoreY, behavior: "instant" }));
+      }
     }
 
     // ============================================================================
@@ -7275,8 +7673,24 @@
       }
       const idx = state.basketIds.indexOf(id);
       if (idx >= 0) {
+        const removedIdx = idx;
         state.basketIds.splice(idx, 1);
-        showToast(`已由流程籃移除「${game.title}」`);
+        showToast(`已由流程籃移除「${game.title}」`, {
+          duration: 5500,
+          actionLabel: "↩️ 復原",
+          onAction: () => {
+            if (!state.basketIds.includes(id)) {
+              state.basketIds.splice(Math.min(removedIdx, state.basketIds.length), 0, id);
+              persistState();
+              renderCards();
+              renderBasketUI();
+              renderPrintSheet();
+              if (state.activeModalId) updateModalButtons();
+              scheduleBasketCloudSync(150);
+              showToast(`已復原「${game.title}」至流程籃`);
+            }
+          }
+        });
       } else {
         state.basketIds.push(id);
         showToast(`已加入流程籃：「${game.title}」`);
@@ -7412,14 +7826,32 @@
     }
 
     function removeBasketItem(index) {
-      const removed = getGameById(state.basketIds[index]);
+      const removedId = state.basketIds[index];
+      const removed = getGameById(removedId);
       state.basketIds.splice(index, 1);
       persistState();
       renderCards();
       renderBasketUI();
       renderPrintSheet();
       if (state.activeModalId) updateModalButtons();
-      if (removed) showToast(`已移除「${removed.title}」`);
+      if (removed) {
+        showToast(`已移除「${removed.title}」`, {
+          duration: 5500,
+          actionLabel: "↩️ 復原",
+          onAction: () => {
+            if (!state.basketIds.includes(removedId)) {
+              state.basketIds.splice(Math.min(index, state.basketIds.length), 0, removedId);
+              persistState();
+              renderCards();
+              renderBasketUI();
+              renderPrintSheet();
+              if (state.activeModalId) updateModalButtons();
+              scheduleBasketCloudSync(150);
+              showToast(`已復原「${removed.title}」`);
+            }
+          }
+        });
+      }
       scheduleBasketCloudSync(150);
     }
 
@@ -8076,10 +8508,10 @@
       if (!btn) return;
       const totalWithKit = gamesData.filter((g) => g.printKit || g.hasPrintKit).length;
       if (state.printKitOnly) {
-        btn.className = "hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-emerald-600 bg-emerald-600 text-white text-xs font-bold transition cursor-pointer shadow-sm";
+        btn.className = "hidden md:inline-flex items-center gap-1.5 min-h-[44px] px-3 py-2 rounded-xl border border-emerald-600 bg-emerald-600 text-white text-xs font-bold ux-smooth cursor-pointer shadow-sm";
         btn.innerHTML = `<span>✂️ 列印圖卡（${totalWithKit}）✓</span>`;
       } else {
-        btn.className = "hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-emerald-50 hover:border-emerald-300 text-xs font-semibold text-slate-700 transition cursor-pointer";
+        btn.className = "hidden md:inline-flex items-center gap-1.5 min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-emerald-50 hover:border-emerald-300 text-xs font-semibold text-slate-700 ux-smooth cursor-pointer";
         btn.innerHTML = `<span>✂️ 列印圖卡（${totalWithKit}）</span>`;
       }
     }
@@ -8098,10 +8530,10 @@
       if (!btn) return;
       const totalWithMc = gamesData.filter((g) => supportsMcCueCard(g)).length;
       if (state.mcCueOnly) {
-        btn.className = "hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-[#1E293B] bg-[#1E293B] text-amber-300 text-xs font-bold transition cursor-pointer shadow-sm";
+        btn.className = "hidden md:inline-flex items-center gap-1.5 min-h-[44px] px-3 py-2 rounded-xl border border-[#1E293B] bg-[#1E293B] text-amber-300 text-xs font-bold ux-smooth cursor-pointer shadow-sm";
         btn.innerHTML = `<span>🎙️ MC 提詞（${totalWithMc}）✓</span>`;
       } else {
-        btn.className = "hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-amber-50 hover:border-amber-300 text-xs font-semibold text-slate-700 transition cursor-pointer";
+        btn.className = "hidden md:inline-flex items-center gap-1.5 min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-amber-50 hover:border-amber-300 text-xs font-semibold text-slate-700 ux-smooth cursor-pointer";
         btn.innerHTML = `<span>🎙️ MC 提詞（${totalWithMc}）</span>`;
       }
     }
@@ -8430,9 +8862,11 @@
       }
       container.innerHTML = "";
 
+      const duration = options.duration || 2600;
       const toast = document.createElement("div");
+      toast.setAttribute("role", "status");
       toast.className =
-        "pointer-events-auto bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg border border-slate-700 flex items-center gap-3 transition-all duration-200 opacity-0 translate-y-2 max-w-md";
+        "pointer-events-auto relative overflow-hidden bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-xl border border-slate-700 flex items-center gap-3 ux-smooth opacity-0 translate-y-2 max-w-md";
 
       const textSpan = document.createElement("span");
       textSpan.textContent = message;
@@ -8442,7 +8876,7 @@
         const actionBtn = document.createElement("button");
         actionBtn.type = "button";
         actionBtn.className =
-          "px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold shrink-0 transition";
+          "inline-flex items-center min-h-[36px] px-3 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold shrink-0 ux-smooth cursor-pointer";
         actionBtn.textContent = options.actionLabel;
         actionBtn.onclick = () => {
           if (activeToastTimer) {
@@ -8453,6 +8887,11 @@
           options.onAction();
         };
         toast.appendChild(actionBtn);
+
+        const bar = document.createElement("div");
+        bar.className = "ux-toast-progress";
+        bar.style.setProperty("--toast-ms", `${duration}ms`);
+        toast.appendChild(bar);
       }
 
       container.appendChild(toast);
@@ -8462,12 +8901,11 @@
         toast.classList.add("opacity-100", "translate-y-0");
       });
 
-      const duration = options.duration || 2600;
       activeToastTimer = setTimeout(() => {
         toast.classList.add("opacity-0", "-translate-y-1");
         setTimeout(() => {
           if (toast.parentNode) toast.remove();
-        }, 220);
+        }, 240);
         activeToastTimer = null;
       }, duration);
     }
@@ -8569,14 +9007,30 @@
       timeInput.value = state.sessionMeta.time;
       notesInput.value = state.sessionMeta.notes;
 
+      let metaAutosaveBadgeTimer = null;
       const syncMeta = () => {
         state.sessionMeta.title = titleInput.value;
         state.sessionMeta.date = dateInput.value;
         state.sessionMeta.time = timeInput.value;
         state.sessionMeta.notes = notesInput.value;
-        persistState();
-        renderPrintSheet();
-        scheduleBasketCloudSync(600);
+        const badge = document.getElementById("drawer-meta-storage-badge");
+        if (badge) {
+          badge.textContent = "儲存中…";
+          badge.className = "text-[11px] font-semibold text-amber-700";
+        }
+        clearTimeout(metaAutosaveBadgeTimer);
+        metaAutosaveBadgeTimer = setTimeout(() => {
+          persistState();
+          renderPrintSheet();
+          if (badge) {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, "0");
+            const mm = String(now.getMinutes()).padStart(2, "0");
+            badge.textContent = state.member && state.member.loggedIn ? `✓ 已自動儲存 ${hh}:${mm}（雲端同步）` : `✓ 已自動儲存 ${hh}:${mm}`;
+            badge.className = "text-[11px] font-semibold text-emerald-700";
+          }
+        }, 550);
+        scheduleBasketCloudSync(650);
       };
 
       titleInput.addEventListener("input", syncMeta);
@@ -8614,10 +9068,16 @@
           if (promoModal && !promoModal.classList.contains("hidden")) { closePartyPromoModal(); return; }
           const pkModal = document.getElementById("printkit-modal");
           if (pkModal && !pkModal.classList.contains("hidden")) { closePrintKitModal(); return; }
-          if (!document.getElementById("preset-confirm-modal").classList.contains("hidden")) {
+          hideUxTooltip();
+          const mNav = document.getElementById("mobile-nav-drawer");
+          if (mNav && !mNav.classList.contains("hidden")) {
+            closeMobileNavDrawer();
+          } else if (!document.getElementById("preset-confirm-modal").classList.contains("hidden")) {
             closePresetConfirm();
           } else if (!document.getElementById("clear-data-confirm-modal").classList.contains("hidden")) {
             closeClearDataConfirm();
+          } else if (!document.getElementById("proposal-modal").classList.contains("hidden")) {
+            closeProposalModal();
           } else if (state.activeModalId) {
             closeModal();
           } else if (!document.getElementById("mobile-filter-drawer").classList.contains("hidden")) {
@@ -8689,7 +9149,7 @@
           }
           if (actionsEl) {
             actionsEl.innerHTML = `
-              <a href="https://www.buymeacoffee.com/cobbidea" target="_blank" rel="noopener noreferrer" onclick="trackEvent('click_bmc_support', { source: 'top_bar' })" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold transition cursor-pointer whitespace-nowrap"><span>☕ 請飲咖啡</span></a>
+              <a href="https://www.buymeacoffee.com/cobbidea" target="_blank" rel="noopener noreferrer" onclick="trackEvent('click_bmc_support', { source: 'top_bar' })" class="inline-flex items-center justify-center gap-1 min-h-[44px] px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold ux-smooth cursor-pointer whitespace-nowrap"><span>☕ 請飲咖啡</span></a>
             `;
           }
         }
@@ -9172,20 +9632,21 @@
       if (SITE_OPEN_FREE_MODE) {
         const logged = Boolean(state.member && state.member.loggedIn);
         btn.className = logged
-          ? "inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 text-xs sm:text-[13px] font-bold transition shadow-sm whitespace-nowrap"
-          : "inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs sm:text-[13px] font-semibold transition whitespace-nowrap";
-        icon.textContent = logged ? "☁️" : "☁️";
+          ? "hidden sm:inline-flex items-center gap-1.5 min-h-[44px] px-3 py-2 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 text-xs sm:text-[13px] font-bold ux-smooth shadow-sm whitespace-nowrap cursor-pointer"
+          : "hidden sm:inline-flex items-center gap-1.5 min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs sm:text-[13px] font-semibold ux-smooth whitespace-nowrap cursor-pointer";
+        icon.textContent = "☁️";
         label.textContent = logged ? "已同步" : "雲端同步";
         if (labelMobile) labelMobile.textContent = logged ? "已同步" : "同步";
+        const mNavMember = document.getElementById("mobile-nav-member-label");
+        if (mNavMember) mNavMember.textContent = logged ? "雲端已同步（管理帳號）" : "雲端同步登入";
         if (promoBanner) {
           promoBanner.classList.remove("hidden");
           const cnt = gamesData.length || 1131;
           bannerTitle.textContent = `🎉 全站 ${cnt} 個原創活動、手機 MC 提詞卡與 Word 計劃書全面免費開放`;
-          bannerDesc.innerHTML = `免註冊即用全部教案、4F 反思提問與 152 套 A4 道具圖卡。涵蓋幼稚園／小學／中學／大學、幼兒律動、感統、全齡理財、彩虹傘、沙灘水上、球類、郊野、一個人、飛機、桌遊、迎新營、營火會、長者防腦退化、照顧者與 WhatsApp 遊戲！`;
+          bannerDesc.innerHTML = `免註冊即用全部教案、4F 反思提問與 152 套 A4 道具圖卡。涵蓋幼稚園／小學／中學／大學、醫院復康、雨天備案、婚慶聚會、無障礙共融、職場義工與墟市、幼兒律動、感統、全齡理財、長者防腦退化與 WhatsApp 遊戲！`;
           bannerActions.innerHTML = `
-            <a href="./landing.html" class="sm:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-bold transition whitespace-nowrap">✨ 功能</a>
-            <button type="button" onclick="toggleAllThemesDirectory()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs font-bold shadow-sm transition whitespace-nowrap cursor-pointer">📂 瀏覽全部主題</button>
-            <a href="https://www.buymeacoffee.com/cobbidea" target="_blank" rel="noopener noreferrer" onclick="trackEvent('click_bmc_support', { source: 'banner' })" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold shadow-sm transition whitespace-nowrap">☕ 隨喜支持</a>
+            <button type="button" onclick="toggleAllThemesDirectory()" class="inline-flex items-center justify-center gap-1 min-h-[44px] px-3.5 py-2 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs font-bold shadow-sm ux-smooth whitespace-nowrap cursor-pointer">📂 瀏覽全部主題</button>
+            <a href="https://www.buymeacoffee.com/cobbidea" target="_blank" rel="noopener noreferrer" onclick="trackEvent('click_bmc_support', { source: 'banner' })" class="inline-flex items-center justify-center gap-1 min-h-[44px] px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold shadow-sm ux-smooth whitespace-nowrap">☕ 隨喜支持</a>
           `;
         }
         if (typeof refreshProposalGateUI === "function") {
@@ -9880,7 +10341,7 @@
         title: "聖誕跨年派對",
         label: "聖誕跨年派對零冷場（限時免費）",
         metaTitle: "聖誕／跨年歡樂派對 45 分鐘零冷場流程",
-        metaNotes: "派對聚會｜限時免費至 1/2",
+        metaNotes: "派對聚會｜免費開放",
         ids: ["party-08", "party-04", "party-02", "party-10"]
       },
       {
@@ -9939,7 +10400,7 @@
             type="button"
             onclick="applyPreset('${p.id}')"
             title="共 ${availableGames.length} 個活動｜連轉場預計 ${escapeHtml(dur.rangeText)}"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200/90 bg-white hover:bg-[#1E293B] hover:text-white hover:border-[#1E293B] text-slate-700 text-xs font-medium shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition whitespace-nowrap shrink-0 cursor-pointer"
+            class="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-full border border-slate-200/90 bg-white hover:bg-[#1E293B] hover:text-white hover:border-[#1E293B] text-slate-700 text-xs font-medium shadow-[0_1px_2px_rgba(15,23,42,0.03)] ux-smooth whitespace-nowrap shrink-0 cursor-pointer"
           >
             <span>${p.icon}</span>
             <span>${escapeHtml(displayTitle)}</span>
@@ -9961,17 +10422,7 @@
       });
       if (validIds.length === 0) return;
 
-      if (state.basketIds.length > 0) {
-        pendingPresetId = presetId;
-        const desc = document.getElementById("preset-confirm-desc");
-        if (desc) {
-          desc.innerHTML = `「今日活動流程籃」現已有 <strong>${state.basketIds.length} 個活動</strong>，套用「<strong>${escapeHtml(preset.title)}</strong>」將會取代現有流程及工作坊名稱，確定嗎？`;
-        }
-        document.getElementById("preset-confirm-modal").classList.remove("hidden");
-        syncBodyScrollLock();
-        return;
-      }
-
+      // UX principle #9: apply immediately and offer a generous Undo toast instead of nagging confirm modal.
       executeApplyPreset(preset, validIds);
     }
 
@@ -10027,8 +10478,8 @@
 
       if (hadItems) {
         showToast(`⚡ 已套用「${preset.title}」（${validIds.length} 個活動）`, {
-          duration: 5000,
-          actionLabel: "↩️ 復原",
+          duration: 6000,
+          actionLabel: "↩️ 復原舊流程",
           onAction: undoApplyPreset
         });
       } else {
@@ -10136,6 +10587,7 @@
     }
 
     function openProposalModal() {
+      hydrateProposalDraft();
       const dateEl = document.getElementById("proposal-date");
       if (dateEl && !dateEl.value) {
         dateEl.value = state.sessionMeta.date || getTodayString();
@@ -10145,6 +10597,7 @@
         titleEl.value = state.sessionMeta.title;
       }
       refreshProposalGateUI();
+      updateProposalStepProgress(currentProposal && currentProposal.timeline && currentProposal.timeline.length > 0 ? 2 : 1);
       document.getElementById("proposal-modal").classList.remove("hidden");
       syncBodyScrollLock();
       trackEvent("open_proposal_modal", { is_paid: isPaidMember() ? "yes" : "no" });
@@ -10519,6 +10972,7 @@
 
       currentProposal = buildTimelineFromSlots(params, slots);
       renderProposalResult();
+      updateProposalStepProgress(2);
       trackEvent("generate_proposal_plan", {
         duration: params.totalMins,
         audience: params.audience,
@@ -10582,6 +11036,7 @@
       params.totalMins = slots.reduce((sum, s) => sum + s.minutes, 0);
       currentProposal = buildTimelineFromSlots(params, slots);
       renderProposalResult();
+      updateProposalStepProgress(2);
     }
 
     function swapProposalActivity(slotIndex) {
@@ -10837,6 +11292,7 @@
       closeProposalModal();
       openDrawer();
       scheduleBasketCloudSync(150);
+      updateProposalStepProgress(3);
       showToast(`已將計劃書的 ${ids.length} 個活動同步至「今日流程籃」！`);
     }
 
@@ -10985,6 +11441,7 @@
       if (!currentProposal) return;
       const txt = buildProposalPlainText(currentProposal);
       copyToClipboard(txt, "💬 已複製純文字活動計劃書與 Rundown！");
+      updateProposalStepProgress(3);
       trackEvent("copy_proposal_plain");
     }
 
@@ -11005,6 +11462,7 @@
             })
           ]);
           showToast("📋 已複製含表格格式計劃書，可直接貼上 Word／Google Docs！");
+          updateProposalStepProgress(3);
           trackEvent("copy_proposal_rich");
           return;
         }
@@ -11012,6 +11470,7 @@
         // Fallback to plain copy
       }
       copyToClipboard(plainStr, "📋 已複製完整活動計劃書文字！");
+      updateProposalStepProgress(3);
       trackEvent("copy_proposal_rich_fallback");
     }
 
@@ -11388,8 +11847,22 @@
         showToast("請先按「生成完整活動計劃書」");
         return;
       }
-      triggerDocxDownload(currentProposal);
-      trackEvent("download_proposal_docx", { duration: currentProposal.params.totalMins });
+      const dlBtn = document.getElementById("proposal-download-docx-btn");
+      if (dlBtn) {
+        dlBtn.dataset.origHtml = dlBtn.innerHTML;
+        dlBtn.innerHTML = "<span>⏳ 生成 Word 中…</span>";
+      }
+      setTimeout(() => {
+        try {
+          triggerDocxDownload(currentProposal);
+          updateProposalStepProgress(3);
+          trackEvent("download_proposal_docx", { duration: currentProposal.params.totalMins });
+        } finally {
+          if (dlBtn && dlBtn.dataset.origHtml) {
+            dlBtn.innerHTML = dlBtn.dataset.origHtml;
+          }
+        }
+      }, 60);
     }
 
     function exportBasketToDocx() {
@@ -11494,7 +11967,7 @@
       if (grid) {
         grid.scrollIntoView({ behavior: "smooth", block: "start" });
       }
-      showToast("🎉 已為你篩選 10 個《派對遊戲》（限時免費至 1 月 2 日）！");
+      showToast(SITE_OPEN_FREE_MODE ? "🎉 已為你篩選 10 個《派對遊戲》（全面免費開放）！" : "🎉 已為你篩選 10 個《派對遊戲》！");
       trackEvent("jump_to_party_games", { source: "promo" });
     }
 
@@ -11515,11 +11988,388 @@
       openPartyPromoModal(false);
     }
 
+    // =========================================================================
+    // UI/UX 15-Principle Helpers (Breadcrumbs, Mobile Menu, Tooltips, PTR, Draft Autosave)
+    // =========================================================================
+    const STORAGE_KEY_PROPOSAL_DRAFT = "cobb_proposal_draft_v1";
+    let proposalDraftTimer = null;
+    let lastResetProposalDraft = null;
+    let uxTooltipPinnedBtn = null;
+    let uxLongPressTimer = null;
+
+    function escapeJsStr(str) {
+      return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    function openMobileNavDrawer() {
+      const drawer = document.getElementById("mobile-nav-drawer");
+      const btn = document.getElementById("mobile-nav-menu-btn");
+      if (!drawer) return;
+      drawer.classList.remove("hidden");
+      if (btn) btn.setAttribute("aria-expanded", "true");
+      syncBodyScrollLock();
+    }
+
+    function closeMobileNavDrawer() {
+      const drawer = document.getElementById("mobile-nav-drawer");
+      const btn = document.getElementById("mobile-nav-menu-btn");
+      if (!drawer) return;
+      drawer.classList.add("hidden");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+      syncBodyScrollLock();
+    }
+
+    function jumpFromBreadcrumb(field, value) {
+      if (state.activeModalId) closeModal();
+      state.rescueMode = false;
+      state.rescueIds = [];
+      state.favoritesOnly = false;
+      state.printKitOnly = false;
+      state.mcCueOnly = false;
+      state.keyword = "";
+      for (const cfg of FILTER_CONFIG) state.filters[cfg.key] = "全部";
+      if (field && value && Object.prototype.hasOwnProperty.call(state.filters, field)) {
+        state.filters[field] = value;
+      }
+      state.renderLimit = BATCH_SIZE;
+      const searchEl = document.getElementById("search-input");
+      if (searchEl) searchEl.value = "";
+      syncStateToURL();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderCatalogBreadcrumb() {
+      const nav = document.getElementById("catalog-breadcrumb");
+      if (!nav) return;
+      const items = [];
+      if (state.rescueMode) items.push({ label: "🆘 緊急救場", action: "" });
+      if (state.favoritesOnly) items.push({ label: "★ 我的收藏", action: "toggleFavoritesFilter()" });
+      if (state.mcCueOnly) items.push({ label: "🎙️ MC 提詞卡", action: "toggleMcCueOnly()" });
+      if (state.printKitOnly) items.push({ label: "✂️ A4 列印圖卡", action: "togglePrintKitOnly()" });
+      for (const cfg of FILTER_CONFIG) {
+        const val = state.filters[cfg.key];
+        if (val && val !== "全部") {
+          items.push({ label: `${val}`, action: `jumpFromBreadcrumb('${escapeJsStr(cfg.key)}', '${escapeJsStr(val)}')` });
+        }
+      }
+      if (state.keyword.trim()) {
+        items.push({ label: `搜尋：「${state.keyword.trim()}」`, action: "" });
+      }
+      if (items.length === 0) {
+        nav.classList.add("hidden");
+        nav.classList.remove("flex");
+        nav.innerHTML = "";
+        return;
+      }
+      const parts = [
+        `<button type="button" onclick="resetAllFilters()" class="hover:text-slate-900 hover:underline font-medium cursor-pointer inline-flex items-center min-h-[32px]">首頁（全部 ${gamesData.length} 個活動）</button>`
+      ];
+      items.forEach((it, idx) => {
+        const isLast = idx === items.length - 1;
+        parts.push(`<span aria-hidden="true" class="text-slate-300">›</span>`);
+        if (!isLast && it.action) {
+          parts.push(`<button type="button" onclick="${it.action}" class="hover:text-slate-900 hover:underline font-medium cursor-pointer inline-flex items-center min-h-[32px]">${escapeHtml(it.label)}</button>`);
+        } else {
+          parts.push(`<span class="text-slate-800 font-bold" aria-current="page">${escapeHtml(it.label)}</span>`);
+        }
+      });
+      nav.innerHTML = parts.join("");
+      nav.classList.remove("hidden");
+      nav.classList.add("flex");
+    }
+
+    function showUxTooltip(anchor, text) {
+      const tip = document.getElementById("ux-floating-tooltip");
+      if (!tip || !anchor || !text) return;
+      tip.textContent = text;
+      tip.classList.remove("hidden");
+      tip.setAttribute("data-open", "true");
+      const rect = anchor.getBoundingClientRect();
+      const tipRect = tip.getBoundingClientRect();
+      let left = rect.left + rect.width / 2 - tipRect.width / 2;
+      left = Math.max(12, Math.min(window.innerWidth - tipRect.width - 12, left));
+      let top = rect.bottom + 8;
+      if (top + tipRect.height > window.innerHeight - 12) {
+        top = Math.max(12, rect.top - tipRect.height - 8);
+      }
+      tip.style.left = `${left}px`;
+      tip.style.top = `${top}px`;
+    }
+
+    function hideUxTooltip() {
+      const tip = document.getElementById("ux-floating-tooltip");
+      if (!tip) return;
+      tip.setAttribute("data-open", "false");
+      tip.classList.add("hidden");
+      uxTooltipPinnedBtn = null;
+    }
+
+    function initUxTooltips() {
+      document.addEventListener("pointerenter", (e) => {
+        if (e.pointerType === "touch") return;
+        const el = e.target && e.target.closest ? e.target.closest("[data-ux-tip]") : null;
+        if (!el) return;
+        showUxTooltip(el, el.getAttribute("data-ux-tip"));
+      }, true);
+      document.addEventListener("pointerleave", (e) => {
+        if (e.pointerType === "touch") return;
+        const el = e.target && e.target.closest ? e.target.closest("[data-ux-tip]") : null;
+        if (!el || el === uxTooltipPinnedBtn) return;
+        hideUxTooltip();
+      }, true);
+      document.addEventListener("focusin", (e) => {
+        const el = e.target && e.target.closest ? e.target.closest("[data-ux-tip]") : null;
+        if (el) showUxTooltip(el, el.getAttribute("data-ux-tip"));
+      });
+      document.addEventListener("focusout", (e) => {
+        const el = e.target && e.target.closest ? e.target.closest("[data-ux-tip]") : null;
+        if (el && el !== uxTooltipPinnedBtn) hideUxTooltip();
+      });
+      document.addEventListener("click", (e) => {
+        const tipBtn = e.target && e.target.closest ? e.target.closest(".ux-tip-btn") : null;
+        if (tipBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+          if (uxTooltipPinnedBtn === tipBtn) {
+            hideUxTooltip();
+          } else {
+            uxTooltipPinnedBtn = tipBtn;
+            showUxTooltip(tipBtn, tipBtn.getAttribute("data-ux-tip"));
+          }
+          return;
+        }
+        if (uxTooltipPinnedBtn) hideUxTooltip();
+      });
+      document.addEventListener("touchstart", (e) => {
+        const el = e.target && e.target.closest ? e.target.closest("[data-ux-tip]:not(.ux-tip-btn)") : null;
+        if (!el) return;
+        clearTimeout(uxLongPressTimer);
+        uxLongPressTimer = setTimeout(() => {
+          uxTooltipPinnedBtn = el;
+          showUxTooltip(el, el.getAttribute("data-ux-tip"));
+        }, 480);
+      }, { passive: true });
+      const cancelLP = () => clearTimeout(uxLongPressTimer);
+      document.addEventListener("touchend", cancelLP, { passive: true });
+      document.addEventListener("touchmove", cancelLP, { passive: true });
+      window.addEventListener("scroll", () => { if (uxTooltipPinnedBtn) hideUxTooltip(); }, { passive: true });
+    }
+
+    async function refreshActivityCatalog() {
+      const icon = document.getElementById("desktop-refresh-icon");
+      const ptrEl = document.getElementById("ux-ptr-indicator");
+      const ptrLabel = document.getElementById("ux-ptr-label");
+      if (icon) icon.classList.add("ux-spinning");
+      if (ptrLabel) ptrLabel.textContent = "⏳ 更新活動列表中…";
+      try {
+        const res = await fetch(`./data/games-all.json?v=${encodeURIComponent(DATA_VERSION)}&t=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) {
+          const loaded = await res.json();
+          if (Array.isArray(loaded) && loaded.length > 0) {
+            gamesData = loaded;
+            INITIAL_PUBLIC_GAMES = gamesData.map((g) => ({ ...g }));
+            rebuildSearchIndex();
+          }
+        }
+        if (state.member && state.member.loggedIn && typeof pullCloudBasketNow === "function") {
+          pullCloudBasketNow(true);
+        }
+        renderAll();
+        showToast(`✓ 活動列表已更新（共 ${gamesData.length} 個活動）`);
+      } catch (err) {
+        renderAll();
+        showToast(`目前離線，已顯示快取的 ${gamesData.length} 個活動`);
+      } finally {
+        if (icon) icon.classList.remove("ux-spinning");
+        if (ptrEl) {
+          ptrEl.style.height = "0px";
+          ptrEl.style.opacity = "0";
+        }
+        if (ptrLabel) ptrLabel.textContent = "↓ 下拉更新活動列表";
+      }
+    }
+
+    function initPullToRefresh() {
+      const ptrEl = document.getElementById("ux-ptr-indicator");
+      const ptrLabel = document.getElementById("ux-ptr-label");
+      if (!ptrEl || !ptrLabel) return;
+      let startY = 0;
+      let pulling = false;
+      let pullDist = 0;
+      window.addEventListener("touchstart", (e) => {
+        if (window.scrollY > 0 || document.body.classList.contains("overflow-hidden")) {
+          pulling = false;
+          return;
+        }
+        startY = e.touches[0].clientY;
+        pullDist = 0;
+        pulling = true;
+      }, { passive: true });
+      window.addEventListener("touchmove", (e) => {
+        if (!pulling) return;
+        const dy = e.touches[0].clientY - startY;
+        if (dy > 8 && window.scrollY <= 0) {
+          pullDist = Math.min(76, dy * 0.45);
+          ptrEl.style.height = `${Math.round(pullDist)}px`;
+          ptrEl.style.opacity = String(Math.min(1, pullDist / 42));
+          ptrLabel.textContent = pullDist >= 56 ? "↻ 放手即更新活動列表" : "↓ 下拉更新活動列表";
+        } else {
+          pullDist = 0;
+          ptrEl.style.height = "0px";
+          ptrEl.style.opacity = "0";
+        }
+      }, { passive: true });
+      window.addEventListener("touchend", () => {
+        if (!pulling) return;
+        pulling = false;
+        if (pullDist >= 56) {
+          ptrEl.style.height = "48px";
+          ptrEl.style.opacity = "1";
+          refreshActivityCatalog();
+        } else {
+          ptrEl.style.height = "0px";
+          ptrEl.style.opacity = "0";
+        }
+        pullDist = 0;
+      }, { passive: true });
+    }
+
+    function updateProposalStepProgress(stepNum) {
+      const step = Math.max(1, Math.min(3, stepNum || 1));
+      const fill = document.getElementById("proposal-progress-fill");
+      const bar = document.getElementById("proposal-progress-bar");
+      if (fill) fill.style.width = `${Math.round((step / 3) * 100)}%`;
+      if (bar) bar.setAttribute("aria-valuenow", String(step));
+      [1, 2, 3].forEach((n) => {
+        const el = document.getElementById(`proposal-step-${n}`);
+        if (!el) return;
+        el.className = n <= step
+          ? "text-indigo-700 flex items-center gap-1.5"
+          : "text-slate-400 flex items-center gap-1.5";
+      });
+    }
+
+    function collectProposalDraft() {
+      const goals = Array.from(document.querySelectorAll("#proposal-goals-group input:checked")).map((el) => el.value);
+      return {
+        title: document.getElementById("proposal-title")?.value || "",
+        org: document.getElementById("proposal-org")?.value || "",
+        date: document.getElementById("proposal-date")?.value || "",
+        startTime: document.getElementById("proposal-start-time")?.value || "14:00",
+        duration: document.getElementById("proposal-duration")?.value || "120",
+        size: document.getElementById("proposal-size")?.value || "中班(9-20人)",
+        venue: document.getElementById("proposal-venue")?.value || "室內空地",
+        materials: document.getElementById("proposal-materials")?.value || "簡單文具",
+        audience: document.getElementById("proposal-audience")?.value || "兒童青少年",
+        awkwardness: document.getElementById("proposal-awkwardness")?.value || "微熱身",
+        checkin: Boolean(document.getElementById("proposal-opt-checkin")?.checked),
+        brk: Boolean(document.getElementById("proposal-opt-break")?.checked),
+        wrapup: Boolean(document.getElementById("proposal-opt-wrapup")?.checked),
+        goals
+      };
+    }
+
+    function applyProposalDraft(d) {
+      if (!d || typeof d !== "object") return;
+      const setVal = (id, val) => { const el = document.getElementById(id); if (el && typeof val === "string") el.value = val; };
+      setVal("proposal-title", d.title);
+      setVal("proposal-org", d.org);
+      if (d.date) setVal("proposal-date", d.date);
+      setVal("proposal-start-time", d.startTime);
+      setVal("proposal-duration", d.duration);
+      setVal("proposal-size", d.size);
+      setVal("proposal-venue", d.venue);
+      setVal("proposal-materials", d.materials);
+      setVal("proposal-audience", d.audience);
+      setVal("proposal-awkwardness", d.awkwardness);
+      const setChk = (id, val) => { const el = document.getElementById(id); if (el && typeof val === "boolean") el.checked = val; };
+      setChk("proposal-opt-checkin", d.checkin);
+      setChk("proposal-opt-break", d.brk);
+      setChk("proposal-opt-wrapup", d.wrapup);
+      if (Array.isArray(d.goals)) {
+        const gSet = new Set(d.goals);
+        document.querySelectorAll("#proposal-goals-group input").forEach((el) => {
+          el.checked = gSet.has(el.value);
+        });
+      }
+    }
+
+    function hydrateProposalDraft() {
+      const saved = safeStorageGet(STORAGE_KEY_PROPOSAL_DRAFT, null);
+      if (saved) applyProposalDraft(saved);
+    }
+
+    function saveProposalDraftDebounced() {
+      const badge = document.getElementById("proposal-autosave-badge");
+      if (badge) {
+        badge.textContent = "儲存草稿中…";
+        badge.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold";
+      }
+      clearTimeout(proposalDraftTimer);
+      proposalDraftTimer = setTimeout(() => {
+        safeStorageSet(STORAGE_KEY_PROPOSAL_DRAFT, collectProposalDraft());
+        if (badge) {
+          const now = new Date();
+          const hh = String(now.getHours()).padStart(2, "0");
+          const mm = String(now.getMinutes()).padStart(2, "0");
+          badge.textContent = `✓ 已自動儲存 ${hh}:${mm}`;
+          badge.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-semibold";
+        }
+      }, 700);
+    }
+
+    function resetProposalDraft() {
+      lastResetProposalDraft = collectProposalDraft();
+      safeStorageRemove(STORAGE_KEY_PROPOSAL_DRAFT);
+      applyProposalDraft({
+        title: "", org: "", date: getTodayString(), startTime: "14:00",
+        duration: "120", size: "中班(9-20人)", venue: "室內空地",
+        materials: "簡單文具", audience: "兒童青少年", awkwardness: "微熱身",
+        checkin: true, brk: true, wrapup: true,
+        goals: ["破冰認識", "團隊溝通", "信任協作", "溫暖收結"]
+      });
+      const badge = document.getElementById("proposal-autosave-badge");
+      if (badge) badge.textContent = "✓ 已重設草稿";
+      showToast("已重設活動計劃書草稿", {
+        duration: 5000,
+        actionLabel: "↩️ 復原",
+        onAction: () => {
+          if (lastResetProposalDraft) {
+            applyProposalDraft(lastResetProposalDraft);
+            safeStorageSet(STORAGE_KEY_PROPOSAL_DRAFT, lastResetProposalDraft);
+            lastResetProposalDraft = null;
+            showToast("已復原計劃書草稿");
+          }
+        }
+      });
+    }
+
+    function bindProposalDraftAutosave() {
+      const modal = document.getElementById("proposal-modal");
+      if (!modal) return;
+      modal.querySelectorAll("input, select").forEach((el) => {
+        el.addEventListener("input", saveProposalDraftDebounced);
+        el.addEventListener("change", saveProposalDraftDebounced);
+      });
+    }
+
     // Async Boot: fetch modular ./data/games-all.json (1131 free games)
     async function bootApp() {
       const grid = document.getElementById("activity-grid");
       if (grid) {
-        grid.innerHTML = `<div class="col-span-full py-16 text-center text-sm text-slate-500 font-semibold">🎒 正在載入 1131 個免費實戰活動…</div>`;
+        const skCard = `
+          <div class="rounded-2xl border border-slate-200/80 bg-white overflow-hidden" aria-hidden="true">
+            <div class="h-[150px] ux-skeleton"></div>
+            <div class="p-5 space-y-3">
+              <div class="h-5 w-3/4 rounded ux-skeleton"></div>
+              <div class="h-3.5 w-full rounded ux-skeleton"></div>
+              <div class="h-3.5 w-2/3 rounded ux-skeleton"></div>
+              <div class="flex gap-2 pt-2"><div class="h-11 flex-1 rounded-xl ux-skeleton"></div><div class="h-11 flex-1 rounded-xl ux-skeleton"></div></div>
+            </div>
+          </div>`;
+        grid.setAttribute("aria-busy", "true");
+        grid.innerHTML = `<div class="col-span-full text-center space-y-2 pb-2"><p class="text-xs font-semibold text-slate-500">🎒 正在載入 1131 個免費實戰活動…</p><div class="max-w-xs mx-auto h-1.5 rounded-full bg-slate-200 overflow-hidden"><div class="h-full w-2/3 rounded-full bg-indigo-500 ux-skeleton"></div></div></div>` + skCard.repeat(6);
       }
       try {
         const res = await fetch("./data/games-all.json?v=" + DATA_VERSION);
@@ -11533,15 +12383,20 @@
       } catch (err) {
         console.error("Failed to load games-all.json:", err);
         if (grid) {
+          grid.setAttribute("aria-busy", "false");
           grid.innerHTML = `<div class="col-span-full py-12 text-center text-sm text-rose-700 font-bold">⚠️ 無法載入活動資料庫，請重新整理頁面再試。</div>`;
         }
         return;
       }
+      if (grid) grid.setAttribute("aria-busy", "false");
       const badge = document.getElementById("header-library-badge");
       if (badge) badge.textContent = `共 ${gamesData.length} 個活動`;
       hydrateState();
       const initialActivityId = hydrateFromURL();
       bindEvents();
+      bindProposalDraftAutosave();
+      initUxTooltips();
+      initPullToRefresh();
       initBasketDragAndDrop();
       renderMemberUI();
       renderAll();

@@ -83,13 +83,51 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    :root { color-scheme: light; }
+    :root {
+      color-scheme: light;
+      --ux-ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --ux-dur: 240ms;
+    }
     html { scroll-behavior: smooth; }
     body {
       background-color: #F8FAFC;
       color: #1E293B;
       font-family: "Noto Sans TC", "Noto Sans CJK HK", "Noto Sans CJK TC", "PingFang HK", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
+    }
+    .ux-smooth {
+      transition: background-color 220ms var(--ux-ease), color 220ms var(--ux-ease), border-color 220ms var(--ux-ease), transform 220ms var(--ux-ease);
+    }
+    .about-tip-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-left: 4px;
+      border-radius: 9999px;
+      border: 1px solid #CBD5E1;
+      background: #F1F5F9;
+      color: #475569;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: help;
+      vertical-align: middle;
+    }
+    .about-tip-btn::after {
+      content: "";
+      position: absolute;
+      inset: -12px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
   </style>
 </head>
@@ -105,17 +143,52 @@
           <div class="text-[11px] sm:text-xs text-slate-500 truncate">Cobb Ideology · 現場帶組系統</div>
         </div>
       </a>
-      <a
-        href="./index.html"
-        class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs sm:text-sm font-semibold shadow-sm transition shrink-0 whitespace-nowrap"
-      >
-        <span>← 返回活動搜尋器</span>
-      </a>
+      <div class="flex items-center gap-2 shrink-0">
+        <a
+          href="./landing.html"
+          class="hidden sm:inline-flex items-center gap-1 min-h-[44px] px-3.5 py-2 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs sm:text-sm font-bold ux-smooth whitespace-nowrap"
+        >
+          <span>✨ 功能介紹</span>
+        </a>
+        <a
+          href="./index.html"
+          class="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 sm:px-4 py-2 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs sm:text-sm font-semibold shadow-sm ux-smooth whitespace-nowrap"
+        >
+          <span>← 返回活動搜尋器</span>
+        </a>
+        <button
+          id="about-menu-btn"
+          type="button"
+          onclick="toggleAboutMenu()"
+          class="sm:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 ux-smooth cursor-pointer"
+          aria-label="開啟頁面選單"
+          aria-expanded="false"
+          aria-controls="about-mobile-nav"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
     </div>
+    <nav id="about-mobile-nav" aria-label="手機頁面導覽" class="hidden sm:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2 shadow-sm">
+      <a href="./index.html" class="flex items-center min-h-[44px] px-3.5 py-2 rounded-xl bg-[#1E293B] text-white text-sm font-bold">← 返回活動搜尋器</a>
+      <a href="./landing.html" class="flex items-center min-h-[44px] px-3.5 py-2 rounded-xl bg-indigo-50 text-indigo-900 text-sm font-semibold">✨ 功能介紹</a>
+      <a href="#quality" onclick="toggleAboutMenu(false)" class="flex items-center min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-50 text-slate-800 text-sm font-semibold">🛡️ 質素審查承諾</a>
+      <a href="#copyright" onclick="toggleAboutMenu(false)" class="flex items-center min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-50 text-slate-800 text-sm font-semibold">© 版權與合理使用</a>
+      <a href="mailto:cobbidea@gmail.com" class="flex items-center min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-50 text-slate-800 text-sm font-semibold">✉️ 聯絡創辦人</a>
+    </nav>
   </header>
 
   <!-- Main Editorial Content -->
-  <main class="flex-1 max-w-4xl w-full mx-auto px-5 sm:px-8 py-10 sm:py-16 space-y-10 sm:space-y-12">
+  <main class="flex-1 max-w-4xl w-full mx-auto px-5 sm:px-8 pt-6 pb-12 sm:pt-8 sm:pb-16 space-y-8 sm:space-y-12">
+
+    <!-- Breadcrumbs -->
+    <nav aria-label="麵包屑導覽" class="flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
+      <a href="./index.html" class="inline-flex items-center min-h-[36px] hover:text-slate-900 hover:underline font-medium">首頁（活動庫）</a>
+      <span aria-hidden="true" class="text-slate-300">›</span>
+      <span class="text-slate-800 font-bold" aria-current="page">關於創辦人</span>
+    </nav>
 
     <!-- Hero Section -->
     <section class="bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
@@ -193,7 +266,7 @@
     </article>
 
     <!-- Story Card 3: AI Transparency & Human Supervision -->
-    <article class="rounded-3xl border-2 border-emerald-200/90 bg-gradient-to-br from-emerald-50/80 via-white to-slate-50 shadow-sm p-6 sm:p-10 space-y-5">
+    <article id="quality" class="rounded-3xl border-2 border-emerald-200/90 bg-gradient-to-br from-emerald-50/80 via-white to-slate-50 shadow-sm p-6 sm:p-10 space-y-5">
       <div class="flex items-center gap-3">
         <span class="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-lg shrink-0 shadow-sm">🛡️</span>
         <div>
@@ -212,7 +285,7 @@
       <div class="rounded-2xl bg-white/90 border border-emerald-200 px-5 py-4 flex flex-col sm:flex-row sm:items-center gap-3 text-xs sm:text-sm text-emerald-950">
         <span class="text-lg shrink-0">✅</span>
         <p class="leading-relaxed">
-          <strong>人工把關標準：</strong>貼近香港真實用語與文化脈絡・重視自願參與（Challenge by Choice）・預留長者／輪椅及 SEN 共融變奏・拒絕為玩而玩，保留安全與深度反思空間。
+          <strong>人工把關標準：</strong>貼近香港真實用語與文化脈絡・重視自願參與（Challenge by Choice<button type="button" class="about-tip-btn" aria-label="解釋 Challenge by Choice" data-tip="自願參與原則：容許參加者按當下狀態決定參與程度，有權說『今輪先睇』而不被嘲笑或強迫。">i</button>）・預留長者／輪椅及 SEN 共融變奏・拒絕為玩而玩，保留 4F Debriefing<button type="button" class="about-tip-btn" aria-label="解釋 4F Debriefing" data-tip="4F 引導反思法：Fact（事實）→ Feeling（感受）→ Finding（發現）→ Future（應用）。">i</button> 安全反思空間。
         </p>
       </div>
     </article>
@@ -284,19 +357,19 @@
       <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
         <a
           href="./index.html"
-          class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-sm font-bold shadow-sm transition"
+          class="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-sm font-bold shadow-sm ux-smooth"
         >
           <span>🎒 立即探索 1,131 個免費實戰活動</span>
         </a>
         <a
           href="./landing.html"
-          class="inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-900 text-sm font-bold transition"
+          class="inline-flex items-center justify-center gap-1.5 min-h-[46px] px-5 py-3 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-900 text-sm font-bold ux-smooth"
         >
           <span>✨ 瀏覽功能介紹</span>
         </a>
         <a
           href="mailto:cobbidea@gmail.com?subject=%E3%80%90%E5%B8%B6%E7%B5%84%E7%99%BE%E5%AF%B6%E8%A2%8B%E3%80%91%E6%9F%A5%E8%A9%A2%EF%BC%8F%E5%BB%BA%E8%AD%B0"
-          class="inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 text-sm font-semibold transition"
+          class="inline-flex items-center justify-center gap-1.5 min-h-[46px] px-5 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 text-sm font-semibold ux-smooth"
         >
           <span>✉️ 聯絡創辦人</span>
         </a>
@@ -304,7 +377,7 @@
           href="https://www.buymeacoffee.com/cobbidea"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-950 text-sm font-bold transition"
+          class="inline-flex items-center justify-center gap-1.5 min-h-[46px] px-5 py-3 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-950 text-sm font-bold ux-smooth"
         >
           <span>☕ 請我飲杯咖啡</span>
         </a>
@@ -317,12 +390,65 @@
   <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10 border-t border-slate-200/80 text-xs text-slate-500 space-y-2">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-slate-400">
       <p>專業免責提示：本工具所載活動供一般教育、康樂及成長小組引導參考，不能代替臨床心理評估、心理治療或專業醫療介入；請按參加者身心狀況作安全調整並尊重自願參與原則。</p>
-      <a href="./index.html" class="shrink-0 font-semibold text-slate-600 hover:text-slate-900 hover:underline">返回主頁搜尋器 →</a>
+      <a href="./index.html" class="inline-flex items-center min-h-[44px] shrink-0 font-semibold text-slate-600 hover:text-slate-900 hover:underline">返回主頁搜尋器 →</a>
     </div>
     <p class="text-[11px] text-slate-500">
       © 2026 帶組百寶袋（cobbidea）. All Rights Reserved. 本網站介面、程式碼及教案內容均受版權保護，僅供個人帶組及教學參考；未經書面授權，禁止複製、轉載、二次分發、建立鏡像站點或作任何商業用途。
     </p>
   </footer>
 
+  <div id="about-tooltip" role="tooltip" class="hidden fixed z-50 max-w-[260px] px-3 py-2 rounded-xl bg-slate-900/95 text-white text-xs leading-relaxed shadow-xl pointer-events-none"></div>
+  <script>
+    function toggleAboutMenu(forceState) {
+      const nav = document.getElementById("about-mobile-nav");
+      const btn = document.getElementById("about-menu-btn");
+      if (!nav || !btn) return;
+      const shouldOpen = typeof forceState === "boolean" ? forceState : nav.classList.contains("hidden");
+      nav.classList.toggle("hidden", !shouldOpen);
+      btn.setAttribute("aria-expanded", String(shouldOpen));
+    }
+    (function initAboutTooltips() {
+      const tip = document.getElementById("about-tooltip");
+      if (!tip) return;
+      let pinned = null;
+      const show = (anchor) => {
+        const txt = anchor.getAttribute("data-tip");
+        if (!txt) return;
+        tip.textContent = txt;
+        tip.classList.remove("hidden");
+        const r = anchor.getBoundingClientRect();
+        const tr = tip.getBoundingClientRect();
+        const left = Math.max(12, Math.min(window.innerWidth - tr.width - 12, r.left + r.width / 2 - tr.width / 2));
+        let top = r.bottom + 8;
+        if (top + tr.height > window.innerHeight - 12) top = Math.max(12, r.top - tr.height - 8);
+        tip.style.left = `${left}px`;
+        tip.style.top = `${top}px`;
+      };
+      const hide = () => { tip.classList.add("hidden"); pinned = null; };
+      document.addEventListener("pointerenter", (e) => {
+        if (e.pointerType === "touch") return;
+        const el = e.target.closest && e.target.closest(".about-tip-btn");
+        if (el) show(el);
+      }, true);
+      document.addEventListener("pointerleave", (e) => {
+        if (e.pointerType === "touch") return;
+        const el = e.target.closest && e.target.closest(".about-tip-btn");
+        if (el && el !== pinned) hide();
+      }, true);
+      document.addEventListener("click", (e) => {
+        const el = e.target.closest && e.target.closest(".about-tip-btn");
+        if (el) {
+          e.preventDefault();
+          if (pinned === el) hide();
+          else { pinned = el; show(el); }
+        } else if (pinned) {
+          hide();
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { hide(); toggleAboutMenu(false); }
+      });
+    })();
+  </script>
 </body>
 </html>
