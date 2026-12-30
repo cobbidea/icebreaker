@@ -4763,39 +4763,139 @@
       if (!game) return CARD_ART_META.art_fellow_share;
       const mappedKey = EXACT_CARD_ART_MAP[game.id];
       if (mappedKey && CARD_ART_META[mappedKey]) return CARD_ART_META[mappedKey];
+      const pack = game.pack || "";
       const sc = Array.isArray(game.scenario) ? game.scenario : [];
       const gl = Array.isArray(game.goal) ? game.goal : [];
       const au = Array.isArray(game.audience) ? game.audience : [];
+      const sc0 = sc[0] || "";
+      const gl0 = gl[0] || "";
+      const au0 = au[0] || "";
+      const title = String(game.title || "");
+
+      // 1. Dedicated V3 packs (avoid bus/parenting/generic mismatches)
+      if (pack === "zoom") {
+        return pickArtFromPool(game.id, ["art_whatsapp", "art_party_fivesec", "art_party_taboo", "art_paperpen"]);
+      }
+      if (pack === "lecture100") {
+        return pickArtFromPool(game.id, ["art_leadership", "art_classic_clap", "art_party_mic", "art_fellow_circle"]);
+      }
+      if (pack === "workplace") {
+        return pickArtFromPool(game.id, ["art_leadership", "art_puzzle", "art_getknow", "art_adult_money"]);
+      }
+      if (pack === "gender") {
+        return pickArtFromPool(game.id, ["art_fellow_share", "art_emotion", "art_classic_reflect", "art_getknow"]);
+      }
+      if (pack === "couples") {
+        if (/約會|拍拖|戀人|心動/.test(title)) return CARD_ART_META.art_lovers;
+        if (/婚|夫妻|長老|家務/.test(title)) return CARD_ART_META.art_couple_married;
+        return pickArtFromPool(game.id, ["art_couple_married", "art_lovers"]);
+      }
+
+      // 2. Ultra-niche & physical-venue PRIMARY scenarios (sc[0])
+      if (sc0 === "醫院復康照護") {
+        if (/病童|布偶|紙巾小精靈/.test(title)) return CARD_ART_META.art_sen_breath;
+        if (/中秋|新年|燈謎|賀詞|團年/.test(title)) return CARD_ART_META.art_elderly_riddle;
+        if (/椅背|傳球|舉重|水樽|踏步|毛巾/.test(title)) return CARD_ART_META.art_senior_brain;
+        if (/茶記|大廚|黑膠|廚房|雜貨|摺衫|點心/.test(title)) return CARD_ART_META.art_elderly_dimsum;
+        return pickArtFromPool(game.id, ["art_caregiver", "art_senior_brain"]);
+      }
+      if (sc0 === "雨天備案與補位") {
+        if (/啤牌|撲克|21|暗牌|莊家/.test(title) || sc.includes("Poker card 遊戲")) {
+          return pickArtFromPool(game.id, ["art_poker_table", "art_poker_trade"]);
+        }
+        if (/黑房|無光|暗夜|停電/.test(title) || sc.includes("晚上遊戲")) return CARD_ART_META.art_night;
+        if (/靜音畫|畫/.test(title) || sc.includes("紙筆")) return CARD_ART_META.art_paperpen;
+        if (/急轉彎|爛 Gag|偵探|陷阱/.test(title)) return CARD_ART_META.art_party_fivesec;
+        return pickArtFromPool(game.id, ["art_noprops_finger", "art_classic_clap", "art_noprops_mime"]);
+      }
+      if (sc0 === "婚慶與親戚聚會") {
+        if (/新郎|入門|兄弟|誓詞/.test(title)) return pickArtFromPool(game.id, ["art_lovers", "art_couple_married"]);
+        if (/敬茶|親家|童年|長輩|稱呼/.test(title)) return CARD_ART_META.art_intergen;
+        if (/圓檯|同檯|賓客|舉手指/.test(title)) return CARD_ART_META.art_elderly_dimsum;
+        return pickArtFromPool(game.id, ["art_intergen", "art_party_gift"]);
+      }
+      if (sc0 === "無障礙與低刺激") {
+        if (/博物館|圖書館|展廳|默劇|借書證/.test(title)) return CARD_ART_META.art_noprops_mime;
+        if (/混合辦公|鏡頭|跨螢幕|混線/.test(title) || sc.includes("Zoom／線上視像")) return CARD_ART_META.art_whatsapp;
+        if (/質感|震動|棉繩|視障|聽障/.test(title)) return CARD_ART_META.art_sen_sensory;
+        return pickArtFromPool(game.id, ["art_emotion", "art_classic_reflect", "art_sen_breath"]);
+      }
+      if (sc0 === "職場義工與墟市") {
+        if (/社區|街坊|攤位|翻牌|彈杯|盲夾/.test(title) || sc.includes("嘉年華攤位")) return CARD_ART_META.art_carnival;
+        if (/轉盤|晚宴|筷子|同枱/.test(title)) return CARD_ART_META.art_game_night;
+        if (/賣旗|拍子|接招|笑臉/.test(title)) return CARD_ART_META.art_classic_clap;
+        return pickArtFromPool(game.id, ["art_getknow", "art_leadership"]);
+      }
+      if (sc0 === "彩虹傘") return CARD_ART_META.art_parachute;
+      if (sc0 === "沙灘") return CARD_ART_META.art_beach;
+      if (sc0 === "水上") return CARD_ART_META.art_water;
+      if (sc0 === "營火會") return CARD_ART_META.art_campfire;
+      if (sc0 === "飛機") return CARD_ART_META.art_airplane;
+      if (sc0 === "一個人") return CARD_ART_META.art_solo;
+      if (sc0 === "球類") return CARD_ART_META.art_ball_games;
+      if (sc0 === "郊野") return CARD_ART_META.art_countryside;
+
+      // 3. Dedicated subject curricula PRIMARY goals (gl[0])
+      if (gl0 === "幼兒律動") return CARD_ART_META.art_toddler_move;
+      if (gl0 === "感統") return CARD_ART_META.art_sensory;
+      if (gl0 === "兒童理財") return CARD_ART_META.art_kids_money;
+      if (gl0 === "青少年理財") return CARD_ART_META.art_teen_money;
+      if (gl0 === "成人理財") return CARD_ART_META.art_adult_money;
+      if (gl0 === "長者理財") return CARD_ART_META.art_senior_money;
+      if (gl0 === "長者防腦退化" || gl0 === "長者認知訓練") {
+        return pickArtFromPool(game.id, ["art_senior_brain", "art_elderly_dimsum", "art_elderly_riddle"]);
+      }
+      if (gl0 === "世界公民") return CARD_ART_META.art_world;
+
+      // 4. Special community / relationship PRIMARY audiences (au[0])
+      if (au0 === "少數族裔") return CARD_ART_META.art_minority;
+      if (au0 === "照顧者") return CARD_ART_META.art_caregiver;
+      if (au0 === "跨代") return CARD_ART_META.art_intergen;
+      if (au0 === "戀人") return CARD_ART_META.art_lovers;
+      if (au0 === "夫妻") return CARD_ART_META.art_couple_married;
+
+      // 5. Digital/card PRIMARY scenarios & school PRIMARY audiences (au[0])
+      if (sc0 === "WhatsApp 遊戲") return CARD_ART_META.art_whatsapp;
+      if (sc0 === "Poker card 遊戲") {
+        return pickArtFromPool(game.id, ["art_poker_table", "art_poker_trade", "art_poker_forehead", "art_poker_tower"]);
+      }
+      if (au0 === "幼稚園") return CARD_ART_META.art_kindergarten;
+      if (au0 === "小學") return CARD_ART_META.art_primary_school;
+      if (au0 === "中學") return CARD_ART_META.art_secondary_school;
+      if (au0 === "大學") return CARD_ART_META.art_university;
+
+      // 6. Remaining specific PRIMARY scenarios (sc[0])
+      if (sc0 === "經典桌遊") return pickArtFromPool(game.id, ["art_boardgame", "art_game_night"]);
+      if (sc0 === "嘉年華攤位") return CARD_ART_META.art_carnival;
+      if (sc0 === "晚上遊戲") return CARD_ART_META.art_night;
+
+      // 7. Core PRIMARY goals (gl[0]) — prevents Ocamp/Paperpen from hijacking them
+      if (gl0 === "領袖培訓") return CARD_ART_META.art_leadership;
+      if (gl0 === "解難") return CARD_ART_META.art_puzzle;
+      if (gl0 === "體能") return CARD_ART_META.art_fitness;
+      if (gl0 === "組隊比賽") return CARD_ART_META.art_teamgame;
+      if (gl0 === "情緒") return CARD_ART_META.art_emotion;
+      if (gl0 === "反應") return CARD_ART_META.art_reaction;
+      if (gl0 === "專注") return CARD_ART_META.art_focus;
+      if (gl0 === "記憶力") return CARD_ART_META.art_memory;
+      if (gl0 === "互相認識") return CARD_ART_META.art_getknow;
+
+      // 8. Paper-pen & Ocamp PRIMARY scenarios (sc[0])
+      if (sc0 === "紙筆") return CARD_ART_META.art_paperpen;
+      if (sc0 === "大學迎新營") return CARD_ART_META.art_ocamp;
+
+      // 9. Secondary tag cascade (for generic primary goals like 破冰認識 / 團隊溝通 / 信任協作 / 溫暖收結)
       if (sc.includes("彩虹傘")) return CARD_ART_META.art_parachute;
-      if (sc.includes("沙灘")) return CARD_ART_META.art_beach;
-      if (sc.includes("水上")) return CARD_ART_META.art_water;
-      if (sc.includes("WhatsApp 遊戲")) return CARD_ART_META.art_whatsapp;
       if (sc.includes("營火會")) return CARD_ART_META.art_campfire;
-      if (sc.includes("晚上遊戲")) return CARD_ART_META.art_night;
-      if (sc.includes("大學迎新營")) return CARD_ART_META.art_ocamp;
-      if (sc.includes("嘉年華攤位")) return CARD_ART_META.art_carnival;
-      if (sc.includes("經典桌遊")) return pickArtFromPool(game.id, ["art_boardgame", "art_game_night"]);
+      if (sc.includes("水上")) return CARD_ART_META.art_water;
+      if (sc.includes("沙灘")) return CARD_ART_META.art_beach;
+      if (sc.includes("WhatsApp 遊戲")) return CARD_ART_META.art_whatsapp;
       if (sc.includes("飛機")) return CARD_ART_META.art_airplane;
       if (sc.includes("一個人")) return CARD_ART_META.art_solo;
       if (sc.includes("球類")) return CARD_ART_META.art_ball_games;
       if (sc.includes("郊野")) return CARD_ART_META.art_countryside;
       if (sc.includes("Poker card 遊戲")) {
         return pickArtFromPool(game.id, ["art_poker_table", "art_poker_trade", "art_poker_forehead", "art_poker_tower"]);
-      }
-      if (sc.includes("醫院復康照護")) {
-        return pickArtFromPool(game.id, ["art_caregiver", "art_senior_brain", "art_sen_breath", "art_elderly_riddle"]);
-      }
-      if (sc.includes("雨天備案與補位")) {
-        return pickArtFromPool(game.id, ["art_noprops_finger", "art_classic_clap", "art_party_fivesec", "art_noprops_mime"]);
-      }
-      if (sc.includes("婚慶與親戚聚會")) {
-        return pickArtFromPool(game.id, ["art_couple_married", "art_party_gift", "art_elderly_dimsum", "art_party_fivesec"]);
-      }
-      if (sc.includes("無障礙與低刺激")) {
-        return pickArtFromPool(game.id, ["art_sen_sensory", "art_sen_breath", "art_classic_reflect", "art_fellow_share"]);
-      }
-      if (sc.includes("職場義工與墟市")) {
-        return pickArtFromPool(game.id, ["art_leadership", "art_getknow", "art_teamgame", "art_classic_clap"]);
       }
       if (gl.includes("幼兒律動")) return CARD_ART_META.art_toddler_move;
       if (gl.includes("感統")) return CARD_ART_META.art_sensory;
@@ -4806,16 +4906,12 @@
       if (gl.includes("長者防腦退化") || gl.includes("長者認知訓練")) {
         return pickArtFromPool(game.id, ["art_senior_brain", "art_elderly_dimsum", "art_elderly_riddle"]);
       }
-      if (au.includes("照顧者")) return CARD_ART_META.art_caregiver;
-      if (au.includes("少數族裔")) return CARD_ART_META.art_minority;
       if (gl.includes("世界公民")) return CARD_ART_META.art_world;
-      if (au.includes("夫妻")) return CARD_ART_META.art_couple_married;
-      if (au.includes("戀人")) return CARD_ART_META.art_lovers;
+      if (au.includes("少數族裔")) return CARD_ART_META.art_minority;
+      if (au.includes("照顧者")) return CARD_ART_META.art_caregiver;
       if (au.includes("跨代")) return CARD_ART_META.art_intergen;
-      if (au.includes("幼稚園") || au.includes("幼兒(2-6歲)")) return CARD_ART_META.art_kindergarten;
-      if (au.includes("小學")) return CARD_ART_META.art_primary_school;
-      if (au.includes("中學")) return CARD_ART_META.art_secondary_school;
-      if (au.includes("大學")) return CARD_ART_META.art_university;
+      if (au.includes("戀人") && !au.includes("夫妻")) return CARD_ART_META.art_lovers;
+      if (au.includes("夫妻")) return CARD_ART_META.art_couple_married;
       if (gl.includes("領袖培訓")) return CARD_ART_META.art_leadership;
       if (gl.includes("解難")) return CARD_ART_META.art_puzzle;
       if (gl.includes("體能")) return CARD_ART_META.art_fitness;
@@ -4824,12 +4920,20 @@
       if (gl.includes("反應")) return CARD_ART_META.art_reaction;
       if (gl.includes("專注")) return CARD_ART_META.art_focus;
       if (gl.includes("記憶力")) return CARD_ART_META.art_memory;
-      if (gl.includes("互相認識") || gl.includes("破冰認識")) return CARD_ART_META.art_getknow;
       if (sc.includes("紙筆")) return CARD_ART_META.art_paperpen;
+      if (sc.includes("經典桌遊")) return pickArtFromPool(game.id, ["art_boardgame", "art_game_night"]);
+      if (sc.includes("嘉年華攤位")) return CARD_ART_META.art_carnival;
+      if (sc.includes("晚上遊戲")) return CARD_ART_META.art_night;
+      if (sc.includes("大學迎新營")) return CARD_ART_META.art_ocamp;
+      if (gl.includes("互相認識") || gl.includes("破冰認識")) return CARD_ART_META.art_getknow;
+      if (au.includes("幼稚園") || au.includes("幼兒(2-6歲)")) return CARD_ART_META.art_kindergarten;
+      if (au.includes("小學")) return CARD_ART_META.art_primary_school;
+      if (au.includes("中學")) return CARD_ART_META.art_secondary_school;
+      if (au.includes("大學")) return CARD_ART_META.art_university;
       if (sc.includes("Zoom／線上視像")) {
-        return pickArtFromPool(game.id, ["art_whatsapp", "art_bus_vote", "art_party_fivesec"]);
+        return pickArtFromPool(game.id, ["art_whatsapp", "art_party_fivesec", "art_paperpen"]);
       }
-      return pickArtFromPool(game.id, ["art_classic_rps", "art_classic_clap", "art_fellow_circle", "art_game_night", "art_noprops_mime", "art_parent_back"]);
+      return pickArtFromPool(game.id, ["art_classic_rps", "art_classic_clap", "art_fellow_circle", "art_getknow", "art_noprops_mime"]);
     }
 
     function getMinimalCardAccent(game) {
