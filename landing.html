@@ -1565,6 +1565,24 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"><span id="toast-text"></span><button id="toast-undo" type="button" style="display:none;">復原</button></div>
 
+  <div id="shot-lightbox" class="shot-lightbox" role="dialog" aria-modal="true" aria-label="功能截圖放大檢視">
+    <div class="lb-dialog">
+      <div class="lb-top">
+        <div id="lb-title" class="lb-title"></div>
+        <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
+          <span id="lb-counter" class="lb-counter">1 / 6</span>
+          <button id="lb-close-btn" class="lb-close" type="button" aria-label="關閉放大截圖">✕</button>
+        </div>
+      </div>
+      <div class="lb-stage">
+        <button id="lb-prev-btn" class="lb-arrow prev" type="button" aria-label="上一張截圖">‹</button>
+        <img id="lb-img" src="" alt="" />
+        <button id="lb-next-btn" class="lb-arrow next" type="button" aria-label="下一張截圖">›</button>
+      </div>
+      <div id="lb-cap" class="lb-cap"></div>
+    </div>
+  </div>
+
   <script>
     const PLAYMEH_API_BASE = "https://icebreaker-member-api.cobbidea.workers.dev";
     const DRAFT_KEY = "playmeh_fb_draft_v1";
@@ -1961,22 +1979,5 @@
       });
     })();
   </script>
-  <div id="shot-lightbox" class="shot-lightbox" role="dialog" aria-modal="true" aria-label="功能截圖放大檢視">
-    <div class="lb-dialog">
-      <div class="lb-top">
-        <div id="lb-title" class="lb-title"></div>
-        <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
-          <span id="lb-counter" class="lb-counter">1 / 6</span>
-          <button id="lb-close-btn" class="lb-close" type="button" aria-label="關閉放大截圖">✕</button>
-        </div>
-      </div>
-      <div class="lb-stage">
-        <button id="lb-prev-btn" class="lb-arrow prev" type="button" aria-label="上一張截圖">‹</button>
-        <img id="lb-img" src="" alt="" />
-        <button id="lb-next-btn" class="lb-arrow next" type="button" aria-label="下一張截圖">›</button>
-      </div>
-      <div id="lb-cap" class="lb-cap"></div>
-    </div>
-  </div>
 </body>
 </html>
