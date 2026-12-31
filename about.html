@@ -7,6 +7,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("playmeh_theme_v1") === "dark" ? "dark" : "light";
+        var s = localStorage.getItem("playmeh_font_scale_v1") || "md";
+        if (["sm", "md", "lg", "xl"].indexOf(s) === -1) s = "md";
+        document.documentElement.dataset.theme = t;
+        document.documentElement.dataset.fontScale = s;
+        document.documentElement.classList.toggle("dark", t === "dark");
+      } catch (_) {}
+    })();
+  </script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-1X456L96RC"></script>
   <script>
@@ -25,9 +37,10 @@
   <meta name="theme-color" content="#1E293B" />
 
   <!-- Chrome Tab Favicon & Mobile App Icons -->
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=20261231b" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=20261231b" />
+  <link rel="shortcut icon" href="./favicon.ico?v=20261231b" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=20261231b" />
 
   <!-- Open Graph / WhatsApp / Facebook Share Preview -->
   <meta property="og:type" content="profile" />
@@ -36,13 +49,13 @@
   <meta property="og:url" content="https://cobbidea.github.io/icebreaker/about.html" />
   <meta property="og:title" content="關於創辦人 cobbidea｜玩咩 PlayMeh（原帶組百寶袋）" />
   <meta property="og:description" content="自 2002 年起逾 20 年營會、教會、團契與各類型小組主領實戰，結合 AI 協作提速與創辦人親自監督審查，打造香港前線同工的實戰百寶袋。" />
-  <meta property="og:image" content="https://cobbidea.github.io/icebreaker/og-cover.png?v=20261230" />
+  <meta property="og:image" content="https://cobbidea.github.io/icebreaker/og-cover.png?v=20261231b" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="關於創辦人 cobbidea｜玩咩 PlayMeh（原帶組百寶袋）" />
   <meta name="twitter:description" content="由 2002 年帶組現場出發，AI 協作 × 人工專業把關的香港社工及導師活動庫。" />
-  <meta name="twitter:image" content="https://cobbidea.github.io/icebreaker/og-cover.png?v=20261230" />
+  <meta name="twitter:image" content="https://cobbidea.github.io/icebreaker/og-cover.png?v=20261231b" />
 
   <!-- Structured Data (AboutPage + Person) -->
   <script type="application/ld+json">
@@ -105,6 +118,140 @@
       --ux-ease: cubic-bezier(0.16, 1, 0.3, 1);
       --ux-dur: 240ms;
     }
+
+    /* Shared Font Scale (synced across landing / index / about) */
+    html[data-font-scale="sm"] { font-size: 14.4px; }
+    html[data-font-scale="md"] { font-size: 16px; }
+    html[data-font-scale="lg"] { font-size: 18px; }
+    html[data-font-scale="xl"] { font-size: 20px; }
+
+    /* Shared Dark Mode Overrides (excludes #mc-cue-modal stage theme) */
+    html.dark { color-scheme: dark; }
+    html.dark body { background-color: #0B1120 !important; color: #E2E8F0 !important; }
+    html.dark header { background-color: rgba(15, 23, 42, 0.95) !important; border-color: #263348 !important; }
+    html.dark footer { border-color: #263348 !important; color: #94A3B8 !important; }
+    html.dark .bg-white:not(#mc-cue-modal):not(#mc-cue-modal *),
+    html.dark .bg-white\/95:not(#mc-cue-modal):not(#mc-cue-modal *),
+    html.dark .bg-white\/90:not(#mc-cue-modal):not(#mc-cue-modal *),
+    html.dark .bg-white\/85:not(#mc-cue-modal):not(#mc-cue-modal *) { background-color: #111827 !important; }
+    html.dark .bg-\[\#F8FAFC\]:not(#mc-cue-modal):not(#mc-cue-modal *),
+    html.dark .bg-slate-50:not(#mc-cue-modal):not(#mc-cue-modal *),
+    html.dark .bg-slate-50\/90:not(#mc-cue-modal):not(#mc-cue-modal *),
+    html.dark .bg-slate-50\/80:not(#mc-cue-modal):not(#mc-cue-modal *),
+    html.dark .bg-slate-50\/70:not(#mc-cue-modal):not(#mc-cue-modal *) { background-color: #0F172A !important; }
+    html.dark .bg-slate-100:not(#mc-cue-modal):not(#mc-cue-modal *),
+    html.dark .bg-slate-100\/80:not(#mc-cue-modal):not(#mc-cue-modal *) { background-color: #1E293B !important; }
+    html.dark .bg-slate-200:not(#mc-cue-modal):not(#mc-cue-modal *) { background-color: #263348 !important; }
+    html.dark .hover\:bg-slate-50:hover:not(#mc-cue-modal):not(#mc-cue-modal *),
+    html.dark .hover\:bg-slate-100:hover:not(#mc-cue-modal):not(#mc-cue-modal *),
+    html.dark .hover\:bg-slate-200:hover:not(#mc-cue-modal):not(#mc-cue-modal *) { background-color: #1E293B !important; }
+
+    html.dark .border-slate-100:not(#mc-cue-modal):not(#mc-cue-modal *),
+    html.dark .border-slate-200:not(#mc-cue-modal):not(#mc-cue-modal *),
+    html.dark .border-slate-200\/90:not(#mc-cue-modal):not(#mc-cue-modal *),
+    html.dark .border-slate-200\/80:not(#mc-cue-modal):not(#mc-cue-modal *),
+    html.dark .border-slate-200\/70:not(#mc-cue-modal):not(#mc-cue-modal *),
+    html.dark .border-slate-300:not(#mc-cue-modal):not(#mc-cue-modal *) { border-color: #2D3B52 !important; }
+
+    html.dark .divide-slate-200\/80 > :not([hidden]) ~ :not([hidden]) { border-color: #2D3B52 !important; }
+
+    html.dark .text-slate-950:not(#mc-cue-modal):not(#mc-cue-modal *),
+    html.dark .text-slate-900:not(#mc-cue-modal):not(#mc-cue-modal *),
+    html.dark .text-slate-800:not(#mc-cue-modal):not(#mc-cue-modal *),
+    html.dark .text-\[\#1E293B\]:not(#mc-cue-modal):not(#mc-cue-modal *) { color: #F1F5F9 !important; }
+    html.dark .text-slate-700:not(#mc-cue-modal):not(#mc-cue-modal *),
+    html.dark .text-slate-600:not(#mc-cue-modal):not(#mc-cue-modal *) { color: #CBD5E1 !important; }
+    html.dark .text-slate-500:not(#mc-cue-modal):not(#mc-cue-modal *),
+    html.dark .text-slate-400:not(#mc-cue-modal):not(#mc-cue-modal *) { color: #94A3B8 !important; }
+
+    html.dark input:not([type="checkbox"]):not([type="radio"]):not(#mc-cue-modal *),
+    html.dark select:not(#mc-cue-modal *),
+    html.dark textarea:not(#mc-cue-modal *) {
+      background-color: #0F172A !important;
+      color: #F8FAFC !important;
+      border-color: #3B4C66 !important;
+    }
+    html.dark input::placeholder,
+    html.dark textarea::placeholder { color: #64748B !important; }
+
+    /* Tinted semantic surfaces in dark mode */
+    html.dark .bg-amber-50:not(#mc-cue-modal *),
+    html.dark .bg-amber-50\/90:not(#mc-cue-modal *),
+    html.dark .bg-amber-50\/80:not(#mc-cue-modal *),
+    html.dark .bg-amber-50\/60:not(#mc-cue-modal *) { background-color: rgba(245, 158, 11, 0.14) !important; }
+    html.dark .border-amber-200:not(#mc-cue-modal *),
+    html.dark .border-amber-200\/80:not(#mc-cue-modal *),
+    html.dark .border-amber-300:not(#mc-cue-modal *) { border-color: rgba(251, 191, 36, 0.36) !important; }
+    html.dark .text-amber-950:not(#mc-cue-modal *),
+    html.dark .text-amber-900:not(#mc-cue-modal *),
+    html.dark .text-amber-800:not(#mc-cue-modal *),
+    html.dark .text-amber-700:not(#mc-cue-modal *),
+    html.dark .text-amber-600:not(#mc-cue-modal *) { color: #FCD34D !important; }
+
+    html.dark .bg-emerald-50:not(#mc-cue-modal *),
+    html.dark .bg-emerald-50\/80:not(#mc-cue-modal *),
+    html.dark .bg-emerald-50\/60:not(#mc-cue-modal *) { background-color: rgba(16, 185, 129, 0.14) !important; }
+    html.dark .border-emerald-200:not(#mc-cue-modal *),
+    html.dark .border-emerald-200\/80:not(#mc-cue-modal *),
+    html.dark .border-emerald-300:not(#mc-cue-modal *) { border-color: rgba(52, 211, 153, 0.36) !important; }
+    html.dark .text-emerald-950:not(#mc-cue-modal *),
+    html.dark .text-emerald-900:not(#mc-cue-modal *),
+    html.dark .text-emerald-800:not(#mc-cue-modal *),
+    html.dark .text-emerald-700:not(#mc-cue-modal *) { color: #6EE7B7 !important; }
+
+    html.dark .bg-indigo-50:not(#mc-cue-modal *),
+    html.dark .bg-indigo-50\/80:not(#mc-cue-modal *) { background-color: rgba(99, 102, 241, 0.18) !important; }
+    html.dark .border-indigo-200:not(#mc-cue-modal *) { border-color: rgba(129, 140, 248, 0.38) !important; }
+    html.dark .text-indigo-950:not(#mc-cue-modal *),
+    html.dark .text-indigo-900:not(#mc-cue-modal *),
+    html.dark .text-indigo-800:not(#mc-cue-modal *),
+    html.dark .text-indigo-700:not(#mc-cue-modal *) { color: #C7D2FE !important; }
+
+    html.dark .bg-rose-50:not(#mc-cue-modal *),
+    html.dark .bg-rose-50\/80:not(#mc-cue-modal *) { background-color: rgba(244, 63, 94, 0.16) !important; }
+    html.dark .border-rose-200:not(#mc-cue-modal *),
+    html.dark .border-rose-300:not(#mc-cue-modal *) { border-color: rgba(251, 113, 133, 0.4) !important; }
+    html.dark .text-rose-950:not(#mc-cue-modal *),
+    html.dark .text-rose-800:not(#mc-cue-modal *),
+    html.dark .text-rose-700:not(#mc-cue-modal *),
+    html.dark .text-rose-600:not(#mc-cue-modal *) { color: #FDA4AF !important; }
+
+    /* Gradient banners softened in dark mode */
+    html.dark .from-amber-50, html.dark .from-emerald-50, html.dark .from-indigo-50,
+    html.dark .via-white, html.dark .to-amber-50, html.dark .to-emerald-50, html.dark .to-white,
+    html.dark .from-amber-50\/60, html.dark .to-emerald-50\/60 {
+      --tw-gradient-from: #111827 !important;
+      --tw-gradient-via: #162032 !important;
+      --tw-gradient-to: #111827 !important;
+    }
+
+    /* High-contrast active primary slate button */
+    html.dark .bg-\[\#1E293B\]:not(#mc-cue-modal):not(#mc-cue-modal *) {
+      background-color: #334155 !important;
+      color: #F8FAFC !important;
+      border: 1px solid #475569;
+    }
+    html.dark .bg-\[\#1E293B\]:hover:not(#mc-cue-modal):not(#mc-cue-modal *) {
+      background-color: #475569 !important;
+    }
+    /* Keep dark-mode amber CTA ink dark */
+    html.dark .bg-amber-400, html.dark .bg-amber-300 { color: #0F172A !important; }
+    html.dark .bg-amber-400 span, html.dark .bg-amber-300 span { color: #0F172A !important; }
+    html.dark .bg-emerald-600 { color: #FFFFFF !important; }
+    html.dark .bg-indigo-600 { color: #FFFFFF !important; }
+    html.dark .display-prefs-pop { background-color: #111827 !important; border-color: #3B4C66 !important; color: #F1F5F9 !important; }
+    html.dark .pm-scale-pill.is-active { background-color: #FBBF24 !important; color: #0F172A !important; border-color: #FBBF24 !important; }
+
+    /* Print sheet ALWAYS white paper */
+    @media print {
+      html.dark, html.dark body, html.dark #print-sheet, html.dark #print-sheet * {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        border-color: #CBD5E1 !important;
+      }
+      html[data-font-scale] { font-size: 16px !important; }
+    }
+
     html { scroll-behavior: smooth; }
     body {
       background-color: #F8FAFC;
@@ -154,13 +301,29 @@
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200/90">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-3 sm:gap-4">
       <a id="brand-home-link" href="./landing.html" class="flex items-center gap-3 min-w-0 min-h-[44px] group" title="返回玩咩 PlayMeh 首頁">
-        <img src="./favicon.svg" alt="玩咩 PlayMeh 小羊標誌" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl shrink-0 shadow-sm group-hover:scale-[1.03] transition" />
+        <img src="./favicon.svg?v=20261231b" alt="玩咩 PlayMeh 小羊標誌" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl shrink-0 shadow-sm group-hover:scale-[1.03] transition" />
         <div class="min-w-0">
           <div class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 truncate">玩咩 <span class="text-amber-600">PlayMeh</span></div>
           <div class="text-[11px] sm:text-xs text-slate-500 truncate">最強中文破冰・團康・小組遊戲庫</div>
         </div>
       </a>
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button
+          id="theme-toggle-btn"
+          type="button"
+          onclick="pmToggleTheme()"
+          class="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-base ux-smooth cursor-pointer shrink-0"
+          aria-label="切換深色或淺色模式"
+          title="切換深色／淺色模式"
+        ><span data-pm-theme-icon>🌙</span></button>
+        <button
+          id="display-prefs-btn"
+          type="button"
+          onclick="pmToggleDisplayPopover(event, 'display-prefs-popover')"
+          class="hidden sm:inline-flex items-center justify-center min-w-[44px] h-11 px-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-extrabold ux-smooth cursor-pointer shrink-0"
+          aria-label="調整字體大小"
+          title="調整字體大小"
+        >Aa</button>
         <a
           href="./landing.html"
           class="hidden sm:inline-flex items-center gap-1 min-h-[44px] px-3.5 py-2 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs sm:text-sm font-bold ux-smooth whitespace-nowrap"
@@ -169,9 +332,9 @@
         </a>
         <a
           href="./index.html"
-          class="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 sm:px-4 py-2 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs sm:text-sm font-semibold shadow-sm ux-smooth whitespace-nowrap"
+          class="inline-flex items-center gap-1.5 min-h-[44px] px-3 sm:px-4 py-2 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs sm:text-sm font-semibold shadow-sm ux-smooth whitespace-nowrap"
         >
-          <span>← 返回活動搜尋器</span>
+          <span class="sm:hidden">← 搜尋器</span><span class="hidden sm:inline">← 返回活動搜尋器</span>
         </a>
         <button
           id="about-menu-btn"
@@ -188,7 +351,34 @@
         </button>
       </div>
     </div>
+    <div id="display-prefs-popover" class="display-prefs-pop hidden fixed top-16 right-4 z-50 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl space-y-3" role="dialog" aria-label="顯示與字體設定">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-xs font-extrabold text-slate-800">深色／淺色模式</span>
+        <button type="button" onclick="pmToggleTheme()" class="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-800 cursor-pointer"><span data-pm-theme-label>🌙 深色</span></button>
+      </div>
+      <div class="space-y-1.5">
+        <div class="text-xs font-extrabold text-slate-600">字體大小</div>
+        <div class="grid grid-cols-4 gap-1.5">
+          <button type="button" data-pm-scale="sm" onclick="pmSetScale('sm')" class="pm-scale-pill min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer">小</button>
+          <button type="button" data-pm-scale="md" onclick="pmSetScale('md')" class="pm-scale-pill min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer">標準</button>
+          <button type="button" data-pm-scale="lg" onclick="pmSetScale('lg')" class="pm-scale-pill min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer">大</button>
+          <button type="button" data-pm-scale="xl" onclick="pmSetScale('xl')" class="pm-scale-pill min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer">特大</button>
+        </div>
+      </div>
+    </div>
     <nav id="about-mobile-nav" aria-label="手機頁面導覽" class="hidden sm:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2 shadow-sm">
+      <div class="rounded-2xl border border-slate-200 bg-slate-50 p-3 space-y-2 mb-1">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-extrabold text-slate-800">🎨 顯示設定</span>
+          <button type="button" onclick="pmToggleTheme()" class="inline-flex items-center justify-center min-h-[40px] px-3 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-800 cursor-pointer"><span data-pm-theme-label>🌙 深色</span></button>
+        </div>
+        <div class="grid grid-cols-4 gap-1.5">
+          <button type="button" data-pm-scale="sm" onclick="pmSetScale('sm')" class="pm-scale-pill min-h-[40px] rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 cursor-pointer">小</button>
+          <button type="button" data-pm-scale="md" onclick="pmSetScale('md')" class="pm-scale-pill min-h-[40px] rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 cursor-pointer">標準</button>
+          <button type="button" data-pm-scale="lg" onclick="pmSetScale('lg')" class="pm-scale-pill min-h-[40px] rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 cursor-pointer">大</button>
+          <button type="button" data-pm-scale="xl" onclick="pmSetScale('xl')" class="pm-scale-pill min-h-[40px] rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 cursor-pointer">特大</button>
+        </div>
+      </div>
       <a href="./index.html" class="flex items-center min-h-[44px] px-3.5 py-2 rounded-xl bg-[#1E293B] text-white text-sm font-bold">← 返回活動搜尋器</a>
       <a href="./landing.html" class="flex items-center min-h-[44px] px-3.5 py-2 rounded-xl bg-indigo-50 text-indigo-900 text-sm font-semibold">🐑 玩咩 PlayMeh 首頁</a>
       <a href="./landing.html#feedback" class="flex items-center min-h-[44px] px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-950 text-sm font-semibold">💬 意見／讚賞牆</a>
@@ -467,6 +657,65 @@
         if (e.key === "Escape") { hide(); toggleAboutMenu(false); }
       });
     })();
+  
+
+    // ============================================================================
+    // Shared Theme (Dark Mode) & Font Size Controls (synced across all pages)
+    // ============================================================================
+    const PM_THEME_KEY = "playmeh_theme_v1";
+    const PM_SCALE_KEY = "playmeh_font_scale_v1";
+    const PM_SCALES = ["sm", "md", "lg", "xl"];
+    const PM_SCALE_LABELS = { sm: "小", md: "標準", lg: "大", xl: "特大" };
+
+    function pmGetTheme() { return document.documentElement.dataset.theme === "dark" ? "dark" : "light"; }
+    function pmGetScale() {
+      const s = document.documentElement.dataset.fontScale || "md";
+      return PM_SCALES.includes(s) ? s : "md";
+    }
+    function pmApplyDisplayPrefs(theme, scale, silent = false) {
+      const t = theme === "dark" ? "dark" : "light";
+      const s = PM_SCALES.includes(scale) ? scale : "md";
+      document.documentElement.dataset.theme = t;
+      document.documentElement.dataset.fontScale = s;
+      document.documentElement.classList.toggle("dark", t === "dark");
+      try {
+        localStorage.setItem(PM_THEME_KEY, t);
+        localStorage.setItem(PM_SCALE_KEY, s);
+      } catch (_) {}
+      document.querySelectorAll("[data-pm-theme-icon]").forEach((el) => {
+        el.textContent = t === "dark" ? "☀️" : "🌙";
+      });
+      document.querySelectorAll("[data-pm-theme-label]").forEach((el) => {
+        el.textContent = t === "dark" ? "☀️ 淺色" : "🌙 深色";
+      });
+      document.querySelectorAll("[data-pm-scale]").forEach((el) => {
+        const active = el.getAttribute("data-pm-scale") === s;
+        el.classList.toggle("is-active", active);
+        el.classList.toggle("bg-[#1E293B]", active);
+        el.classList.toggle("text-white", active);
+        el.classList.toggle("border-[#1E293B]", active);
+        el.setAttribute("aria-pressed", String(active));
+      });
+      if (!silent && typeof showToast === "function") {
+        showToast(`${t === "dark" ? "🌙 深色模式" : "☀️ 淺色模式"}｜字體：${PM_SCALE_LABELS[s]}`);
+      }
+    }
+    function pmToggleTheme() { pmApplyDisplayPrefs(pmGetTheme() === "dark" ? "light" : "dark", pmGetScale()); }
+    function pmSetScale(s) { pmApplyDisplayPrefs(pmGetTheme(), s); }
+    function pmToggleDisplayPopover(ev, popId) {
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+      const pop = document.getElementById(popId || "display-prefs-popover");
+      if (!pop) return;
+      pop.classList.toggle("hidden");
+    }
+    document.addEventListener("click", (e) => {
+      const pop = document.getElementById("display-prefs-popover");
+      if (pop && !pop.classList.contains("hidden") && !pop.contains(e.target) && !(e.target.closest && (e.target.closest("#display-prefs-btn") || e.target.closest("#mobile-display-prefs-btn")))) {
+        pop.classList.add("hidden");
+      }
+    });
+    pmApplyDisplayPrefs(pmGetTheme(), pmGetScale(), true);
+
   </script>
 </body>
 </html>
