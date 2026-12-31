@@ -1,0 +1,29 @@
+{
+  "name": "玩咩｜最強中文破冰・團康・小組遊戲庫",
+  "short_name": "玩咩",
+  "description": "1,131 個原創中文破冰・團康・小組遊戲搜尋與現場帶組工具，限時免費開放。",
+  "lang": "zh-Hant-HK",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#1E293B",
+  "background_color": "#F6F7F9",
+  "icons": [
+    {
+      "src": "./assets/favicon-32x32.png?v=20261231e",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/apple-touch-icon.png?v=20261231e",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/favicon-playmeh.png?v=20261231e",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

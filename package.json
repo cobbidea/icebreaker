@@ -1,0 +1,9 @@
+{
+  "name": "playmeh-icebreaker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "玩咩 PlayMeh 靜態主題攻略 Blog 建置工具",
+  "scripts": {
+    "build:blog": "node scripts/build-blog.mjs"
+  }
+}
