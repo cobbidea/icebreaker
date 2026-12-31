@@ -476,6 +476,29 @@
         display: block;
       }
 
+      .pk-page-screen-watermark,
+      .proposal-preview-watermark { display: none !important; }
+      .print-running-watermark {
+        display: flex !important;
+        position: fixed;
+        top: 47%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-24deg);
+        width: 145mm;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #0F172A !important;
+        opacity: 0.085 !important;
+        pointer-events: none;
+        user-select: none;
+        z-index: 900;
+      }
+      .print-running-watermark .pm-wm-logo svg { width: 82px; height: 82px; }
+      .print-running-watermark .pm-wm-brand { font-size: 32pt; }
+      .print-running-watermark .pm-wm-sub { font-size: 11pt; }
+
       .print-card {
         break-inside: avoid;
         page-break-inside: avoid;
@@ -914,6 +937,51 @@
     }
     .print-running-footer,
     .print-footer-spacer { display: none; }
+    .print-running-watermark { display: none; }
+    .pk-page { position: relative; overflow: hidden; }
+    .pk-page-screen-watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-24deg);
+      width: 78%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #0F172A;
+      opacity: 0.075;
+      pointer-events: none;
+      user-select: none;
+      z-index: 5;
+    }
+    .proposal-preview-watermark {
+      position: absolute;
+      top: 230px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-24deg);
+      width: 82%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #0F172A;
+      opacity: 0.08;
+      pointer-events: none;
+      user-select: none;
+      z-index: 20;
+    }
+    html.dark .proposal-preview-watermark {
+      color: #CBD5E1 !important;
+      opacity: 0.075 !important;
+    }
+    .pm-wm-logo svg { width: 76px; height: 76px; display: block; margin: 0 auto 4px auto; }
+    .pm-wm-brand { font-size: 28pt; font-weight: 900; letter-spacing: 0.08em; line-height: 1.15; white-space: nowrap; }
+    .pm-wm-sub { font-size: 10.5pt; font-weight: 700; letter-spacing: 0.05em; margin-top: 3px; white-space: nowrap; }
     .print-layout-table { width: 100%; border-collapse: collapse; border: 0; }
     .print-layout-table > tbody > tr > td,
     .print-layout-table > tfoot > tr > td { border: 0; padding: 0; vertical-align: top; }
@@ -1006,6 +1074,29 @@
         height: 100%;
         display: block;
       }
+
+      .pk-page-screen-watermark,
+      .proposal-preview-watermark { display: none !important; }
+      .print-running-watermark {
+        display: flex !important;
+        position: fixed;
+        top: 47%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-24deg);
+        width: 145mm;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #0F172A !important;
+        opacity: 0.085 !important;
+        pointer-events: none;
+        user-select: none;
+        z-index: 900;
+      }
+      .print-running-watermark .pm-wm-logo svg { width: 82px; height: 82px; }
+      .print-running-watermark .pm-wm-brand { font-size: 32pt; }
+      .print-running-watermark .pm-wm-sub { font-size: 11pt; }
     }
 
     /* ==================== V2 UI/UX & CARD ILLUSTRATION STYLES ==================== */
@@ -4201,6 +4292,8 @@
     const PLAYMEH_URL = "https://cobbidea.github.io/icebreaker/";
     const PLAYMEH_QR_SVG = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 33 33\" shape-rendering=\"crispEdges\" role=\"img\" aria-label=\"玩咩 PlayMeh 官網 QR Code\"><rect width=\"33\" height=\"33\" fill=\"#FFFFFF\"/><path d=\"M2,2h7v1h-7zM10,2h3v1h-3zM16,2h1v1h-1zM18,2h1v1h-1zM20,2h3v1h-3zM24,2h7v1h-7zM2,3h1v1h-1zM8,3h1v1h-1zM10,3h2v1h-2zM14,3h3v1h-3zM18,3h1v1h-1zM24,3h1v1h-1zM30,3h1v1h-1zM2,4h1v1h-1zM4,4h3v1h-3zM8,4h1v1h-1zM11,4h2v1h-2zM14,4h2v1h-2zM21,4h2v1h-2zM24,4h1v1h-1zM26,4h3v1h-3zM30,4h1v1h-1zM2,5h1v1h-1zM4,5h3v1h-3zM8,5h1v1h-1zM10,5h6v1h-6zM17,5h1v1h-1zM19,5h2v1h-2zM22,5h1v1h-1zM24,5h1v1h-1zM26,5h3v1h-3zM30,5h1v1h-1zM2,6h1v1h-1zM4,6h3v1h-3zM8,6h1v1h-1zM12,6h2v1h-2zM15,6h4v1h-4zM21,6h1v1h-1zM24,6h1v1h-1zM26,6h3v1h-3zM30,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM11,7h1v1h-1zM13,7h2v1h-2zM16,7h1v1h-1zM19,7h3v1h-3zM24,7h1v1h-1zM30,7h1v1h-1zM2,8h7v1h-7zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h7v1h-7zM10,9h2v1h-2zM13,9h1v1h-1zM17,9h1v1h-1zM19,9h1v1h-1zM22,9h1v1h-1zM2,10h1v1h-1zM4,10h2v1h-2zM7,10h3v1h-3zM11,10h5v1h-5zM17,10h4v1h-4zM24,10h1v1h-1zM27,10h1v1h-1zM29,10h2v1h-2zM2,11h1v1h-1zM6,11h1v1h-1zM15,11h1v1h-1zM18,11h9v1h-9zM30,11h1v1h-1zM5,12h1v1h-1zM7,12h4v1h-4zM12,12h4v1h-4zM18,12h2v1h-2zM22,12h1v1h-1zM24,12h3v1h-3zM28,12h2v1h-2zM5,13h2v1h-2zM9,13h4v1h-4zM14,13h1v1h-1zM18,13h1v1h-1zM20,13h5v1h-5zM30,13h1v1h-1zM2,14h2v1h-2zM8,14h1v1h-1zM10,14h2v1h-2zM14,14h1v1h-1zM16,14h2v1h-2zM19,14h1v1h-1zM22,14h1v1h-1zM27,14h2v1h-2zM2,15h3v1h-3zM6,15h2v1h-2zM11,15h1v1h-1zM13,15h1v1h-1zM16,15h3v1h-3zM21,15h1v1h-1zM24,15h1v1h-1zM28,15h3v1h-3zM3,16h1v1h-1zM7,16h4v1h-4zM15,16h1v1h-1zM19,16h6v1h-6zM26,16h1v1h-1zM28,16h3v1h-3zM2,17h3v1h-3zM6,17h2v1h-2zM9,17h2v1h-2zM12,17h1v1h-1zM14,17h1v1h-1zM16,17h3v1h-3zM23,17h1v1h-1zM26,17h1v1h-1zM29,17h1v1h-1zM2,18h1v1h-1zM4,18h3v1h-3zM8,18h3v1h-3zM12,18h3v1h-3zM16,18h1v1h-1zM21,18h3v1h-3zM25,18h3v1h-3zM29,18h1v1h-1zM3,19h1v1h-1zM5,19h2v1h-2zM10,19h1v1h-1zM12,19h1v1h-1zM16,19h2v1h-2zM19,19h1v1h-1zM22,19h1v1h-1zM25,19h1v1h-1zM27,19h3v1h-3zM2,20h1v1h-1zM6,20h1v1h-1zM8,20h2v1h-2zM12,20h6v1h-6zM19,20h1v1h-1zM22,20h1v1h-1zM25,20h1v1h-1zM28,20h1v1h-1zM6,21h2v1h-2zM9,21h1v1h-1zM11,21h3v1h-3zM15,21h3v1h-3zM19,21h3v1h-3zM23,21h1v1h-1zM26,21h1v1h-1zM28,21h1v1h-1zM3,22h8v1h-8zM12,22h5v1h-5zM19,22h10v1h-10zM10,23h2v1h-2zM18,23h3v1h-3zM22,23h1v1h-1zM26,23h5v1h-5zM2,24h7v1h-7zM10,24h1v1h-1zM12,24h2v1h-2zM16,24h1v1h-1zM19,24h1v1h-1zM21,24h2v1h-2zM24,24h1v1h-1zM26,24h2v1h-2zM29,24h1v1h-1zM2,25h1v1h-1zM8,25h1v1h-1zM10,25h2v1h-2zM14,25h5v1h-5zM20,25h1v1h-1zM22,25h1v1h-1zM26,25h2v1h-2zM2,26h1v1h-1zM4,26h3v1h-3zM8,26h1v1h-1zM12,26h1v1h-1zM14,26h1v1h-1zM17,26h1v1h-1zM19,26h1v1h-1zM22,26h5v1h-5zM28,26h1v1h-1zM2,27h1v1h-1zM4,27h3v1h-3zM8,27h1v1h-1zM10,27h1v1h-1zM12,27h2v1h-2zM17,27h3v1h-3zM23,27h1v1h-1zM25,27h3v1h-3zM30,27h1v1h-1zM2,28h1v1h-1zM4,28h3v1h-3zM8,28h1v1h-1zM10,28h3v1h-3zM15,28h2v1h-2zM19,28h1v1h-1zM22,28h1v1h-1zM25,28h1v1h-1zM28,28h1v1h-1zM30,28h1v1h-1zM2,29h1v1h-1zM8,29h1v1h-1zM13,29h1v1h-1zM15,29h1v1h-1zM17,29h2v1h-2zM22,29h2v1h-2zM25,29h1v1h-1zM27,29h1v1h-1zM29,29h1v1h-1zM2,30h7v1h-7zM10,30h6v1h-6zM20,30h1v1h-1zM22,30h2v1h-2zM25,30h1v1h-1zM29,30h1v1h-1z\" fill=\"#0F172A\"/></svg>";
     const PLAYMEH_QR_PNG_B64 = "iVBORw0KGgoAAAANSUhEUgAAAKUAAAClAQAAAAAVUAB3AAABiElEQVR42t2XMa7cMAxEH+MFtJ32BtqT2OcK4A8bcQ5mZy9i30DbyYC+JoXTJS0DJCrZjIacEUcmfj/nF/50/rUqWoGwMilsmQSQit8dTBLED4OoPUjVk9uWSaExImlOYWX05AbAD75zDlb/zjSH3O33l8LurZJNUmhxTqHRKUjVs5MyM15HhVf++jzNbp7cJElrXFT6WJMkqXhqstvpgQLT1VNPNF2Mdq0A5jk3JC07lkFrrAnLnVz99jkUPcaEHbcjtHg+Pd/JKIU11kQfa1Jj8lTJyohaXIRpUVDGc24tasekXQ0Imy/aykixPKYLctPi6zcSlklBmilEV7QW56QtT6KPNZWeTs7uZshwoQ158vRbD0fRo9vhHbbwzXfjNADLENpVcfXbrx0gaWVMWn1T0GZmdztu3Pt4405cdpwzl9JpZ3dUCozumUt5TKWPFSxP3u4OW+5UiNoLsbonPD3GIzY+B4Zjdk14UTuDbry7zIFS8FSJzIzNPp6hvefLeW5o9h//qH4CnwAWm6+puWUAAAAASUVORK5CYII=";
+    const PLAYMEH_WATERMARK_SHEEP_SVG = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" fill=\"none\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"58\" height=\"58\" rx=\"15\" stroke=\"currentColor\" stroke-width=\"2.6\"/><ellipse cx=\"14.5\" cy=\"30.5\" rx=\"6.2\" ry=\"4\" transform=\"rotate(-18 14.5 30.5)\" stroke=\"currentColor\" stroke-width=\"2.3\"/><ellipse cx=\"49.5\" cy=\"30.5\" rx=\"6.2\" ry=\"4\" transform=\"rotate(18 49.5 30.5)\" stroke=\"currentColor\" stroke-width=\"2.3\"/><path d=\"M21 24 C21 15 27 12.5 32 13 C37 12.5 43 15 43 24 C48 25.5 50 31.5 47.2 36.8 C47.5 42.5 42.5 46.8 36.8 46.2 C34.5 48.2 29.5 48.2 27.2 46.2 C21.5 46.8 16.5 42.5 16.8 36.8 C14 31.5 16 25.5 21 24 Z\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><ellipse cx=\"32\" cy=\"33\" rx=\"12.5\" ry=\"10.8\" stroke=\"currentColor\" stroke-width=\"2.4\"/><path d=\"M22.5 24.5 Q27 20.5 32 22.8 Q37 20.5 41.5 24.5\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"27\" cy=\"31.5\" r=\"2.1\" fill=\"currentColor\"/><circle cx=\"37\" cy=\"31.5\" r=\"2.1\" fill=\"currentColor\"/><circle cx=\"32\" cy=\"35\" r=\"1.15\" fill=\"currentColor\"/><path d=\"M29.2 36.8 C30.2 38.2 31.1 38.6 32 38.6 C32.9 38.6 33.8 38.2 34.8 36.8\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M25.5 47.6 L32 50.6 L25.5 53.6 Z M38.5 47.6 L32 50.6 L38.5 53.6 Z\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"50.6\" r=\"1.9\" fill=\"currentColor\"/><path d=\"M50.5 9.8 V17.2 M46.8 13.5 H54.2\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\"/></svg>";
+    const PLAYMEH_WATERMARK_PNG_B64 = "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";
 
     // Offline Simplified -> Traditional Chinese (HK/TW domain-aware) search normalization
     const S2T_PHRASES = [["无道具","零物資"],["無道具","零物資"],["免道具","零物資"],["零道具","零物資"],["无物资","零物資"],["失智症","腦退化"],["失智","腦退化"],["康复","復康"],["康復","復康"],["霸凌","欺凌"],["隐私","私隱"],["隱私","私隱"],["游览车","車上"],["遊覽車","車上"],["团康","團康"],["计划书","計劃書"],["学习单","學習單"],["提词卡","提詞卡"],["头发","頭髮"],["后面","後面"],["里面","裡面"],["干活","幹活"],["面具","面具"],["扑克牌","啤牌"],["撲克牌","啤牌"],["长照","長照"],["日照中心","長者"],["据点","據點"],["乐龄","樂齡"],["自闭症","SEN"],["自闭","SEN"],["卧床","臥床"],["中风","中風"],["病童","病童"],["婚庆","婚慶"],["静音","靜音"],["无障碍","無障礙"],["职场","職場"],["亲子","親子"],["卖旗","賣旗"],["墟市","墟市"],["讲者迟到","講者遲到"],["补位","補位"],["破冰游戏","破冰遊戲"],["专注力","專注力"]];
@@ -9177,6 +9270,16 @@
       trackEvent("copy_session_text", { activity_count: games.length });
     }
 
+    function buildPrintWatermarkHtml(extraClass = "print-running-watermark") {
+      return `
+        <div class="${extraClass}" aria-hidden="true">
+          <div class="pm-wm-logo">${PLAYMEH_WATERMARK_SHEEP_SVG}</div>
+          <div class="pm-wm-brand">玩咩 PlayMeh</div>
+          <div class="pm-wm-sub">cobbidea.github.io/icebreaker · 免費帶組教案</div>
+        </div>
+      `;
+    }
+
     function buildPrintRunningFooterHtml() {
       return `
         <div class="print-running-footer">
@@ -9204,6 +9307,7 @@
             </tr>
           </tfoot>
         </table>
+        ${buildPrintWatermarkHtml("print-running-watermark")}
         ${buildPrintRunningFooterHtml()}
       `;
     }
@@ -9562,6 +9666,7 @@
 
       return `
         <section class="pk-page">
+          ${buildPrintWatermarkHtml("pk-page-screen-watermark")}
           <div class="pk-page-header${isFac ? " pk-facilitator" : ""}">
             <div>
               <div class="pk-kicker">${kicker}</div>
@@ -12296,7 +12401,9 @@
       if (!paid) {
         // Guest locked preview (Rundown skeleton only; Session Plan & export gated)
         container.innerHTML = `
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4 shadow-sm">
+          <div class="relative overflow-hidden bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+            ${buildPrintWatermarkHtml("proposal-preview-watermark")}
+            <div class="relative z-10 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 class="text-sm sm:text-base font-bold text-slate-900">📋 預覽流程框架：${escapeHtml(params.title)}</h3>
@@ -12330,6 +12437,7 @@
                 <button type="button" onclick="openMemberModalFromProposal('buy')" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-bold shadow-sm transition">🛒 立即選購資訊包／全集解鎖</button>
                 <button type="button" onclick="openMemberModalFromProposal('primary')" class="px-4 py-2.5 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs sm:text-sm font-bold transition">🔑 已購買？電郵登入</button>
               </div>
+            </div>
             </div>
           </div>
         `;
@@ -12380,7 +12488,9 @@
           : `<ul class="space-y-1 text-xs text-slate-700">${mergedMats.map((m) => `<li>☐ <strong>${escapeHtml(m.name)}</strong>（${escapeHtml(m.details.join("；"))}）</li>`).join("")}</ul>`;
 
       container.innerHTML = `
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4 shadow-sm">
+        <div class="relative overflow-hidden bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+          ${buildPrintWatermarkHtml("proposal-preview-watermark")}
+          <div class="relative z-10 space-y-4">
           <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-slate-100">
             <div>
               <h3 class="text-base sm:text-lg font-bold text-slate-900">${escapeHtml(params.title)}</h3>
@@ -12456,7 +12566,8 @@
           <!-- QR Return Footer -->
           <div class="pt-3 border-t border-slate-200 flex items-center gap-3 text-[11px] text-slate-500">
             <div class="w-12 h-12 shrink-0 border border-slate-200 p-1 rounded-lg bg-white">${PLAYMEH_QR_SVG}</div>
-            <div><strong class="text-slate-800">玩咩 PlayMeh</strong>｜匯出 Word (.docx)、A4 導師手卡與道具圖卡每一頁底均自動附此 QR Code 返回官網：<strong>${PLAYMEH_URL}</strong></div>
+            <div><strong class="text-slate-800">玩咩 PlayMeh</strong>｜匯出 Word (.docx)、A4 導師手卡、道具圖卡每一頁均自動附置中水印與頁底 QR Code 返回官網：<strong>${PLAYMEH_URL}</strong></div>
+          </div>
           </div>
         </div>
       `;
@@ -13022,14 +13133,24 @@
   </w:tbl>
 </w:ftr>`;
 
+      // Repeating OOXML Header Watermark (word/header1.xml: centered behind-doc anchor, 135mm x 78mm)
+      const wmAnchorXml = `<w:drawing><wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251657216" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1"><wp:simplePos x="0" y="0"/><wp:positionH relativeFrom="page"><wp:align>center</wp:align></wp:positionH><wp:positionV relativeFrom="page"><wp:align>center</wp:align></wp:positionV><wp:extent cx="4860000" cy="2808000"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:wrapNone/><wp:docPr id="201" name="PlayMehWatermark"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="201" name="watermark-playmeh.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="4860000" cy="2808000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:anchor></w:drawing>`;
+      const header1Xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+  <w:p>
+    <w:r>${wmAnchorXml}</w:r>
+  </w:p>
+</w:hdr>`;
+
       const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
   <w:body>
     ${bodyParts.join("\n    ")}
     <w:sectPr>
+      <w:headerReference w:type="default" r:id="rId3"/>
       <w:footerReference w:type="default" r:id="rId2"/>
       <w:pgSz w:w="11906" w:h="16838"/>
-      <w:pgMar w:top="1134" w:right="1134" w:bottom="1650" w:left="1134" w:header="720" w:footer="480" w:gutter="0"/>
+      <w:pgMar w:top="1134" w:right="1134" w:bottom="1650" w:left="1134" w:header="480" w:footer="480" w:gutter="0"/>
     </w:sectPr>
   </w:body>
 </w:document>`;
@@ -13041,6 +13162,7 @@
   <Default Extension="png" ContentType="image/png"/>
   <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
   <Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>
+  <Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/>
   <Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>
 </Types>`;
 
@@ -13053,6 +13175,12 @@
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
   <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
   <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>
+  <Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header1.xml"/>
+</Relationships>`;
+
+      const header1RelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/watermark-playmeh.png"/>
 </Relationships>`;
 
       const footer1RelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -13076,11 +13204,17 @@
       const qrBin = atob(PLAYMEH_QR_PNG_B64);
       const qrPngBytes = new Uint8Array(qrBin.length);
       for (let i = 0; i < qrBin.length; i++) qrPngBytes[i] = qrBin.charCodeAt(i);
+      const wmBin = atob(PLAYMEH_WATERMARK_PNG_B64);
+      const wmPngBytes = new Uint8Array(wmBin.length);
+      for (let i = 0; i < wmBin.length; i++) wmPngBytes[i] = wmBin.charCodeAt(i);
       const zipBytes = buildStoredZipUint8Array([
         { name: "[Content_Types].xml", content: contentTypesXml },
         { name: "_rels/.rels", content: relsXml },
         { name: "word/_rels/document.xml.rels", content: docRelsXml },
         { name: "word/styles.xml", content: stylesXml },
+        { name: "word/header1.xml", content: header1Xml },
+        { name: "word/_rels/header1.xml.rels", content: header1RelsXml },
+        { name: "word/media/watermark-playmeh.png", content: wmPngBytes },
         { name: "word/footer1.xml", content: footer1Xml },
         { name: "word/_rels/footer1.xml.rels", content: footer1RelsXml },
         { name: "word/media/qr-playmeh.png", content: qrPngBytes },
