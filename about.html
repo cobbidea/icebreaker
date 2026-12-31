@@ -48,14 +48,17 @@
   <meta property="og:site_name" content="玩咩 PlayMeh" />
   <meta property="og:url" content="https://cobbidea.github.io/icebreaker/about.html" />
   <meta property="og:title" content="關於創辦人 cobbidea｜玩咩 PlayMeh（原帶組百寶袋）" />
-  <meta property="og:description" content="自 2002 年起逾 20 年營會、教會、團契與各類型小組主領實戰，結合 AI 協作提速與創辦人親自監督審查，打造香港前線同工的實戰百寶袋。" />
-  <meta property="og:image" content="https://cobbidea.github.io/icebreaker/og-cover.png?v=20261231b" />
+  <meta property="og:description" content="限時免費開放！1,131 個原創中文破冰・團康・小組遊戲，由逾 20 年帶組經驗創辦人親自監督審查。" />
+  <meta property="og:image" content="https://cobbidea.github.io/icebreaker/og-cover.jpg?v=20261231c" />
+  <meta property="og:image:secure_url" content="https://cobbidea.github.io/icebreaker/og-cover.jpg?v=20261231c" />
+  <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="玩咩 PlayMeh｜最強中文破冰・團康・小組遊戲庫" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="關於創辦人 cobbidea｜玩咩 PlayMeh（原帶組百寶袋）" />
-  <meta name="twitter:description" content="由 2002 年帶組現場出發，AI 協作 × 人工專業把關的香港社工及導師活動庫。" />
-  <meta name="twitter:image" content="https://cobbidea.github.io/icebreaker/og-cover.png?v=20261231b" />
+  <meta name="twitter:description" content="限時免費開放！1,131 個原創中文破冰・團康・小組遊戲，由逾 20 年帶組經驗創辦人親自監督審查。" />
+  <meta name="twitter:image" content="https://cobbidea.github.io/icebreaker/og-cover.jpg?v=20261231c" />
 
   <!-- Structured Data (AboutPage + Person) -->
   <script type="application/ld+json">
@@ -216,13 +219,51 @@
     html.dark .text-rose-700:not(#mc-cue-modal *),
     html.dark .text-rose-600:not(#mc-cue-modal *) { color: #FDA4AF !important; }
 
-    /* Gradient banners softened in dark mode */
-    html.dark .from-amber-50, html.dark .from-emerald-50, html.dark .from-indigo-50,
-    html.dark .via-white, html.dark .to-amber-50, html.dark .to-emerald-50, html.dark .to-white,
-    html.dark .from-amber-50\/60, html.dark .to-emerald-50\/60 {
-      --tw-gradient-from: #111827 !important;
-      --tw-gradient-via: #162032 !important;
-      --tw-gradient-to: #111827 !important;
+    /* Direct background-image overrides for light Tailwind v3 gradients (incl. via-white & /60 /80 /90 opacity) */
+    html.dark [class*="from-emerald-50"]:not(#mc-cue-modal *),
+    html.dark [class*="from-amber-50"]:not(#mc-cue-modal *),
+    html.dark [class*="from-indigo-50"]:not(#mc-cue-modal *),
+    html.dark [class*="from-slate-50"]:not(#mc-cue-modal *),
+    html.dark [class*="via-white"]:not(#mc-cue-modal *),
+    html.dark [class*="to-white"]:not(#mc-cue-modal *),
+    html.dark [class*="to-slate-50"]:not(#mc-cue-modal *),
+    html.dark [class*="to-amber-50"]:not(#mc-cue-modal *),
+    html.dark [class*="to-emerald-50"]:not(#mc-cue-modal *) {
+      background-image: linear-gradient(135deg, #111827 0%, #162235 100%) !important;
+      background-color: #111827 !important;
+    }
+
+    /* Pastel -100 icon badges & hover states in dark mode */
+    html.dark .bg-amber-100:not(#mc-cue-modal *),
+    html.dark .hover\:bg-amber-50:hover:not(#mc-cue-modal *),
+    html.dark .hover\:bg-amber-100:hover:not(#mc-cue-modal *) { background-color: rgba(245, 158, 11, 0.22) !important; }
+    html.dark .bg-emerald-100:not(#mc-cue-modal *),
+    html.dark .hover\:bg-emerald-50:hover:not(#mc-cue-modal *),
+    html.dark .hover\:bg-emerald-100:hover:not(#mc-cue-modal *) { background-color: rgba(16, 185, 129, 0.22) !important; }
+    html.dark .bg-indigo-100:not(#mc-cue-modal *),
+    html.dark .hover\:bg-indigo-50:hover:not(#mc-cue-modal *),
+    html.dark .hover\:bg-indigo-100:hover:not(#mc-cue-modal *) { background-color: rgba(99, 102, 241, 0.24) !important; }
+    html.dark .bg-rose-100:not(#mc-cue-modal *),
+    html.dark .hover\:bg-rose-50:hover:not(#mc-cue-modal *),
+    html.dark .hover\:bg-rose-100:hover:not(#mc-cue-modal *) { background-color: rgba(244, 63, 94, 0.22) !important; }
+
+    /* Semantic border opacity variants */
+    html.dark [class*="border-emerald-200"]:not(#mc-cue-modal *) { border-color: rgba(52, 211, 153, 0.36) !important; }
+    html.dark [class*="border-amber-200"]:not(#mc-cue-modal *) { border-color: rgba(251, 191, 36, 0.36) !important; }
+    html.dark [class*="border-indigo-200"]:not(#mc-cue-modal *) { border-color: rgba(129, 140, 248, 0.38) !important; }
+    html.dark [class*="border-rose-200"]:not(#mc-cue-modal *) { border-color: rgba(251, 113, 133, 0.38) !important; }
+
+    /* Semantic text shades in dark mode */
+    html.dark .text-emerald-600:not(#mc-cue-modal *) { color: #34D399 !important; }
+    html.dark .text-indigo-600:not(#mc-cue-modal *) { color: #A5B4FC !important; }
+    html.dark .text-rose-900:not(#mc-cue-modal *) { color: #FDA4AF !important; }
+
+    /* Tooltip info buttons */
+    html.dark .about-tip-btn,
+    html.dark .ux-tip-btn {
+      background-color: #1E293B !important;
+      border-color: #475569 !important;
+      color: #E2E8F0 !important;
     }
 
     /* High-contrast active primary slate button */
