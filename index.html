@@ -288,6 +288,22 @@
     html.dark .display-prefs-pop { background-color: #111827 !important; border-color: #3B4C66 !important; color: #F1F5F9 !important; }
     html.dark .pm-scale-pill.is-active { background-color: #FBBF24 !important; color: #0F172A !important; border-color: #FBBF24 !important; }
 
+    /* Detail modal left/right swipe & slide-in navigation */
+    @keyframes pmSlideInFromRight {
+      from { opacity: 0.35; transform: translateX(28px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes pmSlideInFromLeft {
+      from { opacity: 0.35; transform: translateX(-28px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .pm-slide-in-right { animation: pmSlideInFromRight 200ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .pm-slide-in-left { animation: pmSlideInFromLeft 200ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .pm-swipe-reset { transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease; }
+    @media (prefers-reduced-motion: reduce) {
+      .pm-slide-in-right, .pm-slide-in-left { animation: none !important; }
+    }
+
     /* Print sheet ALWAYS white paper */
     @media print {
       html.dark, html.dark body, html.dark #print-sheet, html.dark #print-sheet * {
@@ -1214,7 +1230,7 @@
             title="分享《玩咩 PlayMeh》畀同工"
             aria-label="分享《玩咩 PlayMeh》"
           >
-            <span aria-hidden="true">📤</span>
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" y1="13.51" x2="15.42" y2="17.49" /><line x1="15.41" y1="6.51" x2="8.59" y2="10.49" /></svg>
             <span class="hidden md:inline">分享</span>
           </button>
           <button
@@ -2108,14 +2124,25 @@
   <!-- ==================== ACTIVITY DETAIL MODAL ==================== -->
   <div
     id="detail-modal"
-    class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4"
+    class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 sm:gap-3"
     role="dialog"
     aria-modal="true"
     aria-labelledby="modal-title"
   >
     <div class="modal-backdrop fixed inset-0 bg-slate-900/55 backdrop-blur-[2px]" onclick="closeModal()"></div>
 
-    <div class="relative w-full sm:max-w-3xl max-h-[92vh] bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden z-10">
+    <button
+      id="modal-prev-float-btn"
+      type="button"
+      onclick="navigateDetailModal(-1)"
+      class="hidden lg:inline-flex items-center justify-center w-12 h-12 rounded-full bg-white/95 hover:bg-white border border-slate-200 text-slate-700 shadow-lg z-20 shrink-0 cursor-pointer ux-smooth hover:scale-105 active:scale-95"
+      aria-label="上一個遊戲"
+      title="上一個遊戲 (←)"
+    >
+      <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+    </button>
+
+    <div id="detail-modal-card" class="relative w-full sm:max-w-3xl max-h-[92vh] bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden z-10">
       <!-- Modal Sticky Header (Airy V2.2 + Breadcrumb + 44px Targets) -->
       <div class="px-5 sm:px-7 pt-4 pb-3.5 border-b border-slate-100 flex items-start justify-between gap-3 bg-white shrink-0">
         <div class="space-y-1 min-w-0">
@@ -2144,11 +2171,11 @@
           <button
             id="modal-share-btn"
             type="button"
-            class="w-11 h-11 rounded-xl border border-slate-200 bg-white hover:bg-indigo-50 text-slate-700 flex items-center justify-center text-base ux-smooth cursor-pointer"
+            class="w-11 h-11 rounded-xl border border-slate-200 bg-white hover:bg-indigo-50 text-slate-600 hover:text-indigo-600 flex items-center justify-center ux-smooth cursor-pointer"
             aria-label="分享此遊戲"
             data-ux-tip="分享此遊戲到 WhatsApp／Facebook／複製連結"
             title="分享此遊戲"
-          >📤</button>
+          ><svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" y1="13.51" x2="15.42" y2="17.49" /><line x1="15.41" y1="6.51" x2="8.59" y2="10.49" /></svg></button>
           <button
             type="button"
             onclick="closeModal()"
@@ -2166,6 +2193,35 @@
       <!-- Modal Scrollable Content -->
       <div id="modal-body" class="flex-1 overflow-y-auto thin-scroll px-5 sm:px-7 py-6 space-y-6 text-sm leading-relaxed text-slate-700"></div>
 
+      <!-- Modal Prev/Next Navigation Strip -->
+      <div id="modal-nav-bar" class="px-4 sm:px-7 py-1.5 border-t border-slate-100 bg-slate-50/70 flex items-center justify-between gap-2 shrink-0">
+        <button
+          id="modal-prev-btn"
+          type="button"
+          onclick="navigateDetailModal(-1)"
+          class="inline-flex items-center gap-1 min-h-[44px] px-2.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-200 ux-smooth cursor-pointer shrink-0"
+          aria-label="上一個遊戲"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+          <span>上一個</span>
+        </button>
+        <div id="modal-nav-indicator" class="text-[11px] sm:text-xs font-semibold text-slate-500 text-center truncate select-none">
+          <span id="modal-nav-pos">1 / 1</span>
+          <span class="hidden sm:inline text-slate-400"> · ← → 或左右滑動切換</span>
+          <span class="sm:hidden text-slate-400"> · 左右滑動</span>
+        </div>
+        <button
+          id="modal-next-btn"
+          type="button"
+          onclick="navigateDetailModal(1)"
+          class="inline-flex items-center gap-1 min-h-[44px] px-2.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-200 ux-smooth cursor-pointer shrink-0"
+          aria-label="下一個遊戲"
+        >
+          <span>下一個</span>
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+        </button>
+      </div>
+
       <!-- Modal Sticky Footer (Clean 1-Row) -->
       <div class="px-5 sm:px-7 py-3.5 border-t border-slate-100 bg-slate-50/90 flex flex-row items-center justify-between gap-2.5 shrink-0">
         <div class="flex items-center gap-2 shrink-0">
@@ -2181,7 +2237,8 @@
             type="button"
             class="inline-flex items-center justify-center gap-1.5 min-h-[46px] px-3.5 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 text-xs sm:text-sm font-bold ux-smooth cursor-pointer whitespace-nowrap"
           >
-            <span>📤 分享</span>
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" y1="13.51" x2="15.42" y2="17.49" /><line x1="15.41" y1="6.51" x2="8.59" y2="10.49" /></svg>
+            <span>分享</span>
           </button>
         </div>
         <button
@@ -2193,6 +2250,17 @@
         </button>
       </div>
     </div>
+
+    <button
+      id="modal-next-float-btn"
+      type="button"
+      onclick="navigateDetailModal(1)"
+      class="hidden lg:inline-flex items-center justify-center w-12 h-12 rounded-full bg-white/95 hover:bg-white border border-slate-200 text-slate-700 shadow-lg z-20 shrink-0 cursor-pointer ux-smooth hover:scale-105 active:scale-95"
+      aria-label="下一個遊戲"
+      title="下一個遊戲 (→)"
+    >
+      <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+    </button>
   </div>
 
   <!-- ==================== SESSION BUILDER DRAWER ==================== -->
@@ -2519,7 +2587,7 @@
           <span aria-hidden="true">☁️</span><span id="mobile-nav-member-label">雲端同步登入</span>
         </button>
         <button type="button" onclick="closeMobileNavDrawer(); openShareModal();" class="w-full flex items-center gap-3 min-h-[46px] px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-800 text-sm font-semibold ux-smooth text-left cursor-pointer">
-          <span aria-hidden="true">📤</span><span>分享畀同工</span>
+          <svg class="w-4 h-4 shrink-0 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" y1="13.51" x2="15.42" y2="17.49" /><line x1="15.41" y1="6.51" x2="8.59" y2="10.49" /></svg><span>分享畀同工</span>
         </button>
         <button type="button" onclick="closeMobileNavDrawer(); refreshActivityCatalog();" class="w-full flex items-center gap-3 min-h-[46px] px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-800 text-sm font-semibold ux-smooth text-left cursor-pointer">
           <span aria-hidden="true">🔄</span><span>重新整理活動列表</span>
@@ -2545,7 +2613,7 @@
     <div class="relative w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl p-5 space-y-4 z-10 border border-slate-200">
       <div class="flex items-start justify-between gap-3">
         <div class="min-w-0">
-          <h2 id="share-modal-title" class="text-base sm:text-lg font-bold text-slate-900 leading-snug">📤 分享《玩咩 PlayMeh》畀同工</h2>
+          <h2 id="share-modal-title" class="inline-flex items-center gap-2 text-base sm:text-lg font-bold text-slate-900 leading-snug"><svg class="w-5 h-5 shrink-0 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" y1="13.51" x2="15.42" y2="17.49" /><line x1="15.41" y1="6.51" x2="8.59" y2="10.49" /></svg><span id="share-modal-title-text">分享《玩咩 PlayMeh》畀同工</span></h2>
           <p id="share-modal-subtitle" class="text-xs text-slate-500 mt-0.5">轉發到社工／老師／導師群組，隨時開工唔使再周圍搵遊戲！</p>
         </div>
         <button
@@ -7883,7 +7951,70 @@
     // ============================================================================
     // Detail Modal (Airy V2.2: Hero Illustration + Breathable Layout + Step Art)
     // ============================================================================
-    function openModal(id) {
+    let detailModalAnimTimer = null;
+
+    function getModalNavContext(id) {
+      let list = getFilteredGames().filter((g) => !g.isLocked);
+      let idx = list.findIndex((g) => g.id === id);
+      if (idx === -1) {
+        list = gamesData.filter((g) => !g.isLocked);
+        idx = list.findIndex((g) => g.id === id);
+      }
+      if (idx === -1 || list.length <= 1) {
+        return { list, idx, total: list.length, prevGame: null, nextGame: null };
+      }
+      return {
+        list,
+        idx,
+        total: list.length,
+        prevGame: list[(idx - 1 + list.length) % list.length],
+        nextGame: list[(idx + 1) % list.length]
+      };
+    }
+
+    function updateModalNavUI(id) {
+      const ctx = getModalNavContext(id);
+      const hasNav = ctx.total > 1 && Boolean(ctx.prevGame && ctx.nextGame);
+      const navBar = document.getElementById("modal-nav-bar");
+      const prevFloat = document.getElementById("modal-prev-float-btn");
+      const nextFloat = document.getElementById("modal-next-float-btn");
+      const prevBtn = document.getElementById("modal-prev-btn");
+      const nextBtn = document.getElementById("modal-next-btn");
+      const posEl = document.getElementById("modal-nav-pos");
+
+      if (navBar) navBar.classList.toggle("hidden", !hasNav);
+      if (prevFloat) prevFloat.classList.toggle("lg:inline-flex", hasNav);
+      if (nextFloat) nextFloat.classList.toggle("lg:inline-flex", hasNav);
+      if (!hasNav) return;
+
+      if (posEl) posEl.textContent = `${ctx.idx + 1} / ${ctx.total}`;
+      const prevTip = `上一個：${ctx.prevGame.title} (←)`;
+      const nextTip = `下一個：${ctx.nextGame.title} (→)`;
+      for (const btn of [prevBtn, prevFloat]) {
+        if (!btn) continue;
+        btn.setAttribute("title", prevTip);
+        btn.setAttribute("aria-label", prevTip);
+        btn.setAttribute("data-ux-tip", prevTip);
+      }
+      for (const btn of [nextBtn, nextFloat]) {
+        if (!btn) continue;
+        btn.setAttribute("title", nextTip);
+        btn.setAttribute("aria-label", nextTip);
+        btn.setAttribute("data-ux-tip", nextTip);
+      }
+    }
+
+    function navigateDetailModal(delta) {
+      if (!state.activeModalId) return;
+      const ctx = getModalNavContext(state.activeModalId);
+      if (ctx.total <= 1) return;
+      const target = delta > 0 ? ctx.nextGame : ctx.prevGame;
+      if (!target) return;
+      openModal(target.id, delta > 0 ? 1 : -1);
+      trackEvent("swipe_activity", { direction: delta > 0 ? "next" : "prev", activity_id: target.id });
+    }
+
+    function openModal(id, navDir = 0) {
       const game = getGameById(id);
       if (!game) return;
       if (game.isLocked) {
@@ -8161,10 +8292,24 @@
       `;
 
       updateModalButtons();
+      updateModalNavUI(id);
+      if (typeof hideUxTooltip === "function") hideUxTooltip();
 
       modal.classList.remove("hidden");
       syncBodyScrollLock();
       bodyEl.scrollTop = 0;
+
+      if (navDir !== 0) {
+        if (detailModalAnimTimer) clearTimeout(detailModalAnimTimer);
+        bodyEl.classList.remove("pm-slide-in-right", "pm-slide-in-left");
+        void bodyEl.offsetWidth;
+        const animCls = navDir > 0 ? "pm-slide-in-right" : "pm-slide-in-left";
+        bodyEl.classList.add(animCls);
+        detailModalAnimTimer = setTimeout(() => {
+          bodyEl.classList.remove("pm-slide-in-right", "pm-slide-in-left");
+          detailModalAnimTimer = null;
+        }, 240);
+      }
     }
 
     function updateModalButtons() {
@@ -8184,8 +8329,8 @@
         favBtn.onclick = () => toggleFavorite(id);
         favBtn.textContent = isFav ? "★" : "☆";
         favBtn.className = isFav
-          ? "w-9 h-9 rounded-xl border border-amber-300 bg-amber-50 text-amber-500 flex items-center justify-center text-base transition cursor-pointer"
-          : "w-9 h-9 rounded-xl border border-slate-200 bg-white hover:bg-amber-50 text-slate-500 flex items-center justify-center text-base transition cursor-pointer";
+          ? "w-11 h-11 rounded-xl border border-amber-300 bg-amber-50 text-amber-500 flex items-center justify-center text-base ux-smooth cursor-pointer"
+          : "w-11 h-11 rounded-xl border border-slate-200 bg-white hover:bg-amber-50 text-slate-500 flex items-center justify-center text-base ux-smooth cursor-pointer";
       }
 
       const shareBtn = document.getElementById("modal-share-btn");
@@ -9622,6 +9767,26 @@
       // Scroll listener for Back-to-Top button
       window.addEventListener("scroll", updateFloatingPositions, { passive: true });
 
+      function isDetailModalTopmost() {
+        if (!state.activeModalId) return false;
+        const detailEl = document.getElementById("detail-modal");
+        if (!detailEl || detailEl.classList.contains("hidden")) return false;
+        const blockingIds = [
+          "share-modal",
+          "mc-cue-modal",
+          "printkit-modal",
+          "member-modal",
+          "proposal-modal",
+          "party-promo-modal",
+          "clear-data-confirm-modal",
+          "preset-confirm-modal"
+        ];
+        return !blockingIds.some((bid) => {
+          const el = document.getElementById(bid);
+          return el && !el.classList.contains("hidden");
+        });
+      }
+
       // Keyboard Escape & Arrow navigation to control modals/drawers & MC cue-card deck
       document.addEventListener("keydown", (e) => {
         const mcModal = document.getElementById("mc-cue-modal");
@@ -9642,6 +9807,13 @@
           if (e.key === "ArrowRight") { mcNextSlide(); return; }
           if (e.key === "ArrowLeft") { mcPrevSlide(); return; }
           return;
+        }
+        if (isDetailModalTopmost()) {
+          const activeTag = (document.activeElement && document.activeElement.tagName || "").toLowerCase();
+          if (activeTag !== "input" && activeTag !== "textarea" && activeTag !== "select") {
+            if (e.key === "ArrowRight") { e.preventDefault(); navigateDetailModal(1); return; }
+            if (e.key === "ArrowLeft") { e.preventDefault(); navigateDetailModal(-1); return; }
+          }
         }
         if (e.key === "Escape") {
           const promoModal = document.getElementById("party-promo-modal");
@@ -9687,6 +9859,103 @@
             if (dx < 0) mcNextSlide();
             else mcPrevSlide();
           }
+        }, { passive: true });
+      }
+
+      // Touch swipe navigation on Activity Detail Modal card
+      const detailCard = document.getElementById("detail-modal-card");
+      if (detailCard) {
+        let dmActive = false;
+        let dmStartX = 0;
+        let dmStartY = 0;
+        let dmStartTime = 0;
+        let dmLastDx = 0;
+        let dmAxis = null;
+        let dmResetTimer = null;
+
+        function resetDetailCardTransform(animate) {
+          if (dmResetTimer) {
+            clearTimeout(dmResetTimer);
+            dmResetTimer = null;
+          }
+          if (animate) {
+            detailCard.classList.add("pm-swipe-reset");
+            detailCard.style.transform = "translateX(0px)";
+            detailCard.style.opacity = "";
+            dmResetTimer = setTimeout(() => {
+              detailCard.classList.remove("pm-swipe-reset");
+              detailCard.style.transform = "";
+              detailCard.style.opacity = "";
+              dmResetTimer = null;
+            }, 230);
+          } else {
+            detailCard.classList.remove("pm-swipe-reset");
+            detailCard.style.transform = "";
+            detailCard.style.opacity = "";
+          }
+        }
+
+        detailCard.addEventListener("touchstart", (e) => {
+          dmActive = false;
+          dmAxis = null;
+          dmLastDx = 0;
+          if (e.touches.length !== 1) return;
+          if (!isDetailModalTopmost()) return;
+          const target = e.target;
+          if (target && target.closest && target.closest("input, textarea, select")) return;
+          if (getModalNavContext(state.activeModalId).total <= 1) return;
+          if (dmResetTimer) {
+            clearTimeout(dmResetTimer);
+            dmResetTimer = null;
+          }
+          detailCard.classList.remove("pm-swipe-reset");
+          dmActive = true;
+          dmStartX = e.touches[0].clientX;
+          dmStartY = e.touches[0].clientY;
+          dmStartTime = Date.now();
+        }, { passive: true });
+
+        detailCard.addEventListener("touchmove", (e) => {
+          if (!dmActive || e.touches.length !== 1) return;
+          const dx = e.touches[0].clientX - dmStartX;
+          const dy = e.touches[0].clientY - dmStartY;
+          if (!dmAxis) {
+            if (Math.hypot(dx, dy) <= 10) return;
+            dmAxis = Math.abs(dx) > Math.abs(dy) * 1.35 ? "x" : "y";
+          }
+          if (dmAxis === "x") {
+            e.preventDefault();
+            dmLastDx = dx;
+            const clamped = Math.max(-72, Math.min(72, dx * 0.42));
+            detailCard.style.transform = `translateX(${clamped}px)`;
+            detailCard.style.opacity = String(Math.max(0.84, 1 - Math.abs(dx) / 520));
+          }
+        }, { passive: false });
+
+        function finishDetailSwipe() {
+          if (!dmActive) return;
+          const wasX = dmAxis === "x";
+          const dx = dmLastDx;
+          const elapsed = Date.now() - dmStartTime;
+          dmActive = false;
+          dmAxis = null;
+          dmLastDx = 0;
+          if (wasX && (Math.abs(dx) >= 55 || (Math.abs(dx) >= 32 && elapsed < 240))) {
+            resetDetailCardTransform(false);
+            navigateDetailModal(dx < 0 ? 1 : -1);
+          } else if (wasX) {
+            resetDetailCardTransform(true);
+          }
+        }
+
+        detailCard.addEventListener("touchend", finishDetailSwipe, { passive: true });
+        detailCard.addEventListener("touchcancel", () => {
+          if (!dmActive) return;
+          const wasX = dmAxis === "x";
+          dmActive = false;
+          dmAxis = null;
+          dmLastDx = 0;
+          if (wasX) resetDetailCardTransform(true);
         }, { passive: true });
       }
 
@@ -11114,7 +11383,8 @@
       const fbLink = document.getElementById("share-facebook-link");
       const copyUrlBtn = document.getElementById("share-copy-url-btn");
 
-      if (titleEl) titleEl.textContent = game ? `📤 分享遊戲：${game.title}` : "📤 分享《玩咩 PlayMeh》畀同工";
+      const titleTextEl = document.getElementById("share-modal-title-text") || titleEl;
+      if (titleTextEl) titleTextEl.textContent = game ? `分享遊戲：${game.title}` : "分享《玩咩 PlayMeh》畀同工";
       if (subEl) subEl.textContent = game ? "將呢個遊戲直達連結轉發畀拍檔、司儀或活動群組！" : "轉發到社工／老師／導師群組，隨時開工唔使再周圍搵遊戲！";
       if (previewEl) {
         previewEl.textContent = blurb;
