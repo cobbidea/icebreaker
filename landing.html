@@ -198,7 +198,7 @@
     html[data-theme="dark"] .brand-title .en { color: #FBBF24; }
     html[data-font-scale="xl"] .brand-title,
     html[data-font-scale="lg"] .brand-title { font-size: 14.5px; }
-    .nav-links { display: none; align-items: center; gap: 14px; font-size: 0.8125rem; font-weight: 700; color: var(--ink-600); white-space: nowrap; }
+    .nav-links { display: none; align-items: center; gap: 11px; font-size: 13px; font-weight: 700; color: var(--ink-600); white-space: nowrap; }
     .nav-links a { display: inline-flex; align-items: center; min-height: 44px; transition: color 200ms var(--ease); }
     .nav-links a:hover { color: var(--ink-950); }
     .nav-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
@@ -483,34 +483,155 @@
     }
     .tip-btn:hover::after, .tip-btn:focus::after, .tip-btn.open::after { opacity: 1; }
 
-    /* 5. Compact Demo Tabs */
-    .tab-bar { display: flex; justify-content: center; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+    /* 5. Real Screenshot Interactive Showcase & Lightbox */
+    .tab-bar {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 18px;
+      overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 2px 2px 6px;
+    }
+    .tab-bar::-webkit-scrollbar { display: none; }
+    @media (min-width: 820px) {
+      .tab-bar { justify-content: center; flex-wrap: wrap; overflow-x: visible; }
+    }
     .tab-btn {
-      min-height: 44px; padding: 9px 18px; border-radius: 999px;
+      min-height: 44px; padding: 9px 15px; border-radius: 999px; flex-shrink: 0; white-space: nowrap;
       border: 1px solid var(--border-strong); background: var(--surface);
-      color: var(--ink-600); font-size: 0.84rem; font-weight: 800; cursor: pointer; transition: all 200ms var(--ease);
+      color: var(--ink-600); font-size: 0.8125rem; font-weight: 800; cursor: pointer;
+      transition: background-color 200ms var(--ease), color 200ms var(--ease), border-color 200ms var(--ease), transform 180ms var(--ease);
     }
+    .tab-btn:hover { border-color: var(--ink-500); color: var(--ink-950); }
     .tab-btn.active { background: var(--btn-dark-bg); border-color: var(--btn-dark-bg); color: var(--btn-dark-ink); }
-    .demo-panel { display: none; }
-    .demo-panel.active { display: block; }
-    .mockup-card {
-      max-width: 760px; margin: 0 auto; background: var(--surface);
-      border: 1px solid var(--border-strong); border-radius: 20px; padding: 18px; box-shadow: var(--shadow-md);
+    .shot-showcase-card {
+      max-width: 980px; margin: 0 auto; background: var(--surface);
+      border: 1.5px solid var(--border-strong); border-radius: 22px; overflow: hidden; box-shadow: var(--shadow-md);
     }
-    .mockup-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 2px solid var(--ink-950); padding-bottom: 10px; margin-bottom: 12px; }
-    .mockup-top h3 { margin: 0; font-size: 1rem; font-weight: 900; color: var(--ink-950); }
-    .mockup-top p { margin: 2px 0 0; font-size: 0.75rem; color: var(--ink-500); font-weight: 600; }
-    .mini-qr { width: 52px; height: 52px; flex-shrink: 0; border: 1px solid var(--border); border-radius: 8px; padding: 3px; background: #FFF; }
-    .mini-qr svg { width: 100%; height: 100%; display: block; }
-    .a4-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; font-size: 0.78rem; }
-    .a4-cell { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px; color: var(--ink-800); }
-    .a4-cell strong { display: block; font-size: 0.6875rem; color: var(--amber-700); margin-bottom: 2px; }
-    .rd-wrap { overflow-x: auto; }
-    .rd-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; min-width: 440px; }
-    .rd-table th, .rd-table td { padding: 8px; border: 1px solid var(--border); text-align: left; color: var(--ink-800); }
-    .rd-table th { background: var(--subtle); font-weight: 800; color: var(--ink-950); }
-    .demo-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; justify-content: center; }
-    .demo-chips span { font-size: 0.72rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: var(--emerald-50); color: var(--emerald-700); border: 1px solid var(--emerald-200); }
+    .shot-browser-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 14px; background: var(--subtle); border-bottom: 1px solid var(--border);
+    }
+    .shot-dots { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .shot-dots i { width: 10px; height: 10px; border-radius: 999px; display: block; }
+    .shot-dots i:nth-child(1) { background: #FB7185; }
+    .shot-dots i:nth-child(2) { background: #FBBF24; }
+    .shot-dots i:nth-child(3) { background: #34D399; }
+    .shot-url-pill {
+      flex: 1; min-width: 0; max-width: 440px; padding: 5px 12px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--ink-600);
+      font-size: 0.72rem; font-weight: 700; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .shot-bar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .shot-counter { font-size: 0.75rem; font-weight: 800; color: var(--ink-500); white-space: nowrap; }
+    .shot-zoom-btn {
+      display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 11px;
+      border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface);
+      color: var(--ink-800); font-size: 0.75rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+      transition: all 180ms var(--ease);
+    }
+    .shot-zoom-btn:hover { border-color: var(--ink-950); color: var(--ink-950); }
+    @media (max-width: 639px) {
+      .shot-zoom-btn { min-height: 44px; }
+      .shot-dots { display: none; }
+      .shot-url-pill { text-align: left; font-size: 0.68rem; }
+    }
+    .demo-panel { display: none; }
+    .demo-panel.active { display: block; animation: shotFadeIn 220ms var(--ease); }
+    @keyframes shotFadeIn {
+      from { opacity: 0.35; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .demo-panel.active { animation: none !important; }
+    }
+    .shot-stage {
+      display: block; width: 100%; border: 0; padding: 0; background: #0F172A; cursor: zoom-in;
+      position: relative; aspect-ratio: 1280 / 780; overflow: hidden;
+    }
+    .shot-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .shot-stage-hint {
+      position: absolute; right: 12px; bottom: 12px; padding: 6px 12px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.78); color: #FFFFFF; font-size: 0.72rem; font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.18); pointer-events: none; backdrop-filter: blur(4px);
+    }
+    .shot-caption-bar {
+      padding: 18px 20px; background: var(--surface); border-top: 1px solid var(--border);
+      display: grid; gap: 12px;
+    }
+    .shot-cap-top { display: flex; flex-direction: column; gap: 6px; }
+    .shot-cap-top h3 { margin: 0; font-size: 1.0625rem; font-weight: 900; color: var(--ink-950); line-height: 1.3; }
+    .shot-cap-top p { margin: 0; font-size: 0.875rem; color: var(--ink-600); line-height: 1.55; }
+    .demo-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
+    .demo-chips span {
+      font-size: 0.72rem; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+      background: var(--emerald-50); color: var(--emerald-700); border: 1px solid var(--emerald-200);
+    }
+    .shot-actions {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding-top: 12px; border-top: 1px solid var(--border);
+    }
+    .shot-nav-group { display: flex; align-items: center; gap: 8px; }
+    .shot-nav-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      min-height: 44px; padding: 0 14px; border-radius: 12px;
+      border: 1.5px solid var(--border-strong); background: var(--bg);
+      color: var(--ink-800); font-size: 0.8125rem; font-weight: 800; cursor: pointer;
+      transition: all 180ms var(--ease); white-space: nowrap;
+    }
+    .shot-nav-btn:hover { border-color: var(--ink-950); color: var(--ink-950); background: var(--subtle); }
+    .shot-thumbs {
+      max-width: 980px; margin: 14px auto 0;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+    }
+    @media (min-width: 640px) { .shot-thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (min-width: 960px) { .shot-thumbs { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+    .shot-thumb {
+      display: flex; flex-direction: column; padding: 0; border-radius: 12px; overflow: hidden;
+      border: 2px solid var(--border); background: var(--surface); cursor: pointer; text-align: left;
+      transition: border-color 180ms var(--ease), transform 180ms var(--ease), box-shadow 180ms var(--ease);
+    }
+    .shot-thumb:hover { transform: translateY(-2px); border-color: var(--ink-500); box-shadow: var(--shadow-sm); }
+    .shot-thumb.active { border-color: #F59E0B; box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.28); }
+    .shot-thumb-img { aspect-ratio: 1280 / 780; width: 100%; overflow: hidden; background: var(--subtle); }
+    .shot-thumb-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .shot-thumb-label {
+      padding: 6px 8px; font-size: 0.72rem; font-weight: 800; color: var(--ink-800);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    /* Fullscreen Lightbox */
+    .shot-lightbox {
+      display: none; position: fixed; inset: 0; z-index: 120;
+      background: rgba(2, 6, 23, 0.9); backdrop-filter: blur(4px);
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .shot-lightbox.open { display: flex; }
+    .lb-dialog {
+      position: relative; width: 100%; max-width: 1180px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .lb-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #F8FAFC;
+    }
+    .lb-title { font-size: 0.95rem; font-weight: 800; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .lb-counter { font-size: 0.8rem; font-weight: 700; color: #94A3B8; white-space: nowrap; }
+    .lb-close {
+      width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.85); color: #F8FAFC; font-size: 1.1rem; font-weight: 800;
+      cursor: pointer; flex-shrink: 0;
+    }
+    .lb-close:hover { background: #1E293B; }
+    .lb-stage {
+      position: relative; background: #0F172A; border-radius: 16px; overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.25); box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55);
+      max-height: calc(100vh - 150px); display: flex; align-items: center; justify-content: center;
+    }
+    .lb-stage img { max-width: 100%; max-height: calc(100vh - 150px); width: auto; height: auto; display: block; }
+    .lb-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px;
+      border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(15, 23, 42, 0.8); color: #FFFFFF; font-size: 1.25rem; font-weight: 900;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .lb-arrow:hover { background: #1E293B; }
+    .lb-arrow.prev { left: 12px; }
+    .lb-arrow.next { right: 12px; }
+    .lb-cap { color: #CBD5E1; font-size: 0.8125rem; text-align: center; line-height: 1.45; }
 
     /* 6. Pricing Comparison Table */
     .pricing-grid { display: grid; gap: 16px; max-width: 860px; margin: 0 auto; }
@@ -662,6 +783,7 @@
         <a href="#workflow">點樣用</a>
         <a href="#examples">遊戲例子</a>
         <a href="#scenes">場景圖卡</a>
+        <a href="#demo-showcase">真實介面</a>
         <a href="#pricing">限時免費</a>
         <a href="#feedback">意見讚賞</a>
         <a href="./about.html">關於</a>
@@ -709,6 +831,7 @@
       <a href="#workflow">🔄 4 步點樣用</a>
       <a href="#examples">🎮 10 個遊戲例子</a>
       <a href="#scenes">🗂️ 16 個場景圖卡牆</a>
+      <a href="#demo-showcase">🖼️ 真實介面截圖</a>
       <a href="#pricing">🎉 限時免費功能表</a>
       <a href="#feedback">💬 意見／讚賞牆</a>
       <a href="./about.html">👤 關於創辦人</a>
@@ -1090,59 +1213,185 @@
       </div>
     </section>
 
-    <!-- 5. Compact Demo Showcase -->
+    <!-- 5. Real Screenshot Interactive Showcase -->
     <section id="demo-showcase" class="section section-alt">
       <div class="container">
         <div class="sec-head">
-          <span class="sec-kicker">實物輸出預覽</span>
-          <h2>撳一個掣，即出專業文件</h2>
+          <span class="sec-kicker">網站真實介面一覽</span>
+          <h2>眼見為實：6 大帶組神器真實畫面</h2>
+          <p>全部來自《玩咩 PlayMeh》實際運作畫面，點擊圖片可放大細睇，免登入即試用</p>
         </div>
-        <div class="tab-bar" role="tablist" aria-label="輸出範例切換">
-          <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-demo-tab="a4">📄 A4 活動教案</button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-demo-tab="word">📝 Word 智能計劃書</button>
+        <div class="tab-bar" role="tablist" aria-label="功能真實截圖切換">
+          <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-demo-tab="themes">📂 60+ 主題分類</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-demo-tab="detail">🎴 教案卡＋滑動切換</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-demo-tab="basket">⚡ 18 套一鍵流程</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-demo-tab="mc">🎤 手機 MC 提詞卡</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-demo-tab="proposal">📝 Word 智能計劃書</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-demo-tab="a4">🖨️ A4 手卡與圖卡</button>
         </div>
-        <div id="demo-panel-a4" class="demo-panel active">
-          <div class="mockup-card">
-            <div class="mockup-top">
-              <div>
-                <h3>懷舊茶樓點心記憶王</h3>
-                <p>4–20 人｜15 分鐘｜零物資｜長者・輪椅友善</p>
-              </div>
-              <div class="mini-qr" title="返回玩咩 PlayMeh 官網 QR Code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges" role="img" aria-label="玩咩 PlayMeh 官網 QR Code"><rect width="33" height="33" fill="#FFFFFF"/><path d="M2,2h7v1h-7zM10,2h3v1h-3zM16,2h1v1h-1zM18,2h1v1h-1zM20,2h3v1h-3zM24,2h7v1h-7zM2,3h1v1h-1zM8,3h1v1h-1zM10,3h2v1h-2zM14,3h3v1h-3zM18,3h1v1h-1zM24,3h1v1h-1zM30,3h1v1h-1zM2,4h1v1h-1zM4,4h3v1h-3zM8,4h1v1h-1zM11,4h2v1h-2zM14,4h2v1h-2zM21,4h2v1h-2zM24,4h1v1h-1zM26,4h3v1h-3zM30,4h1v1h-1zM2,5h1v1h-1zM4,5h3v1h-3zM8,5h1v1h-1zM10,5h6v1h-6zM17,5h1v1h-1zM19,5h2v1h-2zM22,5h1v1h-1zM24,5h1v1h-1zM26,5h3v1h-3zM30,5h1v1h-1zM2,6h1v1h-1zM4,6h3v1h-3zM8,6h1v1h-1zM12,6h2v1h-2zM15,6h4v1h-4zM21,6h1v1h-1zM24,6h1v1h-1zM26,6h3v1h-3zM30,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM11,7h1v1h-1zM13,7h2v1h-2zM16,7h1v1h-1zM19,7h3v1h-3zM24,7h1v1h-1zM30,7h1v1h-1zM2,8h7v1h-7zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h7v1h-7zM10,9h2v1h-2zM13,9h1v1h-1zM17,9h1v1h-1zM19,9h1v1h-1zM22,9h1v1h-1zM2,10h1v1h-1zM4,10h2v1h-2zM7,10h3v1h-3zM11,10h5v1h-5zM17,10h4v1h-4zM24,10h1v1h-1zM27,10h1v1h-1zM29,10h2v1h-2zM2,11h1v1h-1zM6,11h1v1h-1zM15,11h1v1h-1zM18,11h9v1h-9zM30,11h1v1h-1zM5,12h1v1h-1zM7,12h4v1h-4zM12,12h4v1h-4zM18,12h2v1h-2zM22,12h1v1h-1zM24,12h3v1h-3zM28,12h2v1h-2zM5,13h2v1h-2zM9,13h4v1h-4zM14,13h1v1h-1zM18,13h1v1h-1zM20,13h5v1h-5zM30,13h1v1h-1zM2,14h2v1h-2zM8,14h1v1h-1zM10,14h2v1h-2zM14,14h1v1h-1zM16,14h2v1h-2zM19,14h1v1h-1zM22,14h1v1h-1zM27,14h2v1h-2zM2,15h3v1h-3zM6,15h2v1h-2zM11,15h1v1h-1zM13,15h1v1h-1zM16,15h3v1h-3zM21,15h1v1h-1zM24,15h1v1h-1zM28,15h3v1h-3zM3,16h1v1h-1zM7,16h4v1h-4zM15,16h1v1h-1zM19,16h6v1h-6zM26,16h1v1h-1zM28,16h3v1h-3zM2,17h3v1h-3zM6,17h2v1h-2zM9,17h2v1h-2zM12,17h1v1h-1zM14,17h1v1h-1zM16,17h3v1h-3zM23,17h1v1h-1zM26,17h1v1h-1zM29,17h1v1h-1zM2,18h1v1h-1zM4,18h3v1h-3zM8,18h3v1h-3zM12,18h3v1h-3zM16,18h1v1h-1zM21,18h3v1h-3zM25,18h3v1h-3zM29,18h1v1h-1zM3,19h1v1h-1zM5,19h2v1h-2zM10,19h1v1h-1zM12,19h1v1h-1zM16,19h2v1h-2zM19,19h1v1h-1zM22,19h1v1h-1zM25,19h1v1h-1zM27,19h3v1h-3zM2,20h1v1h-1zM6,20h1v1h-1zM8,20h2v1h-2zM12,20h6v1h-6zM19,20h1v1h-1zM22,20h1v1h-1zM25,20h1v1h-1zM28,20h1v1h-1zM6,21h2v1h-2zM9,21h1v1h-1zM11,21h3v1h-3zM15,21h3v1h-3zM19,21h3v1h-3zM23,21h1v1h-1zM26,21h1v1h-1zM28,21h1v1h-1zM3,22h8v1h-8zM12,22h5v1h-5zM19,22h10v1h-10zM10,23h2v1h-2zM18,23h3v1h-3zM22,23h1v1h-1zM26,23h5v1h-5zM2,24h7v1h-7zM10,24h1v1h-1zM12,24h2v1h-2zM16,24h1v1h-1zM19,24h1v1h-1zM21,24h2v1h-2zM24,24h1v1h-1zM26,24h2v1h-2zM29,24h1v1h-1zM2,25h1v1h-1zM8,25h1v1h-1zM10,25h2v1h-2zM14,25h5v1h-5zM20,25h1v1h-1zM22,25h1v1h-1zM26,25h2v1h-2zM2,26h1v1h-1zM4,26h3v1h-3zM8,26h1v1h-1zM12,26h1v1h-1zM14,26h1v1h-1zM17,26h1v1h-1zM19,26h1v1h-1zM22,26h5v1h-5zM28,26h1v1h-1zM2,27h1v1h-1zM4,27h3v1h-3zM8,27h1v1h-1zM10,27h1v1h-1zM12,27h2v1h-2zM17,27h3v1h-3zM23,27h1v1h-1zM25,27h3v1h-3zM30,27h1v1h-1zM2,28h1v1h-1zM4,28h3v1h-3zM8,28h1v1h-1zM10,28h3v1h-3zM15,28h2v1h-2zM19,28h1v1h-1zM22,28h1v1h-1zM25,28h1v1h-1zM28,28h1v1h-1zM30,28h1v1h-1zM2,29h1v1h-1zM8,29h1v1h-1zM13,29h1v1h-1zM15,29h1v1h-1zM17,29h2v1h-2zM22,29h2v1h-2zM25,29h1v1h-1zM27,29h1v1h-1zM29,29h1v1h-1zM2,30h7v1h-7zM10,30h6v1h-6zM20,30h1v1h-1zM22,30h2v1h-2zM25,30h1v1h-1zM29,30h1v1h-1z" fill="#0F172A"/></svg></div>
+
+        <div class="shot-showcase-card">
+          <div class="shot-browser-bar">
+            <div class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div id="shot-url-pill" class="shot-url-pill">cobbidea.github.io/icebreaker/#themes</div>
+            <div class="shot-bar-right">
+              <span id="shot-counter" class="shot-counter">1 / 6</span>
+              <button id="shot-zoom-btn" class="shot-zoom-btn" type="button" aria-label="放大檢視目前截圖">🔍 放大細睇</button>
             </div>
-            <div class="a4-grid">
-              <div class="a4-cell"><strong>開場白</strong>「今日去飲早茶，每人叫一籠唔重複嘅點心！」</div>
-              <div class="a4-cell"><strong>流程步驟</strong>報茶點 → 合力覆單 → 按蒸煎甜分類回憶</div>
-              <div class="a4-cell"><strong>4F 反思</strong>邊款記最實？生活點用分類記憶法？</div>
-              <div class="a4-cell"><strong>安全貼士</strong>允許互助提水，零尷尬唔單獨考問</div>
+          </div>
+
+          <div id="demo-panel-themes" class="demo-panel active" role="tabpanel" data-url="cobbidea.github.io/icebreaker/#themes" data-title="60+ 主題分類目錄：3 秒精準配對" data-desc="涵蓋能力目標、全齡理財教育、冷門場地情境（醫院復康／雨天備案／婚慶／無障礙／職場義工）及共融對象，一撳即篩。" data-cta-href="./index.html" data-cta-label="立即體驗分類篩選 →">
+            <button class="shot-stage" type="button" data-open-lightbox="themes" aria-label="放大檢視 60+ 主題分類截圖">
+              <img src="./assets/screenshots/shot_themes.webp?v=20261231d" alt="玩咩 PlayMeh 60+ 主題分類目錄真實截圖，涵蓋能力與目標、全齡理財教育、場地道具與情境及對象與社群共融四大類" width="1280" height="780" loading="eager" decoding="async" />
+              <span class="shot-stage-hint">點擊放大細睇</span>
+            </button>
+            <div class="shot-caption-bar">
+              <div class="shot-cap-top">
+                <h3>60+ 主題分類目錄：3 秒精準配對</h3>
+                <p>涵蓋能力目標、全齡理財教育、冷門場地情境（醫院復康／雨天備案／婚慶／無障礙／職場義工）及共融對象，一撳即篩。</p>
+                <div class="demo-chips"><span>✓ 4 大分類・即時統計數量</span><span>✓ 支援廣東話與簡繁搜尋</span><span>✓ 含 152 套 A4 圖卡快篩</span></div>
+              </div>
+              <div class="shot-actions">
+                <div class="shot-nav-group">
+                  <button class="shot-nav-btn" type="button" data-shot-nav="-1">← 上一個</button>
+                  <button class="shot-nav-btn" type="button" data-shot-nav="1">下一個 →</button>
+                </div>
+                <a class="btn btn-dark btn-sm" href="./index.html">立即體驗分類篩選 →</a>
+              </div>
+            </div>
+          </div>
+
+          <div id="demo-panel-detail" class="demo-panel" role="tabpanel" data-url="cobbidea.github.io/icebreaker/?activity=party-02" data-title="遊戲詳情卡：左右滑動切換＋標準分享" data-desc="手機單指左右滑動、桌面兩側圓形箭嘴及鍵盤 ← → 即換下一個遊戲；右上齊全讚好、收藏、標準三點分享按鈕直達 WhatsApp。" data-cta-href="./index.html?activity=party-02" data-cta-label="打開呢張遊戲卡 →">
+            <button class="shot-stage" type="button" data-open-lightbox="detail" aria-label="放大檢視遊戲詳情卡截圖">
+              <img src="./assets/screenshots/shot_detail.webp?v=20261231d" alt="玩咩 PlayMeh 遊戲詳情卡真實截圖，展示爆笑搶禮物大作戰插圖、標準分享按鈕、左右箭嘴及底部切換導覽列" width="1280" height="780" loading="lazy" decoding="async" />
+              <span class="shot-stage-hint">點擊放大細睇</span>
+            </button>
+            <div class="shot-caption-bar">
+              <div class="shot-cap-top">
+                <h3>遊戲詳情卡：左右滑動切換＋標準分享</h3>
+                <p>手機單指左右滑動、桌面兩側圓形箭嘴及鍵盤 ← → 即換下一個遊戲；右上齊全讚好、收藏、標準三點分享按鈕直達 WhatsApp。</p>
+                <div class="demo-chips"><span>✓ 附原創水彩插圖與安全界線</span><span>✓ 左右滑動循環瀏覽</span><span>✓ WhatsApp 預覽圖＋零亂碼</span></div>
+              </div>
+              <div class="shot-actions">
+                <div class="shot-nav-group">
+                  <button class="shot-nav-btn" type="button" data-shot-nav="-1">← 上一個</button>
+                  <button class="shot-nav-btn" type="button" data-shot-nav="1">下一個 →</button>
+                </div>
+                <a class="btn btn-dark btn-sm" href="./index.html?activity=party-02">打開呢張遊戲卡 →</a>
+              </div>
+            </div>
+          </div>
+
+          <div id="demo-panel-basket" class="demo-panel" role="tabpanel" data-url="cobbidea.github.io/icebreaker/#basket" data-title="18 套一鍵流程＋今日活動流程籃" data-desc="揀好情境範本即自動將整套活動入籃，計算總時長、合併物資核對表，並支援一鍵印 A4 手卡、道具圖卡包與 Word 計劃書。" data-cta-href="./index.html" data-cta-label="立即試用一鍵流程 →">
+            <button class="shot-stage" type="button" data-open-lightbox="basket" aria-label="放大檢視一鍵流程與流程籃截圖">
+              <img src="./assets/screenshots/shot_presets_basket.webp?v=20261231d" alt="玩咩 PlayMeh 18 套一鍵流程與今日活動流程籃抽屜真實截圖，展示自動估算時長及一鍵匯出 A4 手卡與 Word 按鈕" width="1280" height="780" loading="lazy" decoding="async" />
+              <span class="shot-stage-hint">點擊放大細睇</span>
+            </button>
+            <div class="shot-caption-bar">
+              <div class="shot-cap-top">
+                <h3>18 套一鍵流程＋今日活動流程籃</h3>
+                <p>揀好情境範本即自動將整套活動入籃，計算總時長、合併物資核對表，並支援一鍵印 A4 手卡、道具圖卡包與 Word 計劃書。</p>
+                <div class="demo-chips"><span>✓ 18 套實戰組合・可拖曳排序</span><span>✓ 自動預留轉場時間</span><span>✓ 登入可跨裝置雲端同步</span></div>
+              </div>
+              <div class="shot-actions">
+                <div class="shot-nav-group">
+                  <button class="shot-nav-btn" type="button" data-shot-nav="-1">← 上一個</button>
+                  <button class="shot-nav-btn" type="button" data-shot-nav="1">下一個 →</button>
+                </div>
+                <a class="btn btn-dark btn-sm" href="./index.html">立即試用一鍵流程 →</a>
+              </div>
+            </div>
+          </div>
+
+          <div id="demo-panel-mc" class="demo-panel" role="tabpanel" data-url="cobbidea.github.io/icebreaker/?activity=party-03#mc" data-title="手機 MC 提詞卡：暗黑舞台護眼模式" data-desc="開騷前拎起手機即睇大字廣東話照讀開場白、分段步驟及內建 30s／1m／3m 倒數計時，仲有 SOS 救場同舉牌模式。" data-cta-href="./index.html?activity=party-03" data-cta-label="體驗 MC 提詞卡 →">
+            <button class="shot-stage" type="button" data-open-lightbox="mc" aria-label="放大檢視手機 MC 提詞卡截圖">
+              <img src="./assets/screenshots/shot_mc_cue.webp?v=20261231d" alt="玩咩 PlayMeh 手機 MC 提詞卡真實雙畫面截圖，左為準備卡，右為廣東話照讀開場白與倒數計時狀態" width="1280" height="780" loading="lazy" decoding="async" />
+              <span class="shot-stage-hint">點擊放大細睇</span>
+            </button>
+            <div class="shot-caption-bar">
+              <div class="shot-cap-top">
+                <h3>手機 MC 提詞卡：暗黑舞台護眼模式</h3>
+                <p>開騷前拎起手機即睇大字廣東話照讀開場白、分段步驟及內建 30s／1m／3m 倒數計時，仲有 SOS 救場同舉牌模式。</p>
+                <div class="demo-chips"><span>✓ 1,131 個遊戲全部支援</span><span>✓ 自由調字體大小 A-/A+</span><span>✓ 左右滑頁＋計時倒數</span></div>
+              </div>
+              <div class="shot-actions">
+                <div class="shot-nav-group">
+                  <button class="shot-nav-btn" type="button" data-shot-nav="-1">← 上一個</button>
+                  <button class="shot-nav-btn" type="button" data-shot-nav="1">下一個 →</button>
+                </div>
+                <a class="btn btn-dark btn-sm" href="./index.html?activity=party-03">體驗 MC 提詞卡 →</a>
+              </div>
+            </div>
+          </div>
+
+          <div id="demo-panel-proposal" class="demo-panel" role="tabpanel" data-url="cobbidea.github.io/icebreaker/#proposal" data-title="智能活動計劃書與 Word (.docx) 生成器" data-desc="自訂 26 項核心目標、人數（含 1 人）、20 類對象及 25 個選配情境，一鍵生成 5 欄 Rundown、合併物資表、風險評估及標準 Word 檔。" data-cta-href="./index.html" data-cta-label="立即生成計劃書 →">
+            <button class="shot-stage" type="button" data-open-lightbox="proposal" aria-label="放大檢視智能活動計劃書截圖">
+              <img src="./assets/screenshots/shot_proposal.webp?v=20261231d" alt="玩咩 PlayMeh 智能活動計劃書生成器真實截圖，展示 5 欄 Rundown、物資核對表、PlayMeh 淡色置中水印及下載 Word 按鈕" width="1280" height="780" loading="lazy" decoding="async" />
+              <span class="shot-stage-hint">點擊放大細睇</span>
+            </button>
+            <div class="shot-caption-bar">
+              <div class="shot-cap-top">
+                <h3>智能活動計劃書與 Word (.docx) 生成器</h3>
+                <p>自訂 26 項核心目標、人數（含 1 人）、20 類對象及 25 個選配情境，一鍵生成 5 欄 Rundown、合併物資表、風險評估及標準 Word 檔。</p>
+                <div class="demo-chips"><span>✓ 5 欄跑程表・即時換活動</span><span>✓ Word 每頁置中水印＋QR 頁尾</span><span>✓ 兼容 Word／Google Docs</span></div>
+              </div>
+              <div class="shot-actions">
+                <div class="shot-nav-group">
+                  <button class="shot-nav-btn" type="button" data-shot-nav="-1">← 上一個</button>
+                  <button class="shot-nav-btn" type="button" data-shot-nav="1">下一個 →</button>
+                </div>
+                <a class="btn btn-dark btn-sm" href="./index.html">立即生成計劃書 →</a>
+              </div>
+            </div>
+          </div>
+
+          <div id="demo-panel-a4" class="demo-panel" role="tabpanel" data-url="cobbidea.github.io/icebreaker/#print-a4" data-title="A4 導師手卡＋152 套可剪裁道具圖卡包" data-desc="真實 PDF 列印輸出效果：左邊完整教案連安全界線、Briefing、4F 及伏位提醒；右邊免設計 A4 道具圖卡即印即剪。" data-cta-href="./index.html" data-cta-label="瀏覽 152 套 A4 圖卡 →">
+            <button class="shot-stage" type="button" data-open-lightbox="a4" aria-label="放大檢視 A4 導師手卡與道具圖卡截圖">
+              <img src="./assets/screenshots/shot_a4_print.webp?v=20261231d" alt="玩咩 PlayMeh 實際轉出之 A4 導師手卡 PDF 與 A4 可剪裁道具圖卡包並排預覽，每一頁均有淡色置中水印及頁底官網 QR Code" width="1280" height="780" loading="lazy" decoding="async" />
+              <span class="shot-stage-hint">點擊放大細睇</span>
+            </button>
+            <div class="shot-caption-bar">
+              <div class="shot-cap-top">
+                <h3>A4 導師手卡＋152 套可剪裁道具圖卡包</h3>
+                <p>真實 PDF 列印輸出效果：左邊完整教案連安全界線、Briefing、4F 及伏位提醒；右邊免設計 A4 道具圖卡即印即剪。</p>
+                <div class="demo-chips"><span>✓ 每一頁自動重複 QR 頁尾</span><span>✓ 淡色綿羊水印唔影響閱讀</span><span>✓ 支援下載離線 HTML</span></div>
+              </div>
+              <div class="shot-actions">
+                <div class="shot-nav-group">
+                  <button class="shot-nav-btn" type="button" data-shot-nav="-1">← 上一個</button>
+                  <button class="shot-nav-btn" type="button" data-shot-nav="1">下一個 →</button>
+                </div>
+                <a class="btn btn-dark btn-sm" href="./index.html">瀏覽 152 套 A4 圖卡 →</a>
+              </div>
             </div>
           </div>
         </div>
-        <div id="demo-panel-word" class="demo-panel">
-          <div class="mockup-card">
-            <div class="mockup-top">
-              <div>
-                <h3>2026 小組活動計劃書.docx</h3>
-                <p>自動生成 5 欄 Rundown・風險評估・私隱檢核</p>
-              </div>
-              <div class="mini-qr" title="掃描返回官網 QR Code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges" role="img" aria-label="玩咩 PlayMeh 官網 QR Code"><rect width="33" height="33" fill="#FFFFFF"/><path d="M2,2h7v1h-7zM10,2h3v1h-3zM16,2h1v1h-1zM18,2h1v1h-1zM20,2h3v1h-3zM24,2h7v1h-7zM2,3h1v1h-1zM8,3h1v1h-1zM10,3h2v1h-2zM14,3h3v1h-3zM18,3h1v1h-1zM24,3h1v1h-1zM30,3h1v1h-1zM2,4h1v1h-1zM4,4h3v1h-3zM8,4h1v1h-1zM11,4h2v1h-2zM14,4h2v1h-2zM21,4h2v1h-2zM24,4h1v1h-1zM26,4h3v1h-3zM30,4h1v1h-1zM2,5h1v1h-1zM4,5h3v1h-3zM8,5h1v1h-1zM10,5h6v1h-6zM17,5h1v1h-1zM19,5h2v1h-2zM22,5h1v1h-1zM24,5h1v1h-1zM26,5h3v1h-3zM30,5h1v1h-1zM2,6h1v1h-1zM4,6h3v1h-3zM8,6h1v1h-1zM12,6h2v1h-2zM15,6h4v1h-4zM21,6h1v1h-1zM24,6h1v1h-1zM26,6h3v1h-3zM30,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM11,7h1v1h-1zM13,7h2v1h-2zM16,7h1v1h-1zM19,7h3v1h-3zM24,7h1v1h-1zM30,7h1v1h-1zM2,8h7v1h-7zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h7v1h-7zM10,9h2v1h-2zM13,9h1v1h-1zM17,9h1v1h-1zM19,9h1v1h-1zM22,9h1v1h-1zM2,10h1v1h-1zM4,10h2v1h-2zM7,10h3v1h-3zM11,10h5v1h-5zM17,10h4v1h-4zM24,10h1v1h-1zM27,10h1v1h-1zM29,10h2v1h-2zM2,11h1v1h-1zM6,11h1v1h-1zM15,11h1v1h-1zM18,11h9v1h-9zM30,11h1v1h-1zM5,12h1v1h-1zM7,12h4v1h-4zM12,12h4v1h-4zM18,12h2v1h-2zM22,12h1v1h-1zM24,12h3v1h-3zM28,12h2v1h-2zM5,13h2v1h-2zM9,13h4v1h-4zM14,13h1v1h-1zM18,13h1v1h-1zM20,13h5v1h-5zM30,13h1v1h-1zM2,14h2v1h-2zM8,14h1v1h-1zM10,14h2v1h-2zM14,14h1v1h-1zM16,14h2v1h-2zM19,14h1v1h-1zM22,14h1v1h-1zM27,14h2v1h-2zM2,15h3v1h-3zM6,15h2v1h-2zM11,15h1v1h-1zM13,15h1v1h-1zM16,15h3v1h-3zM21,15h1v1h-1zM24,15h1v1h-1zM28,15h3v1h-3zM3,16h1v1h-1zM7,16h4v1h-4zM15,16h1v1h-1zM19,16h6v1h-6zM26,16h1v1h-1zM28,16h3v1h-3zM2,17h3v1h-3zM6,17h2v1h-2zM9,17h2v1h-2zM12,17h1v1h-1zM14,17h1v1h-1zM16,17h3v1h-3zM23,17h1v1h-1zM26,17h1v1h-1zM29,17h1v1h-1zM2,18h1v1h-1zM4,18h3v1h-3zM8,18h3v1h-3zM12,18h3v1h-3zM16,18h1v1h-1zM21,18h3v1h-3zM25,18h3v1h-3zM29,18h1v1h-1zM3,19h1v1h-1zM5,19h2v1h-2zM10,19h1v1h-1zM12,19h1v1h-1zM16,19h2v1h-2zM19,19h1v1h-1zM22,19h1v1h-1zM25,19h1v1h-1zM27,19h3v1h-3zM2,20h1v1h-1zM6,20h1v1h-1zM8,20h2v1h-2zM12,20h6v1h-6zM19,20h1v1h-1zM22,20h1v1h-1zM25,20h1v1h-1zM28,20h1v1h-1zM6,21h2v1h-2zM9,21h1v1h-1zM11,21h3v1h-3zM15,21h3v1h-3zM19,21h3v1h-3zM23,21h1v1h-1zM26,21h1v1h-1zM28,21h1v1h-1zM3,22h8v1h-8zM12,22h5v1h-5zM19,22h10v1h-10zM10,23h2v1h-2zM18,23h3v1h-3zM22,23h1v1h-1zM26,23h5v1h-5zM2,24h7v1h-7zM10,24h1v1h-1zM12,24h2v1h-2zM16,24h1v1h-1zM19,24h1v1h-1zM21,24h2v1h-2zM24,24h1v1h-1zM26,24h2v1h-2zM29,24h1v1h-1zM2,25h1v1h-1zM8,25h1v1h-1zM10,25h2v1h-2zM14,25h5v1h-5zM20,25h1v1h-1zM22,25h1v1h-1zM26,25h2v1h-2zM2,26h1v1h-1zM4,26h3v1h-3zM8,26h1v1h-1zM12,26h1v1h-1zM14,26h1v1h-1zM17,26h1v1h-1zM19,26h1v1h-1zM22,26h5v1h-5zM28,26h1v1h-1zM2,27h1v1h-1zM4,27h3v1h-3zM8,27h1v1h-1zM10,27h1v1h-1zM12,27h2v1h-2zM17,27h3v1h-3zM23,27h1v1h-1zM25,27h3v1h-3zM30,27h1v1h-1zM2,28h1v1h-1zM4,28h3v1h-3zM8,28h1v1h-1zM10,28h3v1h-3zM15,28h2v1h-2zM19,28h1v1h-1zM22,28h1v1h-1zM25,28h1v1h-1zM28,28h1v1h-1zM30,28h1v1h-1zM2,29h1v1h-1zM8,29h1v1h-1zM13,29h1v1h-1zM15,29h1v1h-1zM17,29h2v1h-2zM22,29h2v1h-2zM25,29h1v1h-1zM27,29h1v1h-1zM29,29h1v1h-1zM2,30h7v1h-7zM10,30h6v1h-6zM20,30h1v1h-1zM22,30h2v1h-2zM25,30h1v1h-1zM29,30h1v1h-1z" fill="#0F172A"/></svg></div>
-            </div>
-            <div class="rd-wrap">
-              <table class="rd-table">
-                <thead><tr><th>時段</th><th>分鐘</th><th>環節</th><th>負責</th><th>物資／備註</th></tr></thead>
-                <tbody>
-                  <tr><td>14:00</td><td>5</td><td>雨聲交響曲破冰</td><td>導師 A</td><td>零物資・開場</td></tr>
-                  <tr><td>14:05</td><td>15</td><td>懷舊茶樓記憶王</td><td>導師 B</td><td>白板記錄點心</td></tr>
-                  <tr><td>14:20</td><td>10</td><td>4F 反思＋撤場</td><td>全體</td><td>還原座位・QR 連結</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="demo-chips">
-              <span>✓ 風險評估表</span>
-              <span>✓ 私隱檢核表</span>
-              <span>✓ 官網 QR Code</span>
-            </div>
-          </div>
+
+        <div class="shot-thumbs" aria-label="快速預覽所有功能截圖">
+          <button class="shot-thumb active" type="button" data-thumb-key="themes">
+            <div class="shot-thumb-img"><img src="./assets/screenshots/shot_themes.webp?v=20261231d" alt="60+ 主題分類縮圖" width="320" height="195" loading="lazy" decoding="async" /></div>
+            <div class="shot-thumb-label">1. 60+ 主題分類</div>
+          </button>
+          <button class="shot-thumb" type="button" data-thumb-key="detail">
+            <div class="shot-thumb-img"><img src="./assets/screenshots/shot_detail.webp?v=20261231d" alt="遊戲詳情卡縮圖" width="320" height="195" loading="lazy" decoding="async" /></div>
+            <div class="shot-thumb-label">2. 教案卡＋滑動</div>
+          </button>
+          <button class="shot-thumb" type="button" data-thumb-key="basket">
+            <div class="shot-thumb-img"><img src="./assets/screenshots/shot_presets_basket.webp?v=20261231d" alt="一鍵流程與流程籃縮圖" width="320" height="195" loading="lazy" decoding="async" /></div>
+            <div class="shot-thumb-label">3. 18 套一鍵流程</div>
+          </button>
+          <button class="shot-thumb" type="button" data-thumb-key="mc">
+            <div class="shot-thumb-img"><img src="./assets/screenshots/shot_mc_cue.webp?v=20261231d" alt="手機 MC 提詞卡縮圖" width="320" height="195" loading="lazy" decoding="async" /></div>
+            <div class="shot-thumb-label">4. 手機 MC 提詞卡</div>
+          </button>
+          <button class="shot-thumb" type="button" data-thumb-key="proposal">
+            <div class="shot-thumb-img"><img src="./assets/screenshots/shot_proposal.webp?v=20261231d" alt="Word 智能計劃書縮圖" width="320" height="195" loading="lazy" decoding="async" /></div>
+            <div class="shot-thumb-label">5. Word 計劃書</div>
+          </button>
+          <button class="shot-thumb" type="button" data-thumb-key="a4">
+            <div class="shot-thumb-img"><img src="./assets/screenshots/shot_a4_print.webp?v=20261231d" alt="A4 手卡與圖卡縮圖" width="320" height="195" loading="lazy" decoding="async" /></div>
+            <div class="shot-thumb-label">6. A4 手卡與圖卡</div>
+          </button>
         </div>
       </div>
     </section>
@@ -1499,19 +1748,98 @@
       track.addEventListener("click", (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
     })();
 
-    // Demo tabs
-    document.querySelectorAll("[data-demo-tab]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const key = btn.getAttribute("data-demo-tab");
+    // Real Screenshot Interactive Showcase & Lightbox
+    (function initShotShowcase() {
+      const KEYS = ["themes", "detail", "basket", "mc", "proposal", "a4"];
+      let activeIdx = 0;
+      const urlEl = document.getElementById("shot-url-pill");
+      const counterEl = document.getElementById("shot-counter");
+      const lb = document.getElementById("shot-lightbox");
+      const lbImg = document.getElementById("lb-img");
+      const lbTitle = document.getElementById("lb-title");
+      const lbCap = document.getElementById("lb-cap");
+      const lbCounter = document.getElementById("lb-counter");
+
+      function getPanel(key) { return document.getElementById(`demo-panel-${key}`); }
+
+      function syncLightbox() {
+        if (!lb || !lb.classList.contains("open")) return;
+        const key = KEYS[activeIdx];
+        const panel = getPanel(key);
+        const img = panel ? panel.querySelector("img") : null;
+        if (!panel || !img) return;
+        lbImg.src = img.currentSrc || img.src;
+        lbImg.alt = img.alt;
+        lbTitle.textContent = panel.getAttribute("data-title") || "";
+        lbCap.textContent = panel.getAttribute("data-desc") || "";
+        lbCounter.textContent = `${activeIdx + 1} / ${KEYS.length}`;
+      }
+
+      function setActive(nextIdx, scrollTab) {
+        activeIdx = (nextIdx + KEYS.length) % KEYS.length;
+        const key = KEYS[activeIdx];
         document.querySelectorAll("[data-demo-tab]").forEach(b => {
-          const active = b === btn;
+          const active = b.getAttribute("data-demo-tab") === key;
           b.classList.toggle("active", active);
           b.setAttribute("aria-selected", String(active));
+          if (active && scrollTab && b.scrollIntoView) {
+            b.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+          }
         });
-        document.getElementById("demo-panel-a4").classList.toggle("active", key === "a4");
-        document.getElementById("demo-panel-word").classList.toggle("active", key === "word");
+        document.querySelectorAll("[data-thumb-key]").forEach(t => {
+          t.classList.toggle("active", t.getAttribute("data-thumb-key") === key);
+        });
+        KEYS.forEach(k => {
+          const p = getPanel(k);
+          if (p) p.classList.toggle("active", k === key);
+        });
+        const panel = getPanel(key);
+        if (urlEl && panel) urlEl.textContent = panel.getAttribute("data-url") || "cobbidea.github.io/icebreaker/";
+        if (counterEl) counterEl.textContent = `${activeIdx + 1} / ${KEYS.length}`;
+        syncLightbox();
+      }
+
+      function openLightbox(key) {
+        if (key) {
+          const i = KEYS.indexOf(key);
+          if (i >= 0) setActive(i, false);
+        }
+        if (!lb) return;
+        lb.classList.add("open");
+        document.body.style.overflow = "hidden";
+        syncLightbox();
+      }
+
+      function closeLightbox() {
+        if (!lb) return;
+        lb.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      document.querySelectorAll("[data-demo-tab]").forEach(btn => {
+        btn.addEventListener("click", () => setActive(KEYS.indexOf(btn.getAttribute("data-demo-tab")), false));
       });
-    });
+      document.querySelectorAll("[data-thumb-key]").forEach(btn => {
+        btn.addEventListener("click", () => setActive(KEYS.indexOf(btn.getAttribute("data-thumb-key")), true));
+      });
+      document.querySelectorAll("[data-shot-nav]").forEach(btn => {
+        btn.addEventListener("click", () => setActive(activeIdx + Number(btn.getAttribute("data-shot-nav")), true));
+      });
+      document.querySelectorAll("[data-open-lightbox]").forEach(btn => {
+        btn.addEventListener("click", () => openLightbox(btn.getAttribute("data-open-lightbox")));
+      });
+      document.getElementById("shot-zoom-btn")?.addEventListener("click", () => openLightbox(KEYS[activeIdx]));
+      document.getElementById("lb-close-btn")?.addEventListener("click", closeLightbox);
+      document.getElementById("lb-prev-btn")?.addEventListener("click", (e) => { e.stopPropagation(); setActive(activeIdx - 1, true); });
+      document.getElementById("lb-next-btn")?.addEventListener("click", (e) => { e.stopPropagation(); setActive(activeIdx + 1, true); });
+      lb?.addEventListener("click", (e) => { if (e.target === lb) closeLightbox(); });
+      document.addEventListener("keydown", (e) => {
+        if (!lb || !lb.classList.contains("open")) return;
+        if (e.key === "Escape") closeLightbox();
+        else if (e.key === "ArrowRight") setActive(activeIdx + 1, true);
+        else if (e.key === "ArrowLeft") setActive(activeIdx - 1, true);
+      });
+    })();
 
     // Moderated feedback wall + autosave form
     (function initFeedback() {
@@ -1633,5 +1961,22 @@
       });
     })();
   </script>
+  <div id="shot-lightbox" class="shot-lightbox" role="dialog" aria-modal="true" aria-label="功能截圖放大檢視">
+    <div class="lb-dialog">
+      <div class="lb-top">
+        <div id="lb-title" class="lb-title"></div>
+        <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
+          <span id="lb-counter" class="lb-counter">1 / 6</span>
+          <button id="lb-close-btn" class="lb-close" type="button" aria-label="關閉放大截圖">✕</button>
+        </div>
+      </div>
+      <div class="lb-stage">
+        <button id="lb-prev-btn" class="lb-arrow prev" type="button" aria-label="上一張截圖">‹</button>
+        <img id="lb-img" src="" alt="" />
+        <button id="lb-next-btn" class="lb-arrow next" type="button" aria-label="下一張截圖">›</button>
+      </div>
+      <div id="lb-cap" class="lb-cap"></div>
+    </div>
+  </div>
 </body>
 </html>
