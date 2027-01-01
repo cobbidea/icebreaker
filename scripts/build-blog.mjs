@@ -75,6 +75,8 @@ const QUICK_SHORTCUT_PILLS = [
 ];
 
 const GUIDE_LINKS = [
+  { href: "../tools.html", label: "🛠️ 現場遊戲工具箱（10 款）" },
+  { href: "../guides/themed-topics.html", label: "✨ 12 大精選主題與道具" },
   { href: "../guides/growth-group-sen.html", label: "🧩 香港成長小組・SEN" },
   { href: "../guides/fellowship-icebreakers.html", label: "✝️ 團契零物資破冰" },
   { href: "../guides/4f-sel-classroom.html", label: "💡 4F 反思・SEL 班級" },
@@ -265,6 +267,7 @@ function sharedHeader() {
 
       <nav class="hidden lg:flex items-center gap-1.5" aria-label="主導覽">
         <a href="../index.html" class="inline-flex items-center min-h-[44px] px-3 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 ux-smooth whitespace-nowrap">遊戲主庫</a>
+        <a href="../tools.html" class="inline-flex items-center min-h-[44px] px-3 rounded-xl text-xs font-bold text-emerald-800 hover:bg-emerald-50 ux-smooth whitespace-nowrap">🛠️ 遊戲工具</a>
         <a href="./" class="inline-flex items-center min-h-[44px] px-3 rounded-xl text-xs font-bold bg-amber-50 border border-amber-200 text-amber-900 ux-smooth whitespace-nowrap">📖 主題攻略</a>
         <a href="../landing.html" class="inline-flex items-center min-h-[44px] px-3 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 ux-smooth whitespace-nowrap">✨ 功能介紹</a>
         <a href="../tw/" class="inline-flex items-center min-h-[44px] px-3 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 ux-smooth whitespace-nowrap">🇹🇼 台灣版</a>
@@ -315,6 +318,7 @@ function sharedHeader() {
         </div>
       </div>
       <a href="../index.html" class="flex items-center min-h-[44px] px-3.5 py-2 rounded-xl bg-[#1E293B] text-white text-sm font-bold">立即開遊戲庫（1,131 個）→</a>
+      <a href="../tools.html" class="flex items-center min-h-[44px] px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-900 text-sm font-bold">🛠️ 現場遊戲工具箱（10 款）</a>
       <a href="./" class="flex items-center min-h-[44px] px-3.5 py-2 rounded-xl bg-amber-50 text-amber-900 text-sm font-bold">📖 主題攻略／遊戲集結</a>
       <a href="../landing.html" class="flex items-center min-h-[44px] px-3.5 py-2 rounded-xl bg-indigo-50 text-indigo-900 text-sm font-semibold">✨ 功能介紹</a>
       <a href="../tw/" class="flex items-center min-h-[44px] px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-900 text-sm font-semibold">🇹🇼 台灣團康總入口</a>
@@ -423,6 +427,7 @@ function guideLinksWidget() {
 function sharedFooter() {
   const links = [
     { href: "../index.html", label: "遊戲主庫" },
+    { href: "../tools.html", label: "遊戲工具" },
     { href: "./", label: "主題攻略" },
     { href: "../landing.html", label: "功能介紹" },
     { href: "../tw/", label: "台灣團康版" },

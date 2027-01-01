@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<!--
+  Copyright (c) 2027 玩咩 PlayMeh（cobbidea）. All Rights Reserved.
+  100% 純前端・零後端・零資料庫・免登入・資料僅留本機瀏覽器。
+-->
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>遊戲工具箱（10 款免登入現場帶組工具）｜玩咩 PlayMeh</title>
+  <meta name="description" content="玩咩 PlayMeh 純前端現場遊戲工具箱：抽籤轉盤、動畫骰子（6/10/20面）、公平分組器、分組計分板、Web Audio 現場音效板、倒數計時警示、隨機抽籤賓果機、本機課室噪音分貝監測器、手指輪盤隨機點將與大字舉牌白板。免登入、零後端、限時免費開放。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="玩咩 PlayMeh" />
+  <meta property="og:locale" content="zh_HK" />
+  <meta property="og:title" content="遊戲工具箱（10 款免登入現場帶組工具）｜玩咩 PlayMeh" />
+  <meta property="og:description" content="抽籤轉盤、骰子、公平分組、計分板、音效板、倒數警示、隨機抽籤、噪音分貝監測、手指輪盤與舉牌白板，純前端免登入即用！" />
+  <meta property="og:url" content="https://cobbidea.github.io/icebreaker/tools.html" />
+  <meta property="og:image" content="https://cobbidea.github.io/icebreaker/og-cover.jpg?v=20270101a" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="遊戲工具箱（10 款免登入現場帶組工具）｜玩咩 PlayMeh" />
+  <meta name="twitter:description" content="10 款純前端零後端現場帶組小工具，支援深色模式、手機觸控與大字投屏。" />
+  <meta name="twitter:image" content="https://cobbidea.github.io/icebreaker/og-cover.jpg?v=20270101a" />
+  <meta name="keywords" content="抽籤轉盤 免費, 線上骰子 D6 D10 D20, 公平分組器 隨機分組, 線上計分板 團康, 現場音效板 掌聲 鼓聲 哨子, 倒數計時器 教室, 隨機抽籤 賓果叫號, 課室噪音分貝監測 本機, 手指輪盤 隨機點將, 大字舉牌 單機白板, 玩咩 PlayMeh" />
+  <meta name="theme-color" content="#1E293B" />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://cobbidea.github.io/icebreaker/tools.html" />
+  <link rel="icon" href="./assets/favicon-playmeh.png?v=20270101a" type="image/png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png?v=20270101a" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16x16.png?v=20270101a" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=20270101a" />
+  <link rel="manifest" href="./site.webmanifest?v=20270101a" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("playmeh_theme_v1") === "dark" ? "dark" : "light";
+        var s = localStorage.getItem("playmeh_font_scale_v1") || "md";
+        if (["sm", "md", "lg", "xl"].indexOf(s) === -1) s = "md";
+        document.documentElement.dataset.theme = t;
+        document.documentElement.dataset.fontScale = s;
+        document.documentElement.classList.toggle("dark", t === "dark");
+      } catch (e) {}
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "玩咩 PlayMeh",
+        "alternateName": ["玩咩", "PlayMeh"],
+        "url": "https://cobbidea.github.io/icebreaker/"
+      },
+      {
+        "@type": "WebApplication",
+        "name": "玩咩 PlayMeh 現場遊戲工具箱",
+        "url": "https://cobbidea.github.io/icebreaker/tools.html",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "inLanguage": "zh-Hant-HK",
+        "description": "10 款純前端免登入現場帶組工具：抽籤轉盤、動畫骰子、公平分組器、分組計分板、現場音效板、倒數計時器、隨機抽籤賓果機、課室噪音分貝監測器、手指輪盤隨機點將與單機大字舉牌白板。",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "HKD" },
+        "featureList": [
+          "抽籤轉盤（自訂選項、旋轉音效、抽中後移走）",
+          "動畫骰子（1-6 粒、6/10/20 面、總和顯示）",
+          "公平分組器（人數或名單、Fisher-Yates 打散、複製結果）",
+          "分組計分板（大字投屏、增減隊伍、音效、一鍵歸零附復原）",
+          "現場音效板（Web Audio API 合成 6 款免版權音效）",
+          "倒數計時＋階段提示音（最後 10 秒滴答與紅燈警示）",
+          "隨機抽籤機（數字賓果、英文字母 A-Z、簡單話題）",
+          "課室噪音分貝監測器（純本機麥克風運算，不錄音不傳送）",
+          "手指輪盤／隨機點將（多點觸控 2 秒隨機鎖定）",
+          "單機大字舉牌與手寫塗鴉白板（全螢幕顯示、PNG 下載）"
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "玩咩 PlayMeh", "item": "https://cobbidea.github.io/icebreaker/" },
+          { "@type": "ListItem", "position": 2, "name": "遊戲工具箱", "item": "https://cobbidea.github.io/icebreaker/tools.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --ux-ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --ux-dur: 240ms;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    html[data-font-scale="sm"] { font-size: 14.4px; }
+    html[data-font-scale="md"] { font-size: 16px; }
+    html[data-font-scale="lg"] { font-size: 18px; }
+    html[data-font-scale="xl"] { font-size: 20px; }
+
+    .ux-smooth { transition: all var(--ux-dur) var(--ux-ease); }
+    .pm-scale-pill.is-active { background: #1E293B !important; border-color: #1E293B !important; color: #FFFFFF !important; }
+    .playmeh-mascot-sticker {
+      filter: drop-shadow(0 6px 14px rgba(15, 23, 42, 0.16));
+      transition: transform var(--ux-dur) var(--ux-ease), filter var(--ux-dur) var(--ux-ease);
+    }
+
+    /* Tool Tabs */
+    .tool-tab-btn.is-active {
+      background: #1E293B !important;
+      border-color: #1E293B !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+    }
+    .tool-tab-btn.is-active .tool-tab-sub { color: #FCD34D !important; }
+    .tool-panel { display: none; }
+    .tool-panel.is-active { display: block; animation: pmPanelIn 220ms var(--ux-ease); }
+    @keyframes pmPanelIn { from { opacity: 0.4; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Projector Fullscreen Stage Fallback */
+    .is-projector-fullscreen {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 80 !important;
+      border-radius: 0 !important;
+      border: 0 !important;
+      margin: 0 !important;
+      padding: 20px !important;
+      overflow-y: auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+    }
+
+    /* Dice tumble */
+    @keyframes pmDiceTumble {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-14deg) scale(1.06); }
+      55% { transform: rotate(16deg) scale(0.96); }
+      80% { transform: rotate(-6deg) scale(1.03); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+    .dice-rolling { animation: pmDiceTumble 420ms var(--ux-ease); }
+
+    /* Timer & Noise Danger States */
+    .is-timer-danger {
+      background-color: #991B1B !important;
+      border-color: #EF4444 !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.35), 0 18px 40px rgba(153, 27, 27, 0.35) !important;
+    }
+    .is-timer-danger .timer-sub, .is-timer-danger #timer-display { color: #FFFFFF !important; }
+    .is-noise-alert {
+      background-color: #991B1B !important;
+      border-color: #EF4444 !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.38) !important;
+    }
+    .is-noise-alert #noise-db-value, .is-noise-alert #noise-status-label, .is-noise-alert .noise-muted { color: #FFFFFF !important; }
+
+    /* Sound pad pulse */
+    .sound-pad.is-playing { transform: scale(0.96); box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.55); }
+
+    /* Finger chooser dots */
+    #finger-arena { touch-action: none; user-select: none; -webkit-user-select: none; }
+    .finger-dot {
+      position: absolute;
+      width: 84px;
+      height: 84px;
+      margin-left: -42px;
+      margin-top: -42px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: #FFFFFF;
+      border: 4px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+      transition: transform 200ms var(--ux-ease), opacity 220ms var(--ux-ease);
+    }
+    .finger-dot.is-winner {
+      transform: scale(1.28);
+      border-color: #FCD34D;
+      box-shadow: 0 0 0 8px rgba(251, 191, 36, 0.45), 0 0 0 18px rgba(251, 191, 36, 0.2), 0 16px 36px rgba(0, 0, 0, 0.45);
+      animation: pmPulseWinner 1s ease-in-out infinite alternate;
+    }
+    .finger-dot.is-dimmed { opacity: 0.25; transform: scale(0.84); }
+    @keyframes pmPulseWinner { from { transform: scale(1.22); } to { transform: scale(1.34); } }
+
+    /* Toast */
+    .tool-toast {
+      position: fixed; right: 16px; bottom: 20px; z-index: 120;
+      max-width: min(360px, calc(100vw - 32px));
+      opacity: 0; transform: translateY(14px); pointer-events: none;
+      transition: opacity 220ms var(--ux-ease), transform 220ms var(--ux-ease);
+    }
+    .tool-toast.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+    /* Dark Mode Overrides */
+    html.dark { color-scheme: dark; }
+    html.dark body { background-color: #0B1120 !important; color: #E2E8F0 !important; }
+    html.dark header { background-color: rgba(15, 23, 42, 0.95) !important; border-color: #263348 !important; }
+    html.dark footer { border-color: #263348 !important; color: #94A3B8 !important; }
+    html.dark .bg-white, html.dark .bg-white\/95, html.dark .bg-white\/90 { background-color: #111827 !important; }
+    html.dark .bg-\[\#F8FAFC\], html.dark .bg-slate-50, html.dark .bg-slate-50\/90 { background-color: #0F172A !important; }
+    html.dark .bg-slate-100 { background-color: #1E293B !important; }
+    html.dark .bg-slate-200 { background-color: #263348 !important; }
+    html.dark .hover\:bg-slate-50:hover, html.dark .hover\:bg-slate-100:hover, html.dark .hover\:bg-slate-200:hover { background-color: #1E293B !important; }
+    html.dark .border-slate-100, html.dark .border-slate-200, html.dark .border-slate-200\/90, html.dark .border-slate-200\/80, html.dark .border-slate-300 { border-color: #2D3B52 !important; }
+    html.dark .text-slate-950, html.dark .text-slate-900, html.dark .text-slate-800, html.dark .text-\[\#1E293B\] { color: #F1F5F9 !important; }
+    html.dark .text-slate-700, html.dark .text-slate-600 { color: #CBD5E1 !important; }
+    html.dark .text-slate-500, html.dark .text-slate-400 { color: #94A3B8 !important; }
+    html.dark .bg-amber-50, html.dark .bg-amber-50\/90 { background-color: rgba(245, 158, 11, 0.14) !important; }
+    html.dark .border-amber-200, html.dark .border-amber-300 { border-color: rgba(245, 158, 11, 0.36) !important; }
+    html.dark .text-amber-950, html.dark .text-amber-900, html.dark .text-amber-800, html.dark .text-amber-700 { color: #FCD34D !important; }
+    html.dark .bg-emerald-50, html.dark .bg-emerald-50\/90 { background-color: rgba(16, 185, 129, 0.15) !important; }
+    html.dark .border-emerald-200, html.dark .border-emerald-300 { border-color: rgba(16, 185, 129, 0.38) !important; }
+    html.dark .text-emerald-950, html.dark .text-emerald-900, html.dark .text-emerald-800, html.dark .text-emerald-700 { color: #6EE7B7 !important; }
+    html.dark .bg-indigo-50 { background-color: rgba(99, 102, 241, 0.18) !important; }
+    html.dark .border-indigo-200 { border-color: rgba(129, 140, 248, 0.4) !important; }
+    html.dark .text-indigo-900, html.dark .text-indigo-800, html.dark .text-indigo-700 { color: #C7D2FE !important; }
+    html.dark .bg-sky-50 { background-color: rgba(14, 165, 233, 0.16) !important; }
+    html.dark .border-sky-200 { border-color: rgba(56, 189, 248, 0.38) !important; }
+    html.dark .text-sky-950, html.dark .text-sky-900, html.dark .text-sky-800 { color: #BAE6FD !important; }
+    html.dark .bg-rose-50 { background-color: rgba(244, 63, 94, 0.16) !important; }
+    html.dark .border-rose-200 { border-color: rgba(251, 113, 133, 0.4) !important; }
+    html.dark .text-rose-800, html.dark .text-rose-700 { color: #FDA4AF !important; }
+    html.dark .bg-\[\#1E293B\] { background-color: #334155 !important; }
+    html.dark .tool-tab-btn.is-active { background: #F59E0B !important; border-color: #F59E0B !important; color: #0F172A !important; }
+    html.dark .tool-tab-btn.is-active .tool-tab-sub { color: #451A03 !important; }
+    html.dark .pm-scale-pill.is-active { background: #F59E0B !important; border-color: #F59E0B !important; color: #0F172A !important; }
+    html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), html.dark select, html.dark textarea {
+      background-color: #0F172A !important; border-color: #334155 !important; color: #F1F5F9 !important;
+    }
+    html.dark .playmeh-mascot-sticker {
+      filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.95))
+              drop-shadow(0 0 6px rgba(255, 255, 255, 0.34))
+              drop-shadow(0 10px 22px rgba(0, 0, 0, 0.52));
+    }
+    html.dark .is-timer-danger, html.dark .is-noise-alert { background-color: #991B1B !important; border-color: #F87171 !important; color: #FFFFFF !important; }
+    .dice-face-d6 svg { width: 100%; height: 100%; display: block; }
+    .mode-pill.is-active { background: #1E293B !important; border-color: #1E293B !important; color: #FFFFFF !important; }
+    html.dark .mode-pill.is-active { background: #F59E0B !important; border-color: #F59E0B !important; color: #0F172A !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#F8FAFC] text-[#1E293B] selection:bg-amber-100 selection:text-slate-900 flex flex-col">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-3">
+      <a href="./landing.html" class="flex items-center gap-2.5 min-w-0 min-h-[44px] group shrink-0" title="返回玩咩 PlayMeh 首頁">
+        <img src="./assets/favicon-playmeh.png?v=20270101a" alt="玩咩標誌" width="36" height="36" class="w-9 h-9 object-contain shrink-0 playmeh-mascot-sticker group-hover:scale-[1.04]" />
+        <div class="min-w-0">
+          <div class="text-base font-extrabold tracking-tight text-slate-900 leading-tight whitespace-nowrap">玩咩 <span class="text-amber-600">PlayMeh</span></div>
+          <div class="text-[11px] text-slate-500 truncate hidden sm:block leading-tight">純前端現場遊戲工具箱</div>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-1.5" aria-label="主導覽">
+        <a href="./index.html" class="inline-flex items-center min-h-[44px] px-3 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 ux-smooth whitespace-nowrap">遊戲主庫</a>
+        <a href="./tools.html" aria-current="page" class="inline-flex items-center min-h-[44px] px-3 rounded-xl text-xs font-bold bg-emerald-50 border border-emerald-200 text-emerald-900 ux-smooth whitespace-nowrap">🛠️ 遊戲工具</a>
+        <a href="./blog/" class="inline-flex items-center min-h-[44px] px-3 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 ux-smooth whitespace-nowrap">📖 主題攻略</a>
+        <a href="./landing.html" class="inline-flex items-center min-h-[44px] px-3 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 ux-smooth whitespace-nowrap">✨ 功能介紹</a>
+        <a href="./about.html" class="inline-flex items-center min-h-[44px] px-3 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 ux-smooth whitespace-nowrap">關於</a>
+      </nav>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="sound-mute-btn" type="button" onclick="toggleGlobalMute()" class="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-base ux-smooth cursor-pointer" aria-label="切換靜音" title="開啟／關閉工具音效" aria-pressed="false">🔊</button>
+        <button id="theme-toggle-btn" type="button" onclick="pmToggleTheme()" class="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-base ux-smooth cursor-pointer" aria-label="切換深色或淺色模式" title="切換深色／淺色模式"><span data-pm-theme-icon>🌙</span></button>
+        <button id="display-prefs-btn" type="button" onclick="pmToggleDisplayPopover(event, 'display-prefs-popover')" class="hidden sm:inline-flex items-center justify-center min-w-[44px] h-11 px-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-extrabold ux-smooth cursor-pointer" aria-label="調整字體大小" title="調整字體大小">Aa</button>
+        <button id="tools-menu-btn" type="button" onclick="toggleToolsMenu()" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 ux-smooth cursor-pointer" aria-label="開啟頁面選單" aria-expanded="false" aria-controls="tools-mobile-nav" title="選單">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="display-prefs-popover" class="hidden fixed top-16 right-4 z-50 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl space-y-3" role="dialog" aria-label="顯示與字體設定">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-xs font-extrabold text-slate-800">深色／淺色模式</span>
+        <button type="button" onclick="pmToggleTheme()" class="inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-800 cursor-pointer"><span data-pm-theme-label>🌙 深色</span></button>
+      </div>
+      <div class="space-y-1.5">
+        <div class="text-xs font-extrabold text-slate-600">字體大小</div>
+        <div class="grid grid-cols-4 gap-1.5">
+          <button type="button" data-pm-scale="sm" onclick="pmSetScale('sm')" class="pm-scale-pill min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer">小</button>
+          <button type="button" data-pm-scale="md" onclick="pmSetScale('md')" class="pm-scale-pill min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer">標準</button>
+          <button type="button" data-pm-scale="lg" onclick="pmSetScale('lg')" class="pm-scale-pill min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer">大</button>
+          <button type="button" data-pm-scale="xl" onclick="pmSetScale('xl')" class="pm-scale-pill min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer">特大</button>
+        </div>
+      </div>
+    </div>
+
+    <nav id="tools-mobile-nav" aria-label="手機頁面導覽" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2 shadow-sm">
+      <div class="rounded-2xl border border-slate-200 bg-slate-50 p-3 space-y-2 mb-1">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-extrabold text-slate-800">🎨 顯示設定</span>
+          <button type="button" onclick="pmToggleTheme()" class="inline-flex items-center justify-center min-h-[44px] px-3 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-800 cursor-pointer"><span data-pm-theme-label>🌙 深色</span></button>
+        </div>
+        <div class="grid grid-cols-4 gap-1.5">
+          <button type="button" data-pm-scale="sm" onclick="pmSetScale('sm')" class="pm-scale-pill min-h-[44px] rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 cursor-pointer">小</button>
+          <button type="button" data-pm-scale="md" onclick="pmSetScale('md')" class="pm-scale-pill min-h-[44px] rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 cursor-pointer">標準</button>
+          <button type="button" data-pm-scale="lg" onclick="pmSetScale('lg')" class="pm-scale-pill min-h-[44px] rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 cursor-pointer">大</button>
+          <button type="button" data-pm-scale="xl" onclick="pmSetScale('xl')" class="pm-scale-pill min-h-[44px] rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 cursor-pointer">特大</button>
+        </div>
+      </div>
+      <a href="./index.html" class="flex items-center min-h-[44px] px-3.5 py-2 rounded-xl bg-[#1E293B] text-white text-sm font-bold">返回遊戲主庫（1,131 個）→</a>
+      <a href="./blog/" class="flex items-center min-h-[44px] px-3.5 py-2 rounded-xl bg-amber-50 text-amber-900 text-sm font-bold">📖 主題攻略／Blog</a>
+      <a href="./landing.html" class="flex items-center min-h-[44px] px-3.5 py-2 rounded-xl bg-indigo-50 text-indigo-900 text-sm font-semibold">✨ 功能介紹</a>
+      <a href="./about.html" class="flex items-center min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-50 text-slate-800 text-sm font-semibold">👤 關於創辦人</a>
+    </nav>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-14 space-y-6">
+    <!-- Breadcrumbs -->
+    <nav aria-label="麵包屑導覽" class="flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
+      <a href="./landing.html" class="inline-flex items-center min-h-[36px] hover:text-slate-900 hover:underline font-medium">玩咩 PlayMeh</a>
+      <span aria-hidden="true" class="text-slate-300">›</span>
+      <span class="text-slate-800 font-bold" aria-current="page">現場遊戲工具箱（10 款）</span>
+    </nav>
+
+    <!-- Compact Hero -->
+    <section class="rounded-3xl border border-slate-200/90 overflow-hidden shadow-sm bg-gradient-to-br from-slate-900 via-[#1E293B] to-emerald-950 text-white px-6 sm:px-9 py-6 sm:py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+      <div class="space-y-2.5 max-w-2xl">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-extrabold">
+          <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-200">🔒 100% 純前端・免登入・資料僅留本機</span>
+          <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200">限時免費開放</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight tracking-tight">🛠️ 玩咩現場遊戲工具箱</h1>
+        <p class="text-sm text-slate-200 leading-relaxed">免開 5 個網站、免睇廣告、零後端零傳送！齊集轉盤、骰子、公平分組、計分板、免版權音效、倒數警示、隨機賓果、本機分貝機、手指輪盤同大字舉牌白板，一鍵全螢幕投屏即用。</p>
+      </div>
+      <picture class="shrink-0 mx-auto sm:mx-0">
+        <source srcset="./assets/mascot-playmeh.webp?v=20270101a" type="image/webp" />
+        <img src="./assets/mascot-playmeh.png?v=20270101a" alt="玩咩 PlayMeh 吉祥物" width="136" height="173" class="playmeh-mascot-sticker w-24 sm:w-32 h-auto select-none" />
+      </picture>
+    </section>
+
+    <!-- 10-Tool Card/Tab Selector -->
+    <section aria-label="選擇現場工具">
+      <div id="tools-nav-grid" role="tablist" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+        <button type="button" role="tab" data-tool-tab="wheel" aria-controls="panel-wheel" aria-selected="true" class="tool-tab-btn is-active flex flex-col items-start justify-center min-h-[60px] px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-white hover:border-amber-400 text-left ux-smooth cursor-pointer">
+          <span class="text-sm font-extrabold leading-tight">🎡 抽籤轉盤</span>
+          <span class="tool-tab-sub text-[11px] font-semibold text-slate-500 mt-0.5">自訂選項・移走</span>
+        </button>
+        <button type="button" role="tab" data-tool-tab="dice" aria-controls="panel-dice" aria-selected="false" class="tool-tab-btn flex flex-col items-start justify-center min-h-[60px] px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-white hover:border-amber-400 text-left ux-smooth cursor-pointer">
+          <span class="text-sm font-extrabold leading-tight">🎲 動畫骰子</span>
+          <span class="tool-tab-sub text-[11px] font-semibold text-slate-500 mt-0.5">1–6 粒・6/10/20面</span>
+        </button>
+        <button type="button" role="tab" data-tool-tab="groups" aria-controls="panel-groups" aria-selected="false" class="tool-tab-btn flex flex-col items-start justify-center min-h-[60px] px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-white hover:border-amber-400 text-left ux-smooth cursor-pointer">
+          <span class="text-sm font-extrabold leading-tight">⚖️ 公平分組器</span>
+          <span class="tool-tab-sub text-[11px] font-semibold text-slate-500 mt-0.5">人數／名單・複製</span>
+        </button>
+        <button type="button" role="tab" data-tool-tab="scoreboard" aria-controls="panel-scoreboard" aria-selected="false" class="tool-tab-btn flex flex-col items-start justify-center min-h-[60px] px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-white hover:border-amber-400 text-left ux-smooth cursor-pointer">
+          <span class="text-sm font-extrabold leading-tight">🏆 分組計分板</span>
+          <span class="tool-tab-sub text-[11px] font-semibold text-slate-500 mt-0.5">大字投屏・音效</span>
+        </button>
+        <button type="button" role="tab" data-tool-tab="soundboard" aria-controls="panel-soundboard" aria-selected="false" class="tool-tab-btn flex flex-col items-start justify-center min-h-[60px] px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-white hover:border-amber-400 text-left ux-smooth cursor-pointer">
+          <span class="text-sm font-extrabold leading-tight">🔊 現場音效板</span>
+          <span class="tool-tab-sub text-[11px] font-semibold text-slate-500 mt-0.5">6 款合成免版權</span>
+        </button>
+        <button type="button" role="tab" data-tool-tab="timer" aria-controls="panel-timer" aria-selected="false" class="tool-tab-btn flex flex-col items-start justify-center min-h-[60px] px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-white hover:border-amber-400 text-left ux-smooth cursor-pointer">
+          <span class="text-sm font-extrabold leading-tight">⏱️ 倒數計時器</span>
+          <span class="tool-tab-sub text-[11px] font-semibold text-slate-500 mt-0.5">10秒紅燈＋滴答</span>
+        </button>
+        <button type="button" role="tab" data-tool-tab="random" aria-controls="panel-random" aria-selected="false" class="tool-tab-btn flex flex-col items-start justify-center min-h-[60px] px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-white hover:border-amber-400 text-left ux-smooth cursor-pointer">
+          <span class="text-sm font-extrabold leading-tight">🎱 隨機抽籤機</span>
+          <span class="tool-tab-sub text-[11px] font-semibold text-slate-500 mt-0.5">賓果／A-Z／話題</span>
+        </button>
+        <button type="button" role="tab" data-tool-tab="noise" aria-controls="panel-noise" aria-selected="false" class="tool-tab-btn flex flex-col items-start justify-center min-h-[60px] px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-white hover:border-amber-400 text-left ux-smooth cursor-pointer">
+          <span class="text-sm font-extrabold leading-tight">📢 噪音分貝機</span>
+          <span class="tool-tab-sub text-[11px] font-semibold text-slate-500 mt-0.5">本機運算不錄音</span>
+        </button>
+        <button type="button" role="tab" data-tool-tab="finger" aria-controls="panel-finger" aria-selected="false" class="tool-tab-btn flex flex-col items-start justify-center min-h-[60px] px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-white hover:border-amber-400 text-left ux-smooth cursor-pointer">
+          <span class="text-sm font-extrabold leading-tight">👆 手指輪盤</span>
+          <span class="tool-tab-sub text-[11px] font-semibold text-slate-500 mt-0.5">多點觸控隨機點將</span>
+        </button>
+        <button type="button" role="tab" data-tool-tab="whiteboard" aria-controls="panel-whiteboard" aria-selected="false" class="tool-tab-btn flex flex-col items-start justify-center min-h-[60px] px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-white hover:border-amber-400 text-left ux-smooth cursor-pointer">
+          <span class="text-sm font-extrabold leading-tight">🪧 舉牌／白板</span>
+          <span class="tool-tab-sub text-[11px] font-semibold text-slate-500 mt-0.5">單機大字・塗鴉</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Active Tool Workspace -->
+    <div id="tools-workspace" class="space-y-6">
+
+      <!-- 1. 抽籤轉盤 -->
+      <section id="panel-wheel" role="tabpanel" class="tool-panel is-active rounded-3xl border border-slate-200/90 bg-white p-5 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">🎡 抽籤轉盤</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">自訂選項（最多 24 項），一鍵旋轉連動畫及滴答音效</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="wheel-save-badge" class="hidden text-xs font-bold text-emerald-700">已自動儲存 ✓</span>
+            <button type="button" onclick="toggleProjectorMode('panel-wheel')" class="min-h-[44px] px-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-800 ux-smooth cursor-pointer" title="全螢幕投屏顯示">📺 投屏</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 flex flex-col items-center gap-4">
+            <div class="relative w-full max-w-[380px] aspect-square flex items-center justify-center">
+              <div class="absolute top-[-10px] left-1/2 -translate-x-1/2 z-10 text-3xl select-none drop-shadow" aria-hidden="true">▼</div>
+              <canvas id="wheel-canvas" width="760" height="760" class="w-full h-full block rounded-full shadow-lg border-4 border-slate-900/10"></canvas>
+            </div>
+            <div id="wheel-result" class="w-full max-w-md rounded-2xl border border-amber-300 bg-amber-50 px-5 py-3.5 text-center text-base sm:text-xl font-extrabold text-amber-950" aria-live="polite">準備就緒，撳下方旋轉！</div>
+            <div class="flex flex-wrap justify-center gap-2.5 w-full max-w-md">
+              <button id="wheel-spin-btn" type="button" onclick="spinWheel()" class="flex-1 min-w-[160px] min-h-[50px] px-6 py-3 rounded-2xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-base font-extrabold shadow-md ux-smooth cursor-pointer">🎯 一鍵旋轉</button>
+              <button id="wheel-restore-btn" type="button" onclick="restoreWheelOptions()" class="hidden min-h-[50px] px-4 py-3 rounded-2xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 text-sm font-bold ux-smooth cursor-pointer">↩ 還原</button>
+            </div>
+          </div>
+          <div class="lg:col-span-5 space-y-4">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <label for="wheel-options-input" class="text-xs font-extrabold text-slate-700">轉盤選項（每行一項，<span id="wheel-count-label">6</span> 項）</label>
+              </div>
+              <textarea id="wheel-options-input" rows="8" class="w-full p-3.5 rounded-2xl border border-slate-300 bg-slate-50 text-sm font-semibold leading-relaxed focus:outline-none focus:ring-2 focus:ring-amber-400" placeholder="每行輸入一個選項"></textarea>
+            </div>
+            <label class="flex items-center gap-2.5 min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer text-xs sm:text-sm font-bold text-slate-800">
+              <input id="wheel-remove-winner" type="checkbox" class="w-5 h-5 rounded text-amber-500" />
+              <span>抽中後自動移走該選項（可隨時按復原）</span>
+            </label>
+            <div class="space-y-2">
+              <div class="text-xs font-bold text-slate-500">快速預設題庫</div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="loadWheelPreset('groups')" class="min-h-[44px] px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 text-xs font-bold text-slate-700 cursor-pointer">1–6 組</button>
+                <button type="button" onclick="loadWheelPreset('icebreaker')" class="min-h-[44px] px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 text-xs font-bold text-slate-700 cursor-pointer">破冰快問</button>
+                <button type="button" onclick="loadWheelPreset('fun')" class="min-h-[44px] px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 text-xs font-bold text-slate-700 cursor-pointer">零尷尬任務</button>
+                <button type="button" onclick="loadWheelPreset('food')" class="min-h-[44px] px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 text-xs font-bold text-slate-700 cursor-pointer">今晚食咩</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 動畫骰子 -->
+      <section id="panel-dice" role="tabpanel" class="tool-panel rounded-3xl border border-slate-200/90 bg-white p-5 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">🎲 動畫骰子</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">支援 1–6 粒、自訂 6／10／20 面，自動計算總和與擲骰紀錄</p>
+          </div>
+          <button type="button" onclick="toggleProjectorMode('panel-dice')" class="min-h-[44px] px-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-800 ux-smooth cursor-pointer">📺 投屏</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-2">
+            <div class="text-xs font-extrabold text-slate-600">骰子數量（1–6 粒）</div>
+            <div class="grid grid-cols-6 gap-1.5" role="group" aria-label="選擇骰子數量">
+              <button type="button" data-dice-count="1" onclick="setDiceCount(1)" class="mode-pill min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 text-sm font-extrabold cursor-pointer">1</button>
+              <button type="button" data-dice-count="2" onclick="setDiceCount(2)" class="mode-pill is-active min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 text-sm font-extrabold cursor-pointer">2</button>
+              <button type="button" data-dice-count="3" onclick="setDiceCount(3)" class="mode-pill min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 text-sm font-extrabold cursor-pointer">3</button>
+              <button type="button" data-dice-count="4" onclick="setDiceCount(4)" class="mode-pill min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 text-sm font-extrabold cursor-pointer">4</button>
+              <button type="button" data-dice-count="5" onclick="setDiceCount(5)" class="mode-pill min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 text-sm font-extrabold cursor-pointer">5</button>
+              <button type="button" data-dice-count="6" onclick="setDiceCount(6)" class="mode-pill min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 text-sm font-extrabold cursor-pointer">6</button>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <div class="text-xs font-extrabold text-slate-600">骰子面數</div>
+            <div class="grid grid-cols-3 gap-2" role="group" aria-label="選擇骰子面數">
+              <button type="button" data-dice-sides="6" onclick="setDiceSides(6)" class="mode-pill is-active min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 text-sm font-extrabold cursor-pointer">D6（6 面）</button>
+              <button type="button" data-dice-sides="10" onclick="setDiceSides(10)" class="mode-pill min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 text-sm font-extrabold cursor-pointer">D10（10 面）</button>
+              <button type="button" data-dice-sides="20" onclick="setDiceSides(20)" class="mode-pill min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 text-sm font-extrabold cursor-pointer">D20（20 面）</button>
+            </div>
+          </div>
+        </div>
+        <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8 space-y-6 text-center">
+          <div id="dice-tray" class="flex flex-wrap items-center justify-center gap-4 min-h-[116px]"></div>
+          <div class="space-y-1">
+            <div class="text-xs font-extrabold text-slate-500">總點數</div>
+            <div id="dice-sum" class="text-5xl sm:text-6xl font-black text-slate-900 tabular-nums" aria-live="polite">—</div>
+            <div id="dice-breakdown" class="text-xs sm:text-sm font-bold text-slate-500"></div>
+          </div>
+          <button id="dice-roll-btn" type="button" onclick="rollDice()" class="w-full sm:w-auto min-w-[220px] min-h-[52px] px-8 py-3 rounded-2xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-base font-extrabold shadow-md ux-smooth cursor-pointer">🎲 立即擲骰</button>
+        </div>
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-slate-600">最近擲骰紀錄</span>
+            <button type="button" onclick="clearDiceHistory()" class="min-h-[36px] px-2.5 rounded-lg text-xs font-bold text-slate-500 hover:bg-slate-100 cursor-pointer">清除紀錄</button>
+          </div>
+          <div id="dice-history" class="flex flex-wrap gap-2 text-xs text-slate-500">暫未有紀錄</div>
+        </div>
+      </section>
+
+      <!-- 3. 公平分組器 -->
+      <section id="panel-groups" role="tabpanel" class="tool-panel rounded-3xl border border-slate-200/90 bg-white p-5 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">⚖️ 公平分組器</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">採用 Fisher-Yates 均勻隨機洗牌，各組人數差距最多 1 人</p>
+          </div>
+          <span id="groups-save-badge" class="hidden text-xs font-bold text-emerald-700">名單已自動儲存 ✓</span>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-5 space-y-4">
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-grp-mode="count" onclick="setGroupMode('count')" class="mode-pill is-active min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-extrabold cursor-pointer">按總人數均分</button>
+              <button type="button" data-grp-mode="names" onclick="setGroupMode('names')" class="mode-pill min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-extrabold cursor-pointer">貼上名單分組</button>
+            </div>
+            <div id="grp-count-wrap" class="space-y-1.5">
+              <label for="grp-total-input" class="block text-xs font-extrabold text-slate-700">總人數（2–200 人）</label>
+              <input id="grp-total-input" type="number" min="2" max="200" value="24" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 bg-slate-50 text-base font-bold" />
+            </div>
+            <div id="grp-names-wrap" class="hidden space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <label for="grp-names-input" class="text-xs font-extrabold text-slate-700">貼上參加者名單（每行一人或逗號分隔）</label>
+                <button type="button" onclick="fillSampleNames()" class="min-h-[36px] px-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-bold text-slate-700 cursor-pointer">填入示範</button>
+              </div>
+              <textarea id="grp-names-input" rows="7" class="w-full p-3.5 rounded-2xl border border-slate-300 bg-slate-50 text-sm font-semibold leading-relaxed" placeholder="陳大文&#10;林小美&#10;黃志明"></textarea>
+            </div>
+            <div class="space-y-1.5">
+              <label for="grp-num-select" class="block text-xs font-extrabold text-slate-700">分成幾組？</label>
+              <select id="grp-num-select" class="w-full min-h-[46px] px-3.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-bold">
+                <option value="2">2 組</option><option value="3">3 組</option><option value="4" selected>4 組</option>
+                <option value="5">5 組</option><option value="6">6 組</option><option value="7">7 組</option>
+                <option value="8">8 組</option><option value="9">9 組</option><option value="10">10 組</option>
+                <option value="11">11 組</option><option value="12">12 組</option>
+              </select>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="groups-shuffle-btn" type="button" onclick="runFairGrouping()" class="flex-1 min-h-[48px] px-5 py-2.5 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-sm font-extrabold cursor-pointer">⚖️ 打散均分</button>
+              <button id="groups-copy-btn" type="button" onclick="copyGroupResult()" class="min-h-[48px] px-4 py-2.5 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 text-sm font-extrabold cursor-pointer">📋 複製結果</button>
+            </div>
+          </div>
+          <div class="lg:col-span-7">
+            <div id="groups-output" class="grid grid-cols-1 sm:grid-cols-2 gap-3" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 分組計分板 -->
+      <section id="panel-scoreboard" role="tabpanel" class="tool-panel rounded-3xl border border-slate-200/90 bg-white p-5 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">🏆 分組計分板</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">大字投屏顯示、即時標出領先隊伍、加減分音效、自動儲存於本機</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="addScoreTeam()" class="min-h-[44px] px-3.5 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 text-xs font-extrabold cursor-pointer">＋ 新增隊伍</button>
+            <button id="score-reset-btn" type="button" onclick="resetAllScores()" class="min-h-[44px] px-3.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-800 text-xs font-extrabold cursor-pointer">🔄 一鍵歸零</button>
+            <button type="button" onclick="toggleProjectorMode('panel-scoreboard')" class="min-h-[44px] px-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-800 cursor-pointer">📺 投屏</button>
+          </div>
+        </div>
+        <div id="scoreboard-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"></div>
+      </section>
+
+      <!-- 5. 現場音效板 -->
+      <section id="panel-soundboard" role="tabpanel" class="tool-panel rounded-3xl border border-slate-200/90 bg-white p-5 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">🔊 現場音效板</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">全部音效以 Web Audio API 即時合成，免版權、免載入 MP3、離線可用（可按鍵盤 1–6）</p>
+          </div>
+          <div class="flex items-center gap-2.5 min-w-[200px]">
+            <label for="sfx-volume" class="text-xs font-extrabold text-slate-600 whitespace-nowrap">音量</label>
+            <input id="sfx-volume" type="range" min="0" max="100" value="80" class="w-full accent-amber-500" />
+            <span id="sfx-volume-label" class="text-xs font-extrabold text-slate-700 w-9 text-right tabular-nums">80%</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-3.5">
+          <button type="button" data-sfx="applause" onclick="triggerSoundPad(this, 'applause')" class="sound-pad min-h-[112px] p-5 rounded-3xl border-2 border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-950 flex flex-col items-center justify-center gap-2 ux-smooth cursor-pointer">
+            <span class="text-4xl" aria-hidden="true">👏</span>
+            <span class="text-base font-extrabold">掌聲鼓勵</span>
+            <span class="text-[11px] font-bold opacity-75">快捷鍵 1</span>
+          </button>
+          <button type="button" data-sfx="drumroll" onclick="triggerSoundPad(this, 'drumroll')" class="sound-pad min-h-[112px] p-5 rounded-3xl border-2 border-indigo-300 bg-indigo-50 hover:bg-indigo-100 text-indigo-900 flex flex-col items-center justify-center gap-2 ux-smooth cursor-pointer">
+            <span class="text-4xl" aria-hidden="true">🥁</span>
+            <span class="text-base font-extrabold">鼓聲滾奏</span>
+            <span class="text-[11px] font-bold opacity-75">快捷鍵 2</span>
+          </button>
+          <button type="button" data-sfx="correct" onclick="triggerSoundPad(this, 'correct')" class="sound-pad min-h-[112px] p-5 rounded-3xl border-2 border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-950 flex flex-col items-center justify-center gap-2 ux-smooth cursor-pointer">
+            <span class="text-4xl" aria-hidden="true">🔔</span>
+            <span class="text-base font-extrabold">答對「叮」</span>
+            <span class="text-[11px] font-bold opacity-75">快捷鍵 3</span>
+          </button>
+          <button type="button" data-sfx="wrong" onclick="triggerSoundPad(this, 'wrong')" class="sound-pad min-h-[112px] p-5 rounded-3xl border-2 border-rose-300 bg-rose-50 hover:bg-rose-100 text-rose-800 flex flex-col items-center justify-center gap-2 ux-smooth cursor-pointer">
+            <span class="text-4xl" aria-hidden="true">❌</span>
+            <span class="text-base font-extrabold">答錯「噗」</span>
+            <span class="text-[11px] font-bold opacity-75">快捷鍵 4</span>
+          </button>
+          <button type="button" data-sfx="whistle" onclick="triggerSoundPad(this, 'whistle')" class="sound-pad min-h-[112px] p-5 rounded-3xl border-2 border-sky-300 bg-sky-50 hover:bg-sky-100 text-sky-950 flex flex-col items-center justify-center gap-2 ux-smooth cursor-pointer">
+            <span class="text-4xl" aria-hidden="true">📣</span>
+            <span class="text-base font-extrabold">起跑哨子</span>
+            <span class="text-[11px] font-bold opacity-75">快捷鍵 5</span>
+          </button>
+          <button type="button" data-sfx="countdown" onclick="triggerSoundPad(this, 'countdown')" class="sound-pad min-h-[112px] p-5 rounded-3xl border-2 border-slate-300 bg-slate-100 hover:bg-slate-200 text-slate-900 flex flex-col items-center justify-center gap-2 ux-smooth cursor-pointer">
+            <span class="text-4xl" aria-hidden="true">⏱️</span>
+            <span class="text-base font-extrabold">倒數 3-2-1 GO</span>
+            <span class="text-[11px] font-bold opacity-75">快捷鍵 6</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 6. 倒數計時＋階段提示音 -->
+      <section id="panel-timer" role="tabpanel" class="tool-panel rounded-3xl border border-slate-200/90 bg-white p-5 sm:p-8 shadow-sm space-y-6 ux-smooth">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">⏱️ 倒數計時＋階段提示音</h2>
+            <p class="timer-sub text-xs sm:text-sm text-slate-500 mt-0.5">最後 10 秒自動滴答聲＋變紅警示，時間到三連響鈴</p>
+          </div>
+          <button type="button" onclick="toggleProjectorMode('panel-timer')" class="min-h-[44px] px-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-800 cursor-pointer">📺 全螢幕投屏</button>
+        </div>
+        <div class="text-center space-y-4 py-4">
+          <div id="timer-display" class="text-7xl sm:text-9xl font-black tracking-tight text-slate-900 tabular-nums leading-none" aria-live="polite">03:00</div>
+          <div id="timer-stage-label" class="timer-sub text-sm font-extrabold text-slate-500">待機中・選擇秒數後按開始</div>
+          <div class="max-w-xl mx-auto h-3.5 rounded-full bg-slate-200 overflow-hidden">
+            <div id="timer-progress" class="h-full w-full bg-emerald-500 rounded-full ux-smooth"></div>
+          </div>
+        </div>
+        <div class="flex flex-wrap justify-center gap-2">
+          <button type="button" onclick="setTimerSeconds(10)" class="min-h-[44px] px-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 text-xs sm:text-sm font-extrabold text-slate-800 cursor-pointer">10秒</button>
+          <button type="button" onclick="setTimerSeconds(30)" class="min-h-[44px] px-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 text-xs sm:text-sm font-extrabold text-slate-800 cursor-pointer">30秒</button>
+          <button type="button" onclick="setTimerSeconds(60)" class="min-h-[44px] px-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 text-xs sm:text-sm font-extrabold text-slate-800 cursor-pointer">1分鐘</button>
+          <button type="button" onclick="setTimerSeconds(120)" class="min-h-[44px] px-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 text-xs sm:text-sm font-extrabold text-slate-800 cursor-pointer">2分鐘</button>
+          <button type="button" onclick="setTimerSeconds(180)" class="min-h-[44px] px-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 text-xs sm:text-sm font-extrabold text-slate-800 cursor-pointer">3分鐘</button>
+          <button type="button" onclick="setTimerSeconds(300)" class="min-h-[44px] px-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 text-xs sm:text-sm font-extrabold text-slate-800 cursor-pointer">5分鐘</button>
+          <button type="button" onclick="setTimerSeconds(600)" class="min-h-[44px] px-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 text-xs sm:text-sm font-extrabold text-slate-800 cursor-pointer">10分鐘</button>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-3 text-xs font-bold">
+          <label class="inline-flex items-center gap-1.5 text-slate-700 timer-sub">自訂：
+            <input id="timer-custom-min" type="number" min="0" max="99" value="3" class="w-16 min-h-[44px] px-2 rounded-xl border border-slate-300 bg-slate-50 text-center text-sm font-extrabold" /> 分
+          </label>
+          <label class="inline-flex items-center gap-1.5 text-slate-700 timer-sub">
+            <input id="timer-custom-sec" type="number" min="0" max="59" value="0" class="w-16 min-h-[44px] px-2 rounded-xl border border-slate-300 bg-slate-50 text-center text-sm font-extrabold" /> 秒
+          </label>
+          <button type="button" onclick="applyCustomTimer()" class="min-h-[44px] px-3.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 cursor-pointer">套用</button>
+          <label class="inline-flex items-center gap-2 min-h-[44px] px-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 cursor-pointer">
+            <input id="timer-halfway-chk" type="checkbox" checked class="w-4 h-4 rounded text-amber-500" />
+            <span>中段提示音</span>
+          </label>
+        </div>
+        <div class="flex flex-wrap justify-center gap-2.5">
+          <button id="timer-toggle-btn" type="button" onclick="toggleTimer()" class="min-w-[150px] min-h-[52px] px-7 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-base font-extrabold shadow-md cursor-pointer">▶ 開始</button>
+          <button type="button" onclick="addTimer30()" class="min-h-[52px] px-5 py-3 rounded-2xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 text-sm font-extrabold cursor-pointer">＋30秒</button>
+          <button type="button" onclick="resetTimer()" class="min-h-[52px] px-5 py-3 rounded-2xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 text-sm font-extrabold cursor-pointer">↺ 重設</button>
+        </div>
+      </section>
+
+      <!-- 7. 隨機抽籤機 -->
+      <section id="panel-random" role="tabpanel" class="tool-panel rounded-3xl border border-slate-200/90 bg-white p-5 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">🎱 隨機抽籤機</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">支援數字範圍／賓果叫號、英文字母 A–Z 及簡單零尷尬話題</p>
+          </div>
+          <button type="button" onclick="toggleProjectorMode('panel-random')" class="min-h-[44px] px-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-800 cursor-pointer">📺 投屏</button>
+        </div>
+        <div class="flex flex-wrap gap-2" role="group" aria-label="抽籤模式">
+          <button type="button" data-rand-mode="number" onclick="setRandomMode('number')" class="mode-pill is-active min-h-[44px] px-4 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-extrabold cursor-pointer">🔢 數字／賓果叫號</button>
+          <button type="button" data-rand-mode="letter" onclick="setRandomMode('letter')" class="mode-pill min-h-[44px] px-4 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-extrabold cursor-pointer">🔤 英文字母 A–Z</button>
+          <button type="button" data-rand-mode="topic" onclick="setRandomMode('topic')" class="mode-pill min-h-[44px] px-4 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-extrabold cursor-pointer">💬 隨機簡單話題</button>
+        </div>
+        <div id="rand-num-opts" class="flex flex-wrap items-center gap-3 text-xs font-bold">
+          <label class="inline-flex items-center gap-1.5 text-slate-700">範圍由
+            <input id="rand-min" type="number" value="1" class="w-20 min-h-[44px] px-2.5 rounded-xl border border-slate-300 bg-slate-50 text-center text-sm font-extrabold" />
+          </label>
+          <label class="inline-flex items-center gap-1.5 text-slate-700">至
+            <input id="rand-max" type="number" value="75" class="w-20 min-h-[44px] px-2.5 rounded-xl border border-slate-300 bg-slate-50 text-center text-sm font-extrabold" />
+          </label>
+          <label class="inline-flex items-center gap-2 min-h-[44px] px-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 cursor-pointer">
+            <input id="rand-unique" type="checkbox" checked class="w-4 h-4 rounded text-amber-500" />
+            <span>不重複抽出（賓果）</span>
+          </label>
+          <span id="rand-remaining" class="text-emerald-700 font-extrabold">剩餘：75</span>
+        </div>
+        <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-10 text-center space-y-5">
+          <div id="rand-display" class="text-5xl sm:text-7xl font-black text-slate-900 min-h-[84px] flex items-center justify-center leading-tight px-2" aria-live="polite">？</div>
+          <div class="flex flex-wrap justify-center gap-2.5">
+            <button id="rand-draw-btn" type="button" onclick="drawRandom()" class="min-w-[180px] min-h-[52px] px-8 py-3 rounded-2xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-base font-extrabold shadow-md cursor-pointer">✨ 抽一個！</button>
+            <button id="rand-copy-topic-btn" type="button" onclick="copyRandomTopic()" class="hidden min-h-[52px] px-4 py-3 rounded-2xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 text-sm font-bold cursor-pointer">📋 複製話題</button>
+            <button id="rand-reset-btn" type="button" onclick="resetRandomPool()" class="min-h-[52px] px-4 py-3 rounded-2xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-800 text-sm font-bold cursor-pointer">↺ 重設籤筒</button>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <div class="text-xs font-extrabold text-slate-600">已抽出紀錄</div>
+          <div id="rand-history" class="flex flex-wrap gap-1.5 text-xs font-bold text-slate-500">暫未有紀錄</div>
+        </div>
+      </section>
+
+      <!-- 8. 課室噪音分貝監測器 -->
+      <section id="panel-noise" role="tabpanel" class="tool-panel rounded-3xl border border-slate-200/90 bg-white p-5 sm:p-8 shadow-sm space-y-6 ux-smooth">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">📢 課室噪音分貝監測器</h2>
+            <p class="noise-muted text-xs sm:text-sm text-slate-500 mt-0.5">純本機麥克風即時音量換算，超標自動紅燈提醒全場降噪</p>
+          </div>
+          <button type="button" onclick="toggleProjectorMode('panel-noise')" class="min-h-[44px] px-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-800 cursor-pointer">📺 投屏</button>
+        </div>
+        <div class="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs sm:text-sm font-bold text-emerald-950 leading-relaxed">
+          🔒 純本機私隱保證：只使用瀏覽器麥克風與 Web Audio API 即時計算音量分貝（估算值），<strong>絕不錄音、絕不儲存、絕不傳送</strong>任何音訊資料到伺服器。
+        </div>
+        <div class="text-center space-y-4 py-4">
+          <div id="noise-status-label" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-100 text-slate-700 text-sm font-extrabold">⚪ 尚未啟動監測</div>
+          <div id="noise-db-value" class="text-7xl sm:text-8xl font-black tabular-nums text-slate-900 leading-none">-- <span class="text-2xl sm:text-3xl font-bold">dB</span></div>
+          <div class="max-w-lg mx-auto h-6 rounded-full bg-slate-200 overflow-hidden p-1">
+            <div id="noise-meter-bar" class="h-full w-0 rounded-full bg-emerald-500 transition-all duration-100"></div>
+          </div>
+          <div class="noise-muted text-xs font-bold text-slate-500">最高紀錄：<span id="noise-peak-value">--</span> dB（參考估算值，受裝置收音影響）</div>
+        </div>
+        <div class="max-w-lg mx-auto space-y-2">
+          <div class="flex items-center justify-between text-xs font-extrabold">
+            <label for="noise-threshold" class="noise-muted text-slate-700">紅燈警示門檻</label>
+            <span id="noise-threshold-label" class="text-amber-700 font-black tabular-nums">70 dB</span>
+          </div>
+          <input id="noise-threshold" type="range" min="45" max="95" value="70" class="w-full accent-rose-500" />
+        </div>
+        <div class="flex flex-wrap justify-center gap-2.5">
+          <button id="noise-toggle-btn" type="button" onclick="toggleNoiseMonitor()" class="min-w-[180px] min-h-[50px] px-6 py-3 rounded-2xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-sm font-extrabold cursor-pointer">🎤 啟動麥克風監測</button>
+          <button id="noise-sim-btn" type="button" onclick="toggleNoiseSimulation()" class="min-h-[50px] px-5 py-3 rounded-2xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-950 text-sm font-extrabold cursor-pointer">🧪 模擬超標紅燈測試</button>
+        </div>
+      </section>
+
+      <!-- 9. 手指輪盤／隨機點將 -->
+      <section id="panel-finger" role="tabpanel" class="tool-panel rounded-3xl border border-slate-200/90 bg-white p-5 sm:p-8 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">👆 手指輪盤／隨機點將</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">幾個人同時按住下方區域（至少 2 隻手指），2 秒後隨機鎖定 1 位幸運兒！</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="finger-sim-btn" type="button" onclick="simulateFingerChooser()" class="min-h-[44px] px-3.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-950 text-xs font-extrabold cursor-pointer">🖱️ 模擬 4 位參加者測試</button>
+            <button type="button" onclick="resetFingerArena()" class="min-h-[44px] px-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-extrabold cursor-pointer">↺ 再來一局</button>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs font-extrabold">
+            <span id="finger-status" class="text-slate-700" aria-live="polite">等待參加者按住螢幕…（至少 2 點觸控）</span>
+            <span id="finger-count" class="text-amber-700">目前觸控：0</span>
+          </div>
+          <div class="h-2.5 rounded-full bg-slate-200 overflow-hidden">
+            <div id="finger-progress" class="h-full w-0 bg-amber-400 rounded-full"></div>
+          </div>
+        </div>
+        <div id="finger-arena" class="relative w-full min-h-[340px] sm:min-h-[400px] rounded-3xl border-2 border-dashed border-slate-300 bg-gradient-to-br from-slate-900 via-[#1E293B] to-indigo-950 overflow-hidden flex items-center justify-center text-white select-none">
+          <div id="finger-hint" class="text-center px-6 pointer-events-none space-y-1.5 opacity-80">
+            <div class="text-4xl">🖐️</div>
+            <div class="text-base sm:text-lg font-extrabold">請 2–10 位參加者同時按住呢度</div>
+            <div class="text-xs text-slate-300">桌面無多點觸控可撳右上「模擬 4 位參加者測試」</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. 單機大字舉牌／白板模式 -->
+      <section id="panel-whiteboard" role="tabpanel" class="tool-panel rounded-3xl border border-slate-200/90 bg-white p-5 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">🪧 單機大字舉牌／白板模式</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">純單機使用・零同步・資料不離開此裝置，適合課室提醒或手寫講解</p>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" data-wb-sub="sign" onclick="setWbSub('sign')" class="mode-pill is-active min-h-[44px] px-4 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-extrabold cursor-pointer">📣 大字舉牌</button>
+            <button type="button" data-wb-sub="draw" onclick="setWbSub('draw')" class="mode-pill min-h-[44px] px-4 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-extrabold cursor-pointer">✏️ 手寫塗鴉</button>
+          </div>
+        </div>
+
+        <!-- Sub A: 大字舉牌 -->
+        <div id="wb-sub-sign" class="space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+            <div class="md:col-span-8 space-y-1.5">
+              <label for="sign-text-input" class="block text-xs font-extrabold text-slate-700">舉牌文字內容</label>
+              <input id="sign-text-input" type="text" value="最後 1 分鐘！⏱️" class="w-full min-h-[48px] px-4 rounded-xl border border-slate-300 bg-slate-50 text-base font-extrabold" />
+            </div>
+            <div class="md:col-span-4 space-y-1.5">
+              <label for="sign-size-slider" class="block text-xs font-extrabold text-slate-700">字體大小（<span id="sign-size-val">72</span>px）</label>
+              <input id="sign-size-slider" type="range" min="36" max="150" value="72" class="w-full accent-amber-500 min-h-[44px]" />
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="setSignPreset('請靜音 🤫')" class="min-h-[44px] px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 text-xs font-bold text-slate-800 cursor-pointer">請靜音 🤫</button>
+            <button type="button" onclick="setSignPreset('最後 1 分鐘！⏱️')" class="min-h-[44px] px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 text-xs font-bold text-slate-800 cursor-pointer">最後 1 分鐘</button>
+            <button type="button" onclick="setSignPreset('換組啦！🔄')" class="min-h-[44px] px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 text-xs font-bold text-slate-800 cursor-pointer">換組啦！</button>
+            <button type="button" onclick="setSignPreset('答啱好叻！👏')" class="min-h-[44px] px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 text-xs font-bold text-slate-800 cursor-pointer">答啱好叻！</button>
+            <button type="button" onclick="setSignPreset('休息 5 分鐘 ☕')" class="min-h-[44px] px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 text-xs font-bold text-slate-800 cursor-pointer">休息 5 分鐘</button>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="setSignTheme('#0F172A','#FCD34D')" class="min-h-[44px] px-3.5 rounded-xl bg-slate-900 text-amber-300 border border-slate-700 text-xs font-extrabold cursor-pointer">黑底黃字</button>
+              <button type="button" onclick="setSignTheme('#991B1B','#FFFFFF')" class="min-h-[44px] px-3.5 rounded-xl bg-red-800 text-white border border-red-900 text-xs font-extrabold cursor-pointer">紅底白字</button>
+              <button type="button" onclick="setSignTheme('#FFFFFF','#0F172A')" class="min-h-[44px] px-3.5 rounded-xl bg-white text-slate-900 border border-slate-300 text-xs font-extrabold cursor-pointer">白底黑字</button>
+              <button type="button" onclick="setSignTheme('#065F46','#FFFFFF')" class="min-h-[44px] px-3.5 rounded-xl bg-emerald-800 text-white border border-emerald-900 text-xs font-extrabold cursor-pointer">深綠白字</button>
+            </div>
+            <button id="sign-fullscreen-btn" type="button" onclick="openSignFullscreen()" class="min-h-[46px] px-5 py-2.5 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-sm font-extrabold cursor-pointer">📺 全螢幕舉牌</button>
+          </div>
+          <div id="sign-preview" class="rounded-3xl min-h-[220px] p-8 flex items-center justify-center text-center font-black leading-tight break-words border-2 border-slate-300 shadow-inner" style="background:#0F172A;color:#FCD34D;font-size:72px;">最後 1 分鐘！⏱️</div>
+        </div>
+
+        <!-- Sub B: 手寫塗鴉白板 -->
+        <div id="wb-sub-draw" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="setBrushColor('#0F172A', false)" class="w-11 h-11 rounded-full bg-slate-900 border-2 border-slate-300 cursor-pointer" aria-label="黑色畫筆" title="黑色"></button>
+              <button type="button" onclick="setBrushColor('#DC2626', false)" class="w-11 h-11 rounded-full bg-red-600 border-2 border-slate-200 cursor-pointer" aria-label="紅色畫筆" title="紅色"></button>
+              <button type="button" onclick="setBrushColor('#2563EB', false)" class="w-11 h-11 rounded-full bg-blue-600 border-2 border-slate-200 cursor-pointer" aria-label="藍色畫筆" title="藍色"></button>
+              <button type="button" onclick="setBrushColor('#059669', false)" class="w-11 h-11 rounded-full bg-emerald-600 border-2 border-slate-200 cursor-pointer" aria-label="綠色畫筆" title="綠色"></button>
+              <button type="button" onclick="setBrushColor('#D97706', false)" class="w-11 h-11 rounded-full bg-amber-600 border-2 border-slate-200 cursor-pointer" aria-label="橙黃畫筆" title="橙黃"></button>
+              <button id="wb-eraser-btn" type="button" onclick="setBrushColor('#FFFFFF', true)" class="min-h-[44px] px-3 rounded-xl border border-slate-300 bg-slate-50 text-xs font-extrabold text-slate-800 cursor-pointer">🧽 擦膠</button>
+              <select id="wb-size-select" class="min-h-[44px] px-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold">
+                <option value="3">細筆 (3px)</option>
+                <option value="6" selected>中筆 (6px)</option>
+                <option value="12">粗筆 (12px)</option>
+              </select>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="wb-undo-btn" type="button" onclick="undoWbStroke()" class="min-h-[44px] px-3.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs font-extrabold text-slate-800 cursor-pointer">↩ 上一步</button>
+              <button id="wb-clear-btn" type="button" onclick="clearWbCanvas()" class="min-h-[44px] px-3.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs font-extrabold text-rose-800 cursor-pointer">🧹 清除</button>
+              <button type="button" onclick="downloadWbPng()" class="min-h-[44px] px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">💾 下載 PNG</button>
+            </div>
+          </div>
+          <div class="rounded-3xl border-2 border-slate-300 bg-white overflow-hidden shadow-inner">
+            <canvas id="wb-canvas" class="w-full h-[360px] sm:h-[420px] block cursor-crosshair" style="touch-action:none;"></canvas>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Deferred Phase-2 Preview Card (Low-key, zero backend) -->
+    <section aria-label="即將推出機構版預告" class="rounded-3xl border border-dashed border-slate-300 bg-white p-6 sm:p-7 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="space-y-1">
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-800 text-[11px] font-extrabold">🚀 即將推出／機構版預告（收集需求中）</span>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">需要多人即時連線互動？先睇未來規劃：</h2>
+        </div>
+        <a href="./landing.html#feedback" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-900 text-xs font-extrabold ux-smooth shrink-0">💬 去意見牆投票許願 →</a>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs font-bold text-slate-600">
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-3">📱 掃 QR 即時投票</div>
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-3">☁️ 互動文字雲</div>
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-3">🙋 開放問答牆</div>
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-3">🚨 手機搶答按掣</div>
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-3">🧑‍🤝‍🧑 多人同步白板</div>
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-3">📊 匯出 Excel 結果</div>
+      </div>
+      <p class="text-[11px] text-slate-500">本階段工具箱維持 100% 純前端、免登入、零伺服器成本，所有資料只保留喺你嘅瀏覽器本機。</p>
+    </section>
+  </main>
+
+  <!-- Fullscreen Sign Overlay -->
+  <div id="sign-fullscreen-overlay" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-6 text-center cursor-pointer" style="background:#0F172A;color:#FCD34D;" role="dialog" aria-modal="true" aria-label="全螢幕大字舉牌">
+    <button type="button" onclick="closeSignFullscreen()" class="fixed top-4 right-4 min-h-[48px] px-4 rounded-2xl bg-black/40 border border-white/30 text-white text-sm font-extrabold cursor-pointer">✕ 關閉 (Esc)</button>
+    <div id="sign-fullscreen-text" class="font-black leading-tight break-words max-w-6xl"></div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10 border-t border-slate-200/80 text-xs text-slate-500 space-y-3">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <picture class="shrink-0">
+          <source srcset="./assets/mascot-playmeh.webp?v=20270101a" type="image/webp" />
+          <img src="./assets/mascot-playmeh.png?v=20270101a" alt="玩咩 PlayMeh 吉祥物" width="44" height="56" loading="lazy" class="w-11 h-auto playmeh-mascot-sticker select-none" />
+        </picture>
+        <div class="min-w-0 space-y-0.5">
+          <div class="font-extrabold text-slate-800">玩咩 PlayMeh｜純前端現場工具箱・限時免費開放</div>
+          <p class="text-[11px] text-slate-400">私隱提示：工具箱所有資料（轉盤選項、名單、分數、白板塗鴉及麥克風音量運算）均只喺本機瀏覽器執行，絕不傳送至後端。</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-1 font-semibold shrink-0">
+        <a href="./index.html" class="inline-flex items-center min-h-[44px] px-2 hover:text-slate-900 hover:underline">遊戲主庫</a>
+        <a href="./blog/" class="inline-flex items-center min-h-[44px] px-2 hover:text-slate-900 hover:underline">主題攻略</a>
+        <a href="./guides/themed-topics.html" class="inline-flex items-center min-h-[44px] px-2 hover:text-slate-900 hover:underline">12 大新主題</a>
+        <a href="./landing.html" class="inline-flex items-center min-h-[44px] px-2 hover:text-slate-900 hover:underline">功能介紹</a>
+        <a href="./about.html" class="inline-flex items-center min-h-[44px] px-2 hover:text-slate-900 hover:underline">關於創辦人</a>
+      </div>
+    </div>
+    <p class="text-[11px] text-slate-500">© 2026 玩咩 PlayMeh（cobbidea）. All Rights Reserved. 僅供個人帶組及教學參考。</p>
+  </footer>
+
+  <!-- Toast with Undo -->
+  <div id="tool-toast" class="tool-toast flex items-center gap-3 px-4 py-3 rounded-2xl bg-slate-900 text-white border border-slate-700 shadow-2xl text-xs font-bold" role="status" aria-live="polite">
+    <span id="tool-toast-text"></span>
+    <button id="tool-toast-undo" type="button" class="hidden min-h-[36px] px-2.5 rounded-lg border border-amber-400/50 text-amber-300 hover:bg-amber-400/10 cursor-pointer shrink-0">復原</button>
+  </div>
+
+  <script>
+    (function () {
+      const PM_THEME_KEY = "playmeh_theme_v1";
+      const PM_SCALE_KEY = "playmeh_font_scale_v1";
+      const PM_SCALES = ["sm", "md", "lg", "xl"];
+      const TOOL_IDS = ["wheel", "dice", "groups", "scoreboard", "soundboard", "timer", "random", "noise", "finger", "whiteboard"];
+      let activeTool = "wheel";
+      let globalMuted = false;
+      let audioCtx = null;
+
+      /* ---------- Shared UI & Toast ---------- */
+      let toastTimer = null;
+      function showToast(msg, undoFn) {
+        const el = document.getElementById("tool-toast");
+        const txt = document.getElementById("tool-toast-text");
+        const undoBtn = document.getElementById("tool-toast-undo");
+        if (!el || !txt || !undoBtn) return;
+        txt.textContent = msg;
+        if (typeof undoFn === "function") {
+          undoBtn.classList.remove("hidden");
+          undoBtn.onclick = () => { undoFn(); el.classList.remove("show"); };
+        } else {
+          undoBtn.classList.add("hidden");
+          undoBtn.onclick = null;
+        }
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), undoFn ? 4500 : 2800);
+      }
+
+      function safeGet(k, fb) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch (_) { return fb; } }
+      function safeSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} }
+
+      function pmGetTheme() { return document.documentElement.dataset.theme === "dark" ? "dark" : "light"; }
+      function pmGetScale() { const s = document.documentElement.dataset.fontScale || "md"; return PM_SCALES.includes(s) ? s : "md"; }
+      function pmSyncUi() {
+        const t = pmGetTheme(), s = pmGetScale();
+        document.querySelectorAll("[data-pm-theme-icon]").forEach((el) => { el.textContent = t === "dark" ? "☀️" : "🌙"; });
+        document.querySelectorAll("[data-pm-theme-label]").forEach((el) => { el.textContent = t === "dark" ? "☀️ 淺色" : "🌙 深色"; });
+        document.querySelectorAll(".pm-scale-pill").forEach((el) => el.classList.toggle("is-active", el.getAttribute("data-pm-scale") === s));
+      }
+      window.pmToggleTheme = function () {
+        const next = pmGetTheme() === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = next;
+        document.documentElement.classList.toggle("dark", next === "dark");
+        try { localStorage.setItem(PM_THEME_KEY, next); } catch (_) {}
+        pmSyncUi();
+        showToast(next === "dark" ? "🌙 已切換深色模式" : "☀️ 已切換淺色模式");
+      };
+      window.pmSetScale = function (s) {
+        const next = PM_SCALES.includes(s) ? s : "md";
+        document.documentElement.dataset.fontScale = next;
+        try { localStorage.setItem(PM_SCALE_KEY, next); } catch (_) {}
+        pmSyncUi();
+      };
+      window.pmToggleDisplayPopover = function (ev, id) {
+        ev.stopPropagation();
+        const pop = document.getElementById(id);
+        if (pop) pop.classList.toggle("hidden");
+      };
+      window.toggleToolsMenu = function (force) {
+        const nav = document.getElementById("tools-mobile-nav");
+        const btn = document.getElementById("tools-menu-btn");
+        if (!nav || !btn) return;
+        const open = typeof force === "boolean" ? force : nav.classList.contains("hidden");
+        nav.classList.toggle("hidden", !open);
+        btn.setAttribute("aria-expanded", String(open));
+      };
+      window.toggleGlobalMute = function () {
+        globalMuted = !globalMuted;
+        const btn = document.getElementById("sound-mute-btn");
+        if (btn) {
+          btn.textContent = globalMuted ? "🔇" : "🔊";
+          btn.setAttribute("aria-pressed", String(globalMuted));
+        }
+        showToast(globalMuted ? "🔇 已靜音所有音效" : "🔊 已開啟音效");
+      };
+
+      /* ---------- Web Audio API Synth ---------- */
+      function getAudioCtx() {
+        if (globalMuted) return null;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+          return audioCtx;
+        } catch (_) { return null; }
+      }
+      function getSfxVol() {
+        const el = document.getElementById("sfx-volume");
+        return (el ? Number(el.value) : 80) / 100;
+      }
+      function playTone(freq, dur, type = "sine", volScale = 0.25, delay = 0) {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const t = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(Math.max(0.001, getSfxVol() * volScale), t + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + dur + 0.02);
+      }
+      function playNoiseBurst(dur, filterFreq = 1400, volScale = 0.22, delay = 0, q = 1.2) {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const bufSize = Math.floor(ctx.sampleRate * dur);
+        const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        const filter = ctx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.value = filterFreq;
+        filter.Q.value = q;
+        const gain = ctx.createGain();
+        const t = ctx.currentTime + delay;
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(Math.max(0.001, getSfxVol() * volScale), t + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        src.start(t);
+        src.stop(t + dur + 0.02);
+      }
+      function playSfx(name) {
+        if (globalMuted) return;
+        if (name === "tick") { playTone(880, 0.05, "triangle", 0.14); }
+        else if (name === "scoreUp") { playTone(660, 0.08, "sine", 0.2); playTone(880, 0.14, "sine", 0.22, 0.07); }
+        else if (name === "scoreDown") { playTone(280, 0.14, "triangle", 0.18); }
+        else if (name === "win") { playTone(523, 0.14, "triangle", 0.25, 0); playTone(659, 0.14, "triangle", 0.25, 0.11); playTone(784, 0.16, "triangle", 0.28, 0.22); playTone(1046, 0.36, "triangle", 0.3, 0.34); }
+        else if (name === "dice") { for (let i = 0; i < 4; i++) playNoiseBurst(0.05, 1900 + Math.random() * 700, 0.16, i * 0.06, 2.2); }
+        else if (name === "correct") { playTone(523, 0.12, "sine", 0.28, 0); playTone(659, 0.12, "sine", 0.28, 0.09); playTone(784, 0.28, "sine", 0.32, 0.18); }
+        else if (name === "wrong") {
+          const ctx = getAudioCtx();
+          if (!ctx) return;
+          const osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(110, ctx.currentTime + 0.36);
+          gain.gain.setValueAtTime(Math.max(0.001, getSfxVol() * 0.2), ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.4);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(); osc.stop(ctx.currentTime + 0.42);
+        } else if (name === "applause") {
+          for (let i = 0; i < 18; i++) {
+            playNoiseBurst(0.08 + Math.random() * 0.08, 900 + Math.random() * 1400, 0.16 + Math.random() * 0.1, i * 0.075 + Math.random() * 0.03, 0.9);
+          }
+        } else if (name === "drumroll") {
+          for (let i = 0; i < 16; i++) {
+            playNoiseBurst(0.06, 480 + i * 25, 0.16 + i * 0.01, i * 0.065, 1.8);
+          }
+          playNoiseBurst(0.55, 3200, 0.3, 1.05, 0.7);
+        } else if (name === "whistle") {
+          const ctx = getAudioCtx();
+          if (!ctx) return;
+          const osc = ctx.createOscillator(), lfo = ctx.createOscillator(), lfoG = ctx.createGain(), gain = ctx.createGain();
+          osc.frequency.value = 2850;
+          lfo.frequency.value = 26;
+          lfoG.gain.value = 180;
+          lfo.connect(lfoG); lfoG.connect(osc.frequency);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime);
+          gain.gain.linearRampToValueAtTime(Math.max(0.001, getSfxVol() * 0.22), ctx.currentTime + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.65);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(); lfo.start(); osc.stop(ctx.currentTime + 0.68); lfo.stop(ctx.currentTime + 0.68);
+        } else if (name === "countdown") {
+          playTone(587, 0.16, "triangle", 0.24, 0);
+          playTone(587, 0.16, "triangle", 0.24, 0.7);
+          playTone(587, 0.16, "triangle", 0.24, 1.4);
+          playTone(1046, 0.45, "sine", 0.34, 2.1);
+        } else if (name === "alarm") {
+          for (let i = 0; i < 3; i++) { playTone(988, 0.18, "square", 0.18, i * 0.28); playTone(740, 0.18, "square", 0.16, i * 0.28 + 0.12); }
+        }
+      }
+      window.triggerSoundPad = function (btn, name) {
+        playSfx(name);
+        btn.classList.add("is-playing");
+        setTimeout(() => btn.classList.remove("is-playing"), 240);
+      };
+      document.getElementById("sfx-volume")?.addEventListener("input", (e) => {
+        const lbl = document.getElementById("sfx-volume-label");
+        if (lbl) lbl.textContent = e.target.value + "%";
+      });
+
+      /* ---------- Tab & Projector Switching ---------- */
+      function switchTool(toolId, updateHash = true) {
+        if (!TOOL_IDS.includes(toolId)) toolId = "wheel";
+        if (activeTool === "noise" && toolId !== "noise") stopNoiseAll();
+        activeTool = toolId;
+        document.querySelectorAll("[data-tool-tab]").forEach((btn) => {
+          const on = btn.getAttribute("data-tool-tab") === toolId;
+          btn.classList.toggle("is-active", on);
+          btn.setAttribute("aria-selected", String(on));
+        });
+        document.querySelectorAll(".tool-panel").forEach((p) => {
+          p.classList.toggle("is-active", p.id === "panel-" + toolId);
+          if (p.id !== "panel-" + toolId) p.classList.remove("is-projector-fullscreen");
+        });
+        if (toolId === "wheel") drawWheel();
+        if (toolId === "whiteboard") setTimeout(resizeWbCanvas, 40);
+        if (updateHash) {
+          try { history.replaceState(null, "", "#" + toolId); } catch (_) {}
+        }
+      }
+      document.querySelectorAll("[data-tool-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => switchTool(btn.getAttribute("data-tool-tab")));
+      });
+      window.toggleProjectorMode = function (panelId) {
+        const el = document.getElementById(panelId);
+        if (!el) return;
+        const on = el.classList.toggle("is-projector-fullscreen");
+        if (on && el.requestFullscreen) el.requestFullscreen().catch(() => {});
+        else if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      };
+
+      /* ---------- 1. Wheel Spinner ---------- */
+      const WHEEL_KEY = "playmeh_tool_wheel_v1";
+      const WHEEL_COLORS = ["#F59E0B", "#10B981", "#3B82F6", "#EC4899", "#8B5CF6", "#EF4444", "#14B8A6", "#F97316", "#6366F1", "#84CC16"];
+      const WHEEL_PRESETS = {
+        groups: "第 1 組\n第 2 組\n第 3 組\n第 4 組\n第 5 組\n第 6 組",
+        icebreaker: "最愛茶餐廳飲品？\n最近一次大笑係幾時？\n如果有一日假期去邊？\n早餐必食咩？\n童年最鍾意嘅卡通？\n一個詞語形容今日心情",
+        fun: "全場齊聲讚佢一句\n分享一個冷笑話\n做一個開心表情定格\n哼 3 秒自己鍾意嘅歌\n指定下一個答題者\n免答通行證！",
+        food: "茶餐廳\n打邊爐\n日式拉麵\n泰國菜\n漢堡包\n米線\n壽司\n飲茶"
+      };
+      let wheelAngle = 0, wheelSpinning = false, lastWheelBackup = null;
+      const wheelInput = document.getElementById("wheel-options-input");
+      wheelInput.value = safeGet(WHEEL_KEY, WHEEL_PRESETS.groups);
+
+      function getWheelItems() {
+        return wheelInput.value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean).slice(0, 24);
+      }
+      function drawWheel() {
+        const canvas = document.getElementById("wheel-canvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const W = canvas.width, H = canvas.height, cx = W / 2, cy = H / 2, r = W / 2 - 16;
+        const items = getWheelItems();
+        document.getElementById("wheel-count-label").textContent = String(items.length);
+        ctx.clearRect(0, 0, W, H);
+        if (!items.length) {
+          ctx.fillStyle = "#E2E8F0"; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#475569"; ctx.font = "bold 34px Noto Sans TC, sans-serif"; ctx.textAlign = "center"; ctx.fillText("請輸入至少 1 個選項", cx, cy + 10);
+          return;
+        }
+        const arc = (Math.PI * 2) / items.length;
+        items.forEach((label, i) => {
+          const start = wheelAngle + i * arc - Math.PI / 2;
+          const end = start + arc;
+          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, start, end); ctx.closePath();
+          ctx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length]; ctx.fill();
+          ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 4; ctx.stroke();
+          ctx.save();
+          ctx.translate(cx, cy); ctx.rotate(start + arc / 2);
+          ctx.textAlign = "right"; ctx.fillStyle = "#FFFFFF";
+          ctx.font = `900 ${items.length > 14 ? 22 : items.length > 8 ? 28 : 34}px Noto Sans TC, sans-serif`;
+          ctx.shadowColor = "rgba(0,0,0,0.35)"; ctx.shadowBlur = 4;
+          const clipped = label.length > 9 ? label.slice(0, 8) + "…" : label;
+          ctx.fillText(clipped, r - 28, 10);
+          ctx.restore();
+        });
+        ctx.beginPath(); ctx.arc(cx, cy, 42, 0, Math.PI * 2); ctx.fillStyle = "#0F172A"; ctx.fill();
+        ctx.strokeStyle = "#FCD34D"; ctx.lineWidth = 6; ctx.stroke();
+      }
+      let wheelDraftTimer = null;
+      wheelInput.addEventListener("input", () => {
+        drawWheel();
+        clearTimeout(wheelDraftTimer);
+        wheelDraftTimer = setTimeout(() => {
+          safeSet(WHEEL_KEY, wheelInput.value);
+          document.getElementById("wheel-save-badge").classList.remove("hidden");
+        }, 450);
+      });
+      window.loadWheelPreset = function (k) {
+        wheelInput.value = WHEEL_PRESETS[k] || WHEEL_PRESETS.groups;
+        safeSet(WHEEL_KEY, wheelInput.value);
+        document.getElementById("wheel-save-badge").classList.remove("hidden");
+        document.getElementById("wheel-restore-btn").classList.add("hidden");
+        drawWheel();
+        showToast("已套用預設選項");
+      };
+      window.restoreWheelOptions = function () {
+        if (!lastWheelBackup) return;
+        wheelInput.value = lastWheelBackup;
+        safeSet(WHEEL_KEY, wheelInput.value);
+        document.getElementById("wheel-restore-btn").classList.add("hidden");
+        drawWheel();
+        showToast("↩ 已還原轉盤選項");
+      };
+      window.spinWheel = function () {
+        if (wheelSpinning) return;
+        const items = getWheelItems();
+        if (items.length < 1) { showToast("請先輸入至少 1 個選項"); return; }
+        wheelSpinning = true;
+        const btn = document.getElementById("wheel-spin-btn");
+        btn.disabled = true;
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const winIdx = Math.floor(Math.random() * items.length);
+        const arc = (Math.PI * 2) / items.length;
+        const targetMod = (Math.PI * 2) - (winIdx * arc + arc / 2);
+        const currentMod = ((wheelAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+        let delta = targetMod - currentMod;
+        if (delta < 0) delta += Math.PI * 2;
+        const startAngle = wheelAngle;
+        const totalDelta = (reduce ? 0 : Math.PI * 2 * (5 + Math.floor(Math.random() * 2))) + delta;
+        const dur = reduce ? 120 : 2800;
+        const t0 = performance.now();
+        let lastSeg = -1;
+        function frame(now) {
+          const p = Math.min(1, (now - t0) / dur);
+          const ease = 1 - Math.pow(1 - p, 3);
+          wheelAngle = startAngle + totalDelta * ease;
+          drawWheel();
+          const curSeg = Math.floor((((Math.PI * 2) - ((wheelAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)) / arc)) % items.length;
+          if (!reduce && curSeg !== lastSeg) { lastSeg = curSeg; playSfx("tick"); }
+          if (p < 1) requestAnimationFrame(frame);
+          else {
+            wheelSpinning = false;
+            btn.disabled = false;
+            const winner = items[winIdx];
+            document.getElementById("wheel-result").textContent = "🎉 抽中：" + winner;
+            playSfx("win");
+            if (document.getElementById("wheel-remove-winner").checked && items.length > 1) {
+              const prevText = wheelInput.value;
+              lastWheelBackup = prevText;
+              const nextItems = items.filter((_, i) => i !== winIdx);
+              wheelInput.value = nextItems.join("\n");
+              safeSet(WHEEL_KEY, wheelInput.value);
+              document.getElementById("wheel-restore-btn").classList.remove("hidden");
+              drawWheel();
+              showToast(`已抽中並移走「${winner}」`, () => {
+                wheelInput.value = prevText;
+                safeSet(WHEEL_KEY, wheelInput.value);
+                document.getElementById("wheel-restore-btn").classList.add("hidden");
+                drawWheel();
+              });
+            }
+          }
+        }
+        requestAnimationFrame(frame);
+      };
+
+      /* ---------- 2. Animated Dice ---------- */
+      let diceCount = 2, diceSides = 6, diceHistory = [], lastDiceHistBackup = null;
+      const PIP_MAP = {
+        1: [[50, 50]],
+        2: [[26, 26], [74, 74]],
+        3: [[26, 26], [50, 50], [74, 74]],
+        4: [[26, 26], [74, 26], [26, 74], [74, 74]],
+        5: [[26, 26], [74, 26], [50, 50], [26, 74], [74, 74]],
+        6: [[26, 24], [74, 24], [26, 50], [74, 50], [26, 76], [74, 76]]
+      };
+      function renderDiceFace(val, sides, rolling) {
+        if (sides === 6) {
+          const dots = (PIP_MAP[val] || []).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="10" fill="${val === 1 ? '#DC2626' : '#0F172A'}"/>`).join("");
+          return `<div class="dice-face-d6 ${rolling ? 'dice-rolling' : ''} w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white border-2 border-slate-300 shadow-lg p-1"><svg viewBox="0 0 100 100" aria-label="點數 ${val}">${dots}</svg></div>`;
+        }
+        return `<div class="${rolling ? 'dice-rolling' : ''} w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-indigo-600 to-slate-900 border-2 border-amber-300 shadow-lg flex flex-col items-center justify-center text-white"><span class="text-[10px] font-bold text-amber-300">D${sides}</span><span class="text-3xl sm:text-4xl font-black tabular-nums leading-none">${val}</span></div>`;
+      }
+      function updateDiceUI(vals, rolling) {
+        document.getElementById("dice-tray").innerHTML = vals.map((v) => renderDiceFace(v, diceSides, rolling)).join("");
+        const sum = vals.reduce((a, b) => a + b, 0);
+        document.getElementById("dice-sum").textContent = String(sum);
+        document.getElementById("dice-breakdown").textContent = vals.length > 1 ? vals.join(" + ") + " = " + sum : `D${diceSides} 單粒結果`;
+      }
+      function renderDiceHistory() {
+        const el = document.getElementById("dice-history");
+        el.innerHTML = diceHistory.length
+          ? diceHistory.map((h) => `<span class="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 font-bold text-slate-700">${h}</span>`).join("")
+          : "暫未有紀錄";
+      }
+      window.setDiceCount = function (n) {
+        diceCount = n;
+        document.querySelectorAll("[data-dice-count]").forEach((b) => b.classList.toggle("is-active", Number(b.dataset.diceCount) === n));
+        updateDiceUI(Array.from({ length: n }, () => Math.min(diceSides, 1)), false);
+      };
+      window.setDiceSides = function (s) {
+        diceSides = s;
+        document.querySelectorAll("[data-dice-sides]").forEach((b) => b.classList.toggle("is-active", Number(b.dataset.diceSides) === s));
+        updateDiceUI(Array.from({ length: diceCount }, () => 1), false);
+      };
+      window.rollDice = function () {
+        playSfx("dice");
+        const vals = Array.from({ length: diceCount }, () => 1 + Math.floor(Math.random() * diceSides));
+        updateDiceUI(vals, true);
+        const sum = vals.reduce((a, b) => a + b, 0);
+        diceHistory.unshift(`${diceCount}×D${diceSides}: [${vals.join(",")}] = ${sum}`);
+        diceHistory = diceHistory.slice(0, 8);
+        renderDiceHistory();
+      };
+      window.clearDiceHistory = function () {
+        if (!diceHistory.length) return;
+        lastDiceHistBackup = [...diceHistory];
+        diceHistory = [];
+        renderDiceHistory();
+        showToast("已清除擲骰紀錄", () => { diceHistory = lastDiceHistBackup || []; renderDiceHistory(); });
+      };
+
+      /* ---------- 3. Fair Group Splitter ---------- */
+      const GROUPS_KEY = "playmeh_tool_groups_v1";
+      let groupMode = "count", lastGroupsText = "";
+      const grpNamesInput = document.getElementById("grp-names-input");
+      grpNamesInput.value = safeGet(GROUPS_KEY, "");
+      const GRP_COLORS = ["border-amber-300 bg-amber-50", "border-emerald-300 bg-emerald-50", "border-sky-300 bg-sky-50", "border-indigo-300 bg-indigo-50", "border-rose-300 bg-rose-50", "border-slate-300 bg-slate-50"];
+      function shuffleArr(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+        return a;
+      }
+      window.setGroupMode = function (m) {
+        groupMode = m;
+        document.querySelectorAll("[data-grp-mode]").forEach((b) => b.classList.toggle("is-active", b.dataset.grpMode === m));
+        document.getElementById("grp-count-wrap").classList.toggle("hidden", m !== "count");
+        document.getElementById("grp-names-wrap").classList.toggle("hidden", m !== "names");
+      };
+      window.fillSampleNames = function () {
+        grpNamesInput.value = "陳大文\n林小美\n黃志明\n張家豪\n李思穎\n吳浩然\n周子晴\n蔡嘉欣\n何俊傑\n劉曉彤\n鄭宇軒\n梁芷珊";
+        safeSet(GROUPS_KEY, grpNamesInput.value);
+        document.getElementById("groups-save-badge").classList.remove("hidden");
+      };
+      grpNamesInput.addEventListener("input", () => {
+        safeSet(GROUPS_KEY, grpNamesInput.value);
+        document.getElementById("groups-save-badge").classList.remove("hidden");
+      });
+      window.runFairGrouping = function (silent) {
+        const numGroups = Math.max(2, Math.min(12, Number(document.getElementById("grp-num-select").value) || 4));
+        let members = [];
+        if (groupMode === "count") {
+          const total = Math.max(2, Math.min(200, Number(document.getElementById("grp-total-input").value) || 24));
+          members = Array.from({ length: total }, (_, i) => (i + 1) + " 號");
+        } else {
+          members = grpNamesInput.value.split(/[\r\n,，;；]+/).map((s) => s.trim()).filter(Boolean);
+          if (members.length < 2) { if (!silent) showToast("請貼上至少 2 個名字"); return; }
+        }
+        const shuffled = shuffleArr(members);
+        const buckets = Array.from({ length: Math.min(numGroups, shuffled.length) }, () => []);
+        shuffled.forEach((m, i) => buckets[i % buckets.length].push(m));
+        const outEl = document.getElementById("groups-output");
+        outEl.innerHTML = buckets.map((b, i) => `
+          <div class="rounded-2xl border ${GRP_COLORS[i % GRP_COLORS.length]} p-4 space-y-2" data-group-card>
+            <div class="flex items-center justify-between text-xs font-extrabold text-slate-900">
+              <span>第 ${i + 1} 組</span>
+              <span class="px-2 py-0.5 rounded-full bg-white/80 text-slate-700">${b.length} 人</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-xs font-bold text-slate-800">${b.map((name) => `<span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200">${name.replace(/</g, "&lt;")}</span>`).join("")}</div>
+          </div>`).join("");
+        lastGroupsText = buckets.map((b, i) => `第 ${i + 1} 組（${b.length}人）：${b.join("、")}`).join("\n");
+        if (!silent) {
+          playSfx("tick");
+          showToast(`✓ 已均分為 ${buckets.length} 組（共 ${members.length} 人）`);
+        }
+      };
+      window.copyGroupResult = function () {
+        if (!lastGroupsText) { runFairGrouping(); }
+        if (!lastGroupsText) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lastGroupsText).then(() => showToast("📋 已複製分組結果")).catch(() => fallbackCopy(lastGroupsText));
+        } else fallbackCopy(lastGroupsText);
+      };
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); showToast("📋 已複製分組結果"); } catch (_) { showToast("未能自動複製，請手動選取"); }
+        document.body.removeChild(ta);
+      }
+
+      /* ---------- 4. Scoreboard ---------- */
+      const SCORE_KEY = "playmeh_tool_scoreboard_v1";
+      const TEAM_COLORS = ["#EF4444", "#3B82F6", "#F59E0B", "#10B981", "#8B5CF6", "#EC4899", "#14B8A6", "#F97316"];
+      const DEFAULT_TEAMS = [
+        { id: "t1", name: "紅隊", score: 0, color: "#EF4444" },
+        { id: "t2", name: "藍隊", score: 0, color: "#3B82F6" },
+        { id: "t3", name: "黃隊", score: 0, color: "#F59E0B" },
+        { id: "t4", name: "綠隊", score: 0, color: "#10B981" }
+      ];
+      let teams = safeGet(SCORE_KEY, DEFAULT_TEAMS);
+      if (!Array.isArray(teams) || !teams.length) teams = DEFAULT_TEAMS.map((t) => ({ ...t }));
+      function saveTeams() { safeSet(SCORE_KEY, teams); }
+      function renderScoreboard() {
+        const maxScore = Math.max(...teams.map((t) => t.score));
+        const hasLeader = maxScore > 0;
+        const grid = document.getElementById("scoreboard-grid");
+        grid.innerHTML = teams.map((t, idx) => {
+          const isLead = hasLeader && t.score === maxScore;
+          return `<div class="rounded-3xl border-2 ${isLead ? 'border-amber-400 shadow-lg' : 'border-slate-200'} bg-white overflow-hidden flex flex-col" data-team-id="${t.id}">
+            <div class="h-2.5 w-full" style="background:${t.color};"></div>
+            <div class="p-4 flex flex-col gap-3 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <input type="text" value="${t.name.replace(/"/g, "&quot;")}" aria-label="隊伍名稱" onchange="renameTeam(${idx}, this.value)" class="min-w-0 flex-1 min-h-[40px] px-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-extrabold text-slate-900" />
+                ${isLead ? '<span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black shrink-0">👑 領先</span>' : ''}
+                ${teams.length > 2 ? `<button type="button" onclick="removeScoreTeam(${idx})" class="w-9 h-9 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 font-bold cursor-pointer shrink-0" title="移除隊伍">✕</button>` : ''}
+              </div>
+              <div class="text-6xl sm:text-7xl font-black text-center tabular-nums text-slate-900 py-2" data-team-score="${idx}">${t.score}</div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <button type="button" onclick="adjustScore(${idx}, 1)" class="min-h-[44px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold cursor-pointer">+1</button>
+                <button type="button" onclick="adjustScore(${idx}, 5)" class="min-h-[44px] rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-extrabold cursor-pointer">+5</button>
+                <button type="button" onclick="adjustScore(${idx}, 10)" class="min-h-[44px] rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-sm font-extrabold cursor-pointer">+10</button>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" onclick="adjustScore(${idx}, -1)" class="min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 hover:bg-rose-50 text-rose-700 text-sm font-extrabold cursor-pointer">-1</button>
+                <button type="button" onclick="adjustScore(${idx}, -5)" class="min-h-[44px] rounded-xl border border-slate-200 bg-slate-50 hover:bg-rose-50 text-rose-700 text-sm font-extrabold cursor-pointer">-5</button>
+              </div>
+            </div>
+          </div>`;
+        }).join("");
+      }
+      window.adjustScore = function (idx, delta) {
+        if (!teams[idx]) return;
+        teams[idx].score += delta;
+        saveTeams(); renderScoreboard();
+        playSfx(delta > 0 ? "scoreUp" : "scoreDown");
+      };
+      window.renameTeam = function (idx, name) { if (!teams[idx]) return; teams[idx].name = name.trim() || `第 ${idx + 1} 隊`; saveTeams(); };
+      window.addScoreTeam = function () {
+        if (teams.length >= 12) { showToast("最多支援 12 隊"); return; }
+        teams.push({ id: "t" + Date.now(), name: `第 ${teams.length + 1} 隊`, score: 0, color: TEAM_COLORS[teams.length % TEAM_COLORS.length] });
+        saveTeams(); renderScoreboard(); showToast("＋ 已新增隊伍");
+      };
+      window.removeScoreTeam = function (idx) {
+        const backup = teams.map((t) => ({ ...t }));
+        const removed = teams.splice(idx, 1)[0];
+        saveTeams(); renderScoreboard();
+        showToast(`已移除「${removed.name}」`, () => { teams = backup; saveTeams(); renderScoreboard(); });
+      };
+      window.resetAllScores = function () {
+        const backup = teams.map((t) => ({ ...t }));
+        teams.forEach((t) => { t.score = 0; });
+        saveTeams(); renderScoreboard();
+        showToast("已將全部隊伍歸零", () => { teams = backup; saveTeams(); renderScoreboard(); });
+      };
+
+      /* ---------- 6. Countdown Timer ---------- */
+      let timerTotal = 180, timerLeft = 180, timerInterval = null, halfwayBeeped = false;
+      function fmtTime(sec) {
+        const m = Math.floor(sec / 60), s = sec % 60;
+        return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      }
+      function updateTimerUi() {
+        const panel = document.getElementById("panel-timer");
+        const disp = document.getElementById("timer-display");
+        const prog = document.getElementById("timer-progress");
+        const lbl = document.getElementById("timer-stage-label");
+        const btn = document.getElementById("timer-toggle-btn");
+        disp.textContent = fmtTime(timerLeft);
+        const pct = timerTotal > 0 ? Math.max(0, Math.min(100, (timerLeft / timerTotal) * 100)) : 0;
+        prog.style.width = pct.toFixed(1) + "%";
+        const isDanger = timerLeft > 0 && timerLeft <= 10 && timerInterval !== null;
+        panel.classList.toggle("is-timer-danger", isDanger);
+        prog.classList.toggle("bg-rose-500", timerLeft <= 10);
+        prog.classList.toggle("bg-emerald-500", timerLeft > 10);
+        if (timerLeft === 0) lbl.textContent = "🔔 時間到！";
+        else if (isDanger) lbl.textContent = "🚨 最後 10 秒倒數警示！";
+        else if (timerInterval) lbl.textContent = "計時進行中…";
+        else lbl.textContent = "已暫停／待機中";
+        btn.textContent = timerInterval ? "⏸ 暫停" : "▶ 開始";
+      }
+      window.setTimerSeconds = function (sec) {
+        clearInterval(timerInterval); timerInterval = null;
+        timerTotal = Math.max(5, sec); timerLeft = timerTotal; halfwayBeeped = false;
+        document.getElementById("timer-custom-min").value = String(Math.floor(timerTotal / 60));
+        document.getElementById("timer-custom-sec").value = String(timerTotal % 60);
+        updateTimerUi();
+      };
+      window.applyCustomTimer = function () {
+        const m = Math.max(0, Number(document.getElementById("timer-custom-min").value) || 0);
+        const s = Math.max(0, Math.min(59, Number(document.getElementById("timer-custom-sec").value) || 0));
+        if (m * 60 + s < 5) { showToast("最少設定 5 秒"); return; }
+        setTimerSeconds(m * 60 + s);
+      };
+      window.toggleTimer = function () {
+        if (timerInterval) { clearInterval(timerInterval); timerInterval = null; updateTimerUi(); return; }
+        if (timerLeft <= 0) timerLeft = timerTotal;
+        timerInterval = setInterval(() => {
+          timerLeft = Math.max(0, timerLeft - 1);
+          if (document.getElementById("timer-halfway-chk").checked && !halfwayBeeped && timerTotal >= 20 && timerLeft === Math.floor(timerTotal / 2)) {
+            halfwayBeeped = true; playTone(660, 0.2, "triangle", 0.24); showToast("⏱ 時間已過一半！");
+          }
+          if (timerLeft > 0 && timerLeft <= 10) playSfx("tick");
+          if (timerLeft === 0) { clearInterval(timerInterval); timerInterval = null; playSfx("alarm"); showToast("🔔 時間到！"); }
+          updateTimerUi();
+        }, 1000);
+        updateTimerUi();
+      };
+      window.addTimer30 = function () { timerLeft += 30; timerTotal = Math.max(timerTotal, timerLeft); updateTimerUi(); };
+      window.resetTimer = function () { clearInterval(timerInterval); timerInterval = null; timerLeft = timerTotal; halfwayBeeped = false; updateTimerUi(); };
+
+      /* ---------- 7. Random Drawer / Bingo / A-Z / Topics ---------- */
+      const SIMPLE_TOPICS = [
+        "你最近食過最滿意嘅一餐係咩？", "如果可以即時瞬間轉移，你而家想去邊？", "你手機入面最常用嘅 3 個 App？",
+        "童年最難忘嘅一套卡通片？", "你係早起鳥定夜貓子？", "落雨天最鍾意做咩？",
+        "如果有一筆免費旅遊預算，想去邊個國家？", "最唔鍾意食嘅一樣食物？", "你最拿手煮（或者叫外賣）嘅菜式？",
+        "最近聽過最好聽嘅一首歌？", "如果可以擁有一個無敵超能力，你會揀咩？", "你最欣賞身邊朋友嘅一個特質？",
+        "今個星期有冇邊件微細開心事？", "如果開一間小店，你會賣咩？", "最鍾意夏天定冬天？點解？",
+        "茶餐廳必點飲品係咩？", "如果今日多咗 2 小時免費時間會點用？", "人生第一份暑期工／兼職係咩？",
+        "你最驚嘅一種昆蟲／動物？", "鍾意海邊多啲定行山多啲？", "最近學到嘅一樣新技能／冷知識？",
+        "如果可以同任何虛構角色食飯，揀邊個？", "最鍾意邊個節日？", "你覺得自己嘅代表顏色係咩？"
+      ];
+      let randMode = "number", randDrawn = [];
+      function renderRandHistory() {
+        const el = document.getElementById("rand-history");
+        el.innerHTML = randDrawn.length ? randDrawn.slice(0, 30).map((x) => `<span class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900">${String(x).replace(/</g, "&lt;")}</span>`).join("") : "暫未有紀錄";
+      }
+      function updateRandRemaining() {
+        const mn = Number(document.getElementById("rand-min").value) || 1;
+        const mx = Math.max(mn, Number(document.getElementById("rand-max").value) || 75);
+        const total = randMode === "number" ? (mx - mn + 1) : randMode === "letter" ? 26 : SIMPLE_TOPICS.length;
+        const unique = document.getElementById("rand-unique").checked;
+        document.getElementById("rand-remaining").textContent = unique ? `剩餘：${Math.max(0, total - randDrawn.length)} / ${total}` : `範圍共 ${total} 項`;
+      }
+      window.setRandomMode = function (m) {
+        randMode = m; randDrawn = [];
+        document.querySelectorAll("[data-rand-mode]").forEach((b) => b.classList.toggle("is-active", b.dataset.randMode === m));
+        document.getElementById("rand-num-opts").classList.toggle("hidden", m !== "number");
+        document.getElementById("rand-copy-topic-btn").classList.toggle("hidden", m !== "topic");
+        document.getElementById("rand-display").textContent = "？";
+        document.getElementById("rand-display").className = m === "topic"
+          ? "text-2xl sm:text-4xl font-extrabold text-slate-900 min-h-[84px] flex items-center justify-center leading-snug px-2"
+          : "text-5xl sm:text-7xl font-black text-slate-900 min-h-[84px] flex items-center justify-center leading-tight px-2";
+        renderRandHistory(); updateRandRemaining();
+      };
+      window.drawRandom = function () {
+        let pool = [];
+        if (randMode === "number") {
+          const mn = Number(document.getElementById("rand-min").value) || 1;
+          const mx = Math.max(mn, Number(document.getElementById("rand-max").value) || 75);
+          for (let i = mn; i <= mx && pool.length < 500; i++) pool.push(String(i));
+        } else if (randMode === "letter") {
+          pool = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+        } else {
+          pool = [...SIMPLE_TOPICS];
+        }
+        const unique = document.getElementById("rand-unique").checked;
+        const avail = unique ? pool.filter((x) => !randDrawn.includes(x)) : pool;
+        if (!avail.length) { showToast("全部項目已抽完，撳「重設籤筒」再玩！"); return; }
+        const picked = avail[Math.floor(Math.random() * avail.length)];
+        randDrawn.unshift(picked);
+        document.getElementById("rand-display").textContent = picked;
+        playSfx("scoreUp");
+        renderRandHistory(); updateRandRemaining();
+      };
+      window.copyRandomTopic = function () {
+        const txt = document.getElementById("rand-display").textContent.trim();
+        if (!txt || txt === "？") { showToast("請先抽一個話題"); return; }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => showToast("📋 已複製話題")).catch(() => fallbackCopy(txt));
+        else fallbackCopy(txt);
+      };
+      window.resetRandomPool = function () {
+        const prev = [...randDrawn];
+        randDrawn = [];
+        document.getElementById("rand-display").textContent = "？";
+        renderRandHistory(); updateRandRemaining();
+        if (prev.length) showToast("已重設籤筒", () => { randDrawn = prev; renderRandHistory(); updateRandRemaining(); });
+      };
+
+      /* ---------- 8. Classroom Noise Monitor (Local Mic Only) ---------- */
+      let micStream = null, micCtx = null, micRaf = null, noisePeak = 0, noiseSimTimer = null;
+      function stopNoiseAll() {
+        if (micRaf) { cancelAnimationFrame(micRaf); micRaf = null; }
+        if (micStream) { micStream.getTracks().forEach((t) => t.stop()); micStream = null; }
+        if (micCtx) { micCtx.close().catch(() => {}); micCtx = null; }
+        if (noiseSimTimer) { clearInterval(noiseSimTimer); noiseSimTimer = null; }
+        document.getElementById("noise-toggle-btn").textContent = "🎤 啟動麥克風監測";
+        document.getElementById("noise-sim-btn").textContent = "🧪 模擬超標紅燈測試";
+        document.getElementById("panel-noise").classList.remove("is-noise-alert");
+      }
+      function updateNoiseDisplay(db) {
+        const thr = Number(document.getElementById("noise-threshold").value) || 70;
+        if (db > noisePeak) noisePeak = db;
+        const pct = Math.max(0, Math.min(100, ((db - 30) / 70) * 100));
+        const panel = document.getElementById("panel-noise");
+        const bar = document.getElementById("noise-meter-bar");
+        const lbl = document.getElementById("noise-status-label");
+        document.getElementById("noise-db-value").innerHTML = `${Math.round(db)} <span class="text-2xl sm:text-3xl font-bold">dB</span>`;
+        document.getElementById("noise-peak-value").textContent = String(Math.round(noisePeak));
+        bar.style.width = pct.toFixed(1) + "%";
+        if (db >= thr) {
+          panel.classList.add("is-noise-alert");
+          bar.className = "h-full rounded-full bg-white transition-all duration-100";
+          lbl.textContent = "🔴 聲量超標！請降細聲量";
+          lbl.className = "inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/20 text-white text-sm font-extrabold";
+        } else if (db >= thr - 12) {
+          panel.classList.remove("is-noise-alert");
+          bar.className = "h-full rounded-full bg-amber-400 transition-all duration-100";
+          lbl.textContent = "🟡 音量接近門檻，留意聲浪";
+          lbl.className = "inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200 text-sm font-extrabold";
+        } else {
+          panel.classList.remove("is-noise-alert");
+          bar.className = "h-full rounded-full bg-emerald-500 transition-all duration-100";
+          lbl.textContent = "🟢 音量舒適・專注良好";
+          lbl.className = "inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200 text-sm font-extrabold";
+        }
+      }
+      document.getElementById("noise-threshold").addEventListener("input", (e) => {
+        document.getElementById("noise-threshold-label").textContent = e.target.value + " dB";
+      });
+      window.toggleNoiseMonitor = async function () {
+        if (micStream) { stopNoiseAll(); showToast("已停止麥克風監測"); return; }
+        stopNoiseAll();
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showToast("此裝置不支援麥克風 API，可使用「模擬超標紅燈測試」");
+          return;
+        }
+        try {
+          micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          micCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const source = micCtx.createMediaStreamSource(micStream);
+          const analyser = micCtx.createAnalyser();
+          analyser.fftSize = 1024;
+          source.connect(analyser);
+          const data = new Uint8Array(analyser.fftSize);
+          document.getElementById("noise-toggle-btn").textContent = "⏹ 停止監測";
+          const loop = () => {
+            analyser.getByteTimeDomainData(data);
+            let sum = 0;
+            for (let i = 0; i < data.length; i++) { const v = (data[i] - 128) / 128; sum += v * v; }
+            const rms = Math.sqrt(sum / data.length);
+            const db = Math.max(30, Math.min(100, 32 + 20 * Math.log10(Math.max(rms, 0.001) * 14)));
+            updateNoiseDisplay(db);
+            micRaf = requestAnimationFrame(loop);
+          };
+          loop();
+        } catch (_) {
+          stopNoiseAll();
+          showToast("未獲授權麥克風，已安全取消（可用模擬測試體驗）");
+        }
+      };
+      window.toggleNoiseSimulation = function () {
+        if (noiseSimTimer) { stopNoiseAll(); return; }
+        stopNoiseAll();
+        noisePeak = 0;
+        const thr = Number(document.getElementById("noise-threshold").value) || 70;
+        updateNoiseDisplay(thr + 8);
+        noiseSimTimer = setInterval(() => updateNoiseDisplay(thr + 4 + Math.random() * 14), 350);
+        document.getElementById("noise-sim-btn").textContent = "⏹ 停止模擬測試";
+      };
+
+      /* ---------- 9. Multi-Touch Finger Chooser ---------- */
+      const FINGER_COLORS = ["#F59E0B", "#10B981", "#3B82F6", "#EC4899", "#8B5CF6", "#EF4444", "#06B6D4", "#84CC16"];
+      const fingerArena = document.getElementById("finger-arena");
+      let activePointers = new Map(), fingerTimer = null, fingerRaf = null, fingerLocked = false;
+      function clearFingerCountdown() {
+        if (fingerTimer) { clearTimeout(fingerTimer); fingerTimer = null; }
+        if (fingerRaf) { cancelAnimationFrame(fingerRaf); fingerRaf = null; }
+        document.getElementById("finger-progress").style.width = "0%";
+      }
+      function renderFingerDots(winnerId = null) {
+        fingerArena.querySelectorAll(".finger-dot").forEach((el) => el.remove());
+        const hint = document.getElementById("finger-hint");
+        if (hint) hint.style.display = activePointers.size ? "none" : "block";
+        document.getElementById("finger-count").textContent = `目前觸控：${activePointers.size}`;
+        activePointers.forEach((info, id) => {
+          const dot = document.createElement("div");
+          dot.className = "finger-dot" + (winnerId !== null ? (id === winnerId ? " is-winner" : " is-dimmed") : "");
+          dot.style.left = info.x + "px";
+          dot.style.top = info.y + "px";
+          dot.style.background = info.color;
+          dot.textContent = winnerId === id ? "👑" : info.label;
+          fingerArena.appendChild(dot);
+        });
+      }
+      function startFingerCountdown() {
+        clearFingerCountdown();
+        if (fingerLocked || activePointers.size < 2) {
+          if (!fingerLocked) document.getElementById("finger-status").textContent = activePointers.size === 1 ? "再多 1 位參加者按住就開始倒數！" : "等待參加者按住螢幕…（至少 2 點觸控）";
+          return;
+        }
+        document.getElementById("finger-status").textContent = "已偵測到多人，2 秒後隨機鎖定…";
+        const t0 = performance.now();
+        const prog = () => {
+          const pct = Math.min(100, ((performance.now() - t0) / 2000) * 100);
+          document.getElementById("finger-progress").style.width = pct.toFixed(1) + "%";
+          if (pct < 100 && !fingerLocked) fingerRaf = requestAnimationFrame(prog);
+        };
+        fingerRaf = requestAnimationFrame(prog);
+        playSfx("tick");
+        fingerTimer = setTimeout(() => {
+          const ids = Array.from(activePointers.keys());
+          if (ids.length < 2) return;
+          const winnerId = ids[Math.floor(Math.random() * ids.length)];
+          fingerLocked = true;
+          renderFingerDots(winnerId);
+          document.getElementById("finger-progress").style.width = "100%";
+          const wInfo = activePointers.get(winnerId);
+          document.getElementById("finger-status").textContent = `🎉 鎖定幸運兒：第 ${wInfo.label} 號手指！`;
+          playSfx("win");
+        }, 2000);
+      }
+      fingerArena.addEventListener("pointerdown", (e) => {
+        if (fingerLocked) return;
+        e.preventDefault();
+        try { fingerArena.setPointerCapture(e.pointerId); } catch (_) {}
+        const rect = fingerArena.getBoundingClientRect();
+        const idx = activePointers.size;
+        activePointers.set(e.pointerId, { x: e.clientX - rect.left, y: e.clientY - rect.top, color: FINGER_COLORS[idx % FINGER_COLORS.length], label: String(idx + 1) });
+        renderFingerDots(); startFingerCountdown();
+      });
+      fingerArena.addEventListener("pointermove", (e) => {
+        if (!activePointers.has(e.pointerId) || fingerLocked) return;
+        const rect = fingerArena.getBoundingClientRect();
+        const info = activePointers.get(e.pointerId);
+        info.x = e.clientX - rect.left; info.y = e.clientY - rect.top;
+        renderFingerDots();
+      });
+      function releasePointer(e) {
+        if (fingerLocked || !activePointers.has(e.pointerId)) return;
+        activePointers.delete(e.pointerId);
+        renderFingerDots(); startFingerCountdown();
+      }
+      fingerArena.addEventListener("pointerup", releasePointer);
+      fingerArena.addEventListener("pointercancel", releasePointer);
+      window.resetFingerArena = function () {
+        clearFingerCountdown();
+        activePointers.clear();
+        fingerLocked = false;
+        renderFingerDots();
+        document.getElementById("finger-status").textContent = "等待參加者按住螢幕…（至少 2 點觸控）";
+      };
+      window.simulateFingerChooser = function () {
+        window.resetFingerArena();
+        const w = fingerArena.clientWidth || 640, h = fingerArena.clientHeight || 360;
+        const coords = [[0.24, 0.34], [0.76, 0.34], [0.28, 0.72], [0.72, 0.72]];
+        coords.forEach(([px, py], i) => {
+          activePointers.set("sim-" + i, { x: w * px, y: h * py, color: FINGER_COLORS[i], label: String(i + 1) });
+        });
+        renderFingerDots();
+        startFingerCountdown();
+      };
+
+      /* ---------- 10. Standalone Big Sign & Doodle Whiteboard ---------- */
+      let signBg = "#0F172A", signFg = "#FCD34D";
+      const signInput = document.getElementById("sign-text-input");
+      const signSize = document.getElementById("sign-size-slider");
+      function syncSignPreview() {
+        const pv = document.getElementById("sign-preview");
+        pv.textContent = signInput.value || " ";
+        pv.style.background = signBg; pv.style.color = signFg; pv.style.fontSize = signSize.value + "px";
+        document.getElementById("sign-size-val").textContent = signSize.value;
+      }
+      signInput.addEventListener("input", syncSignPreview);
+      signSize.addEventListener("input", syncSignPreview);
+      window.setSignPreset = function (txt) { signInput.value = txt; syncSignPreview(); };
+      window.setSignTheme = function (bg, fg) { signBg = bg; signFg = fg; syncSignPreview(); };
+      window.openSignFullscreen = function () {
+        const ov = document.getElementById("sign-fullscreen-overlay");
+        const txtEl = document.getElementById("sign-fullscreen-text");
+        ov.style.background = signBg; ov.style.color = signFg;
+        txtEl.textContent = signInput.value || " ";
+        txtEl.style.fontSize = `clamp(48px, 11vw, ${Math.max(120, Number(signSize.value) * 1.4)}px)`;
+        ov.classList.remove("hidden");
+      };
+      window.closeSignFullscreen = function () { document.getElementById("sign-fullscreen-overlay").classList.add("hidden"); };
+      document.getElementById("sign-fullscreen-overlay").addEventListener("click", (e) => {
+        if (e.target.id === "sign-fullscreen-overlay" || e.target.id === "sign-fullscreen-text") window.closeSignFullscreen();
+      });
+
+      const wbCanvas = document.getElementById("wb-canvas");
+      const wbCtx = wbCanvas.getContext("2d");
+      let wbDrawing = false, wbColor = "#0F172A", wbErasing = false, wbUndoStack = [], lastWbCleared = null;
+      function resizeWbCanvas() {
+        const rect = wbCanvas.getBoundingClientRect();
+        if (rect.width < 10 || rect.height < 10) return;
+        const snapshot = wbCanvas.width > 0 && wbCanvas.height > 0 ? wbCanvas.toDataURL() : null;
+        wbCanvas.width = Math.round(rect.width * (window.devicePixelRatio || 1));
+        wbCanvas.height = Math.round(rect.height * (window.devicePixelRatio || 1));
+        wbCtx.setTransform(window.devicePixelRatio || 1, 0, 0, window.devicePixelRatio || 1, 0, 0);
+        wbCtx.fillStyle = "#FFFFFF";
+        wbCtx.fillRect(0, 0, rect.width, rect.height);
+        if (snapshot) {
+          const img = new Image();
+          img.onload = () => wbCtx.drawImage(img, 0, 0, rect.width, rect.height);
+          img.src = snapshot;
+        }
+      }
+      function pushWbState() { wbUndoStack.push(wbCanvas.toDataURL()); if (wbUndoStack.length > 20) wbUndoStack.shift(); }
+      function wbPos(e) { const r = wbCanvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+      wbCanvas.addEventListener("pointerdown", (e) => {
+        if (wbCanvas.width < 10) resizeWbCanvas();
+        pushWbState(); wbDrawing = true;
+        const p = wbPos(e);
+        wbCtx.beginPath(); wbCtx.moveTo(p.x, p.y);
+        wbCtx.strokeStyle = wbErasing ? "#FFFFFF" : wbColor;
+        wbCtx.lineWidth = wbErasing ? 24 : Number(document.getElementById("wb-size-select").value) || 6;
+        wbCtx.lineCap = "round"; wbCtx.lineJoin = "round";
+        wbCtx.lineTo(p.x + 0.1, p.y + 0.1); wbCtx.stroke();
+      });
+      wbCanvas.addEventListener("pointermove", (e) => { if (!wbDrawing) return; const p = wbPos(e); wbCtx.lineTo(p.x, p.y); wbCtx.stroke(); });
+      window.addEventListener("pointerup", () => { wbDrawing = false; });
+      window.setWbSub = function (sub) {
+        document.querySelectorAll("[data-wb-sub]").forEach((b) => b.classList.toggle("is-active", b.dataset.wbSub === sub));
+        document.getElementById("wb-sub-sign").classList.toggle("hidden", sub !== "sign");
+        document.getElementById("wb-sub-draw").classList.toggle("hidden", sub !== "draw");
+        if (sub === "draw") setTimeout(resizeWbCanvas, 30);
+      };
+      window.setBrushColor = function (c, erase) {
+        wbColor = c; wbErasing = erase;
+        document.getElementById("wb-eraser-btn").classList.toggle("ring-2", erase);
+        document.getElementById("wb-eraser-btn").classList.toggle("ring-amber-400", erase);
+      };
+      window.undoWbStroke = function () {
+        const prev = wbUndoStack.pop();
+        if (!prev) { showToast("已無上一步可復原"); return; }
+        const img = new Image(), r = wbCanvas.getBoundingClientRect();
+        img.onload = () => { wbCtx.clearRect(0, 0, r.width, r.height); wbCtx.drawImage(img, 0, 0, r.width, r.height); };
+        img.src = prev;
+      };
+      window.clearWbCanvas = function () {
+        lastWbCleared = wbCanvas.toDataURL();
+        const r = wbCanvas.getBoundingClientRect();
+        wbCtx.fillStyle = "#FFFFFF"; wbCtx.fillRect(0, 0, r.width, r.height);
+        showToast("已清除白板畫布", () => {
+          if (!lastWbCleared) return;
+          const img = new Image();
+          img.onload = () => wbCtx.drawImage(img, 0, 0, r.width, r.height);
+          img.src = lastWbCleared;
+        });
+      };
+      window.downloadWbPng = function () {
+        const a = document.createElement("a");
+        a.download = "playmeh-whiteboard.png";
+        a.href = wbCanvas.toDataURL("image/png");
+        a.click();
+        showToast("💾 已匯出白板 PNG");
+      };
+
+      /* ---------- Global Events & Init ---------- */
+      document.addEventListener("click", (e) => {
+        const pop = document.getElementById("display-prefs-popover");
+        const btn = document.getElementById("display-prefs-btn");
+        if (pop && !pop.classList.contains("hidden") && !pop.contains(e.target) && (!btn || !btn.contains(e.target))) pop.classList.add("hidden");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          window.closeSignFullscreen();
+          window.toggleToolsMenu(false);
+          document.getElementById("display-prefs-popover")?.classList.add("hidden");
+          document.querySelectorAll(".is-projector-fullscreen").forEach((el) => el.classList.remove("is-projector-fullscreen"));
+        }
+        if (activeTool === "soundboard" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) {
+          const map = { "1": "applause", "2": "drumroll", "3": "correct", "4": "wrong", "5": "whistle", "6": "countdown" };
+          if (map[e.key]) {
+            const pad = document.querySelector(`[data-sfx="${map[e.key]}"]`);
+            if (pad) window.triggerSoundPad(pad, map[e.key]);
+          }
+        }
+      });
+
+      pmSyncUi();
+      drawWheel();
+      setDiceCount(2);
+      runFairGrouping(true);
+      renderScoreboard();
+      updateTimerUi();
+      updateRandRemaining();
+      const hashTool = (location.hash || "").replace("#", "");
+      if (TOOL_IDS.includes(hashTool)) switchTool(hashTool, false);
+    })();
+  </script>
+</body>
+</html>

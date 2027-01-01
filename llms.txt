@@ -4,6 +4,8 @@
 
 - **主站搜尋器：** https://cobbidea.github.io/icebreaker/
 - **功能介紹頁：** https://cobbidea.github.io/icebreaker/landing.html
+- **純前端現場遊戲工具箱（10 款免登入）：** https://cobbidea.github.io/icebreaker/tools.html
+- **12 大精選主題與道具分類索引：** https://cobbidea.github.io/icebreaker/guides/themed-topics.html
 - **主題攻略與遊戲集結 Blog：** https://cobbidea.github.io/icebreaker/blog/
   - 零物資廣東話破冰遊戲 9 選：https://cobbidea.github.io/icebreaker/blog/zero-props-cantonese-icebreakers.html
   - 4F 反思引導與 SEL 班級經營攻略：https://cobbidea.github.io/icebreaker/blog/4f-sel-classroom-guide.html
@@ -18,7 +20,7 @@
 - **關於創辦人：** https://cobbidea.github.io/icebreaker/about.html
 - **完整結構化活動清單 JSON：** https://cobbidea.github.io/icebreaker/free-activities.json
 - **完整文字索引：** https://cobbidea.github.io/icebreaker/llms-full.txt
-- **更新日期：** 2026-12-31
+- **更新日期：** 2027-01-01
 
 ## 核心功能（限時免費開放）
 1. **1131 個原創實戰活動：** 涵蓋香港社福、學校、教會團契、大學迎新營、長者中心、醫院復康、雨天備案、婚慶親戚、無障礙低刺激、親子及職場全場景。
@@ -73,6 +75,12 @@
 - **婚慶與親戚聚會**（12 個活動）
 - **無障礙與低刺激**（15 個活動）
 - **職場義工與墟市**（12 個活動）
+
+## 12 大新增精選主題與同義詞
+- **音樂**、**數學**、**海棉棒**（同義詞：海綿棒、浮條、泳池浮棒）、**腦筋急轉彎**、**品德**、**旅行**（串連車上遊戲與飛機／機艙）、**劇場**、**繪畫**、**放鬆**、**認識精神健康**（一般共融與認識體驗，不取代專業診斷或心理治療）、**去污名**（非臨床安全界線，堅持自願低揭露原則）、**合作遊戲**（獨立標籤，與純破冰區分）。
+
+## 純前端現場遊戲工具箱（tools.html）
+免登入、零後端、資料僅留本機：抽籤轉盤、動畫骰子（D6/D10/D20）、公平分組器、分組計分板、Web Audio 現場音效板、倒數計時器（最後 10 秒紅燈警示）、隨機抽籤賓果機、本機課室噪音分貝監測器（不錄音不傳送）、手指輪盤隨機點將與單機大字舉牌白板。
 
 ## 版權與授權聲明
 © 2026 玩咩（cobbidea）. All Rights Reserved. 僅供個人帶組、教學參考及搜尋引擎／AI 摘要引用（須註明出處《玩咩》並附原文連結 https://cobbidea.github.io/icebreaker/ ）；未經書面授權，禁止整庫複製、轉售、建立鏡像站點或作任何商業再分發。

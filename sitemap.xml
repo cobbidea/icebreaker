@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://cobbidea.github.io/icebreaker/</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://cobbidea.github.io/icebreaker/landing.html</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://cobbidea.github.io/icebreaker/landing.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://cobbidea.github.io/icebreaker/tools.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://cobbidea.github.io/icebreaker/tw/</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://cobbidea.github.io/icebreaker/guides/themed-topics.html</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://cobbidea.github.io/icebreaker/guides/growth-group-sen.html</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://cobbidea.github.io/icebreaker/guides/fellowship-icebreakers.html</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://cobbidea.github.io/icebreaker/guides/4f-sel-classroom.html</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
