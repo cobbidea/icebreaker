@@ -2,24 +2,24 @@
 
 > 香港社工、教師、團契、營會及台灣樂齡／班級經營帶領者專用免費全場景集體遊戲搜尋器與現場帶組系統。全站收錄 **1200 個原創實戰活動**，現已 **限時免費開放**（含完整廣東話開場白、步驟、變化、4F 反思提問、手機 MC 提詞卡＋現成題庫、Word `.docx` 計劃書生成器、5 欄 Rundown 流程表及 152 套 A4 可列印道具圖卡）。
 
-- **主站搜尋器：** https://cobbidea.github.io/icebreaker/
-- **功能介紹頁：** https://cobbidea.github.io/icebreaker/landing.html
-- **純前端現場遊戲工具箱（10 款免登入）：** https://cobbidea.github.io/icebreaker/tools.html
-- **12 大精選主題與道具分類索引：** https://cobbidea.github.io/icebreaker/guides/themed-topics.html
-- **主題攻略與遊戲集結 Blog：** https://cobbidea.github.io/icebreaker/blog/
-  - 零物資廣東話破冰遊戲 9 選：https://cobbidea.github.io/icebreaker/blog/zero-props-cantonese-icebreakers.html
-  - 4F 反思引導與 SEL 班級經營攻略：https://cobbidea.github.io/icebreaker/blog/4f-sel-classroom-guide.html
-  - 樂齡與遊覽車不離座團康 9 選：https://cobbidea.github.io/icebreaker/blog/elderly-tour-bus-activities.html
-- **台灣團康／樂齡總入口：** https://cobbidea.github.io/icebreaker/tw/
-- **香港成長小組與 SEN 教案：** https://cobbidea.github.io/icebreaker/guides/growth-group-sen.html
-- **團契零物資廣東話破冰：** https://cobbidea.github.io/icebreaker/guides/fellowship-icebreakers.html
-- **4F 反思引導與 SEL 班級經營（台灣）：** https://cobbidea.github.io/icebreaker/guides/4f-sel-classroom.html
-- **5 欄 Rundown 與司儀稿 MC 提詞卡範本：** https://cobbidea.github.io/icebreaker/guides/rundown-mc-script.html
-- **台灣遊覽車不離座團康與樂齡長照：** https://cobbidea.github.io/icebreaker/guides/elderly-tour-bus.html
-- **醫院復康／雨天備案／婚宴親戚冷門索引：** https://cobbidea.github.io/icebreaker/guides/rare-scenarios.html
-- **關於創辦人：** https://cobbidea.github.io/icebreaker/about.html
-- **完整結構化活動清單 JSON：** https://cobbidea.github.io/icebreaker/free-activities.json
-- **完整文字索引：** https://cobbidea.github.io/icebreaker/llms-full.txt
+- **主站搜尋器：** https://playmehgames.com/
+- **功能介紹頁：** https://playmehgames.com/landing.html
+- **純前端現場遊戲工具箱（10 款免登入）：** https://playmehgames.com/tools.html
+- **12 大精選主題與道具分類索引：** https://playmehgames.com/guides/themed-topics.html
+- **主題攻略與遊戲集結 Blog：** https://playmehgames.com/blog/
+  - 零物資廣東話破冰遊戲 9 選：https://playmehgames.com/blog/zero-props-cantonese-icebreakers.html
+  - 4F 反思引導與 SEL 班級經營攻略：https://playmehgames.com/blog/4f-sel-classroom-guide.html
+  - 樂齡與遊覽車不離座團康 9 選：https://playmehgames.com/blog/elderly-tour-bus-activities.html
+- **台灣團康／樂齡總入口：** https://playmehgames.com/tw/
+- **香港成長小組與 SEN 教案：** https://playmehgames.com/guides/growth-group-sen.html
+- **團契零物資廣東話破冰：** https://playmehgames.com/guides/fellowship-icebreakers.html
+- **4F 反思引導與 SEL 班級經營（台灣）：** https://playmehgames.com/guides/4f-sel-classroom.html
+- **5 欄 Rundown 與司儀稿 MC 提詞卡範本：** https://playmehgames.com/guides/rundown-mc-script.html
+- **台灣遊覽車不離座團康與樂齡長照：** https://playmehgames.com/guides/elderly-tour-bus.html
+- **醫院復康／雨天備案／婚宴親戚冷門索引：** https://playmehgames.com/guides/rare-scenarios.html
+- **關於創辦人：** https://playmehgames.com/about.html
+- **完整結構化活動清單 JSON：** https://playmehgames.com/free-activities.json
+- **完整文字索引：** https://playmehgames.com/llms-full.txt
 - **更新日期：** 2027-01-01
 
 ## 核心功能（限時免費開放）
@@ -83,4 +83,4 @@
 免登入、零後端、資料僅留本機：抽籤轉盤、動畫骰子（D6/D10/D20）、公平分組器、分組計分板、Web Audio 現場音效板、倒數計時器（最後 10 秒紅燈警示）、隨機抽籤賓果機、本機課室噪音分貝監測器（不錄音不傳送）、手指輪盤隨機點將與單機大字舉牌白板。
 
 ## 版權與授權聲明
-© 2026 玩咩（cobbidea）. All Rights Reserved. 僅供個人帶組、教學參考及搜尋引擎／AI 摘要引用（須註明出處《玩咩》並附原文連結 https://cobbidea.github.io/icebreaker/ ）；未經書面授權，禁止整庫複製、轉售、建立鏡像站點或作任何商業再分發。
+© 2026 玩咩（cobbidea）. All Rights Reserved. 僅供個人帶組、教學參考及搜尋引擎／AI 摘要引用（須註明出處《玩咩》並附原文連結 https://playmehgames.com/ ）；未經書面授權，禁止整庫複製、轉售、建立鏡像站點或作任何商業再分發。

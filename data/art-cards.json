@@ -1,0 +1,722 @@
+{
+  "version": "3.0.0",
+  "updatedAt": "2027-01-02",
+  "brand": "玩咩 PlayMeh",
+  "styleDirection": "奇幻繪本隱喻卡：厚塗不透明水彩（Gouache）、粉彩與彩色鉛筆顆粒層次、暖棉紙紋理、暖金晨曦／燭光與深藍夜空交織，滿版具多重解讀空間，徹底淘汰扁平簡筆畫與向量感。",
+  "artworkReplacementGuide": "將 768×1024px（3:4 比例）厚塗水彩 WebP 原畫放入 assets/art-cards/art-XX.webp，再更新 data/art-cards.json 對應項目的 imageUrl（改為 ./assets/art-cards/art-XX.webp）與 artReady: true；請保留 fallbackSvg 與 Canvas 質感 fallback，離線或缺圖時絕不退回簡筆畫。",
+  "playModes": [
+    {
+      "id": "story",
+      "label": "故事聯想",
+      "badge": "Dixit 式",
+      "icon": "✨",
+      "shortRule": "用一句似真似假的線索或 2 句故事開頭形容你的圖畫，大家接力編織奇幻故事，零對錯壓力。"
+    },
+    {
+      "id": "projection",
+      "label": "內心投射",
+      "badge": "!inside 式",
+      "icon": "🌿",
+      "shortRule": "靜看畫面 10 秒，說出最先吸引你目光的光影角落與此刻感受；尊重自願參與，隨時可跳過。",
+      "safetyNote": "本活動屬一般教育與自我認識體驗，不取代專業心理諮詢或臨床評估；請配合自願參與原則（Challenge by Choice），參加者隨時有權選擇只聆聽或跳過。"
+    },
+    {
+      "id": "closing",
+      "label": "完場反思",
+      "badge": "4F／生命故事",
+      "icon": "🌅",
+      "shortRule": "借畫面裡的光影隱喻回顧今天的收穫、發現與一個想帶回日常的小小行動。"
+    }
+  ],
+  "playGuides": [
+    {
+      "id": "story",
+      "title": "故事聯想（Dixit 式・創意破冰）",
+      "duration": "10–15 分鐘",
+      "mode": "抽 1 張單卡／發 6 張手牌接龍",
+      "steps": [
+        "切換至「故事聯想」模式，讓參加者抽 1 張圖畫卡或從 6 張手牌挑出最有感的一張。",
+        "說故事者先給一句『似真似假的線索』或故事開頭（不直接唸標題）。",
+        "下一位夥伴接續劇情並翻開自己的圖卡，合力串起一個 3–5 句的原創奇幻故事。",
+        "全組一起為故事取個標題，互相鼓掌肯定——零對錯壓力。"
+      ],
+      "tip": "特別適合剛見面的團隊、班級或營隊暖身，也適合視訊聚會使用。"
+    },
+    {
+      "id": "projection",
+      "title": "內心投射（!inside 式・低壓自我覺察）",
+      "duration": "15–20 分鐘",
+      "mode": "發 6 張手牌＋鎖定 1 張／單卡靜心",
+      "steps": [
+        "開場先提醒自願參與原則（Challenge by Choice）：這不是心理測驗，也沒有標準答案。",
+        "邀請參加者靜看畫面光影 10 秒，從 6 張手牌選出『最貼近最近狀態』的一張並按鎖定或收藏。",
+        "輕觸卡片翻轉背面，借「內心投射」問句輪流分享 60 秒；只描述看見的細節與當下感受。",
+        "其餘夥伴溫柔傾聽與點頭，不急著給建議或下判斷，任何人都可選擇『這輪先聽』。"
+      ],
+      "tip": "本活動屬一般教育與認識體驗，不取代專業心理諮詢或臨床評估；遇敏感議題請尊重界線。"
+    },
+    {
+      "id": "closing",
+      "title": "完場反思（4F／生命故事・帶走啟發）",
+      "duration": "5–10 分鐘",
+      "mode": "單卡投影／6 張手牌任選",
+      "steps": [
+        "活動結束前 10 分鐘，邀請大家選一張『最能代表今天收穫或祝福』的圖畫卡。",
+        "配合 4F 收尾：Fact（最記得哪一刻）→ Feeling（此刻心情如何）→ Finding（發現了什麼）→ Future（明天想做哪件小事）。",
+        "輕觸卡片翻看「完場反思」問句，把抽象收穫化作一個溫柔的生命故事片段。",
+        "開啟「分享／截圖卡模式」保留卡面作為相聚紀念。"
+      ],
+      "tip": "有豐富光影細節作橋樑，不善言辭的參加者也能自然打開話匣子。"
+    }
+  ],
+  "cards": [
+    {
+      "id": "art-01",
+      "title": "日出前的漂流心願瓶",
+      "theme": "願景與啟程",
+      "moodTags": [
+        "盼望",
+        "夢想",
+        "啟程"
+      ],
+      "artReady": true,
+      "imageUrl": "./assets/art-cards/art-01.webp",
+      "plannedImageUrl": "./assets/art-cards/art-01.webp",
+      "fallbackSvg": "./assets/art-cards/fallback/art-01.svg",
+      "sceneDescription": "深藍海面與發光水母之上，一只軟木塞漂流瓶封存著金樹、提燈與小帆船，紙鳥朝暖橘色日出飛去，冷暖光影交織出對未來的溫柔盼望。",
+      "promptHint": "如果這只漂流瓶裝著你此刻最想守護的一份心願或小世界，瓶裡會有什麼？它正漂向哪片黎明？",
+      "reflectionPrompts": {
+        "story": "給瓶子裡的微小島嶼取個名字，並說一句：「瓶塞意外鬆開的那一晚，飛出來的紙鳥帶來了＿＿＿＿。」",
+        "projection": "望著瓶內温暖的小樹與燈光、瓶外遼闊的深海，你覺得現在的自己比較想「留在瓶裡靜養」，還是「乘風出海」？",
+        "closing": "回顧今天的相聚，哪一個想法或鼓勵像瓶中那盞小燈，讓你想小心翼翼帶去迎接明天的日出？"
+      },
+      "printReady": true,
+      "palette": [
+        "#1A2942",
+        "#477389",
+        "#F5CB83"
+      ]
+    },
+    {
+      "id": "art-02",
+      "title": "攀登雲端的星光階梯",
+      "theme": "探索與方向",
+      "moodTags": [
+        "勇氣",
+        "盼望",
+        "一步步"
+      ],
+      "artReady": true,
+      "imageUrl": "./assets/art-cards/art-02.webp",
+      "plannedImageUrl": "./assets/art-cards/art-02.webp",
+      "fallbackSvg": "./assets/art-cards/fallback/art-02.svg",
+      "sceneDescription": "風化石梯與漂流木扶手穿透銀藍雲海，盤旋伸向夜空中發光的金色彎月之門，沿途暖黃提燈與遠方粉橘晨曦彼此呼應。",
+      "promptHint": "不需要一次看見最頂端，你現在正踩在這座階梯的第幾級？身邊那盞小燈替你照亮了什麼？",
+      "reflectionPrompts": {
+        "story": "接續這個故事開頭：「這座只出現於黎明前的星光階梯，每往上走一級，旅人的口袋裡就會多出一樣＿＿＿＿。」",
+        "projection": "站在高懸雲海的石梯上，此刻你的感覺比較多是「好奇想往上探索」、「有點懼高想扶穩扶手」，還是「想停在轉角吹風」？",
+        "closing": "今天有哪一步小小的嘗試，像多點亮了腳邊一盞提燈，讓你更相信自己可以一級一級往前走？"
+      },
+      "printReady": true,
+      "palette": [
+        "#18273F",
+        "#4D6D84",
+        "#F6D48F"
+      ]
+    },
+    {
+      "id": "art-03",
+      "title": "巨型大提琴與傾聽者",
+      "theme": "陪伴與共鳴",
+      "moodTags": [
+        "傾聽",
+        "共鳴",
+        "安慰"
+      ],
+      "artReady": true,
+      "imageUrl": "./assets/art-cards/art-03.webp",
+      "plannedImageUrl": "./assets/art-cards/art-03.webp",
+      "fallbackSvg": "./assets/art-cards/fallback/art-03.svg",
+      "sceneDescription": "溫潤深褐色的巨型大提琴靜立於青苔與野花間，琴絃化作金色星光絲帶飄入深藍夜空；斗篷旅人提著暖燈在樹根旁靜靜仰望傾聽。",
+      "promptHint": "如果此刻你心裡的心情化作一段大提琴旋律，它會是低沉厚實、溫柔舒緩，還是帶著一點期待的回響？",
+      "reflectionPrompts": {
+        "story": "想像這把大提琴從不演奏給急著趕路的人聽，只為某個秘密響起。你覺得它今晚正在為誰奏出什麼故事？",
+        "projection": "看著畫裡小小傾聽者與巨大的琴身，此刻你比較渴望「安靜坐著被音樂接住」，還是「撥動一條絃說出心裡話」？",
+        "closing": "回想今天的對話與互動，哪一個被理解或好好傾聽的片刻，就像這片草坡上的琴聲一樣讓你覺得安心？"
+      },
+      "printReady": true,
+      "palette": [
+        "#17233B",
+        "#3B5E5B",
+        "#F2C67C"
+      ]
+    },
+    {
+      "id": "art-04",
+      "title": "記憶之書與飛翔書頁",
+      "theme": "記憶與轉折",
+      "moodTags": [
+        "記憶",
+        "放下",
+        "自由"
+      ],
+      "artReady": true,
+      "imageUrl": "./assets/art-cards/art-04.webp",
+      "plannedImageUrl": "./assets/art-cards/art-04.webp",
+      "fallbackSvg": "./assets/art-cards/fallback/art-04.svg",
+      "sceneDescription": "攤開的古舊皮面書置於俯瞰暮海的漂流木長椅，米白書頁隨星風飄起，半途折疊成金色發光紙鳥，成群飛向柔和杏色海平線。",
+      "promptHint": "如果這本書記著你人生中某一個章節，哪一頁你想好好收藏，哪一頁已經可以笑著讓它化成紙鳥飛走？",
+      "reflectionPrompts": {
+        "story": "挑一隻飛得最高或回頭看的那隻紙鳥，說說：「牠翅膀上藏著的一句秘密，其實是＿＿＿＿。」",
+        "projection": "望著正在離開書頁的紙鳥群，你現在的心境比較像「不捨得回憶散去」，還是「期待把舊故事變成新的輕盈」？",
+        "closing": "離開今天的活動後，你願意把哪一份體會像這本書裡最亮的那一頁，輕輕放飛成接下來的一件小事？"
+      },
+      "printReady": true,
+      "palette": [
+        "#1D2B44",
+        "#4D697D",
+        "#F7CE8C"
+      ]
+    },
+    {
+      "id": "art-05",
+      "title": "雲霧間的孤獨燈塔",
+      "theme": "探索與方向",
+      "moodTags": [
+        "指引",
+        "迷惘",
+        "盼望"
+      ],
+      "artReady": true,
+      "imageUrl": "./assets/art-cards/art-05.webp",
+      "plannedImageUrl": "./assets/art-cards/art-05.webp",
+      "fallbackSvg": "./assets/art-cards/fallback/art-05.svg",
+      "sceneDescription": "一座長滿青苔與根鬚的浮空小岩島托起古老石燈塔，銀藍巨浪與厚重雲層間，燈塔射出暖金光柱，引來飛舞的金色光蛾與微星。",
+      "promptHint": "當身邊暫時霧氣很濃的時候，什麼樣的信念、習慣或人，會成為你心裡那座穩穩亮著的燈塔？",
+      "reflectionPrompts": {
+        "story": "這座燈塔只在某種時刻才會替迷路者轉向。如果它今晚正朝你的方向打光，你猜牠在提醒什麼？",
+        "projection": "看著獨自懸浮在雲浪之間的燈塔，你此刻感覺自己比較像「守著光給別人看的人」，還是「正在找那束光的旅人」？",
+        "closing": "回顧今天的分享與學習，哪一個靈感或關鍵字像穿越濃霧的光束，讓原本模糊的事情稍微清楚了？"
+      },
+      "printReady": true,
+      "palette": [
+        "#1D2E42",
+        "#517080",
+        "#F6CF86"
+      ]
+    },
+    {
+      "id": "art-06",
+      "title": "巨型沙漏與發光森林",
+      "theme": "時間與覺察",
+      "moodTags": [
+        "時間",
+        "重生",
+        "覺察"
+      ],
+      "artReady": true,
+      "imageUrl": "./assets/art-cards/art-06.webp",
+      "plannedImageUrl": "./assets/art-cards/art-06.webp",
+      "fallbackSvg": "./assets/art-cards/fallback/art-06.svg",
+      "sceneDescription": "黃銅玻璃巨型沙漏靜立於冷藍暮色林間；上壺漂浮著星雲與落葉，化作金光星砂落入下壺，滋養出一片溫暖發光的微型金樹與小溪。",
+      "promptHint": "那些你以為「已經流逝」的時光、季節或辛苦經驗，有沒有在不知不覺間，長成了你內心另一片發光的森林？",
+      "reflectionPrompts": {
+        "story": "想像如果可以把這座沙漏倒轉十分鐘，但必須交出一枚記憶換取，你覺得主角會怎麼做？",
+        "projection": "此刻望著上下兩個玻璃空間，你覺得自己比較像「正在送走舊秋葉的上半部」，還是「正在靜靜長出新森林的下半部」？",
+        "closing": "今天這段停下來的時間，讓你為心裡的哪片小森林添了一點光、一點水？"
+      },
+      "printReady": true,
+      "palette": [
+        "#18283A",
+        "#3F5C58",
+        "#F4CA7B"
+      ]
+    },
+    {
+      "id": "art-07",
+      "title": "月光羅盤與紙帆舟",
+      "theme": "探索與方向",
+      "moodTags": [
+        "方向",
+        "選擇",
+        "平靜"
+      ],
+      "artReady": true,
+      "imageUrl": "./assets/art-cards/art-07.webp",
+      "plannedImageUrl": "./assets/art-cards/art-07.webp",
+      "fallbackSvg": "./assets/art-cards/fallback/art-07.svg",
+      "sceneDescription": "深青色群山環抱的靜謐夜湖上，敞蓋黃銅象牙羅盤如小舟輕浮，指針上立著米白摺紙帆，倒映著月光與金色微瀾。",
+      "promptHint": "當外界有好多個聲音告訴你該往哪走，你的「內在指針」通常靠什麼感覺來校準方向？",
+      "reflectionPrompts": {
+        "story": "故事線索是：「這個羅盤從不指著北方，當湖面起霧時，它會自動轉向＿＿＿＿。」你會怎麼接下去？",
+        "projection": "看著平靜湖面上的小小帆舟，你覺得此刻的自己比較想「先把帆降下來靜一靜」，還是「跟著微風滑向對岸」？",
+        "closing": "今天哪一個片刻幫你稍微校準了內心的小羅盤，讓你更清楚接下來最重視的是什麼？"
+      },
+      "printReady": true,
+      "palette": [
+        "#112232",
+        "#345966",
+        "#ECC782"
+      ]
+    },
+    {
+      "id": "art-08",
+      "title": "半開的暖光樹門",
+      "theme": "探索與方向",
+      "moodTags": [
+        "好奇",
+        "歸屬",
+        "勇氣"
+      ],
+      "artReady": true,
+      "imageUrl": "./assets/art-cards/art-08.webp",
+      "plannedImageUrl": "./assets/art-cards/art-08.webp",
+      "fallbackSvg": "./assets/art-cards/fallback/art-08.svg",
+      "sceneDescription": "參天古樹盤根錯節地佇立於深藍冷霧森林之中，樹根間嵌著半掩的弧形木門，暖金色光芒與浮動孢子灑落苔蘚小徑。",
+      "promptHint": "站在門外望著縫隙裡的光，你此刻比較想「推門進去歇一歇」、「站在門口先看看」，還是「回頭再逛逛森林」？",
+      "reflectionPrompts": {
+        "story": "這扇小樹門只有心裡懷著某個願望的人才能看見。猜猜門後面第一個映入眼簾的房間長什麼樣子？",
+        "projection": "當你凝視冷藍樹林與暖金門縫的對比，哪一邊更像你這陣子心裡的溫度？這扇門代表什麼安全感？",
+        "closing": "今天哪一個被接納或敞開分享的瞬間，讓你感覺好像為自己推開了一扇暖暖的小門？"
+      },
+      "printReady": true,
+      "palette": [
+        "#16263A",
+        "#35514F",
+        "#F5CB7F"
+      ]
+    },
+    {
+      "id": "art-09",
+      "title": "裂縫綻放的星光花樹",
+      "theme": "記憶與轉折",
+      "moodTags": [
+        "韌性",
+        "重生",
+        "希望"
+      ],
+      "artReady": true,
+      "imageUrl": "./assets/art-cards/art-09.webp",
+      "plannedImageUrl": "./assets/art-cards/art-09.webp",
+      "fallbackSvg": "./assets/art-cards/fallback/art-09.svg",
+      "sceneDescription": "紫藍星空的懸崖石梯從中裂開，縫隙透出溫熱金光，一株發光的奶油金色花樹破石綻放，花瓣如微火花般升向黎明夜空。",
+      "promptHint": "生命裡那些曾經「裂開或走不通」的地方，後來有沒有意外成了某種光與力量長出來的入口？",
+      "reflectionPrompts": {
+        "story": "替這條延伸到懸崖頂端的石階編個傳說：「每當有人把一件傷心事放在樹下，第二天花樹就會＿＿＿＿。」",
+        "projection": "看著深硬的岩石與輕柔上升的金色花瓣，哪一個細節最先抓住你的眼睛？它讓你聯想到當下的什麼感受？",
+        "closing": "回望今天的對話，哪一個讓你佩服或觸動的小故事，就像這株裂縫裡開出的花樹一樣充滿韌性？"
+      },
+      "printReady": true,
+      "palette": [
+        "#262F4B",
+        "#526370",
+        "#F6D592"
+      ]
+    },
+    {
+      "id": "art-10",
+      "title": "雨雲之上的琥珀傘亭",
+      "theme": "記憶與轉折",
+      "moodTags": [
+        "保護",
+        "轉念",
+        "喘息"
+      ],
+      "artReady": true,
+      "imageUrl": "./assets/art-cards/art-10.webp",
+      "plannedImageUrl": "./assets/art-cards/art-10.webp",
+      "fallbackSvg": "./assets/art-cards/fallback/art-10.svg",
+      "sceneDescription": "底層深藍烏雲降下細密銀雨，上方柔和杏金雲海上則浮著半透明琥珀傘亭，庇護著一片燦爛綻放的金色野花。",
+      "promptHint": "在烏雲與下雨的日子裡，有哪個小小空間、人或儀式，能成為你暫時歇腳的琥珀傘亭？",
+      "reflectionPrompts": {
+        "story": "想像這座傘亭每天只招待帶了一樣「奇特雨具」的旅人，你覺得大家會拿著什麼來避難？",
+        "projection": "對照畫面上下兩層的天氣，你覺得此刻自己的心情比較靠近「下方淋雨的雲底」，還是「上方透光的雲頂」？",
+        "closing": "今天結束後，你最想把哪一個讓自己覺得輕鬆、被照顧的感覺，留作下雨天的隨身小傘亭？"
+      },
+      "printReady": true,
+      "palette": [
+        "#223348",
+        "#657B8B",
+        "#F6C993"
+      ]
+    },
+    {
+      "id": "art-11",
+      "title": "雪夜窗台的兩盞暖茶",
+      "theme": "陪伴與共鳴",
+      "moodTags": [
+        "陪伴",
+        "對話",
+        "溫暖"
+      ],
+      "artReady": true,
+      "imageUrl": "./assets/art-cards/art-11.webp",
+      "plannedImageUrl": "./assets/art-cards/art-11.webp",
+      "fallbackSvg": "./assets/art-cards/fallback/art-11.svg",
+      "sceneDescription": "深藍木窗框內，兩隻溫潤手作瓷杯與一根蜂蠟小蠟燭並肩而放，窗外雪落紛紛，茶杯熱氣化作閃爍金星絲線。",
+      "promptHint": "如果此刻不用急著趕路也不用滑手機，你最想邀請誰坐在窗邊，一起安靜喝完另一杯暖茶？",
+      "reflectionPrompts": {
+        "story": "這兩杯茶的主人剛剛因為一場誤會沉默了五分鐘，熱氣織成星星的那一刻，誰先開口說了什麼？",
+        "projection": "望著冷雪與燭火並存的窗台，對你來說「剛好的陪伴」是什麼樣子——多聊幾句，還是安靜並坐？",
+        "closing": "今天在團體裡，有哪一段真誠的互動或眼神交流，像這盞燭光與暖茶一樣讓你心裡暖起來？"
+      },
+      "printReady": true,
+      "palette": [
+        "#1C2B42",
+        "#4B627D",
+        "#F4CE8A"
+      ]
+    },
+    {
+      "id": "art-12",
+      "title": "營火旁的星空毛毯長椅",
+      "theme": "陪伴與共鳴",
+      "moodTags": [
+        "歸屬",
+        "溫暖",
+        "休息"
+      ],
+      "artReady": true,
+      "imageUrl": "./assets/art-cards/art-12.webp",
+      "plannedImageUrl": "./assets/art-cards/art-12.webp",
+      "fallbackSvg": "./assets/art-cards/fallback/art-12.svg",
+      "sceneDescription": "俯瞰深藍霧谷的山脊草坡上，彎曲木長椅披著紅陶色幾何編織毛毯，石圍營火火星緩緩升空融入繁星。",
+      "promptHint": "如果你可以坐上這張長椅烤十分鐘火，你會想把哪份緊繃或疲累交給這團小營火幫忙燃燒暖身？",
+      "reflectionPrompts": {
+        "story": "給這個山脊營地訂一條可愛的營規：「任何坐上毛毯長椅的人，在離座前都必須留下一樣＿＿＿＿。」",
+        "projection": "看著寬寬的弧形長椅，此刻你更想「留給自己一個人發呆」，還是「招呼幾位重要夥伴圍成半圈」？",
+        "closing": "回顧今天的團體氣氛，你覺得自己在這座營火旁感受到怎樣的溫度與歸屬感？"
+      },
+      "printReady": true,
+      "palette": [
+        "#19283B",
+        "#405D66",
+        "#F3BE75"
+      ]
+    },
+    {
+      "id": "art-13",
+      "title": "折疊成橋的舊信紙",
+      "theme": "記憶與轉折",
+      "moodTags": [
+        "過渡",
+        "勇氣",
+        "和解"
+      ],
+      "artReady": false,
+      "imageUrl": "./assets/art-cards/fallback/art-13.svg",
+      "plannedImageUrl": "./assets/art-cards/art-13.webp",
+      "fallbackSvg": "./assets/art-cards/fallback/art-13.svg",
+      "sceneDescription": "巨大米白折疊棉紙橫跨深青霧氣峽谷，晨光照亮摺痕，一端連著冷藍岩壁，另一端通向暖杏花草岸。",
+      "promptHint": "那些一直還沒說出口的話或想法，有時只要先跨出小小一摺，就能把兩邊的距離慢慢接通。",
+      "reflectionPrompts": {
+        "story": "故事線索是：「橋中央的紙摺裡藏著一個從未寄出的日期，當主角踏過它時，天空突然＿＿＿＿。」",
+        "projection": "望著峽谷兩邊，此刻你覺得自己正在「寫下準備」、「剛踏上橋身」，還是「已經靠近另一邊」？",
+        "closing": "今天之後，有沒有哪一段關係或待解的事情，讓你願意試著先折出一座溫柔的小橋？"
+      },
+      "printReady": true,
+      "palette": [
+        "#1B3142",
+        "#4C727F",
+        "#F2CE8E"
+      ]
+    },
+    {
+      "id": "art-14",
+      "title": "共撐一把銀河紙傘",
+      "theme": "陪伴與共鳴",
+      "moodTags": [
+        "信任",
+        "連結",
+        "保護"
+      ],
+      "artReady": false,
+      "imageUrl": "./assets/art-cards/fallback/art-14.svg",
+      "plannedImageUrl": "./assets/art-cards/art-14.webp",
+      "fallbackSvg": "./assets/art-cards/fallback/art-14.svg",
+      "sceneDescription": "兩名旅人的小小剪影共立於雨夜木碼頭，頭頂巨大的奶油色油紙傘內側閃耀著金色星座，倒映於暖金波紋上。",
+      "promptHint": "在風雨來襲時，有人願意替你傾斜一點傘面、或一起站在同一圈暖光下，是最珍貴的信任。",
+      "reflectionPrompts": {
+        "story": "這把傘只要有兩個人同時握著傘柄，就會出現某種奇蹟。你覺得今晚傘面下發生了什麼事？",
+        "projection": "「被好好照顧」與「並肩替彼此撐傘」，這兩個畫面哪一個更貼近你最近在關係裡的體驗？",
+        "closing": "回顧今天的小組合作，誰的一個小小貼心或微笑，像在雨夜裡替你多撐了一點星光傘？"
+      },
+      "printReady": true,
+      "palette": [
+        "#19243B",
+        "#3F5170",
+        "#F4CE8A"
+      ]
+    },
+    {
+      "id": "art-15",
+      "title": "映出星河的雨後石窪",
+      "theme": "時間與覺察",
+      "moodTags": [
+        "驚喜",
+        "轉念",
+        "微小"
+      ],
+      "artReady": false,
+      "imageUrl": "./assets/art-cards/fallback/art-15.svg",
+      "plannedImageUrl": "./assets/art-cards/art-15.webp",
+      "fallbackSvg": "./assets/art-cards/fallback/art-15.svg",
+      "sceneDescription": "暮色濕潤的深藍石板路間，一小灘清澈雨水奇幻地倒映著青金星系，發光小金魚在星光倒影中悠游。",
+      "promptHint": "有時抬頭趕路太累了，低頭看看眼前極細小的日常，反而會遇見意想不到的光亮。",
+      "reflectionPrompts": {
+        "story": "如果誰不小心踩到這灘星河石窪，鞋底會沾上什麼奇幻的小魔法？",
+        "projection": "你最近比較習慣把目光放得很遠很焦慮，還是願意放慢步調欣賞腳邊這一點微光？",
+        "closing": "今天有沒有哪個看似不起眼的小瞬間，回想起來卻像石窪裡的星河一樣令人微笑？"
+      },
+      "printReady": true,
+      "palette": [
+        "#17273E",
+        "#385D6E",
+        "#EFC781"
+      ]
+    },
+    {
+      "id": "art-16",
+      "title": "漂浮雲端的靜止懷錶",
+      "theme": "時間與覺察",
+      "moodTags": [
+        "喘息",
+        "當下",
+        "平靜"
+      ],
+      "artReady": false,
+      "imageUrl": "./assets/art-cards/fallback/art-16.svg",
+      "plannedImageUrl": "./assets/art-cards/art-16.webp",
+      "fallbackSvg": "./assets/art-cards/fallback/art-16.svg",
+      "sceneDescription": "開啟蓋子的古銅米白懷錶失重漂浮於藍紫暮雲間，柔和金光指針靜止不動，發光蒲公英輕輕飄過。",
+      "promptHint": "如果今天允許自己把世界的時間調成暫停鍵三十分鐘，不必回應任何期待，你想去哪裡喘口氣？",
+      "reflectionPrompts": {
+        "story": "傳說這只懷錶每天只會偷偷收藏世界三十分鐘。當大家都定格時，故事裡的主角做了什麼？",
+        "projection": "最近你的內心節奏，比較像「一直響的鬧鐘」，還是「終於找到雲端停一停的懷錶」？",
+        "closing": "今天的哪幾分鐘讓你忘了看時間，感覺「啊，原來穩穩停在當下這麼舒服」？"
+      },
+      "printReady": true,
+      "palette": [
+        "#222944",
+        "#555A7D",
+        "#F4CD8D"
+      ]
+    },
+    {
+      "id": "art-17",
+      "title": "裝滿心事的漂浮茶壺小屋",
+      "theme": "時間與覺察",
+      "moodTags": [
+        "自在",
+        "空間",
+        "情緒"
+      ],
+      "artReady": false,
+      "imageUrl": "./assets/art-cards/fallback/art-17.svg",
+      "plannedImageUrl": "./assets/art-cards/art-17.webp",
+      "fallbackSvg": "./assets/art-cards/fallback/art-17.svg",
+      "sceneDescription": "彩繪骨瓷茶壺化作迷你小屋佇立於雲霧浮岩上，拱窗透出蜜金暖光，香醇蒸氣繞入繁星藍夜。",
+      "promptHint": "每個人的心都像一座小小的茶壺小屋：平時冒著輕柔熱氣，壓力太滿時也需要打開蓋子透透氣。",
+      "reflectionPrompts": {
+        "story": "想像你在雲端敲響了這座茶壺小屋的門，裡面傳來一陣香氣，開門的主人遞給你什麼？",
+        "projection": "對照畫面裡浮在半空的安靜小屋與向外飄出的熱氣，此刻你的情緒比較想「關窗安靜休息」，還是「開壺透氣聊聊」？",
+        "closing": "回顧今天的分享，有哪個情緒或念頭像飄出來的熱氣一樣，被好好看見後輕鬆了許多？"
+      },
+      "printReady": true,
+      "palette": [
+        "#1C2B41",
+        "#44606E",
+        "#F5CB84"
+      ]
+    },
+    {
+      "id": "art-18",
+      "title": "彩陶拼圖浮島花園",
+      "theme": "共融與團隊",
+      "moodTags": [
+        "多元",
+        "共融",
+        "合作"
+      ],
+      "artReady": false,
+      "imageUrl": "./assets/art-cards/fallback/art-18.svg",
+      "plannedImageUrl": "./assets/art-cards/art-18.webp",
+      "fallbackSvg": "./assets/art-cards/fallback/art-18.svg",
+      "sceneDescription": "四座宛如彩陶拼圖的浮空小花園島嶼飄浮在暮色雲海上，彼此以金光繩橋與暖燈串連，各開著不同的花木。",
+      "promptHint": "正是因為每塊島嶼的形狀、土壤與花色都不一樣，串聯起來才成為最迷人的空中花園。",
+      "reflectionPrompts": {
+        "story": "替這四座小島分別取個名字；如果你是其中一座島的守護者，島上最特別的植物是什麼？",
+        "projection": "在這幾塊風格截然不同的拼圖島之間，此刻你覺得自己最像哪一座？想搭橋去拜訪哪一座？",
+        "closing": "今天在團體裡，哪一個與你非常不同的想法或特質，反而讓整個活動變得更豐富完整？"
+      },
+      "printReady": true,
+      "palette": [
+        "#1D3243",
+        "#497173",
+        "#F3CC86"
+      ]
+    },
+    {
+      "id": "art-19",
+      "title": "共織星網的螢火蟲燈籠",
+      "theme": "共融與團隊",
+      "moodTags": [
+        "協力",
+        "歸屬",
+        "連結"
+      ],
+      "artReady": false,
+      "imageUrl": "./assets/art-cards/fallback/art-19.svg",
+      "plannedImageUrl": "./assets/art-cards/art-19.webp",
+      "fallbackSvg": "./assets/art-cards/fallback/art-19.svg",
+      "sceneDescription": "深青白樺林間懸掛著暖光紙燈籠，無數螢火蟲吐出閃耀金絲互相編織，照亮蜿蜒的苔蘚小徑。",
+      "promptHint": "一顆微光也許照不遠，但當大家願意牽起絲線彼此連結，整片暮色都能被溫柔照亮。",
+      "reflectionPrompts": {
+        "story": "這群燈籠一年只聚會一個晚上。說說看，牠們正在林間秘密慶祝哪一件可愛的事？",
+        "projection": "此刻望著這張互連的星網，你感覺自己比較像「被大家的光照亮著」，還是「準備好遞出絲線的人」？",
+        "closing": "回想今天的互動，你覺得自己為身邊的夥伴貢獻了哪一點微小而真實的螢火光？"
+      },
+      "printReady": true,
+      "palette": [
+        "#16263A",
+        "#365B5B",
+        "#F6D58B"
+      ]
+    },
+    {
+      "id": "art-20",
+      "title": "樹洞裡的四季共融信箱",
+      "theme": "共融與團隊",
+      "moodTags": [
+        "感謝",
+        "多元",
+        "傾聽"
+      ],
+      "artReady": false,
+      "imageUrl": "./assets/art-cards/fallback/art-20.svg",
+      "plannedImageUrl": "./assets/art-cards/art-20.webp",
+      "fallbackSvg": "./assets/art-cards/fallback/art-20.svg",
+      "sceneDescription": "盤曲蒼老的暮色柳樹幹中央亮起暖燭光，樹洞內排列著彩色手繪木信箱，紙蛾與秋葉銜著便條飛向夜空。",
+      "promptHint": "就像四季各有各的風景，團隊裡安靜的、活躍的、謹慎的、創意的夥伴，都值得擁有自己的一格。",
+      "reflectionPrompts": {
+        "story": "你打開其中一個綠色或藍色的信箱，發現裡面躺著一張折成小星星的塗鴉紙條，上面寫著什麼？",
+        "projection": "在「春夏秋冬」不同節奏的人與自己之間，此刻你最想多珍惜或接納哪一種狀態？",
+        "closing": "如果離開前可以偷偷往今天某位夥伴的信箱投進一張便條，你最想留給他哪句感謝？"
+      },
+      "printReady": true,
+      "palette": [
+        "#202B3D",
+        "#586058",
+        "#F4C882"
+      ]
+    },
+    {
+      "id": "art-21",
+      "title": "懸掛月光的玻璃風鈴露台",
+      "theme": "共融與團隊",
+      "moodTags": [
+        "共鳴",
+        "合作",
+        "輕盈"
+      ],
+      "artReady": false,
+      "imageUrl": "./assets/art-cards/fallback/art-21.svg",
+      "plannedImageUrl": "./assets/art-cards/art-21.webp",
+      "fallbackSvg": "./assets/art-cards/fallback/art-21.svg",
+      "sceneDescription": "彎月高懸深藍夜海，古樸石露台垂掛著如金色水滴般發光的玻璃風鈴，冷色風絲帶著光點音符飛散。",
+      "promptHint": "每一只風鈴的音高都不同；單獨敲響是一份獨特，被同一陣風拂過時卻能共鳴出和諧的和弦。",
+      "reflectionPrompts": {
+        "story": "接一句奇幻線索：「每當海風一次吹響所有風鈴，站在露台下的人都會忍不住＿＿＿＿。」",
+        "projection": "今天在群體裡，你覺得自己的聲音和節奏，有沒有和身邊哪幾位夥伴配成舒服的和弦？",
+        "closing": "回顧今天的合作過程，哪一個時刻讓你感受到「大家真的在彼此呼應、互相成就」？"
+      },
+      "printReady": true,
+      "palette": [
+        "#182840",
+        "#456880",
+        "#F7DA96"
+      ]
+    },
+    {
+      "id": "art-22",
+      "title": "放輕沙袋的星夜熱氣球",
+      "theme": "願景與啟程",
+      "moodTags": [
+        "放下",
+        "自由",
+        "輕盈"
+      ],
+      "artReady": false,
+      "imageUrl": "./assets/art-cards/fallback/art-22.svg",
+      "plannedImageUrl": "./assets/art-cards/art-22.webp",
+      "fallbackSvg": "./assets/art-cards/fallback/art-22.svg",
+      "sceneDescription": "拼布暖色熱氣球在金色火焰映照下從深藍山谷徐徐升起，籃外鬆開的發光小沙袋如流星般緩緩飄落。",
+      "promptHint": "為了看見更遼闊的晨曦，有時我們只需要先溫柔放下身上不再必要的其中一個重擔。",
+      "reflectionPrompts": {
+        "story": "如果主角決定從熱氣球籃裡送走一件最沉重卻毫無用處的煩惱，它最後會飄進誰家的屋頂？",
+        "projection": "望著正在減輕重量的熱氣球，此刻最想先從肩上放下來休息一週的小沙袋會是什麼？",
+        "closing": "經過今天的活動與分享，有沒有什麼原本繃得太緊的壓力，現在感覺稍微鬆開了一點？"
+      },
+      "printReady": true,
+      "palette": [
+        "#1C2A45",
+        "#51617D",
+        "#F5BE84"
+      ]
+    },
+    {
+      "id": "art-23",
+      "title": "裝滿星光種子的玻璃罐",
+      "theme": "願景與啟程",
+      "moodTags": [
+        "潛能",
+        "累積",
+        "希望"
+      ],
+      "artReady": false,
+      "imageUrl": "./assets/art-cards/fallback/art-23.svg",
+      "plannedImageUrl": "./assets/art-cards/art-23.webp",
+      "fallbackSvg": "./assets/art-cards/fallback/art-23.svg",
+      "sceneDescription": "深藍星夜窗台上的古老圓腹玻璃罐裡，漂浮著金色與淡青色的發光種子，其中一株嫩芽正悄悄散發暖光。",
+      "promptHint": "每顆種子的發芽時間都不同，你現在默默累積的每一份善意與練習，都正在土裡發光。",
+      "reflectionPrompts": {
+        "story": "挑罐子裡最亮的一顆種子，如果明天把它埋進陽台花盆，你猜三週後它會開出什麼奇妙的花？",
+        "projection": "望著裝滿潛能的玻璃罐，此刻你對未來比較多是「迫不及待想試試」，還是「想再靜靜蓄力」？",
+        "closing": "今天哪一個小小的收穫或鼓勵，值得你放進這個玻璃罐裡，回家後慢慢替它澆水？"
+      },
+      "printReady": true,
+      "palette": [
+        "#172738",
+        "#3B5E5B",
+        "#F6D38A"
+      ]
+    },
+    {
+      "id": "art-24",
+      "title": "黎明草原的未完畫架",
+      "theme": "願景與啟程",
+      "moodTags": [
+        "未來",
+        "創作",
+        "自由"
+      ],
+      "artReady": false,
+      "imageUrl": "./assets/art-cards/fallback/art-24.svg",
+      "plannedImageUrl": "./assets/art-cards/art-24.webp",
+      "fallbackSvg": "./assets/art-cards/fallback/art-24.svg",
+      "sceneDescription": "沾露的深藍野花山丘上矗立著舊木畫架，面向桃金色曙光，畫布半塗著旋轉微光與飛散水彩滴珠。",
+      "promptHint": "還沒畫滿的地方不是空白或缺陷，而是把決定第一筆顏色的自由，好好交回你手中。",
+      "reflectionPrompts": {
+        "story": "想像這幅未完畫布會趁夜裡大家睡著時自己添一筆。明天一早你猜它會多出什麼畫面？",
+        "projection": "面對「還未確定怎麼繼續」的未來，此刻你的感覺比較靠近「自由興奮」，還是「想先打點草稿」？",
+        "closing": "離開今天的活動後，你最想在自己未來這一週的畫布上，先輕輕點上哪一抹溫柔的小行動？"
+      },
+      "printReady": true,
+      "palette": [
+        "#1D2942",
+        "#516172",
+        "#F7CE8F"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="1024" viewBox="0 0 768 1024" role="img" aria-label="漂浮雲端的靜止懷錶">
+  <defs>
+    <linearGradient id="sky-art-16" x1="0%" y1="0%" x2="22%" y2="100%">
+      <stop offset="0%" stop-color="#222944"/>
+      <stop offset="48%" stop-color="#555A7D"/>
+      <stop offset="82%" stop-color="#D8B38B" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#222944"/>
+    </linearGradient>
+    <radialGradient id="sun-art-16" cx="50%" cy="56%" r="54%">
+      <stop offset="0%" stop-color="#F4CD8D" stop-opacity="0.78"/>
+      <stop offset="42%" stop-color="#F4CD8D" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#222944" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig-art-16" cx="50%" cy="50%" r="72%">
+      <stop offset="52%" stop-color="#0E1422" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0E1422" stop-opacity="0.46"/>
+    </radialGradient>
+    <filter id="mist-art-16" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="44"/>
+    </filter>
+    <filter id="grain-art-16" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" seed="16" result="n"/>
+      <feColorMatrix type="saturate" values="0" in="n" result="g"/>
+    </filter>
+  </defs>
+  <rect width="768" height="1024" fill="url(#sky-art-16)"/>
+  <rect width="768" height="1024" fill="url(#sun-art-16)"/>
+  <ellipse cx="189" cy="493" rx="173" ry="162" fill="#F4CD8D" opacity="0.22" filter="url(#mist-art-16)"/><ellipse cx="523" cy="535" rx="207" ry="110" fill="#F4CD8D" opacity="0.33" filter="url(#mist-art-16)"/><ellipse cx="453" cy="315" rx="164" ry="111" fill="#555A7D" opacity="0.29" filter="url(#mist-art-16)"/><ellipse cx="521" cy="486" rx="218" ry="118" fill="#555A7D" opacity="0.27" filter="url(#mist-art-16)"/>
+  <g><circle cx="491" cy="111" r="2.4" fill="#FFF6DC" opacity="0.8"/><circle cx="162" cy="86" r="2.7" fill="#FFF6DC" opacity="0.65"/><circle cx="645" cy="342" r="2.7" fill="#FFF6DC" opacity="0.51"/><circle cx="288" cy="139" r="1.6" fill="#FFF6DC" opacity="0.73"/><circle cx="613" cy="503" r="1.5" fill="#FFF6DC" opacity="0.67"/><circle cx="462" cy="68" r="1.2" fill="#F4CD8D" opacity="0.49"/><circle cx="190" cy="87" r="1.0" fill="#FFF6DC" opacity="0.49"/><circle cx="183" cy="550" r="1.8" fill="#F4CD8D" opacity="0.35"/><circle cx="56" cy="551" r="1.1" fill="#FFF6DC" opacity="0.71"/><circle cx="218" cy="135" r="1.9" fill="#F4CD8D" opacity="0.41"/><circle cx="669" cy="388" r="1.1" fill="#FFF6DC" opacity="0.7"/><circle cx="715" cy="142" r="1.5" fill="#FFF6DC" opacity="0.53"/><circle cx="134" cy="489" r="2.3" fill="#FFF6DC" opacity="0.45"/><circle cx="316" cy="57" r="1.7" fill="#FFF6DC" opacity="0.69"/><circle cx="97" cy="358" r="1.6" fill="#FFF6DC" opacity="0.57"/><circle cx="651" cy="372" r="1.4" fill="#F4CD8D" opacity="0.55"/><circle cx="590" cy="362" r="2.2" fill="#FFF6DC" opacity="0.47"/><circle cx="203" cy="607" r="2.5" fill="#F4CD8D" opacity="0.6"/><circle cx="410" cy="366" r="2.3" fill="#FFF6DC" opacity="0.51"/><circle cx="226" cy="367" r="1.6" fill="#FFF6DC" opacity="0.31"/><circle cx="153" cy="206" r="1.1" fill="#FFF6DC" opacity="0.61"/><circle cx="134" cy="562" r="2.6" fill="#FFF6DC" opacity="0.73"/><circle cx="567" cy="443" r="2.3" fill="#FFF6DC" opacity="0.55"/><circle cx="195" cy="402" r="1.4" fill="#F4CD8D" opacity="0.43"/><circle cx="709" cy="503" r="2.1" fill="#F4CD8D" opacity="0.49"/><circle cx="680" cy="596" r="1.5" fill="#F4CD8D" opacity="0.84"/><circle cx="228" cy="514" r="2.3" fill="#FFF6DC" opacity="0.35"/><circle cx="454" cy="219" r="2.1" fill="#FFF6DC" opacity="0.3"/><circle cx="123" cy="409" r="1.3" fill="#FFF6DC" opacity="0.59"/><circle cx="526" cy="305" r="2.7" fill="#F4CD8D" opacity="0.48"/><circle cx="451" cy="562" r="2.8" fill="#FFF6DC" opacity="0.71"/><circle cx="195" cy="605" r="1.9" fill="#F4CD8D" opacity="0.65"/><circle cx="621" cy="615" r="1.5" fill="#FFF6DC" opacity="0.53"/><circle cx="637" cy="183" r="2.1" fill="#F4CD8D" opacity="0.46"/><circle cx="109" cy="148" r="1.1" fill="#FFF6DC" opacity="0.35"/><circle cx="143" cy="310" r="1.8" fill="#FFF6DC" opacity="0.67"/></g>
+  <rect width="768" height="1024" fill="url(#vig-art-16)"/>
+  <rect width="768" height="1024" filter="url(#grain-art-16)" opacity="0.09"/>
+  <rect x="36" y="36" width="696" height="952" rx="22" fill="none" stroke="#FFF8E8" stroke-opacity="0.26" stroke-width="1.5"/>
+  <rect x="48" y="48" width="672" height="928" rx="16" fill="none" stroke="#F4CD8D" stroke-opacity="0.18" stroke-width="1"/>
+  <text x="384" y="468" text-anchor="middle" font-family="Noto Serif TC, PingFang HK, Georgia, serif" font-size="18" font-weight="600" fill="#FDE9BC" fill-opacity="0.82" letter-spacing="4">ART-16 · 時間與覺察</text>
+  <text x="384" y="534" text-anchor="middle" font-family="Noto Serif TC, PingFang HK, Georgia, serif" font-size="44" font-weight="700" fill="#FFFDF6" letter-spacing="3">漂浮雲端的靜止懷錶</text>
+  <line x1="334" y1="568" x2="434" y2="568" stroke="#F4CD8D" stroke-opacity="0.58" stroke-width="1.5"/>
+  <text x="384" y="616" text-anchor="middle" font-family="Noto Sans TC, PingFang HK, sans-serif" font-size="19" fill="#F5EFE4" fill-opacity="0.84">指針安靜停在暮色雲海裡，蒲公英絨毛也跟著</text>
+  <text x="384" y="648" text-anchor="middle" font-family="Noto Sans TC, PingFang HK, sans-serif" font-size="19" fill="#F5EFE4" fill-opacity="0.84">慢了下來。</text>
+  <text x="384" y="924" text-anchor="middle" font-family="Noto Sans TC, PingFang HK, sans-serif" font-size="17" font-weight="600" fill="#FFF6E2" fill-opacity="0.58" letter-spacing="2">玩咩 PlayMeh · 氛圍光影典藏卡（待換原畫）</text>
+</svg>

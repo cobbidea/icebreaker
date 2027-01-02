@@ -1,0 +1,420 @@
+{
+  "version": "3.0.0",
+  "updatedAt": "2027-01-02",
+  "brand": "玩咩 PlayMeh",
+  "styleSuffix": "Painted in rich opaque gouache, soft watercolor washes, and delicate colored pencil grain on warm textured cotton paper, warm luminous golden-amber light contrasting against deep midnight-indigo and misty teal shadows, poetic surreal storybook atmosphere with generous breathing space, full-bleed edge-to-edge painting, no text, no letters, no watermark, no frame border, no UI, no flat vector clipart, no harsh black outlines.",
+  "negativePrompt": "text, letters, typography, Chinese characters, watermark, signature, UI, button, card border, white frame, flat vector, clipart, stick figure, coarse black outline, 3D plastic render, harsh neon, oversaturated, dark horror, creepy, blurry artifacts",
+  "totalCards": 24,
+  "liveArtCount": 12,
+  "pendingArtCount": 12,
+  "cards": [
+    {
+      "id": "art-01",
+      "title": "日出前的漂流心願瓶",
+      "theme": "願景與啟程",
+      "moodTags": [
+        "盼望",
+        "夢想",
+        "啟程"
+      ],
+      "artReady": true,
+      "targetPath": "assets/art-cards/art-01.webp",
+      "fallbackPath": "assets/art-cards/fallback/art-01.svg",
+      "aspectRatio": "3:4",
+      "recommendedSize": "768x1024",
+      "prompt": "A translucent corked glass bottle drifting on twilight indigo ocean waves under a crescent moon and glowing peach sunrise, holding a miniature glowing golden tree, brass lantern, and wooden sailboat inside, origami birds soaring out of soft amber mist while luminous jellyfish drift beneath the deep teal water. Painted in rich opaque gouache, soft watercolor washes, and delicate colored pencil grain on warm textured cotton paper, warm luminous golden-amber light contrasting against deep midnight-indigo and misty teal shadows, poetic surreal storybook atmosphere with generous breathing space, full-bleed edge-to-edge painting, no text, no letters, no watermark, no frame border, no UI, no flat vector clipart, no harsh black outlines.",
+      "negativePrompt": "text, letters, typography, Chinese characters, watermark, signature, UI, button, card border, white frame, flat vector, clipart, stick figure, coarse black outline, 3D plastic render, harsh neon, oversaturated, dark horror, creepy, blurry artifacts"
+    },
+    {
+      "id": "art-02",
+      "title": "攀登雲端的星光階梯",
+      "theme": "探索與方向",
+      "moodTags": [
+        "勇氣",
+        "盼望",
+        "一步步"
+      ],
+      "artReady": true,
+      "targetPath": "assets/art-cards/art-02.webp",
+      "fallbackPath": "assets/art-cards/fallback/art-02.svg",
+      "aspectRatio": "3:4",
+      "recommendedSize": "768x1024",
+      "prompt": "A surreal weathered stone and driftwood spiral staircase winding gracefully upward out of swirling misty indigo-teal clouds toward a glowing golden crescent moon doorway in the starry twilight sky, tiny warm amber paper lanterns resting along the steps, warm peach dawn breaking softly along the distant cloud horizon. Painted in rich opaque gouache, soft watercolor washes, and delicate colored pencil grain on warm textured cotton paper, warm luminous golden-amber light contrasting against deep midnight-indigo and misty teal shadows, poetic surreal storybook atmosphere with generous breathing space, full-bleed edge-to-edge painting, no text, no letters, no watermark, no frame border, no UI, no flat vector clipart, no harsh black outlines.",
+      "negativePrompt": "text, letters, typography, Chinese characters, watermark, signature, UI, button, card border, white frame, flat vector, clipart, stick figure, coarse black outline, 3D plastic render, harsh neon, oversaturated, dark horror, creepy, blurry artifacts"
+    },
+    {
+      "id": "art-03",
+      "title": "巨型大提琴與傾聽者",
+      "theme": "陪伴與共鳴",
+      "moodTags": [
+        "傾聽",
+        "共鳴",
+        "安慰"
+      ],
+      "artReady": true,
+      "targetPath": "assets/art-cards/art-03.webp",
+      "fallbackPath": "assets/art-cards/fallback/art-03.svg",
+      "aspectRatio": "3:4",
+      "recommendedSize": "768x1024",
+      "prompt": "A monumental antique warm mahogany wooden cello standing upright in a quiet moonlit wildflower meadow at twilight, its strings shimmering with golden stardust ribbons drifting into deep indigo clouds, while a small cloaked figure sits peacefully beside a warm glowing brass lantern among mossy roots, listening in wonder. Painted in rich opaque gouache, soft watercolor washes, and delicate colored pencil grain on warm textured cotton paper, warm luminous golden-amber light contrasting against deep midnight-indigo and misty teal shadows, poetic surreal storybook atmosphere with generous breathing space, full-bleed edge-to-edge painting, no text, no letters, no watermark, no frame border, no UI, no flat vector clipart, no harsh black outlines.",
+      "negativePrompt": "text, letters, typography, Chinese characters, watermark, signature, UI, button, card border, white frame, flat vector, clipart, stick figure, coarse black outline, 3D plastic render, harsh neon, oversaturated, dark horror, creepy, blurry artifacts"
+    },
+    {
+      "id": "art-04",
+      "title": "記憶之書與飛翔書頁",
+      "theme": "記憶與轉折",
+      "moodTags": [
+        "記憶",
+        "放下",
+        "自由"
+      ],
+      "artReady": true,
+      "targetPath": "assets/art-cards/art-04.webp",
+      "fallbackPath": "assets/art-cards/fallback/art-04.svg",
+      "aspectRatio": "3:4",
+      "recommendedSize": "768x1024",
+      "prompt": "An ancient open leather-bound book resting on a cliffside driftwood bench overlooking a calm indigo twilight ocean, its warm cream pages lifting softly into the starry breeze and transforming mid-flight into luminous golden origami birds soaring toward a soft apricot horizon. Painted in rich opaque gouache, soft watercolor washes, and delicate colored pencil grain on warm textured cotton paper, warm luminous golden-amber light contrasting against deep midnight-indigo and misty teal shadows, poetic surreal storybook atmosphere with generous breathing space, full-bleed edge-to-edge painting, no text, no letters, no watermark, no frame border, no UI, no flat vector clipart, no harsh black outlines.",
+      "negativePrompt": "text, letters, typography, Chinese characters, watermark, signature, UI, button, card border, white frame, flat vector, clipart, stick figure, coarse black outline, 3D plastic render, harsh neon, oversaturated, dark horror, creepy, blurry artifacts"
+    },
+    {
+      "id": "art-05",
+      "title": "雲霧間的孤獨燈塔",
+      "theme": "探索與方向",
+      "moodTags": [
+        "指引",
+        "迷惘",
+        "盼望"
+      ],
+      "artReady": true,
+      "targetPath": "assets/art-cards/art-05.webp",
+      "fallbackPath": "assets/art-cards/fallback/art-05.svg",
+      "aspectRatio": "3:4",
+      "recommendedSize": "768x1024",
+      "prompt": "A poetic weathered stone lighthouse perched atop a tiny floating grassy rocky island rising above endless swirling silver-indigo cloud seas, casting a sweeping warm golden-amber beam through twilight mist where glowing golden moths and tiny stars dance. Painted in rich opaque gouache, soft watercolor washes, and delicate colored pencil grain on warm textured cotton paper, warm luminous golden-amber light contrasting against deep midnight-indigo and misty teal shadows, poetic surreal storybook atmosphere with generous breathing space, full-bleed edge-to-edge painting, no text, no letters, no watermark, no frame border, no UI, no flat vector clipart, no harsh black outlines.",
+      "negativePrompt": "text, letters, typography, Chinese characters, watermark, signature, UI, button, card border, white frame, flat vector, clipart, stick figure, coarse black outline, 3D plastic render, harsh neon, oversaturated, dark horror, creepy, blurry artifacts"
+    },
+    {
+      "id": "art-06",
+      "title": "巨型沙漏與發光森林",
+      "theme": "時間與覺察",
+      "moodTags": [
+        "時間",
+        "重生",
+        "覺察"
+      ],
+      "artReady": true,
+      "targetPath": "assets/art-cards/art-06.webp",
+      "fallbackPath": "assets/art-cards/fallback/art-06.svg",
+      "aspectRatio": "3:4",
+      "recommendedSize": "768x1024",
+      "prompt": "A monumental antique brass and blown-glass hourglass resting in a misty blue twilight clearing: the upper glass chamber holds swirling starry night clouds and drifting amber autumn leaves, trickling warm golden stardust into the lower chamber where a miniature bioluminescent glowing golden forest and luminous stream thrive. Painted in rich opaque gouache, soft watercolor washes, and delicate colored pencil grain on warm textured cotton paper, warm luminous golden-amber light contrasting against deep midnight-indigo and misty teal shadows, poetic surreal storybook atmosphere with generous breathing space, full-bleed edge-to-edge painting, no text, no letters, no watermark, no frame border, no UI, no flat vector clipart, no harsh black outlines.",
+      "negativePrompt": "text, letters, typography, Chinese characters, watermark, signature, UI, button, card border, white frame, flat vector, clipart, stick figure, coarse black outline, 3D plastic render, harsh neon, oversaturated, dark horror, creepy, blurry artifacts"
+    },
+    {
+      "id": "art-07",
+      "title": "月光羅盤與紙帆舟",
+      "theme": "探索與方向",
+      "moodTags": [
+        "方向",
+        "選擇",
+        "平靜"
+      ],
+      "artReady": true,
+      "targetPath": "assets/art-cards/art-07.webp",
+      "fallbackPath": "assets/art-cards/fallback/art-07.svg",
+      "aspectRatio": "3:4",
+      "recommendedSize": "768x1024",
+      "prompt": "A delicate antique brass-and-ivory pocket compass floating like a tiny raft upon a mirror-calm midnight-teal mountain lake, with a luminous cream origami sail rising gracefully from its golden needle, warm candle reflections rippling across deep blue water beneath misty pines and a crescent moon. Painted in rich opaque gouache, soft watercolor washes, and delicate colored pencil grain on warm textured cotton paper, warm luminous golden-amber light contrasting against deep midnight-indigo and misty teal shadows, poetic surreal storybook atmosphere with generous breathing space, full-bleed edge-to-edge painting, no text, no letters, no watermark, no frame border, no UI, no flat vector clipart, no harsh black outlines.",
+      "negativePrompt": "text, letters, typography, Chinese characters, watermark, signature, UI, button, card border, white frame, flat vector, clipart, stick figure, coarse black outline, 3D plastic render, harsh neon, oversaturated, dark horror, creepy, blurry artifacts"
+    },
+    {
+      "id": "art-08",
+      "title": "半開的暖光樹門",
+      "theme": "探索與方向",
+      "moodTags": [
+        "好奇",
+        "歸屬",
+        "勇氣"
+      ],
+      "artReady": true,
+      "targetPath": "assets/art-cards/art-08.webp",
+      "fallbackPath": "assets/art-cards/fallback/art-08.svg",
+      "aspectRatio": "3:4",
+      "recommendedSize": "768x1024",
+      "prompt": "An ancient towering midnight-indigo woodland tree with a gently ajar curved wooden doorway nestled in its mossy trunk, spilling warm golden hearth light and floating amber spores across dewy roots and ferns into the quiet cool-blue twilight forest. Painted in rich opaque gouache, soft watercolor washes, and delicate colored pencil grain on warm textured cotton paper, warm luminous golden-amber light contrasting against deep midnight-indigo and misty teal shadows, poetic surreal storybook atmosphere with generous breathing space, full-bleed edge-to-edge painting, no text, no letters, no watermark, no frame border, no UI, no flat vector clipart, no harsh black outlines.",
+      "negativePrompt": "text, letters, typography, Chinese characters, watermark, signature, UI, button, card border, white frame, flat vector, clipart, stick figure, coarse black outline, 3D plastic render, harsh neon, oversaturated, dark horror, creepy, blurry artifacts"
+    },
+    {
+      "id": "art-09",
+      "title": "裂縫綻放的星光花樹",
+      "theme": "記憶與轉折",
+      "moodTags": [
+        "韌性",
+        "重生",
+        "希望"
+      ],
+      "artReady": true,
+      "targetPath": "assets/art-cards/art-09.webp",
+      "fallbackPath": "assets/art-cards/fallback/art-09.svg",
+      "aspectRatio": "3:4",
+      "recommendedSize": "768x1024",
+      "prompt": "Weathered deep-slate cliffside stone steps softly split by a glowing amber-gold fissure, from which a graceful miniature flowering tree blooms with luminous cream-and-gold blossoms, glowing petals rising like tiny sparks into a starry violet-blue dawn sky. Painted in rich opaque gouache, soft watercolor washes, and delicate colored pencil grain on warm textured cotton paper, warm luminous golden-amber light contrasting against deep midnight-indigo and misty teal shadows, poetic surreal storybook atmosphere with generous breathing space, full-bleed edge-to-edge painting, no text, no letters, no watermark, no frame border, no UI, no flat vector clipart, no harsh black outlines.",
+      "negativePrompt": "text, letters, typography, Chinese characters, watermark, signature, UI, button, card border, white frame, flat vector, clipart, stick figure, coarse black outline, 3D plastic render, harsh neon, oversaturated, dark horror, creepy, blurry artifacts"
+    },
+    {
+      "id": "art-10",
+      "title": "雨雲之上的琥珀傘亭",
+      "theme": "記憶與轉折",
+      "moodTags": [
+        "保護",
+        "轉念",
+        "喘息"
+      ],
+      "artReady": true,
+      "targetPath": "assets/art-cards/art-10.webp",
+      "fallbackPath": "assets/art-cards/fallback/art-10.svg",
+      "aspectRatio": "3:4",
+      "recommendedSize": "768x1024",
+      "prompt": "Moody indigo rainclouds drifting below with gentle silver rain falling into darkness, while perched serenely atop the sunlit cloud tops floats a translucent glowing amber-and-cream umbrella pavilion bathed in warm peach sunset light, sheltering blooming golden wildflowers. Painted in rich opaque gouache, soft watercolor washes, and delicate colored pencil grain on warm textured cotton paper, warm luminous golden-amber light contrasting against deep midnight-indigo and misty teal shadows, poetic surreal storybook atmosphere with generous breathing space, full-bleed edge-to-edge painting, no text, no letters, no watermark, no frame border, no UI, no flat vector clipart, no harsh black outlines.",
+      "negativePrompt": "text, letters, typography, Chinese characters, watermark, signature, UI, button, card border, white frame, flat vector, clipart, stick figure, coarse black outline, 3D plastic render, harsh neon, oversaturated, dark horror, creepy, blurry artifacts"
+    },
+    {
+      "id": "art-11",
+      "title": "雪夜窗台的兩盞暖茶",
+      "theme": "陪伴與共鳴",
+      "moodTags": [
+        "陪伴",
+        "對話",
+        "溫暖"
+      ],
+      "artReady": true,
+      "targetPath": "assets/art-cards/art-11.webp",
+      "fallbackPath": "assets/art-cards/fallback/art-11.svg",
+      "aspectRatio": "3:4",
+      "recommendedSize": "768x1024",
+      "prompt": "Inside a cozy dimly lit midnight-blue wooden window alcove overlooking softly falling twilight snow, two handcrafted ceramic teacups rest side by side beside a tiny glowing beeswax candle, their curling warm steam weaving upward into shimmering golden constellation wisps against frosted panes. Painted in rich opaque gouache, soft watercolor washes, and delicate colored pencil grain on warm textured cotton paper, warm luminous golden-amber light contrasting against deep midnight-indigo and misty teal shadows, poetic surreal storybook atmosphere with generous breathing space, full-bleed edge-to-edge painting, no text, no letters, no watermark, no frame border, no UI, no flat vector clipart, no harsh black outlines.",
+      "negativePrompt": "text, letters, typography, Chinese characters, watermark, signature, UI, button, card border, white frame, flat vector, clipart, stick figure, coarse black outline, 3D plastic render, harsh neon, oversaturated, dark horror, creepy, blurry artifacts"
+    },
+    {
+      "id": "art-12",
+      "title": "營火旁的星空毛毯長椅",
+      "theme": "陪伴與共鳴",
+      "moodTags": [
+        "歸屬",
+        "溫暖",
+        "休息"
+      ],
+      "artReady": true,
+      "targetPath": "assets/art-cards/art-12.webp",
+      "fallbackPath": "assets/art-cards/fallback/art-12.svg",
+      "aspectRatio": "3:4",
+      "recommendedSize": "768x1024",
+      "prompt": "A quiet curved wooden bench draped with a richly woven warm terracotta-and-cream wool blanket beside a small crackling golden-amber campfire on a misty hillside ridge overlooking a deep indigo twilight valley, glowing sparks drifting skyward into stars. Painted in rich opaque gouache, soft watercolor washes, and delicate colored pencil grain on warm textured cotton paper, warm luminous golden-amber light contrasting against deep midnight-indigo and misty teal shadows, poetic surreal storybook atmosphere with generous breathing space, full-bleed edge-to-edge painting, no text, no letters, no watermark, no frame border, no UI, no flat vector clipart, no harsh black outlines.",
+      "negativePrompt": "text, letters, typography, Chinese characters, watermark, signature, UI, button, card border, white frame, flat vector, clipart, stick figure, coarse black outline, 3D plastic render, harsh neon, oversaturated, dark horror, creepy, blurry artifacts"
+    },
+    {
+      "id": "art-13",
+      "title": "折疊成橋的舊信紙",
+      "theme": "記憶與轉折",
+      "moodTags": [
+        "過渡",
+        "勇氣",
+        "和解"
+      ],
+      "artReady": false,
+      "targetPath": "assets/art-cards/art-13.webp",
+      "fallbackPath": "assets/art-cards/fallback/art-13.svg",
+      "aspectRatio": "3:4",
+      "recommendedSize": "768x1024",
+      "prompt": "An oversized blank cream folded cotton-paper sheet arching gracefully like a suspension footbridge across a misty deep-teal mountain canyon, glowing softly with warm golden sunlight connecting a cool shadowy blue cliff to a warm peach-lit wildflower bank, with faint origami creases and drifting mist. Painted in rich opaque gouache, soft watercolor washes, and delicate colored pencil grain on warm textured cotton paper, warm luminous golden-amber light contrasting against deep midnight-indigo and misty teal shadows, poetic surreal storybook atmosphere with generous breathing space, full-bleed edge-to-edge painting, no text, no letters, no watermark, no frame border, no UI, no flat vector clipart, no harsh black outlines.",
+      "negativePrompt": "text, letters, typography, Chinese characters, watermark, signature, UI, button, card border, white frame, flat vector, clipart, stick figure, coarse black outline, 3D plastic render, harsh neon, oversaturated, dark horror, creepy, blurry artifacts"
+    },
+    {
+      "id": "art-14",
+      "title": "共撐一把銀河紙傘",
+      "theme": "陪伴與共鳴",
+      "moodTags": [
+        "信任",
+        "連結",
+        "保護"
+      ],
+      "artReady": false,
+      "targetPath": "assets/art-cards/art-14.webp",
+      "fallbackPath": "assets/art-cards/fallback/art-14.svg",
+      "aspectRatio": "3:4",
+      "recommendedSize": "768x1024",
+      "prompt": "Two small silhouetted companions standing peacefully together beneath an oversized glowing cream oil-paper umbrella whose inner canopy shimmers with golden constellations, standing on a rain-slicked twilight wooden pier reflecting warm golden lantern ripples amidst cool midnight rain. Painted in rich opaque gouache, soft watercolor washes, and delicate colored pencil grain on warm textured cotton paper, warm luminous golden-amber light contrasting against deep midnight-indigo and misty teal shadows, poetic surreal storybook atmosphere with generous breathing space, full-bleed edge-to-edge painting, no text, no letters, no watermark, no frame border, no UI, no flat vector clipart, no harsh black outlines.",
+      "negativePrompt": "text, letters, typography, Chinese characters, watermark, signature, UI, button, card border, white frame, flat vector, clipart, stick figure, coarse black outline, 3D plastic render, harsh neon, oversaturated, dark horror, creepy, blurry artifacts"
+    },
+    {
+      "id": "art-15",
+      "title": "映出星河的雨後石窪",
+      "theme": "時間與覺察",
+      "moodTags": [
+        "驚喜",
+        "轉念",
+        "微小"
+      ],
+      "artReady": false,
+      "targetPath": "assets/art-cards/art-15.webp",
+      "fallbackPath": "assets/art-cards/fallback/art-15.svg",
+      "aspectRatio": "3:4",
+      "recommendedSize": "768x1024",
+      "prompt": "A tranquil rain puddle nestled among damp midnight-blue cobblestones at dusk, miraculously reflecting a vast swirling turquoise-and-gold starry galaxy with tiny glowing golden koi swimming through the reflected stars, touched by warm amber streetlamp reflections and fallen autumn leaves. Painted in rich opaque gouache, soft watercolor washes, and delicate colored pencil grain on warm textured cotton paper, warm luminous golden-amber light contrasting against deep midnight-indigo and misty teal shadows, poetic surreal storybook atmosphere with generous breathing space, full-bleed edge-to-edge painting, no text, no letters, no watermark, no frame border, no UI, no flat vector clipart, no harsh black outlines.",
+      "negativePrompt": "text, letters, typography, Chinese characters, watermark, signature, UI, button, card border, white frame, flat vector, clipart, stick figure, coarse black outline, 3D plastic render, harsh neon, oversaturated, dark horror, creepy, blurry artifacts"
+    },
+    {
+      "id": "art-16",
+      "title": "漂浮雲端的靜止懷錶",
+      "theme": "時間與覺察",
+      "moodTags": [
+        "喘息",
+        "當下",
+        "平靜"
+      ],
+      "artReady": false,
+      "targetPath": "assets/art-cards/art-16.webp",
+      "fallbackPath": "assets/art-cards/fallback/art-16.svg",
+      "aspectRatio": "3:4",
+      "recommendedSize": "768x1024",
+      "prompt": "An ornate antique brass-and-cream pocket watch hovering weightlessly amidst layered indigo-lavender twilight clouds, its lid gently open revealing softly glowing golden hands while luminous dandelion puffs float slowly past in peaceful suspended stillness. Painted in rich opaque gouache, soft watercolor washes, and delicate colored pencil grain on warm textured cotton paper, warm luminous golden-amber light contrasting against deep midnight-indigo and misty teal shadows, poetic surreal storybook atmosphere with generous breathing space, full-bleed edge-to-edge painting, no text, no letters, no watermark, no frame border, no UI, no flat vector clipart, no harsh black outlines.",
+      "negativePrompt": "text, letters, typography, Chinese characters, watermark, signature, UI, button, card border, white frame, flat vector, clipart, stick figure, coarse black outline, 3D plastic render, harsh neon, oversaturated, dark horror, creepy, blurry artifacts"
+    },
+    {
+      "id": "art-17",
+      "title": "裝滿心事的漂浮茶壺小屋",
+      "theme": "時間與覺察",
+      "moodTags": [
+        "自在",
+        "空間",
+        "情緒"
+      ],
+      "artReady": false,
+      "targetPath": "assets/art-cards/art-17.webp",
+      "fallbackPath": "assets/art-cards/fallback/art-17.svg",
+      "aspectRatio": "3:4",
+      "recommendedSize": "768x1024",
+      "prompt": "A whimsical cozy hand-painted porcelain teapot transformed into a tiny cottage resting on a mossy floating boulder above twilight mist, warm honey-gold light glowing through tiny arched windows and fragrant golden-lit steam curling gracefully from its spout into the starry blue night. Painted in rich opaque gouache, soft watercolor washes, and delicate colored pencil grain on warm textured cotton paper, warm luminous golden-amber light contrasting against deep midnight-indigo and misty teal shadows, poetic surreal storybook atmosphere with generous breathing space, full-bleed edge-to-edge painting, no text, no letters, no watermark, no frame border, no UI, no flat vector clipart, no harsh black outlines.",
+      "negativePrompt": "text, letters, typography, Chinese characters, watermark, signature, UI, button, card border, white frame, flat vector, clipart, stick figure, coarse black outline, 3D plastic render, harsh neon, oversaturated, dark horror, creepy, blurry artifacts"
+    },
+    {
+      "id": "art-18",
+      "title": "彩陶拼圖浮島花園",
+      "theme": "共融與團隊",
+      "moodTags": [
+        "多元",
+        "共融",
+        "合作"
+      ],
+      "artReady": false,
+      "targetPath": "assets/art-cards/art-18.webp",
+      "fallbackPath": "assets/art-cards/fallback/art-18.svg",
+      "aspectRatio": "3:4",
+      "recommendedSize": "768x1024",
+      "prompt": "Four distinct sculpted floating earth-and-ceramic puzzle-shaped miniature islands drifting harmoniously together over a twilight cloud sea, linked by delicate golden rope bridges and warm garden lanterns, each island blooming with unique lush foliage and tiny wildflowers. Painted in rich opaque gouache, soft watercolor washes, and delicate colored pencil grain on warm textured cotton paper, warm luminous golden-amber light contrasting against deep midnight-indigo and misty teal shadows, poetic surreal storybook atmosphere with generous breathing space, full-bleed edge-to-edge painting, no text, no letters, no watermark, no frame border, no UI, no flat vector clipart, no harsh black outlines.",
+      "negativePrompt": "text, letters, typography, Chinese characters, watermark, signature, UI, button, card border, white frame, flat vector, clipart, stick figure, coarse black outline, 3D plastic render, harsh neon, oversaturated, dark horror, creepy, blurry artifacts"
+    },
+    {
+      "id": "art-19",
+      "title": "共織星網的螢火蟲燈籠",
+      "theme": "共融與團隊",
+      "moodTags": [
+        "協力",
+        "歸屬",
+        "連結"
+      ],
+      "artReady": false,
+      "targetPath": "assets/art-cards/art-19.webp",
+      "fallbackPath": "assets/art-cards/fallback/art-19.svg",
+      "aspectRatio": "3:4",
+      "recommendedSize": "768x1024",
+      "prompt": "Dozens of small hand-painted warm glowing paper lanterns suspended gently through a cool indigo-teal twilight birch forest, connected by delicate shimmering golden silk threads spun by glowing fireflies illuminating a quiet winding mossy forest path. Painted in rich opaque gouache, soft watercolor washes, and delicate colored pencil grain on warm textured cotton paper, warm luminous golden-amber light contrasting against deep midnight-indigo and misty teal shadows, poetic surreal storybook atmosphere with generous breathing space, full-bleed edge-to-edge painting, no text, no letters, no watermark, no frame border, no UI, no flat vector clipart, no harsh black outlines.",
+      "negativePrompt": "text, letters, typography, Chinese characters, watermark, signature, UI, button, card border, white frame, flat vector, clipart, stick figure, coarse black outline, 3D plastic render, harsh neon, oversaturated, dark horror, creepy, blurry artifacts"
+    },
+    {
+      "id": "art-20",
+      "title": "樹洞裡的四季共融信箱",
+      "theme": "共融與團隊",
+      "moodTags": [
+        "感謝",
+        "多元",
+        "傾聽"
+      ],
+      "artReady": false,
+      "targetPath": "assets/art-cards/art-20.webp",
+      "fallbackPath": "assets/art-cards/fallback/art-20.svg",
+      "aspectRatio": "3:4",
+      "recommendedSize": "768x1024",
+      "prompt": "A majestic gnarled twilight willow tree trunk housing a warm glowing hollow filled with tiny colorful painted wooden mailboxes, warm candle amber spilling out as luminous paper moths and autumn leaves carry folded notes into the starry dusk sky. Painted in rich opaque gouache, soft watercolor washes, and delicate colored pencil grain on warm textured cotton paper, warm luminous golden-amber light contrasting against deep midnight-indigo and misty teal shadows, poetic surreal storybook atmosphere with generous breathing space, full-bleed edge-to-edge painting, no text, no letters, no watermark, no frame border, no UI, no flat vector clipart, no harsh black outlines.",
+      "negativePrompt": "text, letters, typography, Chinese characters, watermark, signature, UI, button, card border, white frame, flat vector, clipart, stick figure, coarse black outline, 3D plastic render, harsh neon, oversaturated, dark horror, creepy, blurry artifacts"
+    },
+    {
+      "id": "art-21",
+      "title": "懸掛月光的玻璃風鈴露台",
+      "theme": "共融與團隊",
+      "moodTags": [
+        "共鳴",
+        "合作",
+        "輕盈"
+      ],
+      "artReady": false,
+      "targetPath": "assets/art-cards/art-21.webp",
+      "fallbackPath": "assets/art-cards/fallback/art-21.svg",
+      "aspectRatio": "3:4",
+      "recommendedSize": "768x1024",
+      "prompt": "An open weathered stone cliffside terrace overlooking a tranquil midnight-blue sea under a glowing crescent moon, adorned with hanging translucent glass wind chimes glowing warmly like golden drops as cool twilight wind ribbons carry luminous musical sparks. Painted in rich opaque gouache, soft watercolor washes, and delicate colored pencil grain on warm textured cotton paper, warm luminous golden-amber light contrasting against deep midnight-indigo and misty teal shadows, poetic surreal storybook atmosphere with generous breathing space, full-bleed edge-to-edge painting, no text, no letters, no watermark, no frame border, no UI, no flat vector clipart, no harsh black outlines.",
+      "negativePrompt": "text, letters, typography, Chinese characters, watermark, signature, UI, button, card border, white frame, flat vector, clipart, stick figure, coarse black outline, 3D plastic render, harsh neon, oversaturated, dark horror, creepy, blurry artifacts"
+    },
+    {
+      "id": "art-22",
+      "title": "放輕沙袋的星夜熱氣球",
+      "theme": "願景與啟程",
+      "moodTags": [
+        "放下",
+        "自由",
+        "輕盈"
+      ],
+      "artReady": false,
+      "targetPath": "assets/art-cards/art-22.webp",
+      "fallbackPath": "assets/art-cards/fallback/art-22.svg",
+      "aspectRatio": "3:4",
+      "recommendedSize": "768x1024",
+      "prompt": "A handcrafted quilted-fabric pastel-and-amber hot air balloon illuminated warmly by its golden flame ascending gracefully out of misty deep-blue valleys toward a peach-gold sunrise, gently releasing tiny glowing lantern-like sandbags drifting downward like falling stars. Painted in rich opaque gouache, soft watercolor washes, and delicate colored pencil grain on warm textured cotton paper, warm luminous golden-amber light contrasting against deep midnight-indigo and misty teal shadows, poetic surreal storybook atmosphere with generous breathing space, full-bleed edge-to-edge painting, no text, no letters, no watermark, no frame border, no UI, no flat vector clipart, no harsh black outlines.",
+      "negativePrompt": "text, letters, typography, Chinese characters, watermark, signature, UI, button, card border, white frame, flat vector, clipart, stick figure, coarse black outline, 3D plastic render, harsh neon, oversaturated, dark horror, creepy, blurry artifacts"
+    },
+    {
+      "id": "art-23",
+      "title": "裝滿星光種子的玻璃罐",
+      "theme": "願景與啟程",
+      "moodTags": [
+        "潛能",
+        "累積",
+        "希望"
+      ],
+      "artReady": false,
+      "targetPath": "assets/art-cards/art-23.webp",
+      "fallbackPath": "assets/art-cards/fallback/art-23.svg",
+      "aspectRatio": "3:4",
+      "recommendedSize": "768x1024",
+      "prompt": "A round antique apothecary glass jar resting on a dark rustic wooden sill beside a twilight window, filled with dozens of softly glowing golden-amber and pale-turquoise luminous seeds floating inside, one tiny radiant sprout unfurling warm light against the cool starry night outside. Painted in rich opaque gouache, soft watercolor washes, and delicate colored pencil grain on warm textured cotton paper, warm luminous golden-amber light contrasting against deep midnight-indigo and misty teal shadows, poetic surreal storybook atmosphere with generous breathing space, full-bleed edge-to-edge painting, no text, no letters, no watermark, no frame border, no UI, no flat vector clipart, no harsh black outlines.",
+      "negativePrompt": "text, letters, typography, Chinese characters, watermark, signature, UI, button, card border, white frame, flat vector, clipart, stick figure, coarse black outline, 3D plastic render, harsh neon, oversaturated, dark horror, creepy, blurry artifacts"
+    },
+    {
+      "id": "art-24",
+      "title": "黎明草原的未完畫架",
+      "theme": "願景與啟程",
+      "moodTags": [
+        "未來",
+        "創作",
+        "自由"
+      ],
+      "artReady": false,
+      "targetPath": "assets/art-cards/art-24.webp",
+      "fallbackPath": "assets/art-cards/fallback/art-24.svg",
+      "aspectRatio": "3:4",
+      "recommendedSize": "768x1024",
+      "prompt": "A weathered wooden painter's easel standing peacefully atop a dewy deep-indigo wildflower hilltop facing the first blazing golden-peach band of dawn, its textured canvas half-painted with glowing swirling light and floating golden watercolor droplets drifting in the morning breeze. Painted in rich opaque gouache, soft watercolor washes, and delicate colored pencil grain on warm textured cotton paper, warm luminous golden-amber light contrasting against deep midnight-indigo and misty teal shadows, poetic surreal storybook atmosphere with generous breathing space, full-bleed edge-to-edge painting, no text, no letters, no watermark, no frame border, no UI, no flat vector clipart, no harsh black outlines.",
+      "negativePrompt": "text, letters, typography, Chinese characters, watermark, signature, UI, button, card border, white frame, flat vector, clipart, stick figure, coarse black outline, 3D plastic render, harsh neon, oversaturated, dark horror, creepy, blurry artifacts"
+    }
+  ]
+}

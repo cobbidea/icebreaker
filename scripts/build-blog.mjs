@@ -9,7 +9,7 @@ const BASKET_KEY = "facilitator_toolkit_basket_v1";
 const THEME_KEY = "playmeh_theme_v1";
 const SCALE_KEY = "playmeh_font_scale_v1";
 const QFIND_DRAFT_KEY = "playmeh_blog_qfind_v1";
-const SITE_URL = "https://cobbidea.github.io/icebreaker";
+const SITE_URL = "https://playmehgames.com";
 
 const BLOG_DATA_PATH = path.join(ROOT, "data", "blog-collections.json");
 const GAMES_DATA_PATH = path.join(ROOT, "data", "games-all.json");

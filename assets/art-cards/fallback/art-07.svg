@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="1024" viewBox="0 0 768 1024" role="img" aria-label="月光羅盤與紙帆舟">
+  <defs>
+    <linearGradient id="sky-art-07" x1="0%" y1="0%" x2="22%" y2="100%">
+      <stop offset="0%" stop-color="#112232"/>
+      <stop offset="48%" stop-color="#345966"/>
+      <stop offset="82%" stop-color="#D8B38B" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#112232"/>
+    </linearGradient>
+    <radialGradient id="sun-art-07" cx="50%" cy="56%" r="54%">
+      <stop offset="0%" stop-color="#ECC782" stop-opacity="0.78"/>
+      <stop offset="42%" stop-color="#ECC782" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#112232" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig-art-07" cx="50%" cy="50%" r="72%">
+      <stop offset="52%" stop-color="#0E1422" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0E1422" stop-opacity="0.46"/>
+    </radialGradient>
+    <filter id="mist-art-07" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="44"/>
+    </filter>
+    <filter id="grain-art-07" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" seed="7" result="n"/>
+      <feColorMatrix type="saturate" values="0" in="n" result="g"/>
+    </filter>
+  </defs>
+  <rect width="768" height="1024" fill="url(#sky-art-07)"/>
+  <rect width="768" height="1024" fill="url(#sun-art-07)"/>
+  <ellipse cx="269" cy="606" rx="220" ry="152" fill="#ECC782" opacity="0.19" filter="url(#mist-art-07)"/><ellipse cx="469" cy="268" rx="180" ry="126" fill="#ECC782" opacity="0.25" filter="url(#mist-art-07)"/><ellipse cx="613" cy="438" rx="209" ry="110" fill="#345966" opacity="0.29" filter="url(#mist-art-07)"/><ellipse cx="285" cy="319" rx="203" ry="135" fill="#345966" opacity="0.23" filter="url(#mist-art-07)"/>
+  <g><circle cx="342" cy="480" r="1.0" fill="#FFF6DC" opacity="0.68"/><circle cx="74" cy="212" r="1.2" fill="#ECC782" opacity="0.36"/><circle cx="217" cy="590" r="1.2" fill="#ECC782" opacity="0.85"/><circle cx="187" cy="135" r="1.1" fill="#FFF6DC" opacity="0.74"/><circle cx="191" cy="538" r="1.0" fill="#FFF6DC" opacity="0.7"/><circle cx="622" cy="484" r="2.6" fill="#ECC782" opacity="0.58"/><circle cx="436" cy="590" r="2.5" fill="#FFF6DC" opacity="0.77"/><circle cx="308" cy="72" r="2.7" fill="#FFF6DC" opacity="0.62"/><circle cx="506" cy="79" r="2.1" fill="#FFF6DC" opacity="0.65"/><circle cx="82" cy="230" r="1.4" fill="#FFF6DC" opacity="0.5"/><circle cx="515" cy="432" r="1.7" fill="#FFF6DC" opacity="0.39"/><circle cx="608" cy="339" r="1.8" fill="#FFF6DC" opacity="0.73"/><circle cx="154" cy="450" r="2.1" fill="#FFF6DC" opacity="0.35"/><circle cx="322" cy="529" r="1.9" fill="#FFF6DC" opacity="0.39"/><circle cx="484" cy="171" r="1.5" fill="#FFF6DC" opacity="0.52"/><circle cx="598" cy="228" r="1.9" fill="#FFF6DC" opacity="0.45"/><circle cx="336" cy="369" r="1.8" fill="#FFF6DC" opacity="0.36"/><circle cx="534" cy="297" r="1.5" fill="#ECC782" opacity="0.49"/><circle cx="664" cy="201" r="1.5" fill="#FFF6DC" opacity="0.71"/><circle cx="68" cy="389" r="2.0" fill="#FFF6DC" opacity="0.7"/><circle cx="527" cy="224" r="2.3" fill="#FFF6DC" opacity="0.35"/><circle cx="528" cy="612" r="1.7" fill="#FFF6DC" opacity="0.58"/><circle cx="270" cy="542" r="2.6" fill="#FFF6DC" opacity="0.67"/><circle cx="650" cy="592" r="1.2" fill="#FFF6DC" opacity="0.68"/><circle cx="468" cy="101" r="2.5" fill="#FFF6DC" opacity="0.58"/><circle cx="399" cy="127" r="2.1" fill="#FFF6DC" opacity="0.34"/><circle cx="607" cy="197" r="2.7" fill="#FFF6DC" opacity="0.66"/><circle cx="95" cy="227" r="1.0" fill="#FFF6DC" opacity="0.66"/><circle cx="409" cy="373" r="1.9" fill="#FFF6DC" opacity="0.63"/><circle cx="715" cy="389" r="1.6" fill="#FFF6DC" opacity="0.5"/><circle cx="169" cy="237" r="1.7" fill="#FFF6DC" opacity="0.74"/><circle cx="64" cy="473" r="2.1" fill="#FFF6DC" opacity="0.82"/><circle cx="320" cy="476" r="2.3" fill="#FFF6DC" opacity="0.38"/><circle cx="443" cy="129" r="2.5" fill="#FFF6DC" opacity="0.32"/><circle cx="171" cy="303" r="1.5" fill="#FFF6DC" opacity="0.4"/><circle cx="97" cy="121" r="2.4" fill="#FFF6DC" opacity="0.71"/></g>
+  <rect width="768" height="1024" fill="url(#vig-art-07)"/>
+  <rect width="768" height="1024" filter="url(#grain-art-07)" opacity="0.09"/>
+  <rect x="36" y="36" width="696" height="952" rx="22" fill="none" stroke="#FFF8E8" stroke-opacity="0.26" stroke-width="1.5"/>
+  <rect x="48" y="48" width="672" height="928" rx="16" fill="none" stroke="#ECC782" stroke-opacity="0.18" stroke-width="1"/>
+  <text x="384" y="468" text-anchor="middle" font-family="Noto Serif TC, PingFang HK, Georgia, serif" font-size="18" font-weight="600" fill="#FDE9BC" fill-opacity="0.82" letter-spacing="4">ART-07 · 探索與方向</text>
+  <text x="384" y="534" text-anchor="middle" font-family="Noto Serif TC, PingFang HK, Georgia, serif" font-size="44" font-weight="700" fill="#FFFDF6" letter-spacing="3">月光羅盤與紙帆舟</text>
+  <line x1="334" y1="568" x2="434" y2="568" stroke="#ECC782" stroke-opacity="0.58" stroke-width="1.5"/>
+  <text x="384" y="616" text-anchor="middle" font-family="Noto Sans TC, PingFang HK, sans-serif" font-size="19" fill="#F5EFE4" fill-opacity="0.84">古銅羅盤浮於鏡面靜湖，指針化作一葉透光的</text>
+  <text x="384" y="648" text-anchor="middle" font-family="Noto Sans TC, PingFang HK, sans-serif" font-size="19" fill="#F5EFE4" fill-opacity="0.84">紙帆。</text>
+  <text x="384" y="924" text-anchor="middle" font-family="Noto Sans TC, PingFang HK, sans-serif" font-size="17" font-weight="600" fill="#FFF6E2" fill-opacity="0.58" letter-spacing="2">玩咩 PlayMeh · 氛圍光影典藏卡（待換原畫）</text>
+</svg>

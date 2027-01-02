@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="1024" viewBox="0 0 768 1024" role="img" aria-label="記憶之書與飛翔書頁">
+  <defs>
+    <linearGradient id="sky-art-04" x1="0%" y1="0%" x2="22%" y2="100%">
+      <stop offset="0%" stop-color="#1D2B44"/>
+      <stop offset="48%" stop-color="#4D697D"/>
+      <stop offset="82%" stop-color="#D8B38B" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#1D2B44"/>
+    </linearGradient>
+    <radialGradient id="sun-art-04" cx="50%" cy="56%" r="54%">
+      <stop offset="0%" stop-color="#F7CE8C" stop-opacity="0.78"/>
+      <stop offset="42%" stop-color="#F7CE8C" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#1D2B44" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig-art-04" cx="50%" cy="50%" r="72%">
+      <stop offset="52%" stop-color="#0E1422" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0E1422" stop-opacity="0.46"/>
+    </radialGradient>
+    <filter id="mist-art-04" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="44"/>
+    </filter>
+    <filter id="grain-art-04" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" seed="4" result="n"/>
+      <feColorMatrix type="saturate" values="0" in="n" result="g"/>
+    </filter>
+  </defs>
+  <rect width="768" height="1024" fill="url(#sky-art-04)"/>
+  <rect width="768" height="1024" fill="url(#sun-art-04)"/>
+  <ellipse cx="340" cy="409" rx="250" ry="149" fill="#F7CE8C" opacity="0.26" filter="url(#mist-art-04)"/><ellipse cx="536" cy="270" rx="268" ry="165" fill="#F7CE8C" opacity="0.23" filter="url(#mist-art-04)"/><ellipse cx="298" cy="720" rx="245" ry="165" fill="#4D697D" opacity="0.25" filter="url(#mist-art-04)"/><ellipse cx="425" cy="311" rx="191" ry="132" fill="#4D697D" opacity="0.32" filter="url(#mist-art-04)"/>
+  <g><circle cx="202" cy="335" r="1.4" fill="#FFF6DC" opacity="0.74"/><circle cx="330" cy="516" r="1.5" fill="#FFF6DC" opacity="0.75"/><circle cx="664" cy="436" r="1.8" fill="#F7CE8C" opacity="0.59"/><circle cx="375" cy="89" r="2.2" fill="#FFF6DC" opacity="0.37"/><circle cx="135" cy="136" r="2.1" fill="#FFF6DC" opacity="0.69"/><circle cx="282" cy="182" r="1.1" fill="#FFF6DC" opacity="0.61"/><circle cx="516" cy="102" r="2.5" fill="#FFF6DC" opacity="0.69"/><circle cx="349" cy="548" r="1.0" fill="#FFF6DC" opacity="0.33"/><circle cx="575" cy="226" r="1.2" fill="#FFF6DC" opacity="0.8"/><circle cx="552" cy="498" r="2.8" fill="#FFF6DC" opacity="0.51"/><circle cx="602" cy="211" r="2.1" fill="#FFF6DC" opacity="0.64"/><circle cx="584" cy="469" r="2.4" fill="#F7CE8C" opacity="0.42"/><circle cx="320" cy="534" r="2.5" fill="#FFF6DC" opacity="0.48"/><circle cx="466" cy="594" r="1.5" fill="#FFF6DC" opacity="0.76"/><circle cx="423" cy="533" r="1.7" fill="#FFF6DC" opacity="0.46"/><circle cx="147" cy="613" r="1.7" fill="#FFF6DC" opacity="0.63"/><circle cx="442" cy="60" r="1.8" fill="#F7CE8C" opacity="0.75"/><circle cx="186" cy="293" r="1.1" fill="#FFF6DC" opacity="0.7"/><circle cx="95" cy="502" r="2.1" fill="#F7CE8C" opacity="0.83"/><circle cx="94" cy="524" r="2.5" fill="#FFF6DC" opacity="0.83"/><circle cx="595" cy="445" r="2.7" fill="#FFF6DC" opacity="0.64"/><circle cx="378" cy="153" r="1.0" fill="#F7CE8C" opacity="0.7"/><circle cx="434" cy="249" r="1.2" fill="#F7CE8C" opacity="0.44"/><circle cx="275" cy="286" r="1.5" fill="#FFF6DC" opacity="0.4"/><circle cx="594" cy="186" r="2.2" fill="#FFF6DC" opacity="0.79"/><circle cx="426" cy="205" r="1.6" fill="#F7CE8C" opacity="0.57"/><circle cx="194" cy="410" r="2.4" fill="#FFF6DC" opacity="0.8"/><circle cx="233" cy="166" r="1.6" fill="#F7CE8C" opacity="0.44"/><circle cx="127" cy="337" r="2.0" fill="#FFF6DC" opacity="0.69"/><circle cx="659" cy="537" r="1.3" fill="#FFF6DC" opacity="0.73"/><circle cx="197" cy="107" r="1.6" fill="#FFF6DC" opacity="0.6"/><circle cx="548" cy="585" r="1.3" fill="#FFF6DC" opacity="0.8"/><circle cx="186" cy="98" r="2.7" fill="#FFF6DC" opacity="0.55"/><circle cx="546" cy="240" r="2.1" fill="#F7CE8C" opacity="0.43"/><circle cx="96" cy="364" r="1.9" fill="#FFF6DC" opacity="0.76"/><circle cx="487" cy="496" r="2.5" fill="#FFF6DC" opacity="0.4"/></g>
+  <rect width="768" height="1024" fill="url(#vig-art-04)"/>
+  <rect width="768" height="1024" filter="url(#grain-art-04)" opacity="0.09"/>
+  <rect x="36" y="36" width="696" height="952" rx="22" fill="none" stroke="#FFF8E8" stroke-opacity="0.26" stroke-width="1.5"/>
+  <rect x="48" y="48" width="672" height="928" rx="16" fill="none" stroke="#F7CE8C" stroke-opacity="0.18" stroke-width="1"/>
+  <text x="384" y="468" text-anchor="middle" font-family="Noto Serif TC, PingFang HK, Georgia, serif" font-size="18" font-weight="600" fill="#FDE9BC" fill-opacity="0.82" letter-spacing="4">ART-04 · 記憶與轉折</text>
+  <text x="384" y="534" text-anchor="middle" font-family="Noto Serif TC, PingFang HK, Georgia, serif" font-size="44" font-weight="700" fill="#FFFDF6" letter-spacing="3">記憶之書與飛翔書頁</text>
+  <line x1="334" y1="568" x2="434" y2="568" stroke="#F7CE8C" stroke-opacity="0.58" stroke-width="1.5"/>
+  <text x="384" y="616" text-anchor="middle" font-family="Noto Sans TC, PingFang HK, sans-serif" font-size="19" fill="#F5EFE4" fill-opacity="0.84">海崖上的舊書翻開，紙頁迎著晚風化成發光的</text>
+  <text x="384" y="648" text-anchor="middle" font-family="Noto Sans TC, PingFang HK, sans-serif" font-size="19" fill="#F5EFE4" fill-opacity="0.84">金色紙鳥。</text>
+  <text x="384" y="924" text-anchor="middle" font-family="Noto Sans TC, PingFang HK, sans-serif" font-size="17" font-weight="600" fill="#FFF6E2" fill-opacity="0.58" letter-spacing="2">玩咩 PlayMeh · 氛圍光影典藏卡（待換原畫）</text>
+</svg>

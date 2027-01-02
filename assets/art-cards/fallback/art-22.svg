@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="1024" viewBox="0 0 768 1024" role="img" aria-label="放輕沙袋的星夜熱氣球">
+  <defs>
+    <linearGradient id="sky-art-22" x1="0%" y1="0%" x2="22%" y2="100%">
+      <stop offset="0%" stop-color="#1C2A45"/>
+      <stop offset="48%" stop-color="#51617D"/>
+      <stop offset="82%" stop-color="#D8B38B" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#1C2A45"/>
+    </linearGradient>
+    <radialGradient id="sun-art-22" cx="50%" cy="56%" r="54%">
+      <stop offset="0%" stop-color="#F5BE84" stop-opacity="0.78"/>
+      <stop offset="42%" stop-color="#F5BE84" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#1C2A45" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig-art-22" cx="50%" cy="50%" r="72%">
+      <stop offset="52%" stop-color="#0E1422" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0E1422" stop-opacity="0.46"/>
+    </radialGradient>
+    <filter id="mist-art-22" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="44"/>
+    </filter>
+    <filter id="grain-art-22" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" seed="22" result="n"/>
+      <feColorMatrix type="saturate" values="0" in="n" result="g"/>
+    </filter>
+  </defs>
+  <rect width="768" height="1024" fill="url(#sky-art-22)"/>
+  <rect width="768" height="1024" fill="url(#sun-art-22)"/>
+  <ellipse cx="173" cy="496" rx="259" ry="129" fill="#F5BE84" opacity="0.32" filter="url(#mist-art-22)"/><ellipse cx="452" cy="558" rx="267" ry="106" fill="#F5BE84" opacity="0.31" filter="url(#mist-art-22)"/><ellipse cx="374" cy="389" rx="265" ry="164" fill="#51617D" opacity="0.19" filter="url(#mist-art-22)"/><ellipse cx="393" cy="489" rx="172" ry="120" fill="#51617D" opacity="0.2" filter="url(#mist-art-22)"/>
+  <g><circle cx="635" cy="616" r="1.5" fill="#F5BE84" opacity="0.39"/><circle cx="68" cy="616" r="2.8" fill="#FFF6DC" opacity="0.48"/><circle cx="441" cy="175" r="1.2" fill="#FFF6DC" opacity="0.4"/><circle cx="68" cy="411" r="1.2" fill="#FFF6DC" opacity="0.46"/><circle cx="185" cy="436" r="2.0" fill="#FFF6DC" opacity="0.75"/><circle cx="383" cy="475" r="1.1" fill="#FFF6DC" opacity="0.82"/><circle cx="575" cy="189" r="1.5" fill="#FFF6DC" opacity="0.78"/><circle cx="96" cy="141" r="2.6" fill="#FFF6DC" opacity="0.3"/><circle cx="200" cy="518" r="2.2" fill="#FFF6DC" opacity="0.84"/><circle cx="578" cy="531" r="2.0" fill="#FFF6DC" opacity="0.51"/><circle cx="260" cy="64" r="1.9" fill="#FFF6DC" opacity="0.64"/><circle cx="600" cy="289" r="2.4" fill="#FFF6DC" opacity="0.67"/><circle cx="188" cy="375" r="1.6" fill="#F5BE84" opacity="0.62"/><circle cx="456" cy="196" r="1.9" fill="#FFF6DC" opacity="0.63"/><circle cx="87" cy="296" r="2.6" fill="#FFF6DC" opacity="0.32"/><circle cx="149" cy="548" r="2.1" fill="#FFF6DC" opacity="0.52"/><circle cx="486" cy="89" r="1.6" fill="#FFF6DC" opacity="0.36"/><circle cx="66" cy="367" r="2.3" fill="#F5BE84" opacity="0.81"/><circle cx="685" cy="258" r="2.4" fill="#F5BE84" opacity="0.74"/><circle cx="504" cy="412" r="1.2" fill="#FFF6DC" opacity="0.45"/><circle cx="104" cy="262" r="1.1" fill="#FFF6DC" opacity="0.49"/><circle cx="495" cy="319" r="1.0" fill="#FFF6DC" opacity="0.68"/><circle cx="534" cy="92" r="1.5" fill="#F5BE84" opacity="0.46"/><circle cx="476" cy="152" r="1.6" fill="#FFF6DC" opacity="0.29"/><circle cx="656" cy="274" r="2.6" fill="#F5BE84" opacity="0.63"/><circle cx="342" cy="555" r="1.9" fill="#F5BE84" opacity="0.66"/><circle cx="98" cy="480" r="1.3" fill="#F5BE84" opacity="0.36"/><circle cx="493" cy="281" r="2.5" fill="#FFF6DC" opacity="0.39"/><circle cx="237" cy="260" r="2.3" fill="#FFF6DC" opacity="0.72"/><circle cx="260" cy="457" r="1.0" fill="#FFF6DC" opacity="0.34"/><circle cx="648" cy="359" r="2.0" fill="#FFF6DC" opacity="0.31"/><circle cx="648" cy="275" r="2.7" fill="#F5BE84" opacity="0.81"/><circle cx="673" cy="407" r="2.1" fill="#FFF6DC" opacity="0.65"/><circle cx="356" cy="151" r="2.6" fill="#FFF6DC" opacity="0.55"/><circle cx="705" cy="441" r="1.4" fill="#FFF6DC" opacity="0.48"/><circle cx="183" cy="132" r="1.5" fill="#FFF6DC" opacity="0.77"/></g>
+  <rect width="768" height="1024" fill="url(#vig-art-22)"/>
+  <rect width="768" height="1024" filter="url(#grain-art-22)" opacity="0.09"/>
+  <rect x="36" y="36" width="696" height="952" rx="22" fill="none" stroke="#FFF8E8" stroke-opacity="0.26" stroke-width="1.5"/>
+  <rect x="48" y="48" width="672" height="928" rx="16" fill="none" stroke="#F5BE84" stroke-opacity="0.18" stroke-width="1"/>
+  <text x="384" y="468" text-anchor="middle" font-family="Noto Serif TC, PingFang HK, Georgia, serif" font-size="18" font-weight="600" fill="#FDE9BC" fill-opacity="0.82" letter-spacing="4">ART-22 · 願景與啟程</text>
+  <text x="384" y="534" text-anchor="middle" font-family="Noto Serif TC, PingFang HK, Georgia, serif" font-size="44" font-weight="700" fill="#FFFDF6" letter-spacing="3">放輕沙袋的星夜熱氣球</text>
+  <line x1="334" y1="568" x2="434" y2="568" stroke="#F5BE84" stroke-opacity="0.58" stroke-width="1.5"/>
+  <text x="384" y="616" text-anchor="middle" font-family="Noto Sans TC, PingFang HK, sans-serif" font-size="19" fill="#F5EFE4" fill-opacity="0.84">升向桃金晨曦的熱氣球，輕輕放下發光沙袋，</text>
+  <text x="384" y="648" text-anchor="middle" font-family="Noto Sans TC, PingFang HK, sans-serif" font-size="19" fill="#F5EFE4" fill-opacity="0.84">越飛越寬廣。</text>
+  <text x="384" y="924" text-anchor="middle" font-family="Noto Sans TC, PingFang HK, sans-serif" font-size="17" font-weight="600" fill="#FFF6E2" fill-opacity="0.58" letter-spacing="2">玩咩 PlayMeh · 氛圍光影典藏卡（待換原畫）</text>
+</svg>

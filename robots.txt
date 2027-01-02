@@ -37,4 +37,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://cobbidea.github.io/icebreaker/sitemap.xml
+Sitemap: https://playmehgames.com/sitemap.xml

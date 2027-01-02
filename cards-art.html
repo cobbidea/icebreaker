@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<!--
+  Copyright (c) 2026 玩咩 PlayMeh（cobbidea）. All Rights Reserved.
+  本檔案之程式碼、介面設計、版面排版及原創牌組內容均受版權保護，未經版權持有人書面授權，禁止複製、修改、轉載、建立鏡像站點或作任何商業用途。
+-->
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("playmeh_theme_v1") === "dark" ? "dark" : "light";
+        var s = localStorage.getItem("playmeh_font_scale_v1") || "md";
+        if (["sm", "md", "lg", "xl"].indexOf(s) === -1) s = "md";
+        document.documentElement.dataset.theme = t;
+        document.documentElement.dataset.fontScale = s;
+        document.documentElement.classList.toggle("dark", t === "dark");
+      } catch (_) {}
+    })();
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1X456L96RC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-1X456L96RC');
+  </script>
+  <title>奇幻繪本隱喻圖畫卡（24 張厚塗水彩質感・3 種玩法・放大檢視・PNP 列印）｜玩咩 PlayMeh</title>
+  <meta name="description" content="玩咩 PlayMeh 純前端奇幻繪本隱喻圖畫卡：厚塗不透明水彩（Gouache）與彩鉛質感，暖金晨曦對比深藍暮色，徹底告別扁平簡筆畫。支援故事聯想（Dixit 式）、內心投射（!inside 式）、完場反思（4F／生命故事）3 種玩法、放大檢視、輕觸紙張翻轉、收藏、純淨截圖與 A4 PNP 裁切清單。" />
+  <meta name="keywords" content="奇幻繪本隱喻圖畫卡, 隱喻圖畫卡, OH卡替代, Dixit 聯想卡, 內心投射卡, 4F 反思圖卡, 厚塗水彩圖卡, 小組破冰圖卡, PNP 裁切列印, 玩咩, PlayMeh" />
+  <meta name="author" content="cobbidea" />
+  <meta name="copyright" content="© 2026 玩咩 PlayMeh（cobbidea）. All Rights Reserved." />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://playmehgames.com/cards-art.html" />
+  <meta name="theme-color" content="#F5F0E6" />
+
+  <!-- Open Graph / Social Share Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_HK" />
+  <meta property="og:site_name" content="玩咩 PlayMeh" />
+  <meta property="og:url" content="https://playmehgames.com/cards-art.html" />
+  <meta property="og:title" content="奇幻繪本隱喻圖畫卡（厚塗水彩質感・3 種玩法・放大檢視）｜玩咩 PlayMeh" />
+  <meta property="og:description" content="免登入純前端：24 張奇幻繪本隱喻卡（12 張實裝厚塗水彩原畫＋12 張紙紋光影氛圍卡），支援故事聯想、內心投射、完場反思、輕觸紙張翻轉與 A4 PNP 列印。" />
+  <meta property="og:image" content="https://playmehgames.com/assets/art-cards/art-01.webp?v=20270102-v20" />
+  <meta property="og:image:secure_url" content="https://playmehgames.com/assets/art-cards/art-01.webp?v=20270102-v20" />
+  <meta property="og:image:type" content="image/webp" />
+  <meta property="og:image:width" content="768" />
+  <meta property="og:image:height" content="1024" />
+  <meta property="og:image:alt" content="玩咩 PlayMeh｜日出前的漂流心願瓶 奇幻繪本隱喻圖畫卡" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="奇幻繪本隱喻圖畫卡（24 張・3 種玩法）｜玩咩 PlayMeh" />
+  <meta name="twitter:description" content="厚塗水彩與暖金暮色光影：支援故事聯想／內心投射／完場反思、放大檢視、收藏、純淨截圖分享與 PNP 列印。" />
+  <meta name="twitter:image" content="https://playmehgames.com/assets/art-cards/art-01.webp?v=20270102-v20" />
+
+  <!-- Favicon & Manifest -->
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png?v=20270101b" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16x16.png?v=20270101b" />
+  <link rel="icon" type="image/png" href="./assets/favicon-playmeh.png?v=20270101b" />
+  <link rel="shortcut icon" href="./favicon.ico?v=20270101b" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=20270101b" />
+  <link rel="manifest" href="./site.webmanifest?v=20270101b" />
+
+  <!-- Structured Data (WebSite + WebApplication + BreadcrumbList) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://playmehgames.com/#website",
+        "name": "玩咩 PlayMeh",
+        "alternateName": ["玩咩", "PlayMeh"],
+        "url": "https://playmehgames.com/",
+        "inLanguage": "zh-Hant-HK"
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://playmehgames.com/cards-art.html#app",
+        "name": "奇幻繪本隱喻圖畫卡｜玩咩 PlayMeh",
+        "url": "https://playmehgames.com/cards-art.html",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web Browser",
+        "isAccessibleForFree": true,
+        "inLanguage": "zh-Hant",
+        "description": "免登入純前端奇幻繪本隱喻圖畫卡，採厚塗不透明水彩（Gouache）與暖棉紙紋理質感，內建 24 張隱喻卡（含 12 張實裝 WebP 原畫與 Canvas＋SVG 雙重質感 fallback），支援故事聯想、內心投射、完場反思 3 種玩法、放大檢視、輕觸紙張翻轉、收藏、純淨截圖分享與 A4 PNP 裁切清單。",
+        "isPartOf": { "@id": "https://playmehgames.com/#website" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "玩咩 PlayMeh", "item": "https://playmehgames.com/" },
+          { "@type": "ListItem", "position": 2, "name": "現場遊戲工具箱", "item": "https://playmehgames.com/tools.html" },
+          { "@type": "ListItem", "position": 3, "name": "奇幻繪本隱喻圖畫卡", "item": "https://playmehgames.com/cards-art.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --ux-ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --ux-flip: cubic-bezier(0.22, 1, 0.36, 1);
+      --ux-dur: 260ms;
+      /* Archival Warm Cotton Paper Palette */
+      --pm-canvas: #F5F0E6;
+      --pm-header: rgba(250, 246, 239, 0.94);
+      --pm-paper: #FBF8F1;
+      --pm-paper-alt: #F3ECE0;
+      --pm-paper-edge: rgba(138, 122, 102, 0.22);
+      --pm-parchment: #FCF8EE;
+      --pm-parchment-tint: #F1E8D7;
+      --pm-ink: #29221C;
+      --pm-ink-soft: #5A4F43;
+      --pm-ink-muted: #7C7062;
+      --pm-border: #E4DACB;
+      --pm-border-strong: #D1C4B0;
+      --pm-accent-bg: #273742;
+      --pm-accent-bg-hover: #1C2831;
+      --pm-accent-fg: #FCF9F2;
+      --pm-warm-pill-bg: #F4E8CE;
+      --pm-warm-pill-border: #DFC38D;
+      --pm-warm-pill-fg: #664718;
+      --pm-sage-bg: #E8F0E9;
+      --pm-sage-border: #C3D5C5;
+      --pm-sage-fg: #2A4733;
+      --pm-rose-bg: #F7EAE8;
+      --pm-rose-border: #E3C2BD;
+      --pm-rose-fg: #823830;
+      --pm-sky-bg: #E8EFF5;
+      --pm-sky-border: #C4D4E2;
+      --pm-sky-fg: #28455C;
+      --pm-card-shadow: 0 20px 50px rgba(34, 26, 18, 0.16), 0 4px 14px rgba(34, 26, 18, 0.08), 0 0 0 1px rgba(138, 122, 102, 0.2);
+      --pm-soft-shadow: 0 8px 24px rgba(34, 26, 18, 0.06);
+    }
+
+    html.dark {
+      color-scheme: dark;
+      /* Deep Twilight Fine-Art Gallery Palette */
+      --pm-canvas: #0D121D;
+      --pm-header: rgba(15, 21, 34, 0.94);
+      --pm-paper: #151C2B;
+      --pm-paper-alt: #1C2538;
+      --pm-paper-edge: rgba(214, 198, 170, 0.18);
+      --pm-parchment: #182033;
+      --pm-parchment-tint: #202B42;
+      --pm-ink: #F5EFE4;
+      --pm-ink-soft: #D5CCC0;
+      --pm-ink-muted: #A49B8E;
+      --pm-border: #2A354D;
+      --pm-border-strong: #3C4A68;
+      --pm-accent-bg: #F4C470;
+      --pm-accent-bg-hover: #FBD38B;
+      --pm-accent-fg: #18130E;
+      --pm-warm-pill-bg: rgba(244, 196, 112, 0.15);
+      --pm-warm-pill-border: rgba(244, 196, 112, 0.36);
+      --pm-warm-pill-fg: #FCE4AC;
+      --pm-sage-bg: rgba(128, 179, 144, 0.15);
+      --pm-sage-border: rgba(148, 201, 165, 0.34);
+      --pm-sage-fg: #CCE8D4;
+      --pm-rose-bg: rgba(235, 138, 128, 0.16);
+      --pm-rose-border: rgba(240, 158, 148, 0.36);
+      --pm-rose-fg: #FBD6D1;
+      --pm-sky-bg: rgba(140, 180, 218, 0.15);
+      --pm-sky-border: rgba(160, 198, 232, 0.34);
+      --pm-sky-fg: #D5E8FA;
+      --pm-card-shadow: 0 26px 64px rgba(0, 0, 0, 0.56), 0 4px 18px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(244, 214, 156, 0.18);
+      --pm-soft-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", system-ui, sans-serif;
+      background-color: var(--pm-canvas);
+      background-image: radial-gradient(circle at 18% 8%, rgba(244, 214, 156, 0.14), transparent 42%),
+                        radial-gradient(circle at 86% 24%, rgba(122, 160, 182, 0.12), transparent 40%);
+      color: var(--pm-ink);
+    }
+    html.dark body {
+      background-image: radial-gradient(circle at 18% 6%, rgba(244, 196, 112, 0.08), transparent 42%),
+                        radial-gradient(circle at 85% 20%, rgba(72, 112, 148, 0.12), transparent 44%);
+    }
+    .font-serif-editorial { font-family: "Noto Serif TC", "Noto Sans TC", Georgia, serif; }
+    html[data-font-scale="sm"] { font-size: 14.4px; }
+    html[data-font-scale="md"] { font-size: 16px; }
+    html[data-font-scale="lg"] { font-size: 18px; }
+    html[data-font-scale="xl"] { font-size: 20px; }
+
+    /* Semantic Surface Helpers */
+    .pm-header { background: var(--pm-header); border-color: var(--pm-border); }
+    .pm-surface { background: var(--pm-paper); border-color: var(--pm-border); color: var(--pm-ink); box-shadow: var(--pm-soft-shadow); }
+    .pm-surface-flat { background: var(--pm-paper); border-color: var(--pm-border); color: var(--pm-ink); }
+    .pm-surface-alt { background: var(--pm-paper-alt); border-color: var(--pm-border); color: var(--pm-ink); }
+    .pm-parchment { background: linear-gradient(165deg, var(--pm-parchment) 0%, var(--pm-parchment-tint) 100%); border-color: var(--pm-border-strong); color: var(--pm-ink); }
+    .pm-masthead { background: linear-gradient(148deg, var(--pm-paper) 0%, var(--pm-paper-alt) 64%, var(--pm-parchment-tint) 100%); border-color: var(--pm-border); box-shadow: var(--pm-soft-shadow); }
+    .pm-border { border-color: var(--pm-border); }
+    .pm-border-strong { border-color: var(--pm-border-strong); }
+    .pm-ink { color: var(--pm-ink); }
+    .pm-ink-soft { color: var(--pm-ink-soft); }
+    .pm-ink-muted { color: var(--pm-ink-muted); }
+    .pm-btn-primary { background: var(--pm-accent-bg); color: var(--pm-accent-fg); border: 1px solid transparent; }
+    .pm-btn-primary:hover { background: var(--pm-accent-bg-hover); }
+    .pm-btn-ghost { background: var(--pm-paper); color: var(--pm-ink); border: 1px solid var(--pm-border-strong); }
+    .pm-btn-ghost:hover { background: var(--pm-paper-alt); }
+    .pm-pill-warm { background: var(--pm-warm-pill-bg); border: 1px solid var(--pm-warm-pill-border); color: var(--pm-warm-pill-fg); }
+    .pm-pill-sage { background: var(--pm-sage-bg); border: 1px solid var(--pm-sage-border); color: var(--pm-sage-fg); }
+    .pm-pill-rose { background: var(--pm-rose-bg); border: 1px solid var(--pm-rose-border); color: var(--pm-rose-fg); }
+    .pm-pill-sky { background: var(--pm-sky-bg); border: 1px solid var(--pm-sky-border); color: var(--pm-sky-fg); }
+    .pm-input { background: var(--pm-paper-alt); border: 1px solid var(--pm-border-strong); color: var(--pm-ink); }
+    .pm-input::placeholder { color: var(--pm-ink-muted); }
+
+    .ux-smooth { transition: all var(--ux-dur) var(--ux-ease); }
+    .pm-scale-pill.is-active, .pm-view-tab.is-active, .pm-theme-chip.is-active, .pm-scope-btn.is-active {
+      background: var(--pm-accent-bg) !important;
+      border-color: var(--pm-accent-bg) !important;
+      color: var(--pm-accent-fg) !important;
+    }
+    .pm-playmode-tab {
+      background: var(--pm-paper);
+      border: 1px solid var(--pm-border-strong);
+      color: var(--pm-ink-soft);
+    }
+    .pm-playmode-tab:hover { background: var(--pm-paper-alt); }
+    .pm-playmode-tab.is-active {
+      background: var(--pm-warm-pill-bg);
+      border-color: var(--pm-warm-pill-border);
+      color: var(--pm-warm-pill-fg);
+      box-shadow: 0 6px 18px rgba(102, 71, 24, 0.12);
+    }
+    .pm-mini-tab {
+      background: transparent;
+      border: 1px solid var(--pm-border-strong);
+      color: var(--pm-ink-soft);
+    }
+    .pm-mini-tab.is-active {
+      background: var(--pm-accent-bg);
+      border-color: var(--pm-accent-bg);
+      color: var(--pm-accent-fg);
+    }
+
+    .playmeh-mascot-sticker {
+      filter: drop-shadow(0 6px 14px rgba(34, 26, 18, 0.16));
+      transition: transform var(--ux-dur) var(--ux-ease), filter var(--ux-dur) var(--ux-ease);
+    }
+    html.dark .playmeh-mascot-sticker {
+      filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.92))
+              drop-shadow(0 0 7px rgba(255, 238, 195, 0.28))
+              drop-shadow(0 10px 22px rgba(0, 0, 0, 0.52));
+    }
+
+    /* Delicate Fade-In on Card Draw / Mode Switch */
+    @keyframes artFadeEnter {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .art-fade-enter { animation: artFadeEnter 340ms var(--ux-ease) both; }
+
+    /* Ken Burns drift on featured single painting */
+    @keyframes uxKenBurns {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      100% { transform: scale(1.045) translate3d(-0.9%, -0.7%, 0); }
+    }
+    .ux-ken-burns { animation: uxKenBurns 24s var(--ux-ease) infinite alternate; will-change: transform; }
+
+    /* Archival Cotton-Paper Card Mat & Tactile 3D Paper Flip */
+    .art-paper-frame {
+      background: var(--pm-paper);
+      box-shadow: var(--pm-card-shadow);
+    }
+    .art-hand-frame {
+      background: var(--pm-paper);
+      box-shadow: 0 10px 26px rgba(34, 26, 18, 0.12), 0 0 0 1px var(--pm-paper-edge);
+    }
+    html.dark .art-hand-frame {
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(244, 214, 156, 0.16);
+    }
+    .art-hand-frame.is-locked {
+      box-shadow: 0 0 0 2.5px #E2AE4B, 0 16px 34px rgba(180, 130, 42, 0.24) !important;
+    }
+
+    .art-perspective { perspective: 1400px; }
+    .art-flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 540ms var(--ux-flip);
+    }
+    .art-flip-inner.is-flipped { transform: rotateY(180deg); }
+    .art-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 15px;
+      overflow: hidden;
+    }
+    .art-face-front::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: 15px;
+      box-shadow: inset 0 0 0 1px rgba(255, 248, 232, 0.22), inset 0 -18px 42px rgba(16, 20, 30, 0.14);
+    }
+    .art-face-back { transform: rotateY(180deg); }
+
+    /* Modal Smooth Open Animation */
+    @keyframes modalReveal {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .modal-reveal { animation: modalReveal 280ms var(--ux-ease) both; }
+
+    /* Clean Screenshot Mode */
+    #art-shot-modal.is-clean .shot-chrome { display: none !important; }
+    #art-shot-modal.is-clean { background: rgba(11, 14, 21, 0.97) !important; }
+    #art-shot-frame.is-art-only .shot-text-meta { display: none !important; }
+    #art-shot-frame.is-art-only .shot-watermark-bar { display: flex !important; }
+
+    /* Tooltip */
+    .pm-tip-btn {
+      position: relative; display: inline-flex; align-items: center; justify-content: center;
+      width: 22px; height: 22px; border-radius: 9999px;
+      border: 1px solid var(--pm-border-strong); background: var(--pm-paper-alt); color: var(--pm-ink-soft);
+      font-size: 11px; font-weight: 800; cursor: help; vertical-align: middle;
+    }
+    .pm-tip-btn::after { content: ""; position: absolute; inset: -11px; }
+
+    /* Toast */
+    .card-toast {
+      position: fixed; right: 16px; bottom: 20px; z-index: 160;
+      max-width: min(370px, calc(100vw - 32px));
+      opacity: 0; transform: translateY(14px); pointer-events: none;
+      transition: opacity 220ms var(--ux-ease), transform 220ms var(--ux-ease);
+    }
+    .card-toast.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+    /* Nav Helpers */
+    .pm-nav-link { color: var(--pm-ink-soft); }
+    .pm-nav-link:hover { background: var(--pm-paper-alt); color: var(--pm-ink); }
+    .pm-nav-link-warm { color: var(--pm-warm-pill-fg); }
+    .pm-nav-link-warm:hover { background: var(--pm-warm-pill-bg); }
+    .pm-nav-link-sage { color: var(--pm-sage-fg); }
+    .pm-nav-link-sage:hover { background: var(--pm-sage-bg); }
+
+    details summary::-webkit-details-marker { display: none; }
+
+    /* PNP A4 Print Sheet */
+    #art-pnp-print-sheet { display: none; }
+    @media print {
+      @page { size: A4 portrait; margin: 10mm 10mm 14mm 10mm; }
+      html, html.dark, body, html.dark body { background: #FFFFFF !important; background-image: none !important; color: #1E1A16 !important; }
+      header, main, footer, #art-inspect-modal, #art-shot-modal, #card-toast, #pm-tooltip { display: none !important; }
+      #art-pnp-print-sheet { display: block !important; width: 100%; background: #FFFFFF !important; color: #1E1A16 !important; }
+      .pnp-page { page-break-after: always; break-after: page; position: relative; padding-bottom: 10mm; }
+      .pnp-page:last-child { page-break-after: auto; break-after: auto; }
+      .pnp-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1.5px solid #29221C; padding-bottom: 3mm; margin-bottom: 4mm; font-size: 9pt; }
+      .pnp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5mm; }
+      .pnp-card { border: 1px dashed #7C7062; border-radius: 8px; padding: 3mm; break-inside: avoid; page-break-inside: avoid; display: flex; gap: 3mm; align-items: center; height: 78mm; box-sizing: border-box; background: #FBF8F1; }
+      .pnp-card img { width: 52mm; height: 69mm; object-fit: cover; border-radius: 5px; flex-shrink: 0; }
+      .pnp-card-meta { flex: 1; min-width: 0; font-size: 7.6pt; line-height: 1.42; }
+      .pnp-wm { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-24deg); opacity: 0.08; pointer-events: none; text-align: center; z-index: 0; }
+      .pnp-wm img { width: 220px; height: auto; margin: 0 auto 4px; display: block; }
+      .pnp-ftr { position: fixed; left: 0; right: 0; bottom: 0; height: 9mm; max-height: 9mm; overflow: hidden; border-top: 1px solid #B5AA99; display: flex; align-items: center; justify-content: space-between; font-size: 7pt; color: #5A4F43; white-space: nowrap; background: #FFFFFF; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-200 selection:text-stone-900">
+
+  <!-- Sticky Header -->
+  <header class="pm-header sticky top-0 z-30 backdrop-blur border-b">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-3">
+      <a href="./landing.html" class="flex items-center gap-2.5 min-w-0 min-h-[44px] group shrink-0" title="返回玩咩 PlayMeh 首頁">
+        <img src="./assets/logo-playmeh-horizontal.webp?v=20270101b" alt="玩咩 PlayMeh" width="128" height="74" class="h-9 sm:h-10 w-auto object-contain shrink-0 playmeh-mascot-sticker group-hover:scale-[1.03]" />
+        <div class="min-w-0 hidden sm:block">
+          <div class="text-xs font-extrabold tracking-tight leading-tight whitespace-nowrap pm-ink">PlayMeh</div>
+          <div class="text-[11px] truncate leading-tight pm-ink-muted">隱喻圖畫卡</div>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-1" aria-label="主導覽">
+        <a href="./index.html" class="pm-nav-link inline-flex items-center min-h-[44px] px-3 rounded-xl text-xs font-bold ux-smooth whitespace-nowrap">遊戲主庫</a>
+        <a href="./tools.html" class="pm-nav-link inline-flex items-center min-h-[44px] px-3 rounded-xl text-xs font-bold ux-smooth whitespace-nowrap">🛠️ 遊戲工具</a>
+        <a href="./cards-talk.html" class="pm-nav-link-warm inline-flex items-center min-h-[44px] px-3 rounded-xl text-xs font-bold ux-smooth whitespace-nowrap">💬 對話題目卡</a>
+        <a href="./cards-art.html" aria-current="page" class="pm-pill-sage inline-flex items-center min-h-[44px] px-3 rounded-xl text-xs font-bold ux-smooth whitespace-nowrap">🖼️ 隱喻圖畫卡</a>
+        <a href="./tw/" class="pm-nav-link-sage inline-flex items-center min-h-[44px] px-3 rounded-xl text-xs font-bold ux-smooth whitespace-nowrap">📍 台灣版</a>
+        <a href="./about.html" class="pm-nav-link inline-flex items-center min-h-[44px] px-3 rounded-xl text-xs font-bold ux-smooth whitespace-nowrap">關於</a>
+      </nav>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="theme-toggle-btn" type="button" onclick="pmToggleTheme()" class="pm-btn-ghost inline-flex items-center justify-center w-11 h-11 rounded-xl text-base ux-smooth cursor-pointer" aria-label="切換深色或淺色模式" title="切換深色／淺色模式"><span data-pm-theme-icon>🌙</span></button>
+        <button id="display-prefs-btn" type="button" onclick="pmToggleDisplayPopover(event)" class="pm-btn-ghost hidden sm:inline-flex items-center justify-center min-w-[44px] h-11 px-2.5 rounded-xl text-xs font-extrabold ux-smooth cursor-pointer" aria-label="調整字體大小" title="調整字體大小">Aa</button>
+        <button id="cards-menu-btn" type="button" onclick="toggleCardsMenu()" class="pm-btn-ghost lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl ux-smooth cursor-pointer" aria-label="開啟頁面選單" aria-expanded="false" aria-controls="cards-mobile-nav" title="選單">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="display-prefs-popover" class="pm-surface hidden fixed top-16 right-4 z-50 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border p-4 shadow-2xl space-y-3" role="dialog" aria-label="顯示與字體設定">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-xs font-extrabold pm-ink">深色／淺色模式</span>
+        <button type="button" onclick="pmToggleTheme()" class="pm-btn-ghost inline-flex items-center justify-center min-h-[44px] px-3.5 rounded-xl text-xs font-bold cursor-pointer"><span data-pm-theme-label>🌙 深色</span></button>
+      </div>
+      <div class="space-y-1.5">
+        <div class="text-xs font-extrabold pm-ink-muted">字體大小</div>
+        <div class="grid grid-cols-4 gap-1.5">
+          <button type="button" data-pm-scale="sm" onclick="pmSetScale('sm')" class="pm-scale-pill pm-btn-ghost min-h-[44px] rounded-xl text-xs font-bold cursor-pointer">小</button>
+          <button type="button" data-pm-scale="md" onclick="pmSetScale('md')" class="pm-scale-pill pm-btn-ghost min-h-[44px] rounded-xl text-xs font-bold cursor-pointer">標準</button>
+          <button type="button" data-pm-scale="lg" onclick="pmSetScale('lg')" class="pm-scale-pill pm-btn-ghost min-h-[44px] rounded-xl text-xs font-bold cursor-pointer">大</button>
+          <button type="button" data-pm-scale="xl" onclick="pmSetScale('xl')" class="pm-scale-pill pm-btn-ghost min-h-[44px] rounded-xl text-xs font-bold cursor-pointer">特大</button>
+        </div>
+      </div>
+    </div>
+
+    <nav id="cards-mobile-nav" aria-label="手機頁面導覽" class="pm-surface-flat hidden lg:hidden border-t px-4 py-3 space-y-2 shadow-sm">
+      <div class="pm-surface-alt rounded-2xl border p-3 space-y-2 mb-1">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-extrabold pm-ink">顯示設定</span>
+          <button type="button" onclick="pmToggleTheme()" class="pm-btn-ghost inline-flex items-center justify-center min-h-[44px] px-3 rounded-xl text-xs font-bold cursor-pointer"><span data-pm-theme-label>🌙 深色</span></button>
+        </div>
+        <div class="grid grid-cols-4 gap-1.5">
+          <button type="button" data-pm-scale="sm" onclick="pmSetScale('sm')" class="pm-scale-pill pm-btn-ghost min-h-[44px] rounded-xl text-xs font-bold cursor-pointer">小</button>
+          <button type="button" data-pm-scale="md" onclick="pmSetScale('md')" class="pm-scale-pill pm-btn-ghost min-h-[44px] rounded-xl text-xs font-bold cursor-pointer">標準</button>
+          <button type="button" data-pm-scale="lg" onclick="pmSetScale('lg')" class="pm-scale-pill pm-btn-ghost min-h-[44px] rounded-xl text-xs font-bold cursor-pointer">大</button>
+          <button type="button" data-pm-scale="xl" onclick="pmSetScale('xl')" class="pm-scale-pill pm-btn-ghost min-h-[44px] rounded-xl text-xs font-bold cursor-pointer">特大</button>
+        </div>
+      </div>
+      <a href="./cards-talk.html" class="pm-pill-warm flex items-center min-h-[44px] px-3.5 py-2 rounded-xl text-sm font-bold">💬 深度對話題目卡（4 層 80 題）</a>
+      <a href="./tools.html" class="pm-pill-sage flex items-center min-h-[44px] px-3.5 py-2 rounded-xl text-sm font-bold">🛠️ 現場遊戲工具箱（10 款）</a>
+      <a href="./index.html" class="pm-btn-primary flex items-center min-h-[44px] px-3.5 py-2 rounded-xl text-sm font-bold">返回遊戲主庫（1,200 個）→</a>
+      <a href="./tw/" class="pm-pill-sage flex items-center min-h-[44px] px-3.5 py-2 rounded-xl text-sm font-semibold">📍 台灣團康文化專版</a>
+      <a href="./landing.html" class="pm-btn-ghost flex items-center min-h-[44px] px-3.5 py-2 rounded-xl text-sm font-semibold">✨ 功能介紹</a>
+    </nav>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-2.5 pb-14 space-y-3.5 sm:space-y-4">
+    <!-- Breadcrumbs -->
+    <nav aria-label="麵包屑導覽" class="flex flex-wrap items-center gap-1.5 text-xs pm-ink-muted">
+      <a href="./landing.html" class="inline-flex items-center min-h-[28px] hover:underline font-medium pm-ink-soft">玩咩 PlayMeh</a>
+      <span aria-hidden="true" class="opacity-50">›</span>
+      <a href="./tools.html" class="inline-flex items-center min-h-[28px] hover:underline font-medium pm-ink-soft">現場遊戲工具箱</a>
+      <span aria-hidden="true" class="opacity-50">›</span>
+      <span class="font-bold pm-ink" aria-current="page">奇幻繪本隱喻圖畫卡</span>
+    </nav>
+
+    <!-- Soft Editorial Masthead -->
+    <section class="pm-masthead rounded-2xl border px-5 sm:px-6 py-3 sm:py-3.5 flex items-center justify-between gap-4">
+      <div class="space-y-1 max-w-2xl min-w-0">
+        <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+          <span class="pm-pill-warm inline-flex items-center px-2 py-0.5 rounded-full">厚塗水彩質感・12 幅繪本原畫＋12 張氛圍卡</span>
+          <span class="pm-pill-sage inline-flex items-center px-2 py-0.5 rounded-full">純前端・免登入</span>
+        </div>
+        <h1 class="font-serif-editorial text-xl sm:text-2xl font-bold tracking-tight pm-ink leading-snug">奇幻繪本隱喻圖畫卡</h1>
+        <p class="text-xs sm:text-sm pm-ink-soft leading-snug">暖金晨曦與深藍暮色之間，輕觸紙面翻轉睇引導提示，讓故事與情緒自然連結。</p>
+      </div>
+      <picture class="shrink-0 hidden sm:block">
+        <source srcset="./assets/logo-playmeh-circle.webp?v=20270101b" type="image/webp" />
+        <img src="./assets/logo-playmeh-circle.png?v=20270101b" alt="玩咩 PlayMeh 圓章標誌" width="76" height="76" class="playmeh-mascot-sticker w-[68px] h-auto select-none" />
+      </picture>
+    </section>
+
+    <!-- 3 Play Mode Switcher -->
+    <section aria-label="切換 3 種玩法" class="space-y-2">
+      <div class="grid grid-cols-3 gap-2 sm:gap-2.5" role="tablist" aria-label="玩法模式切換">
+        <button type="button" id="playmode-story-btn" role="tab" aria-selected="true" onclick="setPlayMode('story')" class="pm-playmode-tab is-active min-h-[48px] px-2 sm:px-4 py-1.5 rounded-2xl flex flex-col items-center justify-center text-center ux-smooth cursor-pointer">
+          <span class="text-xs sm:text-sm font-extrabold leading-snug">✨ 故事聯想</span>
+          <span class="text-[11px] opacity-80 leading-none">Dixit 式</span>
+        </button>
+        <button type="button" id="playmode-projection-btn" role="tab" aria-selected="false" onclick="setPlayMode('projection')" class="pm-playmode-tab min-h-[48px] px-2 sm:px-4 py-1.5 rounded-2xl flex flex-col items-center justify-center text-center ux-smooth cursor-pointer">
+          <span class="text-xs sm:text-sm font-extrabold leading-snug">🌿 內心投射</span>
+          <span class="text-[11px] opacity-80 leading-none">!inside 式</span>
+        </button>
+        <button type="button" id="playmode-closing-btn" role="tab" aria-selected="false" onclick="setPlayMode('closing')" class="pm-playmode-tab min-h-[48px] px-2 sm:px-4 py-1.5 rounded-2xl flex flex-col items-center justify-center text-center ux-smooth cursor-pointer">
+          <span class="text-xs sm:text-sm font-extrabold leading-snug">🌅 完場反思</span>
+          <span class="text-[11px] opacity-80 leading-none">4F／生命故事</span>
+        </button>
+      </div>
+
+      <div id="playmode-rule-bar" class="pm-surface-flat rounded-xl border px-3.5 py-2 text-xs pm-ink-soft leading-relaxed flex flex-wrap items-center justify-between gap-2">
+        <span id="playmode-rule-text">載入玩法說明中…</span>
+        <button type="button" id="playmode-safety-tip" class="pm-tip-btn hidden" aria-label="解釋自願參與原則" data-tip="本活動屬一般教育與自我認識體驗，不取代專業心理諮詢或臨床評估；請配合自願參與原則（Challenge by Choice），參加者隨時有權選擇只聆聽或跳過。">i</button>
+      </div>
+      <div id="playmode-safety-banner" class="hidden pm-pill-warm rounded-xl px-3.5 py-2 text-xs leading-relaxed">
+        🌿 <strong class="font-extrabold">溫柔提醒：</strong>本活動屬一般教育與認識體驗，<strong>不取代專業心理諮詢或臨床評估</strong>；請配合自願參與原則（Challenge by Choice），參加者隨時可以選擇只聆聽或跳過。
+      </div>
+    </section>
+
+    <!-- View Switcher & Deck Status -->
+    <section class="pm-surface-flat rounded-2xl border px-3 sm:px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button type="button" id="mode-single-btn" onclick="setArtMode('single')" class="pm-view-tab is-active pm-btn-ghost min-h-[44px] px-3 rounded-xl text-xs font-extrabold ux-smooth cursor-pointer">🎴 抽 1 張單卡</button>
+        <button type="button" id="mode-hand6-btn" onclick="setArtMode('hand6')" class="pm-view-tab pm-btn-ghost min-h-[44px] px-3 rounded-xl text-xs font-extrabold ux-smooth cursor-pointer">🃏 發 6 張手牌</button>
+        <button type="button" id="toggle-favs-btn" onclick="toggleFavsPanel()" class="pm-btn-ghost min-h-[44px] px-3 rounded-xl text-xs font-extrabold ux-smooth cursor-pointer">🤍 我的收藏 (<span id="favs-count-badge">0</span>)</button>
+        <button type="button" id="toggle-gallery-btn" onclick="toggleGallery()" class="pm-btn-ghost min-h-[44px] px-3 rounded-xl text-xs font-extrabold ux-smooth cursor-pointer">📚 圖鑑 (24)</button>
+      </div>
+      <div class="flex items-center gap-2 text-xs font-semibold pm-ink-muted ml-auto">
+        <span id="art-deck-status" class="tabular-nums">牌庫剩餘 24 / 24 張</span>
+        <span id="art-autosave-badge" class="pm-pill-sage px-2 py-0.5 rounded-full text-[11px] font-bold">已自動儲存 ✓</span>
+      </div>
+    </section>
+
+    <!-- SERENE SINGLE CARD STAGE (Unobstructed Fine-Art Paper Card) -->
+    <section id="art-single-stage" aria-label="單卡抽取舞台" class="py-1 sm:py-2"></section>
+
+    <!-- 6-CARD HAND STAGE -->
+    <section id="art-hand-stage" aria-label="6 張手牌舞台" class="hidden space-y-4">
+      <div class="pm-surface-flat rounded-2xl border p-3.5 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="art-redeal-btn" type="button" onclick="redealUnlocked()" class="pm-btn-primary min-h-[46px] px-4 rounded-xl text-xs sm:text-sm font-extrabold ux-smooth cursor-pointer">🔄 重發未鎖定牌</button>
+          <button type="button" onclick="dealArtCards()" class="pm-btn-ghost min-h-[46px] px-4 rounded-xl text-xs sm:text-sm font-bold ux-smooth cursor-pointer">🃏 重新發 6 張</button>
+          <button type="button" onclick="resetArtDeck()" class="pm-btn-ghost min-h-[46px] px-4 rounded-xl text-xs font-bold ux-smooth cursor-pointer">🔓 解鎖並重設牌庫</button>
+        </div>
+        <span id="art-locked-count" class="pm-pill-warm px-3 py-1 rounded-full text-xs font-extrabold tabular-nums">已鎖定 0 張</span>
+      </div>
+      <p class="text-xs pm-ink-muted px-1">輕觸任何畫卡即可翻轉紙面睇引導提示；按「鎖定」保留心水圖畫，再按「重發未鎖定牌」更換其餘手牌。</p>
+      <div id="art-hand-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
+    </section>
+
+    <!-- SAVED FAVORITES PANEL -->
+    <section id="art-favs-section" aria-label="我的收藏圖卡" class="hidden pm-surface rounded-3xl border p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-serif-editorial text-lg sm:text-xl font-bold pm-ink">我的收藏圖卡</h2>
+          <p class="text-xs pm-ink-muted mt-0.5">只儲存於你嘅本機瀏覽器（免登入），切換玩法會同步顯示對應引導問句。</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="copyFavsList()" class="pm-btn-ghost min-h-[44px] px-3.5 rounded-xl text-xs font-extrabold ux-smooth cursor-pointer">📋 複製清單</button>
+          <button type="button" onclick="clearAllFavs()" class="pm-pill-rose min-h-[44px] px-3.5 rounded-xl text-xs font-extrabold ux-smooth cursor-pointer">🗑️ 清空收藏</button>
+        </div>
+      </div>
+      <div id="art-favs-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+    </section>
+
+    <!-- FULL 24-CARD GALLERY -->
+    <section id="art-gallery-section" aria-label="全部 24 張圖卡圖鑑" class="hidden pm-surface rounded-3xl border p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-serif-editorial text-lg sm:text-xl font-bold pm-ink">全部 24 張奇幻繪本圖鑑</h2>
+          <p class="text-xs pm-ink-muted mt-0.5">點擊任一圖卡即可切回單卡舞台細看、翻轉或放大檢視。ART-01–ART-12 為實裝厚塗原畫，ART-13–ART-24 為紙紋光影氛圍卡（待補齊原畫）。</p>
+        </div>
+        <input id="art-gallery-search" type="search" placeholder="搜尋標題或標籤（如：盼望、星光）" class="pm-input min-h-[44px] w-full sm:w-64 px-3.5 py-2 rounded-xl text-xs sm:text-sm outline-none" />
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div id="art-theme-chips" class="flex flex-wrap gap-1.5"></div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="scope-all-btn" onclick="setGalleryScope('all')" class="pm-scope-btn is-active pm-btn-ghost min-h-[38px] px-3 rounded-full text-xs font-bold cursor-pointer">全部 24 張</button>
+          <button type="button" id="scope-ready-btn" onclick="setGalleryScope('ready')" class="pm-scope-btn pm-btn-ghost min-h-[38px] px-3 rounded-full text-xs font-bold cursor-pointer">繪本原畫 12 張</button>
+        </div>
+      </div>
+      <div id="art-gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5"></div>
+    </section>
+
+    <!-- 3 BUILT-IN PLAY GUIDES -->
+    <section aria-label="3 種玩法詳細指南" class="space-y-3 pt-2">
+      <div class="px-1">
+        <h2 class="font-serif-editorial text-lg sm:text-xl font-bold pm-ink">3 種玩法詳細指南（點擊展開）</h2>
+        <p class="text-xs pm-ink-muted mt-0.5">活動屬一般教育與共融體驗，不取代專業心理診斷或臨床治療，請尊重自願參與原則。</p>
+      </div>
+      <div id="art-guides-container" class="space-y-3"></div>
+    </section>
+
+    <!-- PNP CUT-SHEET PREVIEW & COMMERCIALIZATION RESERVATION -->
+    <section aria-label="PNP 裁切清單預覽與實體卡預留" class="pm-surface-flat rounded-3xl border border-dashed pm-border-strong p-5 sm:p-7 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1.5 max-w-xl">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="pm-pill-warm inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold">Print-and-Play (PNP)</span>
+            <button type="button" class="pm-tip-btn" aria-label="解釋 PNP" data-tip="PNP（Print-and-Play）即『即印即玩』：可自行用 A4 紙列印，沿虛線剪裁成為實體圖畫卡作現場帶組。">i</button>
+          </div>
+          <h2 class="font-serif-editorial text-base sm:text-lg font-bold pm-ink">PNP 裁切清單預覽，及實體卡／機構版登記興趣</h2>
+          <p class="text-xs pm-ink-soft leading-relaxed">目前完全免登入、零付費金流。如需印刷級實體繪本卡盒裝或機構客製授權，歡迎先登記興趣。</p>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <button type="button" id="toggle-pnp-preview-btn" onclick="togglePnpPreview()" class="pm-btn-ghost min-h-[46px] px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold ux-smooth cursor-pointer">👁️ 預覽 PNP 清單</button>
+          <button type="button" onclick="exportPnpJson()" class="pm-btn-ghost min-h-[46px] px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold ux-smooth cursor-pointer">⬇️ 匯出 JSON</button>
+          <button type="button" onclick="printPnpSheet()" class="pm-btn-primary min-h-[46px] px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold ux-smooth cursor-pointer">🖨️ A4 列印版</button>
+        </div>
+      </div>
+
+      <div id="art-pnp-preview" class="hidden pt-4 border-t pm-border space-y-3">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+          <div class="pm-surface-alt rounded-xl border p-2.5"><div class="pm-ink-muted text-[11px]">紙張規格</div><div class="font-extrabold pm-ink mt-0.5">A4 直式</div></div>
+          <div class="pm-surface-alt rounded-xl border p-2.5"><div class="pm-ink-muted text-[11px]">每頁排版</div><div class="font-extrabold pm-ink mt-0.5">2×3（共 6 張）</div></div>
+          <div class="pm-surface-alt rounded-xl border p-2.5"><div class="pm-ink-muted text-[11px]">總頁數／張數</div><div id="pnp-preview-summary" class="font-extrabold pm-ink mt-0.5">4 頁／24 張</div></div>
+          <div class="pm-surface-alt rounded-xl border p-2.5"><div class="pm-ink-muted text-[11px]">原畫進度</div><div id="pnp-art-ready-summary" class="font-extrabold pm-ink mt-0.5">12 原畫／12 氛圍</div></div>
+        </div>
+        <div class="overflow-x-auto rounded-2xl border pm-border">
+          <table class="w-full text-left text-xs min-w-[600px]">
+            <thead class="pm-surface-alt border-b pm-border pm-ink-muted">
+              <tr>
+                <th class="px-3 py-2.5 font-extrabold">ID</th>
+                <th class="px-3 py-2.5 font-extrabold">卡片標題</th>
+                <th class="px-3 py-2.5 font-extrabold">主題</th>
+                <th class="px-3 py-2.5 font-extrabold">情緒標籤</th>
+                <th class="px-3 py-2.5 font-extrabold">插畫狀態</th>
+                <th class="px-3 py-2.5 font-extrabold">圖檔路徑</th>
+              </tr>
+            </thead>
+            <tbody id="pnp-preview-tbody" class="divide-y divide-[#E4DACB]/60"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t pm-border flex flex-wrap items-center gap-2.5">
+        <a href="./landing.html#feedback" class="pm-pill-sage inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-xl text-xs font-extrabold ux-smooth">📦 實體卡／機構版登記興趣（意見牆留言）→</a>
+        <a href="mailto:cobbidea@gmail.com?subject=%E3%80%90%E7%8E%A9%E5%92%A9%E3%80%91%E9%9A%B1%E5%96%BB%E5%9C%96%E7%95%AB%E5%8D%A1%E5%AF%A6%E9%AB%94%E7%89%88%EF%BC%8F%E6%A9%9F%E6%A7%8B%E7%89%88%E6%9F%A5%E8%A9%A2" class="pm-btn-ghost inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold ux-smooth">✉️ 電郵查詢機構版</a>
+      </div>
+    </section>
+
+    <!-- Cross-link to Talk Cards -->
+    <section class="pm-pill-warm rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <div class="text-xs font-extrabold opacity-80">搭配使用更有層次</div>
+        <h2 class="font-serif-editorial text-base sm:text-lg font-bold">接著抽「💬 深度對話題目卡」——4 層 80 題連深挖追問</h2>
+        <p class="text-xs opacity-90">透過畫面打開感覺後，用溫柔問題接住對話；支援主持人投影大字模式與最愛匯出。</p>
+      </div>
+      <a href="./cards-talk.html" class="pm-btn-primary inline-flex items-center justify-center min-h-[48px] px-5 py-2.5 rounded-2xl text-sm font-extrabold ux-smooth shrink-0">開啟對話題目卡 →</a>
+    </section>
+  </main>
+
+  <!-- ENLARGE INSPECT LIGHTBOX MODAL -->
+  <div id="art-inspect-modal" style="background: rgba(11, 14, 21, 0.9);" class="hidden fixed inset-0 z-[115] backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-label="放大檢視奇幻繪本原畫">
+    <div id="art-inspect-inner" class="modal-reveal w-full max-w-lg flex flex-col items-center gap-3">
+      <div class="w-full flex items-center justify-between gap-2 text-[#F5EFE4]">
+        <div class="min-w-0">
+          <div id="inspect-title" class="font-serif-editorial text-base sm:text-lg font-bold truncate"></div>
+          <div id="inspect-sub" class="text-[11px] text-[#C8BEB0] truncate"></div>
+        </div>
+        <button type="button" onclick="closeInspectModal()" class="min-w-[44px] h-11 px-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-extrabold cursor-pointer shrink-0">✕ 關閉</button>
+      </div>
+
+      <div class="rounded-[24px] bg-[#FBF8F1] p-2 sm:p-2.5 shadow-[0_28px_80px_rgba(0,0,0,0.65)] max-w-full">
+        <img id="inspect-img" src="" alt="" class="block max-h-[70vh] w-auto max-w-full rounded-[17px] object-contain mx-auto" />
+      </div>
+
+      <p id="inspect-scene" class="text-xs text-[#DFD7CA] leading-relaxed text-center max-w-md px-2"></p>
+
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <button type="button" id="inspect-shot-btn" class="min-h-[44px] px-4 rounded-xl bg-[#F4C470] hover:bg-[#FBD38B] text-[#18130E] text-xs font-extrabold cursor-pointer">📷 進入分享／截圖模式</button>
+        <button type="button" id="inspect-fav-btn" class="min-h-[44px] px-4 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-[#F5EFE4] text-xs font-bold cursor-pointer">🤍 收藏這張</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHARE / CLEAN SCREENSHOT CARD MODAL -->
+  <div id="art-shot-modal" style="background: rgba(15, 18, 25, 0.9);" class="hidden fixed inset-0 z-[120] backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-label="隱喻圖畫卡分享截圖模式">
+    <div id="art-shot-inner" class="modal-reveal w-full max-w-sm flex flex-col gap-3">
+      <div class="shot-chrome flex items-center justify-between gap-2 text-[#F5EFE4]">
+        <span class="text-xs font-extrabold">📷 分享／截圖卡模式</span>
+        <button type="button" onclick="closeShotModal()" class="min-w-[44px] h-11 px-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-extrabold cursor-pointer">✕ 關閉</button>
+      </div>
+
+      <div id="art-shot-frame" onclick="if(document.getElementById('art-shot-modal').classList.contains('is-clean')) toggleCleanShot(false);" class="rounded-[24px] bg-[#FBF8F1] p-2 shadow-2xl overflow-hidden text-[#29221C] cursor-pointer">
+        <div class="relative aspect-[3/4] bg-[#182235] overflow-hidden rounded-[17px]">
+          <img id="shot-img" src="" alt="" class="w-full h-full object-cover" />
+          <div class="shot-watermark-bar hidden absolute bottom-3 right-3 items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#131824]/70 backdrop-blur-sm text-[10px] font-bold text-[#F5EFE4] border border-white/15">
+            <img src="./assets/logo-playmeh-circle.webp?v=20270101b" alt="" width="15" height="15" class="w-[15px] h-[15px] object-contain" />
+            <span>玩咩</span>
+          </div>
+        </div>
+        <div class="shot-text-meta px-3.5 pt-3.5 pb-2.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h3 id="shot-title" class="font-serif-editorial text-lg font-bold text-[#29221C]"></h3>
+            <span id="shot-id" class="text-[10px] font-bold text-[#7C7062] uppercase shrink-0 tracking-wider"></span>
+          </div>
+          <p id="shot-prompt" class="text-xs text-[#5A4F43] leading-relaxed pt-2 border-t border-[#E4DACB]"></p>
+          <div class="pt-2 border-t border-[#E4DACB]/70 flex items-center justify-between gap-2 text-[10px] font-bold text-[#7C7062]">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <img src="./assets/logo-playmeh-circle.webp?v=20270101b" alt="" width="17" height="17" class="w-[17px] h-[17px] object-contain shrink-0" />
+              <span class="truncate">玩咩 PlayMeh｜奇幻繪本隱喻卡</span>
+            </div>
+            <span id="shot-mode-label" class="shrink-0 opacity-80"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="shot-chrome grid grid-cols-2 gap-2">
+        <button type="button" id="shot-toggle-text-btn" onclick="toggleShotText()" class="min-h-[46px] px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-[#F5EFE4] text-xs font-extrabold cursor-pointer">🙈 只留卡面＋玩咩標記</button>
+        <button type="button" onclick="toggleCleanShot(true)" class="min-h-[46px] px-3 py-2 rounded-xl bg-[#F4C470] hover:bg-[#FBD38B] text-[#18130E] text-xs font-extrabold cursor-pointer">📷 純淨截圖（隱藏按鈕）</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden A4 PNP Print Sheet -->
+  <div id="art-pnp-print-sheet" aria-hidden="true"></div>
+
+  <!-- Footer -->
+  <footer class="max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10 border-t pm-border text-xs pm-ink-muted space-y-3">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <img src="./assets/logo-playmeh-circle.webp?v=20270101b" alt="玩咩 PlayMeh" width="40" height="40" loading="lazy" class="w-10 h-10 object-contain playmeh-mascot-sticker shrink-0" />
+        <div class="min-w-0">
+          <div class="font-extrabold pm-ink">玩咩 PlayMeh｜奇幻繪本隱喻圖畫卡・限時免費開放</div>
+          <p class="text-[11px] pm-ink-muted">私隱提示：抽卡進度、鎖定狀態與收藏清單僅儲存於你嘅本機瀏覽器，絕不上傳後端。</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-1 font-semibold shrink-0">
+        <a href="./cards-talk.html" class="inline-flex items-center min-h-[44px] px-2 pm-ink-soft hover:underline">對話題目卡</a>
+        <a href="./tools.html" class="inline-flex items-center min-h-[44px] px-2 pm-ink-soft hover:underline">遊戲工具箱</a>
+        <a href="./index.html" class="inline-flex items-center min-h-[44px] px-2 pm-ink-soft hover:underline">遊戲主庫</a>
+        <a href="./tw/" class="inline-flex items-center min-h-[44px] px-2 pm-ink-soft hover:underline">台灣專版</a>
+        <a href="./about.html" class="inline-flex items-center min-h-[44px] px-2 pm-ink-soft hover:underline">關於</a>
+      </div>
+    </div>
+    <p class="text-[11px] pm-ink-muted">© 2026 玩咩 PlayMeh（cobbidea）. All Rights Reserved. 僅供個人帶組及教學參考。</p>
+  </footer>
+
+  <!-- Tooltip & Toast -->
+  <div id="pm-tooltip" role="tooltip" class="hidden fixed z-[170] max-w-[270px] px-3.5 py-2.5 rounded-xl bg-[#29221C] text-[#FCF9F2] text-xs leading-relaxed shadow-xl pointer-events-none"></div>
+  <div id="card-toast" class="card-toast flex items-center gap-3 px-4 py-3 rounded-2xl bg-[#29221C] text-[#FCF9F2] border border-[#493E35] shadow-2xl text-xs font-bold" role="status" aria-live="polite">
+    <span id="card-toast-text"></span>
+    <button id="card-toast-undo" type="button" class="hidden min-h-[36px] px-2.5 rounded-lg border border-[#F4C470]/60 text-[#FCD78C] hover:bg-white/10 cursor-pointer shrink-0">復原</button>
+  </div>
+
+  <script>
+    (function () {
+      const PM_THEME_KEY = "playmeh_theme_v1";
+      const PM_SCALE_KEY = "playmeh_font_scale_v1";
+      const PM_SCALES = ["sm", "md", "lg", "xl"];
+      const STATE_KEY = "playmeh_art_state_v2";
+      const FAVS_KEY = "playmeh_art_favs_v1";
+
+      const PLAY_MODE_LABELS = {
+        story: { label: "故事聯想", badge: "Dixit 式", icon: "✨" },
+        projection: { label: "內心投射", badge: "!inside 式", icon: "🌿" },
+        closing: { label: "完場反思", badge: "4F／生命故事", icon: "🌅" }
+      };
+
+      let artData = null;
+      let allCards = [];
+      let playModes = [];
+      let playGuides = [];
+      let mode = "single";
+      let playMode = "story";
+      let queue = [];
+      let singleCardId = null;
+      let handIds = [];
+      let lockedIds = [];
+      let favIds = [];
+      let flippedIds = new Set();
+      let galleryOpen = false;
+      let favsOpen = false;
+      let pnpPreviewOpen = false;
+      let activeThemeFilter = "全部";
+      let galleryScope = "all"; // "all" | "ready"
+      let shotCardId = null;
+      let inspectCardId = null;
+      let shotArtOnly = false;
+      let toastTimer = null;
+      const canvasFallbackCache = new Map();
+
+      function esc(s) {
+        return String(s || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+      function buildPrioritizedQueue() {
+        const ready = shuffle(allCards.filter((c) => c.artReady).map((c) => c.id));
+        const pending = shuffle(allCards.filter((c) => !c.artReady).map((c) => c.id));
+        return [...ready, ...pending];
+      }
+      function getCard(id) { return allCards.find((c) => c.id === id) || null; }
+      function getPromptForMode(card, pm) {
+        if (!card) return "";
+        const m = pm || playMode;
+        if (card.reflectionPrompts && card.reflectionPrompts[m]) return card.reflectionPrompts[m];
+        return card.promptHint || "";
+      }
+      function getPlayModeMeta(pm) {
+        const found = playModes.find((m) => m.id === pm);
+        if (found) return found;
+        const fb = PLAY_MODE_LABELS[pm] || PLAY_MODE_LABELS.story;
+        return { id: pm, ...fb, shortRule: "" };
+      }
+
+      /* Deterministic Seeded PRNG for Painterly Canvas Fallback */
+      function seededRng(seedStr) {
+        let h = 2166136261 >>> 0;
+        for (let i = 0; i < seedStr.length; i++) {
+          h ^= seedStr.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return function () {
+          h += 0x6D2B79F5;
+          let t = Math.imul(h ^ (h >>> 15), 1 | h);
+          t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function hexToRgba(hex, alpha) {
+        const clean = (hex || "#1E2D44").replace("#", "");
+        const n = parseInt(clean.length === 3 ? clean.replace(/(.)/g, "$1$1") : clean, 16);
+        const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+        return `rgba(${r},${g},${b},${alpha})`;
+      }
+
+      /* Painterly HTML5 Canvas Gouache/Watercolor Fallback (ZERO clipart/stick figures) */
+      function buildPainterlyCanvasFallback(card) {
+        const cid = (card && card.id) || "art-00";
+        if (canvasFallbackCache.has(cid)) return canvasFallbackCache.get(cid);
+        const canvas = document.createElement("canvas");
+        canvas.width = 600;
+        canvas.height = 800;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) throw new Error("2d context unavailable");
+
+        const pal = (card && Array.isArray(card.palette)) ? card.palette : [];
+        const cDeep = pal[0] || "#1A2942";
+        const cMid = pal[1] || "#477389";
+        const cGlow = pal[2] || "#F5CB83";
+        const rand = seededRng(`playmeh-gouache-${cid}`);
+
+        // 1. Base twilight-to-dawn wash
+        const sky = ctx.createLinearGradient(0, 0, 120, 800);
+        sky.addColorStop(0, cDeep);
+        sky.addColorStop(0.52, cMid);
+        sky.addColorStop(0.84, hexToRgba("#D8B38B", 0.92));
+        sky.addColorStop(1, cDeep);
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, 600, 800);
+
+        // 2. Luminous golden horizon halo
+        const halo = ctx.createRadialGradient(300, 420, 18, 300, 420, 340);
+        halo.addColorStop(0, hexToRgba(cGlow, 0.72));
+        halo.addColorStop(0.45, hexToRgba(cGlow, 0.24));
+        halo.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = halo;
+        ctx.fillRect(0, 0, 600, 800);
+
+        // 3. Soft translucent gouache/watercolor mist brush dabs (36 organic layers)
+        for (let i = 0; i < 36; i++) {
+          const x = rand() * 600;
+          const y = 100 + rand() * 640;
+          const r = 45 + rand() * 145;
+          const col = i % 3 === 0 ? cGlow : (i % 3 === 1 ? cMid : cDeep);
+          const alpha = i % 3 === 0 ? 0.08 + rand() * 0.12 : 0.10 + rand() * 0.16;
+          const g = ctx.createRadialGradient(x, y, 4, x, y, r);
+          g.addColorStop(0, hexToRgba(col, alpha));
+          g.addColorStop(1, hexToRgba(col, 0));
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.ellipse(x, y, r * (1.1 + rand() * 0.5), r * (0.55 + rand() * 0.35), (rand() - 0.5) * 0.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 4. Delicate cotton-paper fiber grain
+        for (let i = 0; i < 1600; i++) {
+          const gx = rand() * 600;
+          const gy = rand() * 800;
+          const light = rand() > 0.5;
+          ctx.fillStyle = light ? `rgba(255,250,238,${0.03 + rand() * 0.05})` : `rgba(14,18,28,${0.03 + rand() * 0.05})`;
+          ctx.fillRect(gx, gy, 1.5 + rand() * 2.5, 1 + rand() * 1.5);
+        }
+
+        // 5. Glowing stardust bokeh specks
+        for (let i = 0; i < 42; i++) {
+          const sx = 32 + rand() * 536;
+          const sy = 36 + rand() * 610;
+          const sr = 1 + rand() * 3.2;
+          ctx.fillStyle = hexToRgba(rand() > 0.3 ? "#FFF6DC" : cGlow, 0.25 + rand() * 0.65);
+          ctx.beginPath();
+          ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 6. Soft archival vignette
+        const vig = ctx.createRadialGradient(300, 400, 180, 300, 400, 460);
+        vig.addColorStop(0, "rgba(0,0,0,0)");
+        vig.addColorStop(1, "rgba(12,16,28,0.48)");
+        ctx.fillStyle = vig;
+        ctx.fillRect(0, 0, 600, 800);
+
+        // 7. Hairline gold archival frame + serif title
+        ctx.strokeStyle = "rgba(255,248,232,0.28)";
+        ctx.lineWidth = 1.4;
+        ctx.strokeRect(28, 28, 544, 744);
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = "rgba(253,233,188,0.82)";
+        ctx.font = "600 15px 'Noto Serif TC', Georgia, serif";
+        ctx.fillText(`${cid.toUpperCase()}  ·  ${(card && card.theme) || ""}`, 300, 368);
+
+        ctx.fillStyle = "#FFFDF6";
+        ctx.font = "700 32px 'Noto Serif TC', Georgia, serif";
+        ctx.fillText((card && card.title) || "奇幻繪本隱喻卡", 300, 420);
+
+        ctx.fillStyle = hexToRgba(cGlow, 0.65);
+        ctx.fillRect(262, 444, 76, 1.5);
+
+        ctx.fillStyle = "rgba(255,246,226,0.62)";
+        ctx.font = "600 14px 'Noto Sans TC', sans-serif";
+        ctx.fillText("玩咩 PlayMeh · 紙紋光影後備", 300, 728);
+
+        const url = canvas.toDataURL("image/png");
+        canvasFallbackCache.set(cid, url);
+        return url;
+      }
+
+      /* Two-Stage Painterly Fallback: .webp -> Canvas Gouache Texture -> Atmospheric SVG */
+      window.handleArtImgError = function (img, cardId) {
+        const card = getCard(cardId);
+        const step = img.dataset.fallbackStep || "0";
+        if (step === "0") {
+          img.dataset.fallbackStep = "1";
+          try {
+            img.src = buildPainterlyCanvasFallback(card);
+            return;
+          } catch (_) {
+            // Fall through to Stage 2 atmospheric SVG
+          }
+        }
+        if (step !== "2" && card && card.fallbackSvg) {
+          img.dataset.fallbackStep = "2";
+          img.src = card.fallbackSvg;
+        }
+      };
+
+      function showToast(msg, undoFn) {
+        const el = document.getElementById("card-toast");
+        const undoBtn = document.getElementById("card-toast-undo");
+        document.getElementById("card-toast-text").textContent = msg;
+        if (undoFn) {
+          undoBtn.classList.remove("hidden");
+          undoBtn.onclick = () => { el.classList.remove("show"); undoFn(); };
+        } else {
+          undoBtn.classList.add("hidden");
+          undoBtn.onclick = null;
+        }
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), undoFn ? 4800 : 2600);
+      }
+
+      /* Theme & Font Scale */
+      function pmGetTheme() { return document.documentElement.dataset.theme === "dark" ? "dark" : "light"; }
+      function pmGetScale() { const s = document.documentElement.dataset.fontScale || "md"; return PM_SCALES.includes(s) ? s : "md"; }
+      function pmSyncUi() {
+        const t = pmGetTheme(), s = pmGetScale();
+        document.querySelectorAll("[data-pm-theme-icon]").forEach((el) => el.textContent = t === "dark" ? "☀️" : "🌙");
+        document.querySelectorAll("[data-pm-theme-label]").forEach((el) => el.textContent = t === "dark" ? "☀️ 淺色" : "🌙 深色");
+        document.querySelectorAll(".pm-scale-pill").forEach((el) => el.classList.toggle("is-active", el.getAttribute("data-pm-scale") === s));
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute("content", t === "dark" ? "#0D121D" : "#F5F0E6");
+      }
+      window.pmToggleTheme = function () {
+        const next = pmGetTheme() === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = next;
+        document.documentElement.classList.toggle("dark", next === "dark");
+        try { localStorage.setItem(PM_THEME_KEY, next); } catch (_) {}
+        pmSyncUi();
+      };
+      window.pmSetScale = function (s) {
+        const next = PM_SCALES.includes(s) ? s : "md";
+        document.documentElement.dataset.fontScale = next;
+        try { localStorage.setItem(PM_SCALE_KEY, next); } catch (_) {}
+        pmSyncUi();
+      };
+      window.pmToggleDisplayPopover = function (ev) {
+        ev.stopPropagation();
+        document.getElementById("display-prefs-popover")?.classList.toggle("hidden");
+      };
+      window.toggleCardsMenu = function (force) {
+        const nav = document.getElementById("cards-mobile-nav");
+        const btn = document.getElementById("cards-menu-btn");
+        if (!nav || !btn) return;
+        const open = typeof force === "boolean" ? force : nav.classList.contains("hidden");
+        nav.classList.toggle("hidden", !open);
+        btn.setAttribute("aria-expanded", String(open));
+      };
+
+      /* Persistence */
+      let saveTimer = null;
+      function flashAutosave() {
+        const b = document.getElementById("art-autosave-badge");
+        if (!b) return;
+        b.textContent = "已自動儲存 ✓";
+        b.style.opacity = "1";
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => { b.style.opacity = "0.78"; }, 1200);
+      }
+      function saveState() {
+        try {
+          localStorage.setItem(STATE_KEY, JSON.stringify({ mode, playMode, queue, singleCardId, handIds, lockedIds }));
+        } catch (_) {}
+        flashAutosave();
+      }
+      function saveFavs() {
+        try { localStorage.setItem(FAVS_KEY, JSON.stringify(favIds)); } catch (_) {}
+        document.getElementById("favs-count-badge").textContent = String(favIds.length);
+        flashAutosave();
+      }
+
+      function refillQueueIfNeeded(excludeIds) {
+        if (queue.length > 0) return;
+        const excl = new Set(excludeIds || []);
+        const fresh = buildPrioritizedQueue().filter((id) => !excl.has(id));
+        queue = fresh.length ? fresh : buildPrioritizedQueue();
+      }
+      function drawOneFromQueue(excludeIds) {
+        const excl = new Set(excludeIds || []);
+        queue = queue.filter((id) => !excl.has(id));
+        if (queue.length === 0) {
+          refillQueueIfNeeded(excludeIds);
+          showToast("🔀 已自動重新洗牌，優先呈現繪本原畫");
+        }
+        return queue.shift() || (allCards[0] && allCards[0].id);
+      }
+
+      function renderPlayModeBar() {
+        ["story", "projection", "closing"].forEach((pm) => {
+          const btn = document.getElementById(`playmode-${pm}-btn`);
+          if (!btn) return;
+          btn.classList.toggle("is-active", playMode === pm);
+          btn.setAttribute("aria-selected", String(playMode === pm));
+        });
+        const meta = getPlayModeMeta(playMode);
+        document.getElementById("playmode-rule-text").innerHTML =
+          `<strong class="font-extrabold pm-ink">${esc(meta.icon || "")} ${esc(meta.label)}（${esc(meta.badge)}）：</strong>${esc(meta.shortRule || "")}`;
+        document.getElementById("playmode-safety-tip").classList.toggle("hidden", playMode !== "projection");
+        document.getElementById("playmode-safety-banner").classList.toggle("hidden", playMode !== "projection");
+      }
+
+      /* Tactile Parchment Back Face (reusable for Single & Hand) */
+      function buildBackFaceHtml(card, isSingle) {
+        const meta = getPlayModeMeta(playMode);
+        const promptText = getPromptForMode(card, playMode);
+        const tagsHtml = (card.moodTags || []).map((t) => `<span class="pm-pill-sky px-2 py-0.5 rounded-full text-[10px] font-bold">#${esc(t)}</span>`).join("");
+        const miniTabs = ["story", "projection", "closing"].map((pm) => {
+          const lbl = pm === "story" ? "故事" : pm === "projection" ? "投射" : "反思";
+          return `<button type="button" onclick="event.stopPropagation(); setPlayMode('${pm}')" class="pm-mini-tab ${playMode === pm ? "is-active" : ""} min-h-[34px] px-2.5 rounded-full text-[11px] font-bold ux-smooth cursor-pointer">${lbl}</button>`;
+        }).join("");
+        return `
+          <div class="art-face art-face-back pm-parchment border p-4 sm:p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 text-[10px] font-bold pm-ink-muted">
+              <span class="pm-pill-warm px-2 py-0.5 rounded-full">${esc(meta.icon)} ${esc(meta.label)}</span>
+              <span class="tracking-wider">${esc(card.id.toUpperCase())}</span>
+            </div>
+            <div class="my-auto py-2 space-y-2.5 text-center">
+              <div class="text-[11px] font-semibold pm-ink-muted tracking-wide">${esc(card.theme || "")}</div>
+              <h3 class="font-serif-editorial ${isSingle ? "text-lg sm:text-xl" : "text-base"} font-bold pm-ink leading-snug">${esc(card.title)}</h3>
+              <div class="flex flex-wrap justify-center gap-1">${tagsHtml}</div>
+              <p class="${isSingle ? "text-xs sm:text-sm" : "text-xs"} leading-relaxed pm-ink-soft px-1 pt-1">${esc(promptText)}</p>
+              <div class="pt-1 flex flex-wrap justify-center gap-1.5">${miniTabs}</div>
+            </div>
+            <div class="space-y-1 pt-2 border-t pm-border text-center">
+              ${isSingle && card.sceneDescription ? `<p class="text-[10px] pm-ink-muted leading-snug line-clamp-2">${esc(card.sceneDescription)}</p>` : ""}
+              <div class="text-[11px] font-bold pm-ink-muted">輕觸紙面，翻回原畫</div>
+            </div>
+          </div>
+        `;
+      }
+
+      /* Render Single Serene Paper Card Stage (Unobstructed Artwork, Zero Plastic Clutter) */
+      function renderSingleStage() {
+        const card = getCard(singleCardId) || allCards[0];
+        if (!card) return;
+        singleCardId = card.id;
+        const flipped = flippedIds.has(card.id);
+        const faved = favIds.includes(card.id);
+
+        document.getElementById("art-single-stage").innerHTML = `
+          <div class="art-fade-enter flex flex-col items-center gap-3.5">
+            <article data-art-id="${esc(card.id)}" class="art-paper-frame w-full max-w-[310px] sm:max-w-[350px] rounded-[22px] p-[8px] sm:p-[10px]">
+              <div class="art-perspective w-full aspect-[3/4] cursor-pointer" role="button" tabindex="0" aria-label="輕觸翻轉卡片：${esc(card.title)}" onclick="toggleFlip('${esc(card.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFlip('${esc(card.id)}');}">
+                <div id="art-flip-${esc(card.id)}" class="art-flip-inner ${flipped ? "is-flipped" : ""}">
+                  <div class="art-face art-face-front bg-[#182235]">
+                    <img src="${esc(card.imageUrl)}" alt="奇幻繪本隱喻圖畫卡：${esc(card.title)}" loading="eager" data-fallback-step="0" onerror="handleArtImgError(this, '${esc(card.id)}')" class="w-full h-full object-cover ${card.artReady ? "ux-ken-burns" : ""}" />
+                  </div>
+                  ${buildBackFaceHtml(card, true)}
+                </div>
+              </div>
+            </article>
+
+            <!-- Quiet Editorial Caption & Flip Whisper -->
+            <div class="text-center space-y-1 px-2">
+              <div class="font-serif-editorial text-lg sm:text-xl font-bold pm-ink tracking-wide">${esc(card.title)}</div>
+              <button type="button" id="single-flip-cue" onclick="toggleFlip('${esc(card.id)}')" class="inline-flex items-center justify-center min-h-[36px] px-3 text-xs sm:text-sm pm-ink-muted hover:underline cursor-pointer">
+                ${flipped ? "輕觸紙面，翻回原畫" : "輕觸卡片，翻轉睇引導提示"}
+              </button>
+            </div>
+
+            <!-- Generous Primary Controls -->
+            <div class="flex flex-wrap items-center justify-center gap-3 w-full max-w-sm">
+              <button id="single-draw-btn" type="button" onclick="dealArtCards()" class="pm-btn-primary min-h-[48px] px-8 py-2.5 rounded-full text-sm font-extrabold shadow-sm ux-smooth cursor-pointer">再抽一張</button>
+              <button id="single-fav-btn" type="button" onclick="toggleFavCard('${esc(card.id)}')" aria-pressed="${faved}" class="${faved ? "pm-pill-rose" : "pm-btn-ghost"} min-h-[48px] px-6 py-2.5 rounded-full text-sm font-bold ux-smooth cursor-pointer">${faved ? "♥ 已收藏" : "收藏這張"}</button>
+            </div>
+
+            <!-- Airy Secondary Links -->
+            <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs font-semibold pm-ink-soft">
+              <button type="button" onclick="openInspectModal('${esc(card.id)}')" class="inline-flex items-center min-h-[44px] px-1.5 hover:underline underline-offset-4 cursor-pointer">🔍 放大檢視</button>
+              <button type="button" onclick="openShotModal('${esc(card.id)}')" class="inline-flex items-center min-h-[44px] px-1.5 hover:underline underline-offset-4 cursor-pointer">📷 分享／截圖卡</button>
+              <button type="button" onclick="setArtMode('hand6')" class="inline-flex items-center min-h-[44px] px-1.5 hover:underline underline-offset-4 cursor-pointer">🃏 發 6 張手牌</button>
+              <a href="./landing.html" class="inline-flex items-center min-h-[44px] px-1.5 hover:underline underline-offset-4">← 回到首頁</a>
+            </div>
+          </div>
+        `;
+      }
+
+      /* Render 6-Card Hand Card (Archival Paper Frame, Clean Artwork) */
+      function renderHandCard(card) {
+        const locked = lockedIds.includes(card.id);
+        const faved = favIds.includes(card.id);
+        const flipped = flippedIds.has(card.id);
+
+        return `
+          <article data-art-id="${esc(card.id)}" class="art-hand-frame art-fade-enter rounded-[20px] p-2 flex flex-col gap-2.5 ux-smooth ${locked ? "is-locked" : ""}">
+            <div class="art-perspective w-full aspect-[3/4] cursor-pointer" role="button" tabindex="0" aria-label="輕觸翻轉卡片：${esc(card.title)}" onclick="toggleFlip('${esc(card.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFlip('${esc(card.id)}');}">
+              <div id="art-flip-${esc(card.id)}" class="art-flip-inner ${flipped ? "is-flipped" : ""}">
+                <div class="art-face art-face-front bg-[#182235]">
+                  <img src="${esc(card.imageUrl)}" alt="奇幻繪本隱喻圖畫卡：${esc(card.title)}" loading="lazy" data-fallback-step="0" onerror="handleArtImgError(this, '${esc(card.id)}')" class="w-full h-full object-cover" />
+                  ${locked ? `<span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-[#F4C470] text-[#18130E] text-[10px] font-extrabold shadow">🔒 已鎖定</span>` : ""}
+                </div>
+                ${buildBackFaceHtml(card, false)}
+              </div>
+            </div>
+
+            <div class="px-1 pb-1 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-serif-editorial text-sm sm:text-base font-bold pm-ink truncate">${esc(card.title)}</h3>
+                <span class="text-[10px] font-bold pm-ink-muted shrink-0">${esc(card.id.toUpperCase())}</span>
+              </div>
+              <div class="grid grid-cols-4 gap-1">
+                <button type="button" onclick="toggleLockCard('${esc(card.id)}')" aria-pressed="${locked}" class="${locked ? "pm-pill-warm" : "pm-btn-ghost"} min-h-[42px] px-1 rounded-xl text-[11px] font-bold ux-smooth cursor-pointer">${locked ? "🔒已鎖" : "🔓鎖定"}</button>
+                <button type="button" onclick="toggleFavCard('${esc(card.id)}')" aria-pressed="${faved}" class="${faved ? "pm-pill-rose" : "pm-btn-ghost"} min-h-[42px] px-1 rounded-xl text-[11px] font-bold ux-smooth cursor-pointer">${faved ? "♥已藏" : "🤍收藏"}</button>
+                <button type="button" onclick="openInspectModal('${esc(card.id)}')" class="pm-btn-ghost min-h-[42px] px-1 rounded-xl text-[11px] font-bold ux-smooth cursor-pointer">放大</button>
+                <button type="button" onclick="openShotModal('${esc(card.id)}')" class="pm-btn-ghost min-h-[42px] px-1 rounded-xl text-[11px] font-bold ux-smooth cursor-pointer">截圖</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderStage() {
+        renderPlayModeBar();
+        document.getElementById("mode-single-btn").classList.toggle("is-active", mode === "single");
+        document.getElementById("mode-hand6-btn").classList.toggle("is-active", mode === "hand6");
+        document.getElementById("art-single-stage").classList.toggle("hidden", mode !== "single");
+        document.getElementById("art-hand-stage").classList.toggle("hidden", mode !== "hand6");
+        document.getElementById("art-deck-status").textContent = `牌庫剩餘 ${queue.length} / ${allCards.length} 張`;
+        document.getElementById("art-locked-count").textContent = `已鎖定 ${lockedIds.length} 張`;
+        document.getElementById("favs-count-badge").textContent = String(favIds.length);
+
+        if (mode === "single") {
+          renderSingleStage();
+        } else {
+          const cards = handIds.map((id) => getCard(id)).filter(Boolean);
+          document.getElementById("art-hand-grid").innerHTML = cards.map(renderHandCard).join("");
+        }
+        if (favsOpen) renderFavs();
+      }
+
+      /* Render Favorites */
+      function renderFavs() {
+        const grid = document.getElementById("art-favs-grid");
+        const favCards = favIds.map((id) => getCard(id)).filter(Boolean);
+        if (!favCards.length) {
+          grid.innerHTML = `<div class="col-span-full pm-surface-alt rounded-2xl border p-6 text-center text-xs pm-ink-muted">仲未收藏圖卡。抽牌時按「收藏這張」或「🤍收藏」，就會出現喺呢度。</div>`;
+          return;
+        }
+        grid.innerHTML = favCards.map((c) => `
+          <div class="pm-surface-alt rounded-2xl border p-3 flex gap-3 items-start">
+            <button type="button" onclick="jumpToSingleCard('${esc(c.id)}')" class="w-16 aspect-[3/4] rounded-xl overflow-hidden shrink-0 cursor-pointer bg-[#182235]" title="在單卡舞台打開">
+              <img src="${esc(c.imageUrl)}" alt="${esc(c.title)}" loading="lazy" data-fallback-step="0" onerror="handleArtImgError(this, '${esc(c.id)}')" class="w-full h-full object-cover" />
+            </button>
+            <div class="flex-1 min-w-0 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <button type="button" onclick="jumpToSingleCard('${esc(c.id)}')" class="font-serif-editorial text-sm font-bold pm-ink truncate hover:underline cursor-pointer">${esc(c.title)}</button>
+                <button type="button" onclick="toggleFavCard('${esc(c.id)}')" aria-label="移除收藏：${esc(c.title)}" class="pm-btn-ghost w-9 h-9 rounded-lg text-xs font-bold shrink-0 cursor-pointer">✕</button>
+              </div>
+              <div class="text-[11px] pm-ink-muted">${esc(c.theme || "")} · ${(c.moodTags || []).map((t) => `#${esc(t)}`).join(" ")}</div>
+              <p class="text-[11px] pm-ink-soft leading-relaxed line-clamp-2">${esc(getPromptForMode(c, playMode))}</p>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      /* Render Gallery */
+      function renderThemeChips() {
+        const themes = ["全部", ...Array.from(new Set(allCards.map((c) => c.theme).filter(Boolean)))];
+        document.getElementById("art-theme-chips").innerHTML = themes.map((th) => `
+          <button type="button" onclick="setThemeFilter('${esc(th)}')" class="pm-theme-chip pm-btn-ghost ${activeThemeFilter === th ? "is-active" : ""} min-h-[38px] px-3 rounded-full text-xs font-bold ux-smooth cursor-pointer">${esc(th)}</button>
+        `).join("");
+        document.getElementById("scope-all-btn").classList.toggle("is-active", galleryScope === "all");
+        document.getElementById("scope-ready-btn").classList.toggle("is-active", galleryScope === "ready");
+      }
+
+      function renderGallery() {
+        renderThemeChips();
+        const q = (document.getElementById("art-gallery-search").value || "").trim().toLowerCase();
+        const filtered = allCards.filter((c) => {
+          if (galleryScope === "ready" && !c.artReady) return false;
+          if (activeThemeFilter !== "全部" && c.theme !== activeThemeFilter) return false;
+          if (!q) return true;
+          return [c.title, c.id, c.theme, c.sceneDescription, c.promptHint, ...(c.moodTags || [])].join(" ").toLowerCase().includes(q);
+        });
+        document.getElementById("art-gallery-grid").innerHTML = filtered.map((c) => `
+          <button type="button" onclick="jumpToSingleCard('${esc(c.id)}')" class="group text-left pm-surface-alt rounded-2xl border overflow-hidden ux-smooth hover:border-[#D9A441] cursor-pointer p-1.5">
+            <div class="relative aspect-[3/4] bg-[#182235] rounded-xl overflow-hidden">
+              <img src="${esc(c.imageUrl)}" alt="${esc(c.title)}" loading="lazy" data-fallback-step="0" onerror="handleArtImgError(this, '${esc(c.id)}')" class="w-full h-full object-cover group-hover:scale-[1.04] ux-smooth" />
+            </div>
+            <div class="pt-2 px-0.5 pb-0.5">
+              <div class="text-xs font-bold pm-ink truncate">${esc(c.title)}</div>
+              <div class="text-[10px] pm-ink-muted truncate">${esc(c.artReady ? (c.moodTags || []).join("・") : "氛圍卡・待補原畫")}</div>
+            </div>
+          </button>
+        `).join("") || `<div class="col-span-full py-6 text-center text-xs pm-ink-muted">找不到符合的圖畫卡。</div>`;
+      }
+
+      /* Render 3 Play Guides */
+      function renderGuides() {
+        const icons = { story: "✨", projection: "🌿", closing: "🌅" };
+        document.getElementById("art-guides-container").innerHTML = playGuides.map((g) => {
+          const isCurrent = g.id === playMode;
+          return `
+            <details class="group pm-surface rounded-2xl border overflow-hidden" ${isCurrent ? "open" : ""}>
+              <summary class="flex items-center justify-between gap-3 px-5 py-4 cursor-pointer select-none min-h-[56px] list-none ux-smooth">
+                <div class="flex flex-wrap items-center gap-2 min-w-0">
+                  <span class="text-lg shrink-0" aria-hidden="true">${icons[g.id] || "🃏"}</span>
+                  <span class="text-sm sm:text-base font-extrabold pm-ink">${esc(g.title)}</span>
+                  <span class="pm-pill-warm px-2 py-0.5 rounded-full text-[11px] font-bold">${esc(g.duration)}</span>
+                </div>
+                <span class="pm-ink-muted text-xs font-bold transition-transform group-open:rotate-180 shrink-0" aria-hidden="true">▾</span>
+              </summary>
+              <div class="px-5 pb-5 pt-2 border-t pm-border space-y-3 text-xs sm:text-sm pm-ink-soft leading-relaxed">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-bold pm-ink">建議方式：${esc(g.mode)}</span>
+                  <button type="button" onclick="setPlayMode('${esc(g.id)}'); window.scrollTo({top: 0, behavior: 'smooth'});" class="pm-btn-ghost min-h-[38px] px-3 rounded-xl text-xs font-bold cursor-pointer">套用此玩法到上方卡面 ↑</button>
+                </div>
+                <ol class="list-decimal pl-5 space-y-1.5">${(g.steps || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
+                <div class="pm-pill-warm rounded-xl px-3.5 py-2.5 text-xs font-semibold">💡 帶領提示：${esc(g.tip)}</div>
+              </div>
+            </details>
+          `;
+        }).join("");
+      }
+
+      /* Render PNP Preview Table */
+      function renderPnpPreview() {
+        const pnpCards = allCards.filter((c) => c.printReady);
+        const readyCount = pnpCards.filter((c) => c.artReady).length;
+        const pages = Math.ceil(pnpCards.length / 6);
+        document.getElementById("pnp-preview-summary").textContent = `${pages} 頁／${pnpCards.length} 張`;
+        document.getElementById("pnp-art-ready-summary").textContent = `${readyCount} 原畫／${pnpCards.length - readyCount} 氛圍`;
+        document.getElementById("pnp-preview-tbody").innerHTML = pnpCards.map((c) => `
+          <tr>
+            <td class="px-3 py-2 font-bold pm-ink-muted uppercase whitespace-nowrap">${esc(c.id)}</td>
+            <td class="px-3 py-2 font-bold pm-ink whitespace-nowrap">${esc(c.title)}</td>
+            <td class="px-3 py-2 pm-ink-soft whitespace-nowrap">${esc(c.theme || "")}</td>
+            <td class="px-3 py-2 pm-ink-soft">${esc((c.moodTags || []).join("・"))}</td>
+            <td class="px-3 py-2 whitespace-nowrap"><span class="${c.artReady ? "pm-pill-sage" : "pm-pill-warm"} px-2 py-0.5 rounded-full text-[10px] font-bold">${c.artReady ? "厚塗原畫" : "紙紋氛圍"}</span></td>
+            <td class="px-3 py-2 font-mono text-[11px] pm-ink-muted whitespace-nowrap">${esc(c.imageUrl)}</td>
+          </tr>
+        `).join("");
+      }
+
+      /* Actions */
+      window.setPlayMode = function (nextPm) {
+        if (!["story", "projection", "closing"].includes(nextPm)) return;
+        playMode = nextPm;
+        saveState();
+        renderStage();
+        renderGuides();
+        const modal = document.getElementById("art-shot-modal");
+        if (modal && !modal.classList.contains("hidden") && shotCardId) syncShotModalContent(getCard(shotCardId));
+      };
+      window.setArtMode = function (nextMode) {
+        mode = nextMode === "hand6" ? "hand6" : "single";
+        if (mode === "hand6" && handIds.length < 6) {
+          handIds = [];
+          for (let i = 0; i < 6; i++) handIds.push(drawOneFromQueue(handIds));
+        } else if (mode === "single" && !singleCardId) {
+          singleCardId = drawOneFromQueue([]);
+        }
+        saveState();
+        renderStage();
+      };
+      window.jumpToSingleCard = function (id) {
+        const c = getCard(id);
+        if (!c) return;
+        mode = "single";
+        singleCardId = id;
+        flippedIds.delete(id);
+        saveState();
+        renderStage();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+      window.dealArtCards = function () {
+        if (mode === "single") {
+          flippedIds.delete(singleCardId);
+          singleCardId = drawOneFromQueue([singleCardId]);
+        } else {
+          flippedIds.clear();
+          const kept = lockedIds.filter((id) => handIds.includes(id));
+          if (kept.length > 0) { window.redealUnlocked(); return; }
+          handIds = [];
+          for (let i = 0; i < 6; i++) handIds.push(drawOneFromQueue(handIds));
+        }
+        saveState();
+        renderStage();
+      };
+      window.redealUnlocked = function () {
+        const lockedInHand = handIds.filter((id) => lockedIds.includes(id));
+        const used = new Set(lockedInHand);
+        handIds = handIds.map((id) => {
+          if (lockedIds.includes(id)) return id;
+          flippedIds.delete(id);
+          const next = drawOneFromQueue([...used]);
+          used.add(next);
+          return next;
+        });
+        saveState();
+        renderStage();
+        showToast(lockedInHand.length ? `🔄 已保留 ${lockedInHand.length} 張鎖定牌，重發其餘手牌` : "🔄 已重新發 6 張手牌");
+      };
+      window.toggleLockCard = function (id) {
+        if (lockedIds.includes(id)) lockedIds = lockedIds.filter((x) => x !== id);
+        else lockedIds.push(id);
+        saveState();
+        renderStage();
+      };
+      window.toggleFavCard = function (id) {
+        const c = getCard(id);
+        const existed = favIds.includes(id);
+        if (existed) {
+          const prev = favIds.slice();
+          favIds = favIds.filter((x) => x !== id);
+          saveFavs();
+          renderStage();
+          syncInspectFavBtn();
+          showToast(`已移出收藏：${c ? c.title : id}`, () => { favIds = prev; saveFavs(); renderStage(); syncInspectFavBtn(); });
+        } else {
+          favIds.unshift(id);
+          saveFavs();
+          renderStage();
+          syncInspectFavBtn();
+          showToast(`♥ 已收藏：${c ? c.title : id}`);
+        }
+      };
+      window.copyFavsList = function () {
+        const list = favIds.map((id) => getCard(id)).filter(Boolean);
+        if (!list.length) { showToast("收藏清單暫時係空嘅"); return; }
+        const meta = getPlayModeMeta(playMode);
+        const txt = `玩咩 PlayMeh｜奇幻繪本隱喻卡收藏清單（${meta.label}）\n` +
+          list.map((c, i) => `${i + 1}. 《${c.title}》（${c.theme}｜${(c.moodTags || []).join("、")}）\n   引導提示：${getPromptForMode(c, playMode)}`).join("\n\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => showToast(`📋 已複製 ${list.length} 張收藏圖卡清單`)).catch(() => showToast("複製失敗，請手動選取"));
+        } else showToast("瀏覽器不支援自動複製");
+      };
+      window.clearAllFavs = function () {
+        if (!favIds.length) return;
+        const prev = favIds.slice();
+        favIds = [];
+        saveFavs();
+        renderStage();
+        showToast(`🗑️ 已清空 ${prev.length} 張收藏圖卡`, () => { favIds = prev; saveFavs(); renderStage(); });
+      };
+      window.toggleFlip = function (id) {
+        if (flippedIds.has(id)) flippedIds.delete(id);
+        else flippedIds.add(id);
+        const inner = document.getElementById(`art-flip-${id}`);
+        if (inner) inner.classList.toggle("is-flipped", flippedIds.has(id));
+        const cue = document.getElementById("single-flip-cue");
+        if (cue && id === singleCardId) cue.textContent = flippedIds.has(id) ? "輕觸紙面，翻回原畫" : "輕觸卡片，翻轉睇引導提示";
+      };
+      window.resetArtDeck = function () {
+        const snap = { mode, playMode, queue: queue.slice(), singleCardId, handIds: handIds.slice(), lockedIds: lockedIds.slice() };
+        lockedIds = [];
+        flippedIds.clear();
+        queue = buildPrioritizedQueue();
+        if (mode === "single") singleCardId = queue.shift() || null;
+        else handIds = queue.splice(0, 6);
+        saveState();
+        renderStage();
+        showToast("🔓 已全部解鎖並重新洗牌", () => {
+          mode = snap.mode; playMode = snap.playMode; queue = snap.queue;
+          singleCardId = snap.singleCardId; handIds = snap.handIds; lockedIds = snap.lockedIds;
+          saveState(); renderStage();
+        });
+      };
+      window.toggleFavsPanel = function () {
+        favsOpen = !favsOpen;
+        const sec = document.getElementById("art-favs-section");
+        sec.classList.toggle("hidden", !favsOpen);
+        if (favsOpen) { renderFavs(); sec.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      };
+      window.toggleGallery = function () {
+        galleryOpen = !galleryOpen;
+        const sec = document.getElementById("art-gallery-section");
+        sec.classList.toggle("hidden", !galleryOpen);
+        document.getElementById("toggle-gallery-btn").textContent = galleryOpen ? "✕ 收起圖鑑" : "📚 圖鑑 (24)";
+        if (galleryOpen) { renderGallery(); sec.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      };
+      window.setThemeFilter = function (th) { activeThemeFilter = th; renderGallery(); };
+      window.setGalleryScope = function (sc) { galleryScope = sc === "ready" ? "ready" : "all"; renderGallery(); };
+      window.togglePnpPreview = function () {
+        pnpPreviewOpen = !pnpPreviewOpen;
+        document.getElementById("art-pnp-preview").classList.toggle("hidden", !pnpPreviewOpen);
+        document.getElementById("toggle-pnp-preview-btn").textContent = pnpPreviewOpen ? "✕ 收起預覽" : "👁️ 預覽 PNP 清單";
+        if (pnpPreviewOpen) renderPnpPreview();
+      };
+
+      /* Enlarge Inspect Lightbox */
+      function syncInspectFavBtn() {
+        const btn = document.getElementById("inspect-fav-btn");
+        if (!btn || !inspectCardId) return;
+        const faved = favIds.includes(inspectCardId);
+        btn.textContent = faved ? "♥ 已收藏" : "🤍 收藏這張";
+      }
+      window.openInspectModal = function (id) {
+        const c = getCard(id);
+        if (!c) return;
+        inspectCardId = id;
+        const img = document.getElementById("inspect-img");
+        img.dataset.fallbackStep = "0";
+        img.src = c.imageUrl;
+        img.alt = `放大檢視：${c.title}`;
+        img.onerror = () => window.handleArtImgError(img, c.id);
+        document.getElementById("inspect-title").textContent = c.title;
+        document.getElementById("inspect-sub").textContent = `${c.id.toUpperCase()} · ${c.theme} · ${(c.moodTags || []).map((t) => `#${t}`).join(" ")}`;
+        document.getElementById("inspect-scene").textContent = c.sceneDescription || c.promptHint || "";
+        document.getElementById("inspect-shot-btn").onclick = () => { closeInspectModal(); openShotModal(c.id); };
+        document.getElementById("inspect-fav-btn").onclick = () => toggleFavCard(c.id);
+        syncInspectFavBtn();
+        document.getElementById("art-inspect-modal").classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+      };
+      window.closeInspectModal = function () {
+        document.getElementById("art-inspect-modal").classList.add("hidden");
+        document.body.style.overflow = "";
+      };
+
+      /* Share / Clean Screenshot Modal */
+      function syncShotModalContent(c) {
+        if (!c) return;
+        const meta = getPlayModeMeta(playMode);
+        document.getElementById("shot-title").textContent = c.title;
+        document.getElementById("shot-id").textContent = c.id.toUpperCase();
+        document.getElementById("shot-mode-label").textContent = `${meta.icon} ${meta.label}`;
+        document.getElementById("shot-prompt").textContent = getPromptForMode(c, playMode);
+      }
+      window.openShotModal = function (id) {
+        const c = getCard(id);
+        if (!c) return;
+        shotCardId = id;
+        shotArtOnly = false;
+        const img = document.getElementById("shot-img");
+        img.dataset.fallbackStep = "0";
+        img.src = c.imageUrl;
+        img.alt = `隱喻圖畫卡：${c.title}`;
+        img.onerror = () => window.handleArtImgError(img, c.id);
+        syncShotModalContent(c);
+        document.getElementById("art-shot-frame").classList.remove("is-art-only");
+        document.getElementById("shot-toggle-text-btn").textContent = "🙈 只留卡面＋玩咩標記";
+        const modal = document.getElementById("art-shot-modal");
+        modal.classList.remove("hidden", "is-clean");
+        document.body.style.overflow = "hidden";
+      };
+      window.closeShotModal = function () {
+        const modal = document.getElementById("art-shot-modal");
+        modal.classList.add("hidden");
+        modal.classList.remove("is-clean");
+        document.body.style.overflow = "";
+      };
+      window.toggleShotText = function () {
+        shotArtOnly = !shotArtOnly;
+        document.getElementById("art-shot-frame").classList.toggle("is-art-only", shotArtOnly);
+        document.getElementById("shot-toggle-text-btn").textContent = shotArtOnly ? "👁️ 顯示標題與引導提示" : "🙈 只留卡面＋玩咩標記";
+      };
+      window.toggleCleanShot = function (clean) {
+        const modal = document.getElementById("art-shot-modal");
+        modal.classList.toggle("is-clean", clean);
+        if (clean) showToast("📷 已進入純淨截圖模式（輕觸卡面或按 Esc 恢復）");
+      };
+
+      /* PNP Export & A4 Print Sheet */
+      window.exportPnpJson = function () {
+        const pnpCards = allCards.filter((c) => c.printReady);
+        const payload = {
+          brand: "玩咩 PlayMeh",
+          deck: "奇幻繪本隱喻圖畫卡（PNP 裁切清單）",
+          version: artData ? artData.version : "3.0.0",
+          updatedAt: artData ? artData.updatedAt : "2027-01-02",
+          printSpec: {
+            paperSize: "A4 Portrait (210x297mm)",
+            layout: "2 columns x 3 rows (6 cards per page)",
+            suggestedCardSize: "52x69mm art + prompt side-by-side cutout",
+            cutGuide: "沿虛線剪裁，建議使用 200gsm 以上卡紙或過膠"
+          },
+          totalPrintReady: pnpCards.length,
+          cards: pnpCards.map(({ id, title, theme, moodTags, artReady, imageUrl, plannedImageUrl, fallbackSvg, sceneDescription, promptHint, reflectionPrompts, printReady }) => ({
+            id, title, theme, moodTags, artReady, imageUrl, plannedImageUrl, fallbackSvg, sceneDescription, promptHint, reflectionPrompts, printReady
+          }))
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "playmeh-art-cards-pnp-v3.json";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(`⬇️ 已匯出 PNP 清單（共 ${pnpCards.length} 張）`);
+      };
+      function buildPnpPrintDom() {
+        const pnpCards = allCards.filter((c) => c.printReady);
+        const pages = [];
+        for (let i = 0; i < pnpCards.length; i += 6) pages.push(pnpCards.slice(i, i + 6));
+        const pagesHtml = pages.map((slice, pIdx) => `
+          <div class="pnp-page">
+            <div class="pnp-head">
+              <strong>玩咩 PlayMeh｜奇幻繪本隱喻圖畫卡 A4 PNP 裁切列印版</strong>
+              <span>第 ${pIdx + 1} / ${pages.length} 頁（沿虛線剪裁）</span>
+            </div>
+            <div class="pnp-grid">
+              ${slice.map((c) => `
+                <div class="pnp-card">
+                  <img src="${esc(c.imageUrl)}" alt="${esc(c.title)}" data-fallback-step="0" onerror="handleArtImgError(this, '${esc(c.id)}')" />
+                  <div class="pnp-card-meta">
+                    <div style="font-size:10pt;font-weight:800;margin-bottom:2px;">${esc(c.title)}</div>
+                    <div style="font-size:6.8pt;color:#6D6254;margin-bottom:4px;">${esc(c.id.toUpperCase())} ｜ ${esc(c.theme || "")} ｜ ${esc((c.moodTags || []).join("・"))}</div>
+                    <div style="font-size:7pt;color:#29221C;margin-bottom:4px;"><strong>通用提示：</strong>${esc(c.promptHint)}</div>
+                    <div style="font-size:6.7pt;color:#5A4F43;"><strong>完場反思：</strong>${esc(getPromptForMode(c, "closing"))}</div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `).join("");
+        document.getElementById("art-pnp-print-sheet").innerHTML = `
+          ${pagesHtml}
+          <div class="pnp-wm"><img src="./assets/logo-playmeh-horizontal.png?v=20270101b" alt="" /><div style="font-size:9pt;font-weight:700;color:#4A4037;">playmehgames.com/cards-art.html</div></div>
+          <div class="pnp-ftr"><span>© 2026 玩咩 PlayMeh（cobbidea）. 僅供個人教學／帶組使用，禁止轉售或未授權轉載。</span><span>playmehgames.com/cards-art.html</span></div>
+        `;
+      }
+      window.printPnpSheet = function () { buildPnpPrintDom(); setTimeout(() => window.print(), 200); };
+
+      /* Tooltip helper */
+      (function initTooltips() {
+        const tip = document.getElementById("pm-tooltip");
+        let pinned = null;
+        const show = (anchor) => {
+          const txt = anchor.getAttribute("data-tip");
+          if (!txt) return;
+          tip.textContent = txt;
+          tip.classList.remove("hidden");
+          const r = anchor.getBoundingClientRect(), tr = tip.getBoundingClientRect();
+          const left = Math.max(12, Math.min(window.innerWidth - tr.width - 12, r.left + r.width / 2 - tr.width / 2));
+          let top = r.bottom + 8;
+          if (top + tr.height > window.innerHeight - 12) top = Math.max(12, r.top - tr.height - 8);
+          tip.style.left = `${left}px`; tip.style.top = `${top}px`;
+        };
+        const hide = () => { tip.classList.add("hidden"); pinned = null; };
+        document.addEventListener("pointerenter", (e) => { if (e.pointerType !== "touch") { const el = e.target.closest?.(".pm-tip-btn"); if (el) show(el); } }, true);
+        document.addEventListener("pointerleave", (e) => { if (e.pointerType !== "touch") { const el = e.target.closest?.(".pm-tip-btn"); if (el && el !== pinned) hide(); } }, true);
+        document.addEventListener("click", (e) => {
+          const el = e.target.closest?.(".pm-tip-btn");
+          if (el) { e.preventDefault(); e.stopPropagation(); pinned === el ? hide() : (pinned = el, show(el)); }
+          else if (pinned) hide();
+        });
+      })();
+
+      /* Listeners */
+      document.getElementById("art-gallery-search").addEventListener("input", renderGallery);
+      document.getElementById("art-inspect-modal").addEventListener("click", (e) => { if (e.target.id === "art-inspect-modal") window.closeInspectModal(); });
+      document.getElementById("art-shot-modal").addEventListener("click", (e) => {
+        if (e.target.id === "art-shot-modal") {
+          if (e.currentTarget.classList.contains("is-clean")) window.toggleCleanShot(false);
+          else window.closeShotModal();
+        }
+      });
+      document.addEventListener("click", (e) => {
+        const pop = document.getElementById("display-prefs-popover");
+        const btn = document.getElementById("display-prefs-btn");
+        if (pop && !pop.classList.contains("hidden") && !pop.contains(e.target) && (!btn || !btn.contains(e.target))) pop.classList.add("hidden");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          const shot = document.getElementById("art-shot-modal");
+          const insp = document.getElementById("art-inspect-modal");
+          if (!shot.classList.contains("hidden")) {
+            if (shot.classList.contains("is-clean")) window.toggleCleanShot(false);
+            else window.closeShotModal();
+          } else if (!insp.classList.contains("hidden")) {
+            window.closeInspectModal();
+          }
+          window.toggleCardsMenu(false);
+          document.getElementById("display-prefs-popover")?.classList.add("hidden");
+        }
+      });
+
+      async function init() {
+        pmSyncUi();
+        try {
+          const res = await fetch("./data/art-cards.json?v=20270102-v20");
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          artData = await res.json();
+          allCards = Array.isArray(artData.cards) ? artData.cards : [];
+          playModes = Array.isArray(artData.playModes) ? artData.playModes : [];
+          playGuides = Array.isArray(artData.playGuides) ? artData.playGuides : [];
+        } catch (err) {
+          document.getElementById("art-single-stage").innerHTML = `<div class="pm-pill-rose rounded-2xl p-6 text-center text-sm font-bold">圖卡資料載入失敗，請重新整理頁面。</div>`;
+          return;
+        }
+
+        const validIds = new Set(allCards.map((c) => c.id));
+        try {
+          const savedFavs = JSON.parse(localStorage.getItem(FAVS_KEY) || "[]");
+          if (Array.isArray(savedFavs)) favIds = savedFavs.filter((id) => validIds.has(id));
+        } catch (_) {}
+
+        let restored = false;
+        try {
+          const saved = JSON.parse(localStorage.getItem(STATE_KEY) || "null");
+          if (saved && (saved.mode === "single" || saved.mode === "hand6")) {
+            mode = saved.mode;
+            if (["story", "projection", "closing"].includes(saved.playMode)) playMode = saved.playMode;
+            queue = (Array.isArray(saved.queue) ? saved.queue : []).filter((id) => validIds.has(id));
+            lockedIds = (Array.isArray(saved.lockedIds) ? saved.lockedIds : []).filter((id) => validIds.has(id));
+            singleCardId = validIds.has(saved.singleCardId) ? saved.singleCardId : null;
+            handIds = (Array.isArray(saved.handIds) ? saved.handIds : []).filter((id) => validIds.has(id));
+            restored = Boolean(singleCardId || handIds.length === 6);
+          }
+        } catch (_) {}
+
+        if (!restored) {
+          queue = buildPrioritizedQueue();
+          singleCardId = queue.shift() || null;
+          saveState();
+        } else if (mode === "single" && !singleCardId) {
+          singleCardId = drawOneFromQueue([]);
+        } else if (mode === "hand6" && handIds.length < 6) {
+          while (handIds.length < 6) handIds.push(drawOneFromQueue(handIds));
+        }
+
+        renderGuides();
+        buildPnpPrintDom();
+        renderStage();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
