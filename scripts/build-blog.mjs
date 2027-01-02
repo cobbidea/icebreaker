@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
-const ASSET_V = "20261231e";
+const ASSET_V = "20270101b";
 const BASKET_KEY = "facilitator_toolkit_basket_v1";
 const THEME_KEY = "playmeh_theme_v1";
 const SCALE_KEY = "playmeh_font_scale_v1";
@@ -83,7 +83,7 @@ const GUIDE_LINKS = [
   { href: "../guides/rundown-mc-script.html", label: "📋 5 欄 Rundown・司儀稿" },
   { href: "../guides/elderly-tour-bus.html", label: "🚌 遊覽車・樂齡長照" },
   { href: "../guides/rare-scenarios.html", label: "🏥 冷門場景索引" },
-  { href: "../tw/", label: "🇹🇼 台灣團康總入口" },
+  { href: "../tw/", label: "📍 台灣團康總入口" },
 ];
 
 function escapeHtml(value) {
@@ -258,9 +258,9 @@ function sharedHeader() {
   return `<header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200/90">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-3">
       <a href="../landing.html" class="flex items-center gap-2.5 min-w-0 min-h-[44px] group shrink-0" title="返回玩咩 PlayMeh 首頁">
-        <img src="../assets/favicon-playmeh.png?v=${ASSET_V}" alt="玩咩標誌" width="36" height="36" class="w-9 h-9 object-contain shrink-0 playmeh-mascot-sticker group-hover:scale-[1.04]" />
+        <img src="../assets/logo-playmeh-horizontal.webp?v=${ASSET_V}" alt="玩咩 PlayMeh" width="128" height="74" class="h-9 sm:h-10 w-auto object-contain shrink-0 playmeh-mascot-sticker group-hover:scale-[1.03]" />
         <div class="min-w-0">
-          <div class="text-base font-extrabold tracking-tight text-slate-900 leading-tight whitespace-nowrap">玩咩 <span class="text-amber-600">PlayMeh</span></div>
+          <div class="text-xs font-extrabold tracking-tight text-amber-600 leading-tight whitespace-nowrap hidden sm:block">PlayMeh</div>
           <div class="text-[11px] text-slate-500 truncate hidden sm:block leading-tight">主題攻略・破冰團康遊戲集結</div>
         </div>
       </a>
@@ -270,7 +270,7 @@ function sharedHeader() {
         <a href="../tools.html" class="inline-flex items-center min-h-[44px] px-3 rounded-xl text-xs font-bold text-emerald-800 hover:bg-emerald-50 ux-smooth whitespace-nowrap">🛠️ 遊戲工具</a>
         <a href="./" class="inline-flex items-center min-h-[44px] px-3 rounded-xl text-xs font-bold bg-amber-50 border border-amber-200 text-amber-900 ux-smooth whitespace-nowrap">📖 主題攻略</a>
         <a href="../landing.html" class="inline-flex items-center min-h-[44px] px-3 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 ux-smooth whitespace-nowrap">✨ 功能介紹</a>
-        <a href="../tw/" class="inline-flex items-center min-h-[44px] px-3 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 ux-smooth whitespace-nowrap">🇹🇼 台灣版</a>
+        <a href="../tw/" class="inline-flex items-center min-h-[44px] px-3 rounded-xl text-xs font-bold text-emerald-800 hover:bg-emerald-50 ux-smooth whitespace-nowrap">📍 台灣版</a>
         <a href="../about.html" class="inline-flex items-center min-h-[44px] px-3 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 ux-smooth whitespace-nowrap">關於創辦人</a>
       </nav>
 
@@ -317,11 +317,11 @@ function sharedHeader() {
           <button type="button" data-pm-scale="xl" onclick="pmSetScale('xl')" class="pm-scale-pill min-h-[44px] rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 cursor-pointer">特大</button>
         </div>
       </div>
-      <a href="../index.html" class="flex items-center min-h-[44px] px-3.5 py-2 rounded-xl bg-[#1E293B] text-white text-sm font-bold">立即開遊戲庫（1,131 個）→</a>
+      <a href="../index.html" class="flex items-center min-h-[44px] px-3.5 py-2 rounded-xl bg-[#1E293B] text-white text-sm font-bold">立即開遊戲庫（1,200 個）→</a>
       <a href="../tools.html" class="flex items-center min-h-[44px] px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-900 text-sm font-bold">🛠️ 現場遊戲工具箱（10 款）</a>
       <a href="./" class="flex items-center min-h-[44px] px-3.5 py-2 rounded-xl bg-amber-50 text-amber-900 text-sm font-bold">📖 主題攻略／遊戲集結</a>
       <a href="../landing.html" class="flex items-center min-h-[44px] px-3.5 py-2 rounded-xl bg-indigo-50 text-indigo-900 text-sm font-semibold">✨ 功能介紹</a>
-      <a href="../tw/" class="flex items-center min-h-[44px] px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-900 text-sm font-semibold">🇹🇼 台灣團康總入口</a>
+      <a href="../tw/" class="flex items-center min-h-[44px] px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-900 text-sm font-semibold">📍 台灣團康總入口</a>
       <a href="../about.html" class="flex items-center min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-50 text-slate-800 text-sm font-semibold">👤 關於創辦人</a>
     </nav>
   </header>`;
@@ -352,7 +352,7 @@ function quickFinderWidget({ compact = false } = {}) {
           <div class="flex items-center justify-between gap-2">
             <div>
               <h2 class="text-base font-extrabold text-slate-900">🔍 快速找遊戲</h2>
-              <p class="text-[11px] text-slate-500 mt-0.5">直連主搜尋器篩選 1,131 個原創活動</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">直連主搜尋器篩選 1,200 個原創活動</p>
             </div>
             <span id="qfind-draft-status" class="hidden text-[11px] font-bold text-emerald-700 whitespace-nowrap">已暫存 ✓</span>
           </div>
@@ -442,8 +442,8 @@ function sharedFooter() {
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div class="flex items-center gap-3 min-w-0">
         <picture class="shrink-0">
-          <source srcset="../assets/mascot-playmeh.webp?v=${ASSET_V}" type="image/webp" />
-          <img src="../assets/mascot-playmeh.png?v=${ASSET_V}" alt="玩咩 PlayMeh 吉祥物" width="44" height="56" loading="lazy" class="w-11 h-auto playmeh-mascot-sticker select-none" />
+          <source srcset="../assets/logo-playmeh-circle.webp?v=${ASSET_V}" type="image/webp" />
+          <img src="../assets/logo-playmeh-circle.png?v=${ASSET_V}" alt="玩咩 PlayMeh 吉祥物" width="44" height="56" loading="lazy" class="w-11 h-auto playmeh-mascot-sticker select-none" />
         </picture>
         <div class="min-w-0 space-y-0.5">
           <div class="font-extrabold text-slate-800">玩咩 PlayMeh｜限時免費開放</div>
@@ -910,15 +910,15 @@ function renderBlogIndex(data, enrichedArticles) {
       <div class="space-y-3 max-w-2xl">
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-extrabold">📖 主題遊戲集結 · 限時免費開放</span>
         <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight tracking-tight">主題攻略與實戰遊戲集結</h1>
-        <p class="text-sm sm:text-base text-slate-200 leading-relaxed">唔使由 1,131 個遊戲逐隻搵！我哋按前線常見場景整理好「可直接照抄帶組」嘅懶人包，標清人數、時長、帶組伏位，仲可以一鍵加入流程籃同步返主搜尋器出 Word 同提詞卡。</p>
+        <p class="text-sm sm:text-base text-slate-200 leading-relaxed">唔使由 1,200 個遊戲逐隻搵！我哋按前線常見場景整理好「可直接照抄帶組」嘅懶人包，標清人數、時長、帶組伏位，仲可以一鍵加入流程籃同步返主搜尋器出 Word 同提詞卡。</p>
         <div class="pt-1 max-w-md">
           <label for="blog-search-input" class="sr-only">搜尋攻略文章</label>
           <input id="blog-search-input" type="search" placeholder="搜尋攻略（團契、4F、遊覽車）" class="w-full min-h-[44px] px-4 py-2 rounded-xl border border-white/25 bg-white/95 text-slate-900 placeholder:text-slate-500 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-400" />
         </div>
       </div>
       <picture class="shrink-0 mx-auto sm:mx-0">
-        <source srcset="../assets/mascot-playmeh.webp?v=${ASSET_V}" type="image/webp" />
-        <img src="../assets/mascot-playmeh.png?v=${ASSET_V}" alt="玩咩 PlayMeh 吉祥物" width="160" height="204" class="playmeh-mascot-sticker w-28 sm:w-36 h-auto select-none" />
+        <source srcset="../assets/logo-playmeh-circle.webp?v=${ASSET_V}" type="image/webp" />
+        <img src="../assets/logo-playmeh-circle.png?v=${ASSET_V}" alt="玩咩 PlayMeh 吉祥物" width="160" height="204" class="playmeh-mascot-sticker w-28 sm:w-36 h-auto select-none" />
       </picture>
     </section>
 
@@ -940,7 +940,7 @@ function renderBlogIndex(data, enrichedArticles) {
 
         <div id="blog-empty-state" class="hidden rounded-3xl border border-dashed border-slate-300 bg-white p-10 text-center space-y-2">
           <p class="text-sm font-extrabold text-slate-800">暫時搵唔到符合條件嘅攻略文章</p>
-          <p class="text-xs text-slate-500">試下撳「重設篩選」，或者直接用右側「快速找遊戲」搜尋全庫 1,131 個原創活動。</p>
+          <p class="text-xs text-slate-500">試下撳「重設篩選」，或者直接用右側「快速找遊戲」搜尋全庫 1,200 個原創活動。</p>
         </div>
       </div>
 
