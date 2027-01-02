@@ -3,7 +3,7 @@
 > 香港社工、教師、團契、營會及台灣樂齡／班級經營帶領者專用免費全場景集體遊戲搜尋器與現場帶組系統。全站收錄 **1200 個原創實戰活動**，現已 **限時免費開放**（含完整廣東話開場白、步驟、變化、4F 反思提問、手機 MC 提詞卡＋現成題庫、Word `.docx` 計劃書生成器、5 欄 Rundown 流程表及 152 套 A4 可列印道具圖卡）。
 
 - **主站搜尋器：** https://playmehgames.com/
-- **功能介紹頁：** https://playmehgames.com/landing.html
+- **功能介紹頁：** https://playmehgames.com/
 - **純前端現場遊戲工具箱（10 款免登入）：** https://playmehgames.com/tools.html
 - **12 大精選主題與道具分類索引：** https://playmehgames.com/guides/themed-topics.html
 - **主題攻略與遊戲集結 Blog：** https://playmehgames.com/blog/

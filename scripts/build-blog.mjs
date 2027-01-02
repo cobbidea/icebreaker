@@ -95,7 +95,7 @@ function escapeHtml(value) {
     .replace(/'/g, "&#39;");
 }
 
-function buildSearchHref(paramsObj = {}, base = "../index.html") {
+function buildSearchHref(paramsObj = {}, base = "../app.html") {
   const sp = new URLSearchParams();
   for (const [k, v] of Object.entries(paramsObj)) {
     if (v !== undefined && v !== null && String(v).trim() !== "") {
@@ -257,7 +257,7 @@ function sharedHead({ title, description, canonical, ogType, ogImage, jsonLd, ex
 function sharedHeader() {
   return `<header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200/90">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-3">
-      <a href="../landing.html" class="flex items-center gap-2.5 min-w-0 min-h-[44px] group shrink-0" title="返回玩咩 PlayMeh 首頁">
+      <a href="../" class="flex items-center gap-2.5 min-w-0 min-h-[44px] group shrink-0" title="返回玩咩 PlayMeh 首頁">
         <img src="../assets/logo-playmeh-horizontal.webp?v=${ASSET_V}" alt="玩咩 PlayMeh" width="128" height="74" class="h-9 sm:h-10 w-auto object-contain shrink-0 playmeh-mascot-sticker group-hover:scale-[1.03]" />
         <div class="min-w-0">
           <div class="text-xs font-extrabold tracking-tight text-amber-600 leading-tight whitespace-nowrap hidden sm:block">PlayMeh</div>
@@ -266,10 +266,10 @@ function sharedHeader() {
       </a>
 
       <nav class="hidden lg:flex items-center gap-1.5" aria-label="主導覽">
-        <a href="../index.html" class="inline-flex items-center min-h-[44px] px-3 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 ux-smooth whitespace-nowrap">遊戲主庫</a>
+        <a href="../app.html" class="inline-flex items-center min-h-[44px] px-3 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 ux-smooth whitespace-nowrap">遊戲主庫</a>
         <a href="../tools.html" class="inline-flex items-center min-h-[44px] px-3 rounded-xl text-xs font-bold text-emerald-800 hover:bg-emerald-50 ux-smooth whitespace-nowrap">🛠️ 遊戲工具</a>
         <a href="./" class="inline-flex items-center min-h-[44px] px-3 rounded-xl text-xs font-bold bg-amber-50 border border-amber-200 text-amber-900 ux-smooth whitespace-nowrap">📖 主題攻略</a>
-        <a href="../landing.html" class="inline-flex items-center min-h-[44px] px-3 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 ux-smooth whitespace-nowrap">✨ 功能介紹</a>
+        <a href="../" class="inline-flex items-center min-h-[44px] px-3 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 ux-smooth whitespace-nowrap">✨ 功能介紹</a>
         <a href="../tw/" class="inline-flex items-center min-h-[44px] px-3 rounded-xl text-xs font-bold text-emerald-800 hover:bg-emerald-50 ux-smooth whitespace-nowrap">📍 台灣版</a>
         <a href="../about.html" class="inline-flex items-center min-h-[44px] px-3 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 ux-smooth whitespace-nowrap">關於創辦人</a>
       </nav>
@@ -277,7 +277,7 @@ function sharedHeader() {
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <button id="theme-toggle-btn" type="button" onclick="pmToggleTheme()" class="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-base ux-smooth cursor-pointer" aria-label="切換深色或淺色模式" title="切換深色／淺色模式"><span data-pm-theme-icon>🌙</span></button>
         <button id="display-prefs-btn" type="button" onclick="pmToggleDisplayPopover(event, 'display-prefs-popover')" class="hidden sm:inline-flex items-center justify-center min-w-[44px] h-11 px-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-extrabold ux-smooth cursor-pointer" aria-label="調整字體大小" title="調整字體大小（小／標準／大／特大）">Aa</button>
-        <a href="../index.html" id="header-basket-link" class="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs font-bold shadow-sm ux-smooth whitespace-nowrap" title="前往主搜尋器查看今日活動流程籃">
+        <a href="../app.html" id="header-basket-link" class="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white text-xs font-bold shadow-sm ux-smooth whitespace-nowrap" title="前往主搜尋器查看今日活動流程籃">
           <span aria-hidden="true">🧺</span>
           <span class="hidden sm:inline">流程籃</span>
           <span data-basket-count class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-extrabold">0</span>
@@ -317,10 +317,10 @@ function sharedHeader() {
           <button type="button" data-pm-scale="xl" onclick="pmSetScale('xl')" class="pm-scale-pill min-h-[44px] rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 cursor-pointer">特大</button>
         </div>
       </div>
-      <a href="../index.html" class="flex items-center min-h-[44px] px-3.5 py-2 rounded-xl bg-[#1E293B] text-white text-sm font-bold">立即開遊戲庫（1,200 個）→</a>
+      <a href="../app.html" class="flex items-center min-h-[44px] px-3.5 py-2 rounded-xl bg-[#1E293B] text-white text-sm font-bold">立即開遊戲庫（1,200 個）→</a>
       <a href="../tools.html" class="flex items-center min-h-[44px] px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-900 text-sm font-bold">🛠️ 現場遊戲工具箱（10 款）</a>
       <a href="./" class="flex items-center min-h-[44px] px-3.5 py-2 rounded-xl bg-amber-50 text-amber-900 text-sm font-bold">📖 主題攻略／遊戲集結</a>
-      <a href="../landing.html" class="flex items-center min-h-[44px] px-3.5 py-2 rounded-xl bg-indigo-50 text-indigo-900 text-sm font-semibold">✨ 功能介紹</a>
+      <a href="../" class="flex items-center min-h-[44px] px-3.5 py-2 rounded-xl bg-indigo-50 text-indigo-900 text-sm font-semibold">✨ 功能介紹</a>
       <a href="../tw/" class="flex items-center min-h-[44px] px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-900 text-sm font-semibold">📍 台灣團康總入口</a>
       <a href="../about.html" class="flex items-center min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-50 text-slate-800 text-sm font-semibold">👤 關於創辦人</a>
     </nav>
@@ -356,7 +356,7 @@ function quickFinderWidget({ compact = false } = {}) {
             </div>
             <span id="qfind-draft-status" class="hidden text-[11px] font-bold text-emerald-700 whitespace-nowrap">已暫存 ✓</span>
           </div>
-          <form id="blog-quick-finder" action="../index.html" method="get" class="space-y-3">
+          <form id="blog-quick-finder" action="../app.html" method="get" class="space-y-3">
             <div>
               <label for="qf-q" class="block text-xs font-bold text-slate-700 mb-1">關鍵字</label>
               <input id="qf-q" name="q" type="search" placeholder="例如：4F、手指操、兩真一假、SEN" class="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-400" />
@@ -426,10 +426,10 @@ function guideLinksWidget() {
 
 function sharedFooter() {
   const links = [
-    { href: "../index.html", label: "遊戲主庫" },
+    { href: "../app.html", label: "遊戲主庫" },
     { href: "../tools.html", label: "遊戲工具" },
     { href: "./", label: "主題攻略" },
-    { href: "../landing.html", label: "功能介紹" },
+    { href: "../", label: "功能介紹" },
     { href: "../tw/", label: "台灣團康版" },
     { href: "../about.html", label: "關於創辦人" },
   ]
@@ -629,7 +629,7 @@ function sharedScript(extraConfig = {}) {
         btn.addEventListener("click", () => {
           const gid = btn.getAttribute("data-basket-toggle");
           if (!canUseStorage()) {
-            window.location.href = "../index.html?activity=" + encodeURIComponent(gid);
+            window.location.href = "../app.html?activity=" + encodeURIComponent(gid);
             return;
           }
           const prev = readBasket();
@@ -651,7 +651,7 @@ function sharedScript(extraConfig = {}) {
       if (addAllBtn && Array.isArray(PAGE_CFG.articleGameIds)) {
         addAllBtn.addEventListener("click", () => {
           if (!canUseStorage()) {
-            window.location.href = "../index.html";
+            window.location.href = "../app.html";
             return;
           }
           const prev = readBasket();
@@ -730,7 +730,7 @@ function sharedScript(extraConfig = {}) {
             if (v) sp.set(f.name, v);
           });
           const qs = sp.toString();
-          window.location.href = qs ? "../index.html?" + qs : "../index.html";
+          window.location.href = qs ? "../app.html?" + qs : "../app.html";
         });
       }
 
@@ -901,7 +901,7 @@ function renderBlogIndex(data, enrichedArticles) {
 
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-14 space-y-6">
     <nav aria-label="麵包屑導覽" class="flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
-      <a href="../landing.html" class="inline-flex items-center min-h-[36px] hover:text-slate-900 hover:underline font-medium">玩咩 PlayMeh</a>
+      <a href="../" class="inline-flex items-center min-h-[36px] hover:text-slate-900 hover:underline font-medium">玩咩 PlayMeh</a>
       <span aria-hidden="true" class="text-slate-300">›</span>
       <span class="text-slate-800 font-bold" aria-current="page">主題攻略／遊戲集結</span>
     </nav>
@@ -953,7 +953,7 @@ function renderBlogIndex(data, enrichedArticles) {
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-700 text-white text-xs font-extrabold"><span data-basket-count>0</span> 個活動</span>
           </div>
           <p class="text-xs text-emerald-900 leading-relaxed">喺攻略文章入面撳「+ 加入流程籃」，返主搜尋器即刻可拖曳排程、計時、開 MC 提詞卡及下載 <code>.docx</code> 計劃書。</p>
-          <a href="../index.html" class="w-full inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold ux-smooth">返主搜尋器查看流程籃 →</a>
+          <a href="../app.html" class="w-full inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold ux-smooth">返主搜尋器查看流程籃 →</a>
         </section>
 
         ${guideLinksWidget()}
@@ -1026,7 +1026,7 @@ function renderBlogArticle(article, allArticles, gamesById) {
           "@type": "ListItem",
           position: idx + 1,
           name: item.game.title,
-          url: `${SITE_URL}/?activity=${encodeURIComponent(item.game.id)}`,
+          url: `${SITE_URL}/app.html?activity=${encodeURIComponent(item.game.id)}`,
         })),
       },
     ],
@@ -1041,7 +1041,7 @@ function renderBlogArticle(article, allArticles, gamesById) {
           const g = gamesById.get(entry.id);
           const numStr = String(runningNum).padStart(2, "0");
           const sizeLabel = Array.isArray(g.size) ? g.size.join(" · ") : String(g.size || "不限");
-          const gameHref = `../index.html?activity=${encodeURIComponent(g.id)}`;
+          const gameHref = `../app.html?activity=${encodeURIComponent(g.id)}`;
           return `<article class="rounded-3xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-sm hover:border-amber-300 ux-smooth space-y-4">
               <div class="flex items-start gap-3.5">
                 <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-amber-400 text-slate-950 font-extrabold text-sm shrink-0">${numStr}</span>
@@ -1129,7 +1129,7 @@ function renderBlogArticle(article, allArticles, gamesById) {
 
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-14 space-y-6">
     <nav aria-label="麵包屑導覽" class="flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
-      <a href="../landing.html" class="inline-flex items-center min-h-[36px] hover:text-slate-900 hover:underline font-medium">玩咩 PlayMeh</a>
+      <a href="../" class="inline-flex items-center min-h-[36px] hover:text-slate-900 hover:underline font-medium">玩咩 PlayMeh</a>
       <span aria-hidden="true" class="text-slate-300">›</span>
       <a href="./" class="inline-flex items-center min-h-[36px] hover:text-slate-900 hover:underline font-medium">主題攻略</a>
       <span aria-hidden="true" class="text-slate-300">›</span>
@@ -1202,7 +1202,7 @@ function renderBlogArticle(article, allArticles, gamesById) {
           </div>
           <div id="sidebar-basket-list" class="rounded-2xl border border-emerald-200 bg-white p-3 max-h-48 overflow-y-auto space-y-1"></div>
           <div class="flex gap-2">
-            <a href="../index.html" class="flex-1 inline-flex items-center justify-center min-h-[44px] px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold ux-smooth">返主站排流程／出 Word →</a>
+            <a href="../app.html" class="flex-1 inline-flex items-center justify-center min-h-[44px] px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold ux-smooth">返主站排流程／出 Word →</a>
             <button id="sidebar-clear-basket-btn" type="button" class="inline-flex items-center justify-center min-h-[44px] px-3 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-800 text-xs font-bold ux-smooth cursor-pointer" title="清空流程籃（附復原 Undo）">清空</button>
           </div>
         </section>
